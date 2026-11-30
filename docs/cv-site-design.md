@@ -1,0 +1,178 @@
+# meiou 作為 CV 網站的設計決定
+
+2026-11-30 與 Alan Su 逐題確認的結果；這份文件記錄已定的決定與理由；實作時以這裡為準，改變決定時先改這份文件
+
+## 1 目標與讀者
+
+- 主攻 Product / Fullstack Software Engineer，地區：台灣、海外遠端、日本
+- 公開名字 Alan Su；網址維持 `susx-meiou.susx.workers.dev`（自有網域要年費，違反零花費原則）
+- 語言：見第 11 節，9 種語言，`en-US` 為預設
+- 讀者順序：招募人員（6–30 秒）→ Hiring Manager → 面試官
+
+## 2 資訊架構：三層漸進式披露（Progressive Disclosure）
+
+| 層       | 給誰      | 內容                                                                  |
+| -------- | --------- | --------------------------------------------------------------------- |
+| 1 首屏   | 招募人員  | 一句話定位、職稱、年資、核心技能、Download CV、Contact，10 秒內讀完   |
+| 2 作品卡 | 兩者      | 問題 → 技術 → 結果，附宣傳片；每張卡有 `Summary / Technical` 局部切換 |
+| 3 案例頁 | Tech Lead | 架構圖、技術取捨、難題、指標、repo 連結                               |
+
+不做整頁的讀者切換：讀者不必先選身分，每層都能單獨分享連結
+
+## 3 報告模式（Present Mode）
+
+- 每個案例頁有 `Present`；`/present` 是總覽流程：自我介紹 → 經歷摘要 → 深入一個案例
+- 借用 open-slide 的設計，不引入套件：1920×1080 固定畫布等比縮放、頁面陣列加上順序對應的 `notes`、`?p=N` 記錄頁碼
+- 鍵盤：方向鍵／空白／PgUp／PgDn 翻頁，Home／End，數字鍵跳章，`Esc` 離開，`f` 進入報告，`p` 開講者視窗
+- 講者視窗：目前頁、下一頁、備註、計時器；兩個視窗用 `BroadcastChannel` 同步
+- 投影片由案例資料的章節產生，網頁與報告只有一份內容
+- 不用 open-slide 的理由：它是獨立 app、文件沒有說明如何嵌入，而且一頁投影片是任意程式碼，跟「內容由資料產生」相反
+
+## 4 匯出
+
+- **PDF**：Playwright 開 `/present?print`，`@page { size: 1920px 1080px }`，`page.pdf()` 輸出向量文字；影片換成海報畫面加網址
+- **PPTX**：混合做法：背景是去掉文字的投影片截圖，上面疊原生文字框，座標取自 `boundingBox()`；備註寫進講者備註；用 pptxgenjs
+  - pptxgenjs 不能嵌入字型，所以投影片字型要選有合理替代字型的
+  - 投影片的文字一律來自資料欄位，不寫死在 JSX
+- **CV PDF**：跟網站讀同一份資料；另有日式履歷書模板
+
+## 5 個人資料分級
+
+| 等級    | 出現在                   | 欄位                                                                               |
+| ------- | ------------------------ | ---------------------------------------------------------------------------------- |
+| L1 公開 | 網站、公開版 PDF 與 PPTX | 姓名、職稱、技能、經歷（匿名化）、學歷、城市、LinkedIn、GitHub、工作授權、聯絡表單 |
+| L2 投遞 | 後台匯出的投遞版 PDF     | email、電話                                                                        |
+| L3 日式 | 日式履歷書 PDF           | 照片、出生日期、地址                                                               |
+
+- L2、L3 存在 D1 的獨立資料表，發布流程不讀這張表；只能從後台匯出並直接下載
+- 網站不放照片
+- 雇主名稱不公開；學校可以公開
+- 經歷用 XYZ 公式（Accomplished X as measured by Y, by doing Z），專案寫功能描述，不寫內部名稱
+
+## 6 前端
+
+- React Router 框架模式，build 時預先渲染（Prerender）每個網址：案例頁、中英兩種語言、`/present`
+- 改用真正的網址（`/work/<id>`），取代 `#` 錨點；每頁有自己的 title、description 與 `og:image`
+- 不用 Next.js：網站是靜態發布，SSR、ISR、Server Actions 都用不到；Server Actions 會跟 FastAPI 重疊；SSR 在 Workers 免費方案吃 10 ms CPU 預算
+- 實作前查證 React Router v8 的 `prerender` 設定 [不確定]
+
+## 7 後端
+
+- uv、FastAPI on Cloudflare Python Workers（`from workers import asgi`）、Vertical Slice 程式碼結構
+- 功能：
+  - **聯絡表單**：寫進 D1、寄通知信、Turnstile 防濫用
+  - **追蹤連結** `/r/<slug>`：記錄開啟、看了哪些案例、是否下載 PDF；用 `request.cf.asOrganization` 識別公司網路，只存組織名稱，不存 IP；儀表板分「已識別的公司」與「一般網路」
+  - **內容管理**：D1 只存顯示文字與連結；顏色、字型、排版留在程式，走第 13 節的設計 token
+- 未確認：Python Workers 是 GA 還是 beta、Python 存取 D1 的寫法（FFI）、Pyodide 在 10 ms CPU 內的表現
+
+### 內容發布流程（Publish Pipeline）
+
+```
+後台編輯 → D1 草稿 → Publish
+  → GitHub Actions：D1 匯出 JSON 快照 → Pydantic 與 TS schema 驗證（不過就停）
+  → 預先渲染全站 → 產生 PDF 與 PPTX → 部署 → 快照 commit 回 repo
+```
+
+網站執行時不讀 D1；有草稿與已發布之分；每次發布都有 git 紀錄可以回滾
+
+### 儲存分工
+
+- **D1（關聯式，SQLite）存事實**：內容、追蹤事件、聯絡訊息、L2 與 L3 個資
+- **KV 存讀多寫少、可以過期的查詢**：後台 session（TTL 8 小時）、追蹤連結查詢表（發布時從 D1 同步）
+- KV 只是 D1 的投影，壞掉可以從 D1 重建；不用 KV 計數（同一個 key 每秒只能寫一次）
+- 目前不用 Durable Objects
+
+### 後台
+
+- 獨立的 Worker `meiou-admin`，跟公開的 Worker 共用 D1 與 KV；公開的 Worker 裡沒有後台程式碼
+- 兩層驗證都要過：
+  1. Cloudflare Access（邊緣）；Worker 驗證 `Cf-Access-Jwt-Assertion`（RS256，依 `kid` 從 JWKS 取公鑰，檢查 `iss`、`aud`、`exp`）
+  2. GitHub OAuth，只放行 GitHub 數字 user id；cookie `HttpOnly`、`Secure`、`SameSite=Strict`，修改類請求檢查 CSRF
+- 拆成獨立 Worker 的理由：Access 在 `workers.dev` 上保護整個 Worker，不能只保護一個路徑
+
+## 8 效能預算
+
+| 指標           | 預算    | 來源            | 理由                                                       |
+| -------------- | ------- | --------------- | ---------------------------------------------------------- |
+| 暖機 CPU p95   | < 10 ms | `wrangler tail` | 免費方案每個請求的 CPU 上限                                |
+| 冷啟動 CPU p95 | < 50 ms | `wrangler tail` | 防止改動讓冷啟動變重；實測約 30 ms                         |
+| 錯誤率         | < 0.1%  | bench 的回應碼  | CPU 超用的真正後果是請求失敗，這條是硬性閘門               |
+| 部署快照時間   | < 3 秒  | 部署輸出        | Python Workers 回報的 Startup Time 是建快照的時間，約 2 秒 |
+
+- 2026-11-30 依第 1 段實測修訂：原本是「啟動 < 1 秒、CPU p95 < 7 ms」；冷啟動的成本來自 Pyodide 在新 isolate 上暖機，Python 程式這邊已壓不下去，而 wrangler 回報的啟動時間量的是部署時建快照，不是訪客等待的時間
+- 每個 PR：部署到 staging Worker、打約 300 個請求、用 `wrangler tail` 取每個請求的 CPU，超過預算就擋下，並在 PR 上留言跟 main 的基準值比較
+- 每週：對正式環境跑一次同樣的量測（120 個請求），超過預算就開 GitHub Issue；真實流量的統計等第 2 段有流量之後再接 Analytics
+- 壓測只打 staging Worker，數量控制在幾百個請求，不消耗正式的追蹤統計與免費額度
+
+### 第 1 段實測（2026-11-30，免費方案，台北連線，由 SIN 節點回應）
+
+| 版本                                          | 冷啟動 CPU p50 / p95 | 暖機 CPU p50 / p95 |
+| --------------------------------------------- | -------------------- | ------------------ |
+| SDK 預設 entrypoint、同步路由                 | 12 / 87 ms           | 11 / 32 ms         |
+| 改成 async 路由與 dependency                  | 20 / 129 ms          | 5 / 23 ms          |
+| 再加上 priming 與略過每個請求的 lifespan      | 7.5 / 31 ms          | 4 / 5 ms           |
+| 再加上 `gc.freeze()`（staging，部署後立刻量） | **5–10 / 23–46 ms**  | **3–5 / 4–6 ms**   |
+
+- 第 2、3 列是同時段 50/50 漸進式部署的 A/B，其他列是不同時段量的；最後一列的量測先送 15 個不計分的預熱請求（見 `api/bench/bench.py` 的 `WARMUP`）
+- `wrangler deploy` 回報的 Worker Startup Time 是 2.0–2.3 秒，是 Python Workers 在部署時建立記憶體快照的時間；冷啟動時訪客實際多等的時間另外由 bench 的冷連線延遲反映
+- 結論：暖機與冷啟動都在修訂後的預算內
+- 壓測改打獨立的 staging Worker（`meiou-api-staging`，有自己的 D1 與 KV），因為 `wrangler tail` 看不到版本預覽網址
+
+## 9 費用原則
+
+可以綁卡（Cloudflare Zero Trust 開通需要），但不能產生任何費用；採用的服務超過免費額度時都是直接報錯，不會計費：Workers、D1、KV
+
+## 10 首屏與作品
+
+- 開場順序維持：Intro 入場動畫 → Hero 問候 → 3D 展間 → 作品列表
+- CV 放進 Hero 問候之後，用文字排版與 hover 動畫呈現；Hero 內再分兩層
+  - 直接顯示：Alan Su、定位句、`3+ years · .NET / TypeScript / React / Python`、`Taipei (UTC+8) · Open to remote`、Download CV、Contact
+  - 展開顯示：經歷時間軸（雇主匿名，XYZ 一行）、每項技能用在哪裡、學歷（NTUB 資管系在學、資策會 C# 就業班）、Before software（6 年陸軍航空 AH-1W 保修，一句話）、工作授權
+- 定位方向：以作品為主，例如 `Fullstack Engineer, building expressive web products.`；用字之後在後台改
+- 展開互動：桌機 hover 浮出 popover、點擊固定、`Esc` 或點外面收起；手機點擊展開成抽屜；`Tab` 等同 hover、`Enter` 等同點擊；動畫 200 ms 內，`prefers-reduced-motion` 時直接出現
+- 展開內容寫在預先渲染的 HTML 裡，只是預設隱藏
+- Download CV 直接下載目前語言的 PDF
+- 作品先維持 9 個；Pokémon 系列之後整併成一個站時再調整精選
+
+## 11 多語系與翻譯
+
+- 語言與選單順序：`en-US`（預設，網址 `/`）→ `en-GB` → `zh-TW` → `ja` → `fr` → `it` → `es` → `nl` → `de`；其他語言用路徑前綴，例如 `/ja/work/fovea`
+- 每頁輸出 `hreflang`；依瀏覽器語言提示可以切換，但不自動跳轉
+- D1 文字表 `(key, locale, text)`，加語言不改 schema
+- 翻譯流程：`en-US` 是唯一的來源語言；每筆翻譯記錄翻譯當時原文的 hash，原文改了就標成 stale；`just translate` 交給 Claude Code 依術語表與各語言語氣指南翻譯，透過後台 API 寫回 D1，狀態 `machine`；人工看過改成 `reviewed`；不呼叫付費 API
+- `machine` 語言依語言設定：上線並標示 machine-translated，或不上線；初始值：`en-US`、`en-GB`、`zh-TW` 檢查後上線，`ja` 先不上線，`fr`、`it`、`es`、`nl`、`de` 上線並標示
+- 日文字型要切子集
+
+## 12 案例頁章節
+
+- 必填：Overview、Architecture、Decisions、Results
+- 選填：Problem、Constraints、Hard parts、Next；沒有內容就從網頁與投影片省略
+- 固定順序：Overview → Problem → Constraints → Architecture → Decisions → Hard parts → Results → Next；數字鍵依這個順序跳章
+- Decisions 每項寫「選了什麼、放棄了什麼、為什麼」
+- 每章分頁面內容與講者備註
+
+## 13 設計 token
+
+- 三層：Primitive（原始值）→ Semantic（語意，分淺色與深色）→ Component（選用）；功能模組只讀第 2、3 層
+- 涵蓋顏色、間距、字級、圓角、陰影、動畫時間與緩動、z-index
+- 單一來源 `src/theme/tokens.ts`，一個小型產生器輸出 `tokens.css`（接 Tailwind `@theme`）與 TS 物件（給 canvas、WebGL、Remotion、PDF 與 PPTX 匯出）；取代現在分開的 `index.css` token 與 `palette.ts`
+- 命名遵循 DTCG 格式慣例，之後可以換成 Style Dictionary；DTCG 是否已發布穩定版 [不確定]
+- 進 `pnpm check` 的規則：Stylelint 禁止功能模組寫死色碼與 px，ESLint 禁止 `tokens.ts` 以外的色碼字串
+- 現有寫死值要清掉：`gallery.css`、`projects.css`、`hero.css`、`intro.css`、`spark-ring.css`、`sparks.ts`、`scene.ts`
+
+## 14 追蹤與隱私
+
+- 不設 cookie、不用 localStorage 辨識訪客、不存 IP；組織名稱在請求當下取得就存
+- 同一次造訪用追蹤連結 slug 加上只存在記憶體的頁面工作階段 ID 串起來
+- 有 `DNT` 或 `Sec-GPC` 就不記錄；資料保留 180 天後自動刪除；頁尾放隱私權聲明；不放同意橫幅
+- 法規判斷不是法律意見 [不確定]
+- 儀表板：
+  - 每個追蹤連結：第一次開啟時間、次數、組織、看了哪些案例與停留時間、下載 CV 與語言、是否進入報告模式、是否送出聯絡表單
+  - 漏斗：開啟 → 看到作品 → 案例頁 → 下載 CV 或聯絡
+  - 整體：語言比例、案例熱門度、已識別公司與一般網路的比例
+  - 追蹤連結第一次被開啟時寄信通知
+- 沒有追蹤連結的訪客只記整體統計
+
+## 15 尚未決定
+
+- 經歷、成果的實際文字：Alan 從後台填原始描述，再改寫成 XYZ
