@@ -23,6 +23,7 @@ src/
 migrations/               # D1 schema; CI applies it before each deploy
 tests/                  # mirrors features/; fakes.py swaps D1 and KV for SQLite and a dict
 bench/bench.py          # the performance gate
+tools/links.py          # tracking links from the terminal: new, list, show (D1 over the HTTP API)
 ```
 
 Only `entry.py` and `kernel/cloudflare.py` touch the Workers runtime, so everything else runs and is
@@ -36,7 +37,7 @@ Run from `api/`; `pnpm check` at the repo root runs the checks too
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | `uv run pywrangler dev`                                                                                                    | Local Worker on workerd, with local D1 and KV                            |
 | `uv run pytest`                                                                                                            | Tests                                                                    |
-| `uv run ruff check . && uv run mypy src tests bench`                                                                       | Lint and strict types                                                    |
+| `uv run ruff check . && uv run mypy src tests bench tools`                                                                 | Lint and strict types                                                    |
 | `uv run pywrangler deploy --env staging`                                                                                   | Deploy `meiou-api-staging`, which the gate measures                      |
 | `uv run --env-file .env python bench/bench.py --worker meiou-api-staging --url https://meiou-api-staging.susx.workers.dev` | Measure against the budget; `.env` as [.env.example](.env.example) lists |
 
