@@ -6,7 +6,8 @@ import tseslint from "typescript-eslint"
 import { defineConfig, globalIgnores } from "eslint/config"
 
 export default defineConfig([
-  globalIgnores(["dist"]),
+  // api/ is Python; its vendored packages carry JavaScript that is not ours to lint
+  globalIgnores(["dist", "api"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [

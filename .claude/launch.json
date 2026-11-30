@@ -6,6 +6,22 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["dev", "--port", "5179", "--strictPort"],
       "port": 5179
+    },
+    {
+      "name": "api",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "api",
+        "--directory",
+        "api",
+        "pywrangler",
+        "dev",
+        "--port",
+        "8788"
+      ],
+      "port": 8788
     }
   ]
 }
