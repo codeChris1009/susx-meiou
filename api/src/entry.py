@@ -14,12 +14,15 @@ pre-forked Django workers.
 """
 
 import gc
+from datetime import UTC, datetime
 from typing import Any
 
 from workers import WorkerEntrypoint, asgi, wait_until
 
 from meiou.app import PRIMED, create_app
+from meiou.features.tracking import service as tracking
 from meiou.kernel.cloudflare import stores
+from meiou.kernel.edge import SCOPE_KEY, from_cf
 from meiou.kernel.prime import prime
 from meiou.kernel.storage import SCOPE_KEY as STORES
 
@@ -36,10 +39,12 @@ gc.freeze()
 
 class Default(WorkerEntrypoint):
     async def fetch(self, request: Any) -> object:
-        # The SDK's scope carries the raw `env`; the typed stores ride along as plain Python
+        # The SDK's scope carries no `cf` and no typed stores; both ride along as plain Python
+        edge = from_cf(request.cf)
         bound = stores(self.env)
 
         async def with_context(scope: dict[str, Any], receive: Any, send: Any) -> None:
+            scope[SCOPE_KEY] = edge
             scope[STORES] = bound
             await app(scope, receive, send)
 
@@ -47,3 +52,8 @@ class Default(WorkerEntrypoint):
         if not streaming.done():
             wait_until(asgi.run_in_background(streaming))
         return response
+
+    async def scheduled(self, controller: Any, env: Any = None, ctx: Any = None) -> None:
+        """The daily cron (wrangler.jsonc): forget visits past the retention period. Bindings come from `self.env`,
+        as in `fetch`; the runtime passed `env` here as None when tried locally"""
+        await tracking.forget(stores(self.env).db, datetime.now(UTC))

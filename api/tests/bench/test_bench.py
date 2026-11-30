@@ -1,4 +1,4 @@
-from bench.bench import MIN_SAMPLES, Invocation, Sample, interleave, markdown, parse_tail, percentile, summarise
+from bench.bench import MIN_SAMPLES, ROUTES, Invocation, Sample, interleave, markdown, parse_tail, percentile, summarise
 
 TAIL = """{
   "cpuTime": 4, "wallTime": 5, "scriptVersion": {"id": "aaaaaaaa-1"},
@@ -37,11 +37,7 @@ def test_budget_counts_only_gated_routes() -> None:
 
 def enough(kind: str, cpu: float = 1.0) -> list[Invocation]:
     """A full sample of one kind on every gated route"""
-    return [
-        Invocation(route, kind, "", cpu, cpu)
-        for route in ("/api/health", "/api/health/ready")
-        for _ in range(MIN_SAMPLES)
-    ]
+    return [Invocation(route, kind, "", cpu, cpu) for route in ROUTES for _ in range(MIN_SAMPLES)]
 
 
 def test_within_budget_needs_both_kinds_measured_and_low() -> None:
@@ -86,5 +82,5 @@ def test_too_few_samples_is_inconclusive_however_fast() -> None:
     report = summarise("https://x", [Sample("/api/health", "warm", 200, 1.0)], calls)
 
     assert not report.passed
-    assert report.thin == ["/api/health warm", "/api/health/ready warm"]
+    assert report.thin == [f"{route} warm" for route in ROUTES]
     assert "inconclusive" in markdown(report)

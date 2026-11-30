@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse
 from scalar_fastapi import get_scalar_api_reference
 
 from meiou.features.health.router import router as health_router
+from meiou.features.tracking.router import router as tracking_router
 from meiou.kernel.prime import Call
 
 PREFIX = "/api"
@@ -17,8 +18,14 @@ PRIMED: tuple[Call, ...] = (
     ("GET", f"{PREFIX}/health", b""),
     ("GET", f"{PREFIX}/health/ready", b""),
     ("GET", f"{PREFIX}/openapi.json", b""),
+    (
+        "POST",
+        f"{PREFIX}/beacon",
+        b'{"visit":"00000000-0000-4000-8000-000000000000","type":"open","code":"primed","locale":"en-US"}',
+    ),
 )
-"""Routes requested once before the deploy snapshot (meiou.kernel.prime); each slice adds its read paths"""
+"""Requests made once before the deploy snapshot (meiou.kernel.prime), against idle stores; each slice adds the
+requests its visitors make"""
 
 
 def create_app() -> FastAPI:
@@ -31,6 +38,7 @@ def create_app() -> FastAPI:
         redoc_url=None,
     )
     app.include_router(health_router, prefix=PREFIX)
+    app.include_router(tracking_router, prefix=PREFIX)
 
     @app.get(f"{PREFIX}/docs", include_in_schema=False)
     def docs() -> HTMLResponse:

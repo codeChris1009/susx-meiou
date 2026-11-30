@@ -11,17 +11,21 @@ src/
 ├── entry.py            # the Worker entrypoint: builds and primes the app before the deploy snapshot
 └── meiou/
     ├── app.py          # FastAPI factory: mounts each slice under /api, Scalar at /api/docs
-    ├── kernel/         # plumbing every slice may use
-    │   ├── storage.py  # Database and KeyValue interfaces, and their D1 and KV adapters
-    │   ├── bindings.py # FastAPI dependencies that hand a request its bindings
-    │   └── prime.py    # requests each route once before the snapshot
-    └── features/       # one folder per slice: router, schemas, service
-        └── health/
+    ├── kernel/           # plumbing every slice may use
+    │   ├── storage.py    # Database and KeyValue interfaces, Stores
+    │   ├── cloudflare.py # their D1 and KV adapters: runtime-only, imported by the entrypoint alone
+    │   ├── bindings.py   # FastAPI dependencies that hand a request its stores
+    │   ├── edge.py       # the visitor's network as Cloudflare's edge saw it (organisation, country)
+    │   └── prime.py      # requests each route once before the snapshot
+    └── features/         # one folder per slice: router, schemas, service
+        ├── health/
+        └── tracking/     # the visit beacon, network classification, 180-day retention and monthly totals
+migrations/               # D1 schema; CI applies it before each deploy
 tests/                  # mirrors features/; fakes.py swaps D1 and KV for SQLite and a dict
 bench/bench.py          # the performance gate
 ```
 
-Only `entry.py` and the adapters in `kernel/storage.py` touch the Workers runtime, so everything else runs and is
+Only `entry.py` and `kernel/cloudflare.py` touch the Workers runtime, so everything else runs and is
 tested under plain CPython
 
 ## Commands
@@ -50,6 +54,8 @@ Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
 - **The startup heap is frozen** (`gc.freeze()` in `entry.py`): warm CPU p95 had spikes of 14–20 ms from the garbage
   collector rescanning FastAPI's and Pydantic's objects; frozen, the spikes are gone. `gc.collect()` before freezing cost
   0.8 s of snapshot time for no measurable gain, so it is left out
+- **Hand bindings plain Python**: the SDK wraps each binding and converts arguments itself. Converting first
+  (`to_js`, a JS array) gave D1's `batch` borrowed proxies Pyodide had already destroyed
 - **Priming means no `asyncio.gather` in a primed route**: priming drives requests without an event loop, and the test
   for it fails if a route needs one
 - **The gate warms up before it measures**: right after a deploy the new version's first isolates compile its

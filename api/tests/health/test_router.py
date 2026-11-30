@@ -45,7 +45,7 @@ def test_api_reference_is_scalar_over_the_openapi_document(client: TestClient) -
     assert docs.status_code == 200
     assert "/api/openapi.json" in docs.text
     assert "scalar" in docs.text.lower()
-    assert set(spec.json()["paths"]) == {"/api/health", "/api/health/ready"}
+    assert {"/api/health", "/api/health/ready"} <= set(spec.json()["paths"])
 
 
 def test_swagger_and_redoc_are_off(client: TestClient) -> None:

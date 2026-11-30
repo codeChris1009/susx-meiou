@@ -18,6 +18,7 @@ import statistics
 import subprocess
 import sys
 import time
+import uuid
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -25,8 +26,9 @@ from typing import Any
 
 import httpx2 as httpx
 
-ROUTES = ("/api/health", "/api/health/ready")
-"""What the gate exercises; each slice adds its read paths here"""
+ROUTES = ("/api/health", "/api/health/ready", "/api/beacon")
+"""What the gate exercises; each slice adds the requests its visitors make. `/api/beacon` is sent as a visitor's
+browser sends it: a POST of text/plain JSON opening a new visit"""
 BUDGET_CPU_P95_MS = {"cold": 50.0, "warm": 15.0}
 """
 CPU p95 per request, by connection kind
@@ -122,6 +124,15 @@ def stats(values: list[float]) -> Stats:
     )
 
 
+def send(client: httpx.Client, url: str, route: str, kind: str) -> httpx.Response:
+    """One request to a gated route, as a visitor makes it"""
+    headers = {HEADER: kind}
+    if route == "/api/beacon":
+        body = json.dumps({"visit": str(uuid.uuid4()), "type": "open", "locale": "en-US"})
+        return client.post(url + route, content=body, headers={**headers, "content-type": "text/plain"})
+    return client.get(url + route, headers=headers)
+
+
 def interleave(cold: int, warm: int) -> list[str]:
     """`cold` and `warm` kinds spread evenly through one sequence, so both see the same moments of the run"""
     total = cold + warm
@@ -137,18 +148,18 @@ def fire(url: str, cold: int, warm_count: int) -> list[Sample]:
         for route in ROUTES:
             for _ in range(WARMUP):
                 wait()
-                warm.get(url + route, headers={HEADER: "warmup"})
+                send(warm, url, route, "warmup")
                 wait()
                 with httpx.Client(headers=headers, timeout=30) as fresh:
-                    fresh.get(url + route, headers={HEADER: "warmup"})
+                    send(fresh, url, route, "warmup")
             for kind in interleave(cold, warm_count):
                 wait()
                 start = time.perf_counter()
                 if kind == "cold":
                     with httpx.Client(headers=headers, timeout=30) as fresh:
-                        response = fresh.get(url + route, headers={HEADER: kind})
+                        response = send(fresh, url, route, kind)
                 else:
-                    response = warm.get(url + route, headers={HEADER: kind})
+                    response = send(warm, url, route, kind)
                 client_ms = (time.perf_counter() - start) * 1000
                 samples.append(Sample(route, kind, response.status_code, round(client_ms, 1)))
     return samples
