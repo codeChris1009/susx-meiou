@@ -1,32 +1,36 @@
 """Measure a deployed API Worker against the performance budget (docs/cv-site-design.md §8).
 
-    uv run bench/bench.py --worker meiou-api --url https://meiou-api.susx.workers.dev [--requests 300] [--json out.json]
+    uv run --env-file .env python bench/bench.py --worker meiou-api-staging --url https://meiou-api-staging.susx.workers.dev
 
 Fires requests at each route, half on fresh connections (each may land on a cold isolate, as a recruiter's first click
-does) and half on one kept-alive connection (warm), while `wrangler tail` records the CPU and wall time Cloudflare
-measured for every invocation. Prints percentiles per route and per connection kind, and exits 1 when a budget is
-broken. Tail is used rather than the GraphQL Analytics API because it reports every invocation, not sampled
-quantiles, and needs no extra token scope.
+does) and half on one kept-alive connection (warm), while a tail records the CPU and wall time Cloudflare measured for
+every invocation. Prints percentiles per route and per connection kind, and exits 1 when a budget is broken. A tail
+is used rather than the GraphQL Analytics API because it reports every invocation, not sampled quantiles.
+
+The tail is opened through Cloudflare's API with CLOUDFLARE_API_TOKEN (Workers Tail Read) and CLOUDFLARE_ACCOUNT_ID,
+as api/.env.example lists: locally from api/.env, in CI from the repository secrets.
 """
 
 import argparse
 import json
 import math
 import os
-import signal
 import statistics
-import subprocess
 import sys
 import time
-from collections.abc import Callable
+import uuid
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
 import httpx2 as httpx
+from websockets.sync.client import ClientConnection, connect
+from websockets.typing import Subprotocol
 
-ROUTES = ("/api/health", "/api/health/ready")
-"""What the gate exercises; each slice adds its read paths here"""
+ROUTES = ("/api/health", "/api/health/ready", "/api/beacon")
+"""What the gate exercises; each slice adds the requests its visitors make. `/api/beacon` is sent as a visitor's
+browser sends it: a POST of text/plain JSON opening a new visit"""
 BUDGET_CPU_P95_MS = {"cold": 50.0, "warm": 15.0}
 """
 CPU p95 per request, by connection kind
@@ -45,6 +49,9 @@ USER_AGENT = "meiou-bench/0.1"
 """A named agent: workers.dev blocks default library agents with error 1010"""
 HEADER = "x-bench-kind"
 """Marks each request cold, warm or warmup so tail events can be told apart"""
+RUN_HEADER = "x-bench-run"
+"""A random id per run on every request, so a tail that also sees someone else's requests (a local run while CI
+measures, a person browsing) counts only its own"""
 MIN_SAMPLES = 20
 """Invocations tail must record for every gated route and kind, or the run is inconclusive and fails: a p95 of a
 handful of events says nothing"""
@@ -58,6 +65,16 @@ number. Right after a deploy the new version has yet to reach most machines, and
 compile its WebAssembly from scratch; a visitor rarely arrives in that minute, but the gate always measures in it.
 So `warm` means an isolate in its steady state, and `cold` a fresh isolate of a version already in place
 """
+TAIL_API = "https://api.cloudflare.com/client/v4/accounts/{account}/workers/scripts/{worker}/tails"
+"""POST creates a tail and answers with its WebSocket URL; DELETE `/{id}` closes it. The API `wrangler tail` uses"""
+TAIL_PROTOCOL = Subprotocol("trace-v1")
+"""The WebSocket subprotocol a tail accepts. Undocumented: taken from wrangler and checked live on 2026-11-30, when
+each message was one invocation as JSON, the same object `wrangler tail --format json` prints"""
+TAIL_BUFFER = 8192
+"""Messages the WebSocket keeps unread. A run makes about 650 invocations, so all of it fits and nothing has to read
+while requests are sent; were it full, the socket would stop reading and the tail would drop events"""
+SETTLE_S = 8
+"""Wait after the last request before reading: events arrive a few seconds after their request"""
 
 
 @dataclass
@@ -122,33 +139,42 @@ def stats(values: list[float]) -> Stats:
     )
 
 
+def send(client: httpx.Client, url: str, route: str, kind: str) -> httpx.Response:
+    """One request to a gated route, as a visitor makes it; the client carries the run's id"""
+    headers = {HEADER: kind}
+    if route == "/api/beacon":
+        body = json.dumps({"visit": str(uuid.uuid4()), "type": "open", "locale": "en-US"})
+        return client.post(url + route, content=body, headers={**headers, "content-type": "text/plain"})
+    return client.get(url + route, headers=headers)
+
+
 def interleave(cold: int, warm: int) -> list[str]:
     """`cold` and `warm` kinds spread evenly through one sequence, so both see the same moments of the run"""
     total = cold + warm
     return ["cold" if (i + 1) * cold // total > i * cold // total else "warm" for i in range(total)]
 
 
-def fire(url: str, cold: int, warm_count: int) -> list[Sample]:
+def fire(url: str, run: str, cold: int, warm_count: int) -> list[Sample]:
     """Per route: `cold` requests on fresh connections, interleaved with `warm_count` on one kept-alive connection"""
     samples: list[Sample] = []
-    headers = {"user-agent": USER_AGENT}
+    headers = {"user-agent": USER_AGENT, RUN_HEADER: run}
     wait = paced(PACE_S)
     with httpx.Client(headers=headers, timeout=30) as warm:
         for route in ROUTES:
             for _ in range(WARMUP):
                 wait()
-                warm.get(url + route, headers={HEADER: "warmup"})
+                send(warm, url, route, "warmup")
                 wait()
                 with httpx.Client(headers=headers, timeout=30) as fresh:
-                    fresh.get(url + route, headers={HEADER: "warmup"})
+                    send(fresh, url, route, "warmup")
             for kind in interleave(cold, warm_count):
                 wait()
                 start = time.perf_counter()
                 if kind == "cold":
                     with httpx.Client(headers=headers, timeout=30) as fresh:
-                        response = fresh.get(url + route, headers={HEADER: kind})
+                        response = send(fresh, url, route, kind)
                 else:
-                    response = warm.get(url + route, headers={HEADER: kind})
+                    response = send(warm, url, route, kind)
                 client_ms = (time.perf_counter() - start) * 1000
                 samples.append(Sample(route, kind, response.status_code, round(client_ms, 1)))
     return samples
@@ -165,19 +191,14 @@ class Invocation:
     wall_ms: float
 
 
-def parse_tail(text: str) -> list[Invocation]:
-    """`wrangler tail --format json` prints one pretty-printed JSON object per invocation, back to back"""
-    decoder = json.JSONDecoder()
+def parse_tail(messages: Iterable[str | bytes], run: str) -> list[Invocation]:
+    """A tail sends one message per invocation, each a JSON object; those of other runs are left out"""
     invocations: list[Invocation] = []
-    i = 0
-    while True:
-        while i < len(text) and text[i].isspace():
-            i += 1
-        if i >= len(text):
-            return invocations
-        raw: dict[str, Any]
-        raw, i = decoder.raw_decode(text, i)
+    for message in messages:
+        raw: dict[str, Any] = json.loads(message)
         request = (raw.get("event") or {}).get("request") or {}
+        if (request.get("headers") or {}).get(RUN_HEADER) != run:
+            continue
         invocations.append(
             Invocation(
                 path="/" + str(request.get("url", "")).split("/", 3)[-1].split("?")[0],
@@ -187,6 +208,7 @@ def parse_tail(text: str) -> list[Invocation]:
                 wall_ms=float(raw.get("wallTime", 0)),
             )
         )
+    return invocations
 
 
 def summarise(
@@ -280,31 +302,43 @@ def markdown(report: Report, baseline: dict[str, Stats] | None = None) -> str:
     return "\n\n".join([head, *tables, f"_{note}_"])
 
 
-def record_tail[T](worker: str, run: Callable[[], T]) -> tuple[T, str, str]:
-    """Run `run` while `wrangler tail` records the Worker; returns its result and tail's stdout and stderr
+def credentials() -> tuple[str, str]:
+    """The account id and API token, from the environment"""
+    missing = [name for name in ("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN") if not os.environ.get(name)]
+    if missing:
+        raise SystemExit(f"{' and '.join(missing)} not set; api/.env.example lists what the bench needs")
+    return os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"]
 
-    Tail runs in its own process group and the whole group is signalled: `npx` does not pass a signal on to the
-    wrangler it started, so terminating `npx` alone leaves the pipe open and the read never ends (seen on Linux)
-    """
-    tail = subprocess.Popen(  # noqa: S603 — fixed argv, worker name from our own CI
-        ["npx", "--yes", "wrangler", "tail", worker, "--format", "json"],  # noqa: S607
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        start_new_session=True,
-    )
-    try:
-        time.sleep(8)  # tail takes a few seconds to attach; requests before that are not recorded
-        result = run()
-        time.sleep(8)  # events arrive a few seconds after their request
-    finally:
-        os.killpg(tail.pid, signal.SIGTERM)
+
+def drain(socket: ClientConnection) -> list[str | bytes]:
+    """Every message received so far, without waiting for more"""
+    messages: list[str | bytes] = []
+    while True:
         try:
-            stdout, stderr = tail.communicate(timeout=20)
-        except subprocess.TimeoutExpired:
-            os.killpg(tail.pid, signal.SIGKILL)
-            stdout, stderr = tail.communicate()
-    return result, stdout, stderr
+            messages.append(socket.recv(timeout=0))
+        except TimeoutError:
+            return messages
+
+
+def record_tail[T](worker: str, run: Callable[[], T]) -> tuple[T, list[str | bytes]]:
+    """Run `run` while a tail records the Worker; returns its result and every message the tail sent.
+
+    `run` starts at once: events missed while the tail attaches belong to the warm-up, which no number counts
+    """
+    account, token = credentials()
+    api = TAIL_API.format(account=account, worker=worker)
+    with httpx.Client(headers={"authorization": f"Bearer {token}", "user-agent": USER_AGENT}, timeout=30) as cloudflare:
+        tail: dict[str, str] = cloudflare.post(api, json={}).raise_for_status().json()["result"]
+        try:
+            with connect(
+                tail["url"], subprotocols=[TAIL_PROTOCOL], user_agent_header=USER_AGENT, max_queue=TAIL_BUFFER
+            ) as socket:
+                result = run()
+                time.sleep(SETTLE_S)
+                messages = drain(socket)
+        finally:
+            cloudflare.delete(f"{api}/{tail['id']}").raise_for_status()
+    return result, messages
 
 
 def main() -> int:
@@ -320,10 +354,11 @@ def main() -> int:
     parser.add_argument("--baseline", type=Path, help="A report from main, to show the change")
     args = parser.parse_args()
 
-    samples, output, errors = record_tail(args.worker, lambda: fire(args.url.rstrip("/"), args.cold, args.warm))
-    invocations = parse_tail(output)
+    run = uuid.uuid4().hex
+    samples, messages = record_tail(args.worker, lambda: fire(args.url.rstrip("/"), run, args.cold, args.warm))
+    invocations = parse_tail(messages, run)
     if not invocations:
-        print(f"wrangler tail recorded no invocations; its stderr:\n{errors}", file=sys.stderr)
+        print("the tail recorded no invocations", file=sys.stderr)
         return 1
 
     report = summarise(args.url, samples, invocations, by_version=args.by_version, startup_ms=args.startup_ms)

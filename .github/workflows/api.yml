@@ -45,6 +45,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          uv run --frozen pywrangler d1 migrations apply meiou-staging --env staging --remote
           uv run --frozen pywrangler deploy --env staging | tee deploy.log
           echo "startup=$(grep -oE 'Worker Startup Time: [0-9]+' deploy.log | grep -oE '[0-9]+$')" >> "$GITHUB_OUTPUT"
       - name: Fetch the main baseline
@@ -93,7 +94,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # Migrations first: they only add, so the version still serving keeps working against the new schema
         run: |
+          uv run --frozen pywrangler d1 migrations apply meiou --remote
           uv run --frozen pywrangler deploy | tee deploy.log
           echo "startup=$(grep -oE 'Worker Startup Time: [0-9]+' deploy.log | grep -oE '[0-9]+$')" >> "$GITHUB_OUTPUT"
       - name: Smoke test

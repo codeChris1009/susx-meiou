@@ -6,7 +6,10 @@ from meiou.kernel.prime import prime
 
 
 def test_every_primed_route_answers_without_an_event_loop_or_bindings() -> None:
-    assert prime(create_app(), PRIMED) == dict.fromkeys(PRIMED, 200)
+    statuses = prime(create_app(), PRIMED)
+
+    assert set(statuses) == {path for _, path, _ in PRIMED}
+    assert all(200 <= status < 300 for status in statuses.values()), statuses
 
 
 def test_priming_leaves_the_apps_own_overrides_in_place() -> None:

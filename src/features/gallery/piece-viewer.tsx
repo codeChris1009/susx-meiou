@@ -2,6 +2,7 @@ import { ArrowUpRight, X } from "lucide-react"
 import { useEffect, useRef } from "react"
 
 import { Roll, actionVariants } from "@/components/action"
+import { trackView } from "@/features/tracking/beacon"
 
 import type { GalleryPiece } from "./pieces"
 
@@ -27,6 +28,9 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
     if (piece && !el.open) el.showModal()
     if (!piece && el.open) el.close()
   }, [piece])
+
+  // How long each piece stays open is what tells a reader's interest apart from a glance
+  useEffect(() => (piece ? trackView(piece.id) : undefined), [piece])
 
   return (
     <dialog

@@ -5,6 +5,7 @@ import "./index.css"
 import App from "./App.tsx"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { pageReady, startIntro } from "@/features/intro/intro"
+import { startVisit } from "@/features/tracking/beacon"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -16,3 +17,4 @@ createRoot(document.getElementById("root")!).render(
 )
 
 startIntro(pageReady())
+startVisit()
