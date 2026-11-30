@@ -32,13 +32,13 @@ tested under plain CPython
 
 Run from `api/`; `pnpm check` at the repo root runs the checks too
 
-| Command                                                                                                    | What it does                                        |
-| ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `uv run pywrangler dev`                                                                                    | Local Worker on workerd, with local D1 and KV       |
-| `uv run pytest`                                                                                            | Tests                                               |
-| `uv run ruff check . && uv run mypy src tests bench`                                                       | Lint and strict types                               |
-| `uv run pywrangler deploy --env staging`                                                                   | Deploy `meiou-api-staging`, which the gate measures |
-| `uv run python bench/bench.py --worker meiou-api-staging --url https://meiou-api-staging.susx.workers.dev` | Measure against the budget                          |
+| Command                                                                                                                    | What it does                                                             |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `uv run pywrangler dev`                                                                                                    | Local Worker on workerd, with local D1 and KV                            |
+| `uv run pytest`                                                                                                            | Tests                                                                    |
+| `uv run ruff check . && uv run mypy src tests bench`                                                                       | Lint and strict types                                                    |
+| `uv run pywrangler deploy --env staging`                                                                                   | Deploy `meiou-api-staging`, which the gate measures                      |
+| `uv run --env-file .env python bench/bench.py --worker meiou-api-staging --url https://meiou-api-staging.susx.workers.dev` | Measure against the budget; `.env` as [.env.example](.env.example) lists |
 
 Production deploys from CI on a push to main ([api.yml](../.github/workflows/api.yml))
 
@@ -64,6 +64,10 @@ Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
 - **The gate paces its requests and insists on enough samples**: tail drops events, most of all from one kept-alive
   connection (14 of 80 arrived unpaced, 47 of 80 at 0.5 s apart), and a p95 of five events once passed a run that a
   full sample would have failed. Each gated row now needs 20 invocations, or the run is inconclusive and fails
-- `wrangler tail` is the source of CPU numbers: it reports every invocation, where the GraphQL Analytics API offers
-  only p50 and p99. Tail cannot see version preview URLs, so the gate deploys a separate staging Worker
+- A tail is the source of CPU numbers: it reports every invocation, where the GraphQL Analytics API offers only p50
+  and p99. Tail cannot see version preview URLs, so the gate deploys a separate staging Worker
+- **The bench opens the tail through Cloudflare's API and reads its WebSocket**, rather than running `wrangler tail`:
+  in CI, wrangler's tail recorded not one beacon in a six-minute run, where the API's tail recorded every request
+  (25 of 25 per row). Each run tags its requests with a random id, so a tail that also sees another run or a visitor
+  counts only its own
 - D1 runs in APAC with read replication off; a query waits about 100 ms, which is wall time, not CPU

@@ -1,20 +1,46 @@
-from bench.bench import MIN_SAMPLES, ROUTES, Invocation, Sample, interleave, markdown, parse_tail, percentile, summarise
+import pytest
+from bench.bench import (
+    MIN_SAMPLES,
+    ROUTES,
+    Invocation,
+    Sample,
+    credentials,
+    interleave,
+    markdown,
+    parse_tail,
+    percentile,
+    summarise,
+)
 
-TAIL = """{
-  "cpuTime": 4, "wallTime": 5, "scriptVersion": {"id": "aaaaaaaa-1"},
-  "event": {"request": {"url": "https://x.workers.dev/api/health", "headers": {"x-bench-kind": "warm"}}}
-}
-{"cpuTime": 30, "wallTime": 31, "event": {"request": {"url": "https://x.workers.dev/api/health?q=1"}}}
-{"cpuTime": 1, "wallTime": 1, "event": {"request": {"url": "https://x.workers.dev/favicon.ico"}}}
-"""
+TAIL: list[str | bytes] = [
+    b"""{"cpuTime": 4, "wallTime": 5, "scriptVersion": {"id": "aaaaaaaa-1"}, "event": {"request": {
+         "url": "https://x.workers.dev/api/health", "headers": {"x-bench-kind": "warm", "x-bench-run": "r1"}}}}""",
+    """{"cpuTime": 30, "wallTime": 31, "event": {"request": {
+         "url": "https://x.workers.dev/api/health?q=1", "headers": {"x-bench-run": "r1"}}}}""",
+    """{"cpuTime": 1, "wallTime": 1, "event": {"request": {
+         "url": "https://x.workers.dev/favicon.ico", "headers": {"x-bench-run": "r1"}}}}""",
+    """{"cpuTime": 9, "wallTime": 9, "event": {"request": {
+         "url": "https://x.workers.dev/api/health", "headers": {"x-bench-kind": "warm", "x-bench-run": "r2"}}}}""",
+    '{"cpuTime": 9, "wallTime": 9, "event": {"request": {"url": "https://x.workers.dev/api/health"}}}',
+]
+"""Tail messages as the WebSocket delivers them, binary or text: three from run `r1`, one from another run and one
+from a visitor"""
 
 
-def test_parse_tail_reads_back_to_back_pretty_json() -> None:
-    calls = parse_tail(TAIL)
+def test_parse_tail_reads_one_invocation_per_message_of_its_run() -> None:
+    calls = parse_tail(TAIL, "r1")
 
     assert calls[0] == Invocation("/api/health", "warm", "aaaaaaaa", 4.0, 5.0)
     assert calls[1] == Invocation("/api/health", "other", "", 30.0, 31.0)
     assert len(calls) == 3
+
+
+def test_credentials_name_what_is_missing(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "account")
+    monkeypatch.delenv("CLOUDFLARE_API_TOKEN", raising=False)
+
+    with pytest.raises(SystemExit, match="CLOUDFLARE_API_TOKEN not set"):
+        credentials()
 
 
 def test_percentile_is_nearest_rank() -> None:
@@ -27,7 +53,7 @@ def test_percentile_is_nearest_rank() -> None:
 def test_budget_counts_only_gated_routes() -> None:
     samples = [Sample("/api/health", "warm", 200, 100.0)] * 2
 
-    report = summarise("https://x", samples, parse_tail(TAIL))
+    report = summarise("https://x", samples, parse_tail(TAIL, "r1"))
 
     assert report.cpu_all is not None
     assert report.cpu_all.n == 2
