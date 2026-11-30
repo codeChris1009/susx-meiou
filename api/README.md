@@ -48,13 +48,16 @@ Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
   (`entry.py`): against the SDK's default entrypoint, in a 50/50 gradual deployment, cold `/api/health` CPU went from
   p50 20 / p95 129 ms to p50 7.5 / p95 31 ms
 - **The startup heap is frozen** (`gc.freeze()` in `entry.py`): warm CPU p95 had spikes of 14–20 ms from the garbage
-  collector rescanning FastAPI's and Pydantic's objects; frozen, it is 4–6 ms. `gc.collect()` before freezing cost
+  collector rescanning FastAPI's and Pydantic's objects; frozen, the spikes are gone. `gc.collect()` before freezing cost
   0.8 s of snapshot time for no measurable gain, so it is left out
 - **Priming means no `asyncio.gather` in a primed route**: priming drives requests without an event loop, and the test
   for it fails if a route needs one
 - **The gate warms up before it measures**: right after a deploy the new version's first isolates compile its
   WebAssembly from scratch; 15 unmeasured requests per route, on a kept-alive and on fresh connections, let the cold
   numbers describe a fresh isolate of a version already in place, which is what a visitor meets
+- **The gate paces its requests and insists on enough samples**: tail drops events, most of all from one kept-alive
+  connection (14 of 80 arrived unpaced, 47 of 80 at 0.5 s apart), and a p95 of five events once passed a run that a
+  full sample would have failed. Each gated row now needs 20 invocations, or the run is inconclusive and fails
 - `wrangler tail` is the source of CPU numbers: it reports every invocation, where the GraphQL Analytics API offers
   only p50 and p99. Tail cannot see version preview URLs, so the gate deploys a separate staging Worker
 - D1 runs in APAC with read replication off; a query waits about 100 ms, which is wall time, not CPU
