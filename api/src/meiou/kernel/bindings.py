@@ -1,30 +1,32 @@
 """FastAPI dependencies that hand a request the Worker's bindings, typed.
 
-The Workers ASGI adapter puts the Worker's `env` on every request's scope (`scope["env"]`); these are the only
-functions that read it. A slice asks for `Database` or `KeyValue` through `Depends`, and a test swaps them with
-`app.dependency_overrides`.
+The entrypoint puts each request's `Stores` on its scope; these are the only functions that read them. A slice asks
+for `Database` or `KeyValue` through `Depends`, and a test swaps them with `app.dependency_overrides`.
 
 Every dependency is `async def`: FastAPI runs a plain `def` dependency in a threadpool, and that hop costs real CPU
 under Pyodide, where each request has a CPU budget measured in milliseconds.
 """
 
-from typing import Annotated, Any
+from typing import Annotated
 
 from fastapi import Depends, Request
 
-from meiou.kernel.storage import D1, KV, Database, KeyValue
+from meiou.kernel.storage import SCOPE_KEY, Database, KeyValue, Stores
 
 
-def worker_env(request: Request) -> Any:
-    return request.scope["env"]
+def _stores(request: Request) -> Stores:
+    found = request.scope.get(SCOPE_KEY)
+    if not isinstance(found, Stores):
+        raise RuntimeError("no stores on this request: the entrypoint sets them, tests override these dependencies")
+    return found
 
 
 async def database(request: Request) -> Database:
-    return D1(worker_env(request).DB)
+    return _stores(request).db
 
 
 async def key_value(request: Request) -> KeyValue:
-    return KV(worker_env(request).KV)
+    return _stores(request).kv
 
 
 async def version(request: Request) -> str:

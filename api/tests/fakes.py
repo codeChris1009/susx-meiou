@@ -2,19 +2,27 @@
 
 import sqlite3
 from collections.abc import Sequence
+from pathlib import Path
 
-from meiou.kernel.storage import Database, KeyValue, Param, Row
+from meiou.kernel.storage import Database, KeyValue, Param, Row, Statement
+
+MIGRATIONS = Path(__file__).parent.parent / "migrations"
+"""The same SQL wrangler applies to D1, so tests run against the real schema"""
 
 
 class SqliteDatabase(Database):
     """`Database` over an in-memory SQLite: D1 is SQLite, so queries behave the same
 
-    The test client runs the app on another thread, hence `check_same_thread=False`
+    The test client runs the app on another thread, hence `check_same_thread=False`. Each statement commits on its
+    own, as on D1, and `batch` is one explicit transaction, as D1's batch is
     """
 
     def __init__(self) -> None:
-        self.connection = sqlite3.connect(":memory:", check_same_thread=False)
+        self.connection = sqlite3.connect(":memory:", check_same_thread=False, autocommit=True)
         self.connection.row_factory = sqlite3.Row
+        self.connection.execute("PRAGMA foreign_keys = ON")  # D1 enforces foreign keys
+        for migration in sorted(MIGRATIONS.glob("*.sql")):
+            self.connection.executescript(migration.read_text(encoding="utf-8"))
 
     def _execute(self, sql: str, params: Sequence[Param]) -> sqlite3.Cursor:
         return self.connection.execute(sql, tuple(params))
@@ -29,6 +37,16 @@ class SqliteDatabase(Database):
     async def run(self, sql: str, *params: Param) -> int:
         return self._execute(sql, params).rowcount
 
+    async def batch(self, statements: Sequence[Statement]) -> list[int]:
+        self.connection.execute("BEGIN")
+        try:
+            changed = [self._execute(sql, params).rowcount for sql, params in statements]
+        except sqlite3.Error:
+            self.connection.execute("ROLLBACK")
+            raise
+        self.connection.execute("COMMIT")
+        return changed
+
 
 class BrokenDatabase(Database):
     """A database that is down"""
@@ -41,6 +59,9 @@ class BrokenDatabase(Database):
 
     async def run(self, sql: str, *params: Param) -> int:
         raise ConnectionError(sql)
+
+    async def batch(self, statements: Sequence[Statement]) -> list[int]:
+        raise ConnectionError(statements[0][0])
 
 
 class MemoryKeyValue(KeyValue):

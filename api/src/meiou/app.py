@@ -9,10 +9,15 @@ from fastapi.responses import HTMLResponse
 from scalar_fastapi import get_scalar_api_reference
 
 from meiou.features.health.router import router as health_router
+from meiou.kernel.prime import Call
 
 PREFIX = "/api"
 """Every route lives under this path, so the API can later share an origin with the static site"""
-PRIMED = (f"{PREFIX}/health", f"{PREFIX}/health/ready", f"{PREFIX}/openapi.json")
+PRIMED: tuple[Call, ...] = (
+    ("GET", f"{PREFIX}/health", b""),
+    ("GET", f"{PREFIX}/health/ready", b""),
+    ("GET", f"{PREFIX}/openapi.json", b""),
+)
 """Routes requested once before the deploy snapshot (meiou.kernel.prime); each slice adds its read paths"""
 
 

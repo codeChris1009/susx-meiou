@@ -1,5 +1,6 @@
 """Probes for the stores: one cheap read each, so readiness costs little CPU and no writes"""
 
+import logging
 import sys
 import time
 from collections.abc import Awaitable, Callable
@@ -7,6 +8,8 @@ from collections.abc import Awaitable, Callable
 from meiou.features.health.schemas import Check, Liveness, Readiness, Store
 from meiou.kernel.storage import Database, KeyValue
 
+logger = logging.getLogger(__name__)
+"""Probe failures go to the Worker's logs with their traceback"""
 PROBE_KEY = "health:probe"
 """A key the KV probe reads; it never exists, so the read costs no stored data"""
 
@@ -20,7 +23,9 @@ async def _probe(name: Store, run: Callable[[], Awaitable[object]]) -> Check:
     start = time.perf_counter()
     try:
         await run()
-    except Exception as error:  # noqa: BLE001 — a failing store is a result to report, not a crash
+    except Exception as error:
+        # A failing store is a result to report, not a crash; the traceback still reaches the logs
+        logger.exception("%s probe failed", name)
         return Check(name=name, ok=False, ms=_since(start), error=type(error).__name__)
     return Check(name=name, ok=True, ms=_since(start))
 

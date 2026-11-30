@@ -10,29 +10,34 @@ That works because the primed routes await nothing but their own ASGI `receive` 
 in-memory stand-ins for the duration, so no binding is touched.
 """
 
-from collections.abc import Coroutine, Iterable, MutableMapping
+from collections.abc import Coroutine, Iterable, MutableMapping, Sequence
 from typing import Any
 
 from fastapi import FastAPI
 
 from meiou.kernel import bindings
-from meiou.kernel.storage import Database, KeyValue, Param, Row
+from meiou.kernel.storage import Database, KeyValue, Param, Row, Statement
 
 type Message = MutableMapping[str, Any]
 """One ASGI event"""
+type Call = tuple[str, str, bytes]
+"""A request to prime: method, path and body, e.g. `("GET", "/api/health", b"")`"""
 
 
 class _IdleDatabase(Database):
     """Answers every query with nothing, as an empty database would"""
 
     async def first(self, sql: str, *params: Param) -> Row | None:
-        return {"ok": 1}
+        return None
 
     async def all(self, sql: str, *params: Param) -> list[Row]:
         return []
 
     async def run(self, sql: str, *params: Param) -> int:
         return 0
+
+    async def batch(self, statements: Sequence[Statement]) -> list[int]:
+        return [0] * len(statements)
 
 
 class _IdleKeyValue(KeyValue):
@@ -62,23 +67,24 @@ def _drive(coroutine: Coroutine[Any, Any, None]) -> None:
         return
 
 
-async def _request(app: FastAPI, path: str, sent: list[Message]) -> None:
+async def _request(app: FastAPI, call: Call, sent: list[Message]) -> None:
+    method, path, body = call
     scope = {
         "type": "http",
         "asgi": {"version": "3.0", "spec_version": "2.0"},
         "http_version": "1.1",
-        "method": "GET",
+        "method": method,
         "scheme": "https",
         "path": path,
         "raw_path": path.encode(),
         "query_string": b"",
-        "headers": [(b"host", b"prime.local"), (b"user-agent", b"meiou-prime")],
+        "headers": [(b"host", b"prime.local"), (b"user-agent", b"meiou-prime"), (b"content-type", b"text/plain")],
         "client": None,
         "server": ("prime.local", 443),
     }
 
     async def receive() -> Message:
-        return {"type": "http.request", "body": b"", "more_body": False}
+        return {"type": "http.request", "body": body, "more_body": False}
 
     async def send(message: Message) -> None:
         sent.append(message)
@@ -86,17 +92,17 @@ async def _request(app: FastAPI, path: str, sent: list[Message]) -> None:
     await app(scope, receive, send)
 
 
-def prime(app: FastAPI, paths: Iterable[str]) -> dict[str, int]:
-    """Request each path once against idle stores; returns each path's status, so a failure is visible"""
+def prime(app: FastAPI, calls: Iterable[Call]) -> dict[str, int]:
+    """Make each call once against idle stores; returns each path's status, so a failure is visible"""
     saved = dict(app.dependency_overrides)
     app.dependency_overrides.update({bindings.database: _idle_database, bindings.key_value: _idle_key_value})
     statuses: dict[str, int] = {}
     try:
-        for path in paths:
+        for call in calls:
             sent: list[Message] = []
-            _drive(_request(app, path, sent))
+            _drive(_request(app, call, sent))
             start = next(m for m in sent if m["type"] == "http.response.start")
-            statuses[path] = int(start["status"])
+            statuses[call[1]] = int(start["status"])
     finally:
         app.dependency_overrides.clear()
         app.dependency_overrides.update(saved)

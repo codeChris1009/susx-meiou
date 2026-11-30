@@ -14,11 +14,14 @@ pre-forked Django workers.
 """
 
 import gc
+from typing import Any
 
 from workers import WorkerEntrypoint, asgi, wait_until
 
 from meiou.app import PRIMED, create_app
+from meiou.kernel.cloudflare import stores
 from meiou.kernel.prime import prime
+from meiou.kernel.storage import SCOPE_KEY as STORES
 
 app = create_app()
 primed = prime(app, PRIMED)
@@ -32,8 +35,15 @@ gc.freeze()
 
 
 class Default(WorkerEntrypoint):
-    async def fetch(self, request: object) -> object:
-        response, streaming = await asgi.process_request(app, request, self.env, self.ctx)
+    async def fetch(self, request: Any) -> object:
+        # The SDK's scope carries the raw `env`; the typed stores ride along as plain Python
+        bound = stores(self.env)
+
+        async def with_context(scope: dict[str, Any], receive: Any, send: Any) -> None:
+            scope[STORES] = bound
+            await app(scope, receive, send)
+
+        response, streaming = await asgi.process_request(with_context, request, self.env, self.ctx)
         if not streaming.done():
             wait_until(asgi.run_in_background(streaming))
         return response
