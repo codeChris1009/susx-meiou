@@ -1,0 +1,42 @@
+// meiou's API: FastAPI on Cloudflare Python Workers, beside the static site (the susx-meiou Worker at the repo root).
+// Every binding here is on the Workers Free plan, which fails a request past its daily limit rather than billing it.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "meiou-api",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["python_workers"],
+  // A URL per uploaded version, which the performance gate measures before anything reaches production
+  "preview_urls": true,
+  // The running version's id and tag, so a response says which build answered
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "meiou",
+      "database_id": "e34b83f3-0f34-4c6b-8a4f-8a4eb62adc4a",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "kv_namespaces": [
+    { "binding": "KV", "id": "083bdb03fd2342e6a411d2d4cf8db668" },
+  ],
+  "env": {
+    // meiou-api-staging: what the pull request performance gate deploys and measures. Its own D1 and KV, so test
+    // traffic never lands in production data; bindings are not inherited across environments, hence repeated here
+    "staging": {
+      "version_metadata": { "binding": "CF_VERSION_METADATA" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "meiou-staging",
+          "database_id": "f03c6a49-f2f3-427c-bd3d-3b188e9a59df",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "kv_namespaces": [
+        { "binding": "KV", "id": "398bc38e08484a3286bf1e4f971d5fb1" },
+      ],
+    },
+  },
+}

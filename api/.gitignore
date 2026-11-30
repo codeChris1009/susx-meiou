@@ -1,0 +1,16 @@
+# pywrangler vendors the Python packages here before dev and deploy
+src/vendor/
+python_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.wrangler/
+# pywrangler writes this lock from pyproject.toml on every sync; uv.lock is the committed lock
+pylock.toml
+.venv-workers/
+report.md
+report.json
+baseline.json
+deploy.log

@@ -1,0 +1,49 @@
+[project]
+name = "meiou-api"
+version = "0.1.0"
+description = "meiou's API: a FastAPI app on Cloudflare Python Workers, with D1 and KV"
+requires-python = ">=3.14"
+dependencies = ["fastapi>=0.165", "scalar-fastapi>=1.12"]
+
+[dependency-groups]
+dev = [
+  "workers-py>=1.17",
+  "workers-runtime-sdk>=1.9",
+  "pytest>=9",
+  "httpx2>=2.16",
+  "ruff>=0.14",
+  "mypy>=1.18",
+]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+extend-exclude = ["src/vendor", "python_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL", "BLE", "ASYNC", "PT", "S"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["meiou", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
+exclude = ["src/vendor/", "python_modules/"]
+
+[[tool.mypy.overrides]]
+# The Workers runtime modules exist only inside Pyodide and ship no type stubs
+module = ["js", "pyodide.*", "workers", "workers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+# Test files share names across slices (tests/<slice>/test_router.py), so import them by path, not basename
+addopts = ["--import-mode=importlib"]

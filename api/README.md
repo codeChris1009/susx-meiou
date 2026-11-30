@@ -1,0 +1,60 @@
+# meiou API
+
+FastAPI on Cloudflare Python Workers, with D1 and KV. Live at https://meiou-api.susx.workers.dev/api/docs (Scalar)
+
+Design and the decisions behind it: [docs/cv-site-design.md](../docs/cv-site-design.md) §7–8
+
+## Layout
+
+```
+src/
+├── entry.py            # the Worker entrypoint: builds and primes the app before the deploy snapshot
+└── meiou/
+    ├── app.py          # FastAPI factory: mounts each slice under /api, Scalar at /api/docs
+    ├── kernel/         # plumbing every slice may use
+    │   ├── storage.py  # Database and KeyValue interfaces, and their D1 and KV adapters
+    │   ├── bindings.py # FastAPI dependencies that hand a request its bindings
+    │   └── prime.py    # requests each route once before the snapshot
+    └── features/       # one folder per slice: router, schemas, service
+        └── health/
+tests/                  # mirrors features/; fakes.py swaps D1 and KV for SQLite and a dict
+bench/bench.py          # the performance gate
+```
+
+Only `entry.py` and the adapters in `kernel/storage.py` touch the Workers runtime, so everything else runs and is
+tested under plain CPython
+
+## Commands
+
+Run from `api/`; `pnpm check` at the repo root runs the checks too
+
+| Command                                                                                                    | What it does                                        |
+| ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `uv run pywrangler dev`                                                                                    | Local Worker on workerd, with local D1 and KV       |
+| `uv run pytest`                                                                                            | Tests                                               |
+| `uv run ruff check . && uv run mypy src tests bench`                                                       | Lint and strict types                               |
+| `uv run pywrangler deploy --env staging`                                                                   | Deploy `meiou-api-staging`, which the gate measures |
+| `uv run python bench/bench.py --worker meiou-api-staging --url https://meiou-api-staging.susx.workers.dev` | Measure against the budget                          |
+
+Production deploys from CI on a push to main ([api.yml](../.github/workflows/api.yml))
+
+## Performance notes
+
+Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
+
+- **Routes and dependencies are `async def`**: a plain `def` makes FastAPI hop to a threadpool, which roughly
+  halved warm CPU when removed (`/api/health` p50 11 → 4.5 ms)
+- **The app is primed before the snapshot** (`kernel/prime.py`) **and no lifespan runs per request**
+  (`entry.py`): against the SDK's default entrypoint, in a 50/50 gradual deployment, cold `/api/health` CPU went from
+  p50 20 / p95 129 ms to p50 7.5 / p95 31 ms
+- **The startup heap is frozen** (`gc.freeze()` in `entry.py`): warm CPU p95 had spikes of 14–20 ms from the garbage
+  collector rescanning FastAPI's and Pydantic's objects; frozen, it is 4–6 ms. `gc.collect()` before freezing cost
+  0.8 s of snapshot time for no measurable gain, so it is left out
+- **Priming means no `asyncio.gather` in a primed route**: priming drives requests without an event loop, and the test
+  for it fails if a route needs one
+- **The gate warms up before it measures**: right after a deploy the new version's first isolates compile its
+  WebAssembly from scratch; 15 unmeasured requests per route, on a kept-alive and on fresh connections, let the cold
+  numbers describe a fresh isolate of a version already in place, which is what a visitor meets
+- `wrangler tail` is the source of CPU numbers: it reports every invocation, where the GraphQL Analytics API offers
+  only p50 and p99. Tail cannot see version preview URLs, so the gate deploys a separate staging Worker
+- D1 runs in APAC with read replication off; a query waits about 100 ms, which is wall time, not CPU

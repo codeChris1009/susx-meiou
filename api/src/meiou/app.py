@@ -1,0 +1,34 @@
+"""The FastAPI app: mounts each slice's router under /api and serves the API reference with Scalar.
+
+Built by a factory and free of Workers imports, so tests import it under plain CPython. Swagger UI and ReDoc are off;
+Scalar renders the same OpenAPI document at /api/docs.
+"""
+
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+from scalar_fastapi import get_scalar_api_reference
+
+from meiou.features.health.router import router as health_router
+
+PREFIX = "/api"
+"""Every route lives under this path, so the API can later share an origin with the static site"""
+PRIMED = (f"{PREFIX}/health", f"{PREFIX}/health/ready", f"{PREFIX}/openapi.json")
+"""Routes requested once before the deploy snapshot (meiou.kernel.prime); each slice adds its read paths"""
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title="meiou API",
+        summary="The API behind Alan Su's portfolio and CV",
+        version="0.1.0",
+        openapi_url=f"{PREFIX}/openapi.json",
+        docs_url=None,
+        redoc_url=None,
+    )
+    app.include_router(health_router, prefix=PREFIX)
+
+    @app.get(f"{PREFIX}/docs", include_in_schema=False)
+    def docs() -> HTMLResponse:
+        return get_scalar_api_reference(openapi_url=app.openapi_url, title=app.title)
+
+    return app
