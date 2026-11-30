@@ -12,10 +12,13 @@ quantiles, and needs no extra token scope.
 import argparse
 import json
 import math
+import os
+import signal
 import statistics
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -241,6 +244,33 @@ def markdown(report: Report, baseline: dict[str, Stats] | None = None) -> str:
     return "\n\n".join([head, *tables, f"_{note}_"])
 
 
+def record_tail[T](worker: str, run: Callable[[], T]) -> tuple[T, str, str]:
+    """Run `run` while `wrangler tail` records the Worker; returns its result and tail's stdout and stderr
+
+    Tail runs in its own process group and the whole group is signalled: `npx` does not pass a signal on to the
+    wrangler it started, so terminating `npx` alone leaves the pipe open and the read never ends (seen on Linux)
+    """
+    tail = subprocess.Popen(  # noqa: S603 — fixed argv, worker name from our own CI
+        ["npx", "--yes", "wrangler", "tail", worker, "--format", "json"],  # noqa: S607
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=True,
+    )
+    try:
+        time.sleep(8)  # tail takes a few seconds to attach; requests before that are not recorded
+        result = run()
+        time.sleep(8)  # events arrive a few seconds after their request
+    finally:
+        os.killpg(tail.pid, signal.SIGTERM)
+        try:
+            stdout, stderr = tail.communicate(timeout=20)
+        except subprocess.TimeoutExpired:
+            os.killpg(tail.pid, signal.SIGKILL)
+            stdout, stderr = tail.communicate()
+    return result, stdout, stderr
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--worker", required=True, help="Worker script name to tail")
@@ -254,19 +284,13 @@ def main() -> int:
     parser.add_argument("--baseline", type=Path, help="A report from main, to show the change")
     args = parser.parse_args()
 
-    tail = subprocess.Popen(  # noqa: S603 — fixed argv, worker name from our own CI
-        ["npx", "--yes", "wrangler", "tail", args.worker, "--format", "json"],  # noqa: S607
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-        text=True,
-    )
-    time.sleep(8)  # tail takes a few seconds to attach; requests before that are not recorded
-    samples = fire(args.url.rstrip("/"), args.cold, args.warm)
-    time.sleep(8)  # events arrive a few seconds after their request
-    tail.terminate()
-    output, _ = tail.communicate(timeout=30)
+    samples, output, errors = record_tail(args.worker, lambda: fire(args.url.rstrip("/"), args.cold, args.warm))
+    invocations = parse_tail(output)
+    if not invocations:
+        print(f"wrangler tail recorded no invocations; its stderr:\n{errors}", file=sys.stderr)
+        return 1
 
-    report = summarise(args.url, samples, parse_tail(output), by_version=args.by_version, startup_ms=args.startup_ms)
+    report = summarise(args.url, samples, invocations, by_version=args.by_version, startup_ms=args.startup_ms)
     text = markdown(report, load_baseline(args.baseline))
     print(text)
     if args.json:
