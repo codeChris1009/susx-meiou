@@ -6,3 +6,12 @@ package-lock.json
 pnpm-lock.yaml
 yarn.lock
 src/data/projects.json
+
+# The API's Python environments and the packages pywrangler vendors into it
+api/.venv/
+api/.venv-workers/
+api/python_modules/
+api/src/vendor/
+api/.pytest_cache/
+api/.mypy_cache/
+api/.ruff_cache/
