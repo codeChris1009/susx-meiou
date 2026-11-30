@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+# Environment files hold tokens (api/.env: the local Cloudflare token for bench and tools); only an example is shared
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
