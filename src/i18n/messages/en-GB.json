@@ -37,6 +37,11 @@
     "source": "19d8d295",
     "status": "machine"
   },
+  "header.language": {
+    "text": "Language",
+    "source": "a4fe6526",
+    "status": "machine"
+  },
   "hero.role": {
     "text": "Fullstack Engineer",
     "source": "de4e2b7f",

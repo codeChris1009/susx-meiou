@@ -2,9 +2,13 @@ import { X } from "lucide-react"
 import { useState, useSyncExternalStore } from "react"
 
 import { useI18n } from "@/i18n/i18n"
-import { LIVE, type Locale, localeOf, pathOf } from "@/i18n/locales"
-
-const base = (tag: string) => tag.split("-")[0]!.toLowerCase()
+import {
+  LIVE,
+  type Locale,
+  localeOf,
+  pathOf,
+  primaryLanguage,
+} from "@/i18n/locales"
 
 /** The first published language among the browser's, by exact tag and then by language alone (fr-CA reads fr) */
 export function preferredLocale(
@@ -13,7 +17,9 @@ export function preferredLocale(
   for (const lang of languages) {
     const exact = LIVE.find((l) => l.tag.toLowerCase() === lang.toLowerCase())
     if (exact) return exact.tag
-    const near = LIVE.find((l) => base(l.tag) === base(lang))
+    const near = LIVE.find(
+      (l) => primaryLanguage(l.tag) === primaryLanguage(lang)
+    )
     if (near) return near.tag
   }
   return undefined
@@ -39,7 +45,9 @@ export function LanguageHint() {
   )
   const [dismissed, setDismissed] = useState(false)
   const offer =
-    !dismissed && preferred && base(preferred) !== base(locale)
+    !dismissed &&
+    preferred &&
+    primaryLanguage(preferred) !== primaryLanguage(locale)
       ? preferred
       : undefined
 

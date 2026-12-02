@@ -27,6 +27,9 @@ export const isLiveLocale = (tag: string | undefined): tag is Locale =>
 
 export const localeOf = (tag: Locale) => LOCALES.find((l) => l.tag === tag)!
 
+/** A tag's language without its region, lowercase: fr-CA and fr both read fr */
+export const primaryLanguage = (tag: string) => tag.split("-")[0]!.toLowerCase()
+
 /**
  * The page's address: the source language at the root, every other one under its tag. With a trailing slash, because
  * the page is the file <tag>/index.html and Cloudflare redirects `/<tag>` to `/<tag>/` (assets html_handling

@@ -2,6 +2,7 @@ import { Moon, Sun } from "lucide-react"
 
 import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
+import { LanguageMenu } from "@/components/language-menu"
 import { useTheme } from "@/components/theme-provider"
 import { useActiveSection } from "@/hooks/use-active-section"
 import { useI18n } from "@/i18n/i18n"
@@ -100,6 +101,7 @@ export function SiteHeader() {
               className="size-4 transition-transform duration-500 ease-(--ease-settle) group-hover/action:scale-110"
             />
           </a>
+          <LanguageMenu section={active} />
           <ThemeToggle />
         </nav>
       </div>
