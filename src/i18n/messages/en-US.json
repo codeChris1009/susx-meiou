@@ -9,6 +9,7 @@
   "nav.works": "Works",
   "nav.practice": "Practice",
   "header.theme": "Switch between light and dark",
+  "header.language": "Language",
   "hero.role": "Fullstack Engineer",
   "hero.selected": "Selected work {year}",
   "hero.live": "{count} live sites",
