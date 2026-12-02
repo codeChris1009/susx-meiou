@@ -503,8 +503,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Geen cookies en niets dat in je browser wordt bewaard. Een bezoek is een willekeurig getal dat de pagina bij het laden maakt en vergeet zodra je weggaat, dus twee bezoeken kunnen niet aan elkaar of aan jou worden gekoppeld.",
-    "source": "5b59a919",
+    "text": "Geen cookies. Je browser bewaart alleen het lichte of donkere thema, als je er een kiest, en dat verlaat je browser nooit. Een bezoek is een willekeurig getal dat de pagina bij het laden maakt en vergeet zodra je weggaat, dus twee bezoeken kunnen niet aan elkaar of aan jou worden gekoppeld.",
+    "source": "01635209",
     "status": "machine"
   },
   "privacy.never.p2": {

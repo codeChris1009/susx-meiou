@@ -15,9 +15,9 @@ export interface IntroTiming {
   settleMs: number
 }
 
-/** First entry in a session: the whole ceremony */
+/** Arriving from elsewhere: the whole ceremony */
 export const FULL: IntroTiming = { fillMs: 3400, settleMs: 700 }
-/** A reload in the same session: the same curve, brisk */
+/** A reload, or reduced motion: the same curve, brisk */
 export const QUICK: IntroTiming = { fillMs: 1100, settleMs: 260 }
 
 /** Where the clock waits for the page, as a share of fillMs (the curve stands at about 82% there) */

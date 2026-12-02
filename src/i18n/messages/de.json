@@ -507,8 +507,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Keine Cookies und nichts, was in deinem Browser gespeichert bleibt. Ein Besuch ist eine Zufallszahl, die die Seite beim Laden erzeugt und beim Verlassen vergisst, sodass zwei Besuche weder miteinander noch mit dir verknüpft werden können.",
-    "source": "5b59a919",
+    "text": "Keine Cookies. Dein Browser speichert nur das helle oder dunkle Design, falls du eines wählst, und es verlässt deinen Browser nie. Ein Besuch ist eine Zufallszahl, die die Seite beim Laden erzeugt und beim Verlassen vergisst, sodass zwei Besuche weder miteinander noch mit dir verknüpft werden können.",
+    "source": "01635209",
     "status": "machine"
   },
   "privacy.never.p2": {

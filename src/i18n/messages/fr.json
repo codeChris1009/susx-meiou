@@ -499,8 +499,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Aucun cookie, et rien n’est conservé dans votre navigateur. Une visite est un nombre aléatoire créé au chargement de la page et oublié quand vous partez : deux visites ne peuvent être reliées ni entre elles ni à vous.",
-    "source": "5b59a919",
+    "text": "Aucun cookie. Votre navigateur ne conserve que le thème clair ou sombre, si vous en choisissez un, et il n’en sort jamais. Une visite est un nombre aléatoire créé au chargement de la page et oublié quand vous partez : deux visites ne peuvent être reliées ni entre elles ni à vous.",
+    "source": "01635209",
     "status": "machine"
   },
   "privacy.never.p2": {

@@ -1,8 +1,11 @@
 // Runs before first paint. `js` arms the scroll reveals (a no-JS visit shows everything); the theme class uses the
 // same storage key and rules as src/components/theme-provider.tsx
 document.documentElement.classList.add("js")
-// Raises the entry loader (src/features/intro); a no-JS visit never sees it
-document.documentElement.dataset.intro = ""
+// Raises the entry loader (src/features/intro). A no-JS visit never sees it, and neither does a visitor coming from
+// another page of this site (a language switch, say), who has passed it already. The referrer tells, not storage: the
+// privacy notice promises the browser keeps nothing but the theme
+if (!document.referrer.startsWith(`${location.origin}/`))
+  document.documentElement.dataset.intro = ""
 try {
   const stored = localStorage.getItem("theme")
   const dark =

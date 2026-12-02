@@ -37,4 +37,30 @@ describe("the privacy notice", () => {
       expect(text("privacy.no.p1"), tag).toContain("Global Privacy Control")
     }
   })
+
+  it("keeps nothing in the browser but the theme it names", () => {
+    // Everything that runs in the browser: the bundle's sources and the scripts public/ serves as they are
+    const sources = import.meta.glob<string>(
+      [
+        "../../**/*.{ts,tsx}",
+        "!../../**/*.test.{ts,tsx}",
+        "../../../public/*.js",
+      ],
+      { eager: true, query: "?raw", import: "default" }
+    )
+    const uses = (api: RegExp) =>
+      Object.entries(sources)
+        .filter(([, code]) => api.test(code))
+        .map(([path]) => path.replace(/^(\.\.\/)+/, ""))
+        .sort()
+
+    // Only the theme choice is stored, by the provider that sets it and the script that reads it before first paint
+    expect(uses(/\blocalStorage\b/)).toEqual([
+      "components/theme-provider.tsx",
+      "public/theme-init.js",
+    ])
+    expect(
+      uses(/\b(sessionStorage|indexedDB|document\.cookie|caches\.open)\b/)
+    ).toEqual([])
+  })
 })
