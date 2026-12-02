@@ -14,7 +14,7 @@ import { Hello } from "./hello"
 function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div className="group/stat cursor-default transition-transform duration-300 ease-(--ease-settle) select-none active:scale-95">
-      <dt className="text-[0.6875rem] tracking-[0.22em] text-muted-foreground uppercase">
+      <dt className="text-label tracking-22 text-muted-foreground uppercase">
         {label}
       </dt>
       <dd className="mt-1.5 text-4xl font-light tracking-tight text-metal tabular-nums transition-[translate,filter] duration-500 ease-(--ease-settle) group-hover/stat:-translate-y-1 group-hover/stat:brightness-125">
@@ -99,7 +99,7 @@ export function Hero() {
       <div className="hero-content container-wide relative flex min-h-[calc(88svh-4rem)] flex-col justify-between gap-16 pt-8 pb-12 sm:min-h-[calc(100svh-4rem)] lg:pb-28">
         <p
           lang="en"
-          className="animate-rise grid grid-cols-2 gap-4 border-b border-foreground/10 pb-4 text-[0.6875rem] tracking-[0.24em] text-muted-foreground uppercase sm:grid-cols-4"
+          className="animate-rise grid grid-cols-2 gap-4 border-b border-foreground/10 pb-4 text-label tracking-24 text-muted-foreground uppercase sm:grid-cols-4"
         >
           <span>{site.brand}</span>
           <span>{site.role}</span>
@@ -135,7 +135,7 @@ export function Hero() {
               <p className="text-lg font-medium tracking-[0.12em] sm:text-xl">
                 每一個作品都能直接打開
               </p>
-              <p className="prose-cjk mt-3 max-w-md text-sm text-pretty text-muted-foreground sm:text-[0.95rem]">
+              <p className="prose-cjk mt-3 max-w-md text-sm text-pretty text-muted-foreground sm:text-lede">
                 {`${site.role} ${site.name} 的線上作品：資料閱讀、互動敘事與 WebGPU 場景，部署在 Cloudflare Workers 與 GitHub Pages，清單每週由 GitHub Actions 自動同步。`}
               </p>
             </div>
@@ -183,7 +183,7 @@ export function Hero() {
         href={href(SECTION.gallery)}
         lang="en"
         aria-label="Scroll to the gallery"
-        className="hero-cue pressable group/cue absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.6875rem] tracking-[0.3em] text-muted-foreground uppercase hover:text-foreground sm:right-6 lg:flex"
+        className="hero-cue pressable group/cue absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-label tracking-30 text-muted-foreground uppercase hover:text-foreground sm:right-6 lg:flex"
       >
         Scroll
         <span className="scroll-cue-line block h-12 w-px bg-foreground/15 transition-[height] duration-500 ease-(--ease-out-expo) group-hover/cue:h-16" />

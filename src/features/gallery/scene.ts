@@ -26,6 +26,7 @@ import {
   Group,
   HemisphereLight,
   ImageBitmapLoader,
+  LinearSRGBColorSpace,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
@@ -50,7 +51,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js"
 import type { Reflector } from "three/addons/objects/Reflector.js"
 
-import { METAL, NEUTRAL } from "@/theme/palette"
+import { withAlpha } from "@/theme/alpha"
+import { component } from "@/theme/tokens"
 
 import { createFloor, resizeFloor } from "./floor"
 import {
@@ -131,12 +133,12 @@ const FLICK = 36
 const ENTRANCE_SWING = 0.3
 
 const room = {
-  ink: NEUTRAL[950],
-  stone: NEUTRAL[900],
-  photon: METAL.dark.photon,
+  ...component.room,
   /** Between the metal's mid and low steps: antique champagne, darker than the type, so the frame recedes */
-  frame: new Color(METAL.dark.mid).lerp(new Color(METAL.dark.lo), 0.55),
-  tint: METAL.dark.hi,
+  frame: new Color(component.room.frame.from).lerp(
+    new Color(component.room.frame.to),
+    component.room.frame.at
+  ),
 }
 
 export interface GallerySceneOptions {
@@ -224,7 +226,7 @@ export class GalleryScene {
       powerPreference: "high-performance",
     })
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
-    this.renderer.setClearColor(0x000000, 0)
+    this.renderer.setClearAlpha(0)
     this.renderer.toneMapping = ACESFilmicToneMapping
     this.renderer.outputColorSpace = SRGBColorSpace
 
@@ -666,11 +668,11 @@ export class GalleryScene {
         size / 2,
         size / 2
       )
-      const tone = new Color(room.photon)
-      const rgb = `${Math.round(tone.r * 255)},${Math.round(tone.g * 255)},${Math.round(tone.b * 255)}`
-      grad.addColorStop(0, `rgba(${rgb},0.34)`)
-      grad.addColorStop(0.45, `rgba(${rgb},0.1)`)
-      grad.addColorStop(1, `rgba(${rgb},0)`)
+      // The photon's linear values, as the pool has always been drawn: a touch deeper than the light itself
+      const tone = `#${new Color(room.photon).getHexString(LinearSRGBColorSpace)}`
+      grad.addColorStop(0, withAlpha(tone, 0.34))
+      grad.addColorStop(0.45, withAlpha(tone, 0.1))
+      grad.addColorStop(1, withAlpha(tone, 0))
       g.fillStyle = grad
       g.fillRect(0, 0, size, size)
     }

@@ -35,7 +35,7 @@
 }
 .gallery-flat[data-hidden] {
   opacity: 0;
-  filter: blur(8px);
+  filter: blur(0.5rem);
   scale: 0.96;
 }
 .gallery-flat-img {
@@ -59,7 +59,7 @@
 }
 /* The signature writes itself on from the left, as the greeting does, while the slow metal light keeps crossing it */
 .signature-swap {
-  mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  mask-image: linear-gradient(90deg, var(--opaque) 45%, transparent 55%);
   mask-size: 240% 100%;
   mask-position: 0 0;
   animation:
@@ -69,15 +69,15 @@
 @keyframes signature-in {
   from {
     mask-position: 100% 0;
-    filter: blur(8px);
+    filter: blur(0.5rem);
     translate: 0 0.12em;
   }
 }
 @keyframes plaque-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
-    filter: blur(6px);
+    transform: translateY(0.625rem);
+    filter: blur(0.375rem);
   }
 }
 
@@ -92,8 +92,10 @@
 /* On ink the vitrine is the page; on paper it eases in and out of the page instead of starting at a hard edge */
 html.dark .gallery-room {
   box-shadow:
-    inset 0 1px 0 color-mix(in oklch, var(--metal-mid) 22%, transparent),
-    inset 0 -1px 0 color-mix(in oklch, var(--metal-mid) 22%, transparent);
+    inset 0 var(--hairline) 0
+      color-mix(in oklch, var(--metal-mid) 22%, transparent),
+    inset 0 calc(var(--hairline) * -1) 0
+      color-mix(in oklch, var(--metal-mid) 22%, transparent);
 }
 html:not(.dark) .gallery-room {
   box-shadow: none;
@@ -103,17 +105,17 @@ html:not(.dark) .gallery-room::after {
   content: "";
   position: absolute;
   inset-inline: 0;
-  z-index: 2;
+  z-index: var(--z-raised);
   height: 5rem;
   pointer-events: none;
 }
 html:not(.dark) .gallery-room::before {
   top: 0;
-  background: linear-gradient(var(--meiou-100), transparent);
+  background: linear-gradient(var(--paper), transparent);
 }
 html:not(.dark) .gallery-room::after {
   bottom: 0;
-  background: linear-gradient(transparent, var(--meiou-100));
+  background: linear-gradient(transparent, var(--paper));
 }
 
 /* The edges of the room fall away, so the eye rests on the lit piece */
@@ -126,8 +128,9 @@ html:not(.dark) .gallery-room::after {
 }
 
 .gallery-stage:focus-visible {
-  outline: 1.5px solid color-mix(in oklch, var(--metal-mid) 60%, transparent);
-  outline-offset: -14px;
+  outline: var(--outline-width) solid
+    color-mix(in oklch, var(--metal-mid) 60%, transparent);
+  outline-offset: -0.875rem;
 }
 
 /*
@@ -156,7 +159,7 @@ html:not(.dark) .gallery-room::after {
     letter-spacing: 0.26em;
     text-indent: 0.26em;
     text-transform: uppercase;
-    color: rgb(255 255 255 / 0.92);
+    color: color-mix(in oklch, var(--glow) 92%, transparent);
     opacity: 0;
     scale: 0.6;
     translate: var(--x, 50%) var(--y, 50%);
@@ -169,13 +172,13 @@ html:not(.dark) .gallery-room::after {
     content: "";
     position: absolute;
     inset: 0;
-    border: 2px solid rgb(255 255 255 / 0.6);
+    border: 0.125rem solid color-mix(in oklch, var(--glow) 60%, transparent);
     border-radius: 50%;
-    background: rgb(0 0 0 / 0.12);
+    background: color-mix(in oklch, var(--scrim) 12%, transparent);
     box-shadow:
-      0 0 10px rgb(255 255 255 / 0.4),
-      0 0 20px rgb(180 200 255 / 0.3),
-      inset 0 0 10px rgb(255 255 255 / 0.2);
+      0 0 0.625rem color-mix(in oklch, var(--glow) 40%, transparent),
+      0 0 1.25rem color-mix(in oklch, var(--glow-cool) 30%, transparent),
+      inset 0 0 0.625rem color-mix(in oklch, var(--glow) 20%, transparent);
     animation: cursor-pulse 2s ease-in-out infinite;
   }
   .gallery-cursor[data-ready][data-on] {
@@ -188,7 +191,7 @@ html:not(.dark) .gallery-room::after {
   }
   .gallery-cursor-label {
     position: relative;
-    text-shadow: 0 0 8px rgb(0 0 0 / 0.7);
+    text-shadow: 0 0 0.5rem color-mix(in oklch, var(--scrim) 70%, transparent);
   }
   .gallery-cursor-label [data-decode="scramble"] {
     opacity: 0.55;
@@ -215,19 +218,19 @@ html:not(.dark) .gallery-room::after {
   0%,
   100% {
     scale: 1;
-    border-color: rgb(255 255 255 / 0.6);
+    border-color: color-mix(in oklch, var(--glow) 60%, transparent);
     box-shadow:
-      0 0 10px rgb(255 255 255 / 0.4),
-      0 0 20px rgb(180 200 255 / 0.3),
-      inset 0 0 10px rgb(255 255 255 / 0.2);
+      0 0 0.625rem color-mix(in oklch, var(--glow) 40%, transparent),
+      0 0 1.25rem color-mix(in oklch, var(--glow-cool) 30%, transparent),
+      inset 0 0 0.625rem color-mix(in oklch, var(--glow) 20%, transparent);
   }
   50% {
     scale: 1.05;
-    border-color: rgb(255 255 255 / 0.8);
+    border-color: color-mix(in oklch, var(--glow) 80%, transparent);
     box-shadow:
-      0 0 15px rgb(255 255 255 / 0.6),
-      0 0 30px rgb(180 200 255 / 0.5),
-      inset 0 0 15px rgb(255 255 255 / 0.3);
+      0 0 0.9375rem color-mix(in oklch, var(--glow) 60%, transparent),
+      0 0 1.875rem color-mix(in oklch, var(--glow-cool) 50%, transparent),
+      inset 0 0 0.9375rem color-mix(in oklch, var(--glow) 30%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -265,8 +268,9 @@ html:not(.dark) .gallery-room::after {
   background: var(--background);
   color: var(--foreground);
   box-shadow:
-    inset 0 0 0 1px color-mix(in oklch, var(--metal-mid) 25%, transparent),
-    0 60px 120px -40px color-mix(in oklch, var(--shade) 85%, transparent);
+    inset 0 0 0 var(--hairline)
+      color-mix(in oklch, var(--metal-mid) 25%, transparent),
+    0 3.75rem 7.5rem -2.5rem color-mix(in oklch, var(--shade) 85%, transparent);
 }
 /* The picture narrows on short screens, so title, picture, name and buttons all fit without scrolling */
 .piece-viewer-frame {
@@ -274,8 +278,8 @@ html:not(.dark) .gallery-room::after {
   margin-inline: auto;
 }
 .piece-viewer::backdrop {
-  background: color-mix(in oklch, var(--meiou-950) 72%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--backdrop);
+  backdrop-filter: blur(0.625rem);
 }
 .piece-viewer[open] {
   animation: viewer-in 700ms var(--ease-out-expo);
@@ -287,7 +291,7 @@ html:not(.dark) .gallery-room::after {
   from {
     opacity: 0;
     scale: 0.96;
-    filter: blur(8px);
+    filter: blur(0.5rem);
   }
 }
 @keyframes backdrop-in {
@@ -342,10 +346,11 @@ html:not(.dark) .gallery-room::after {
   align-items: center;
   gap: 0.5rem;
   padding: 0.45rem 0.7rem 0.45rem 0.6rem;
-  border: 1px solid color-mix(in oklch, var(--metal-hi) 35%, transparent);
+  border: var(--hairline) solid
+    color-mix(in oklch, var(--metal-hi) 35%, transparent);
   border-radius: var(--radius);
   background: color-mix(in oklch, var(--background) 40%, transparent);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(0.375rem);
   font-size: 0.625rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -371,8 +376,8 @@ html:not(.dark) .gallery-room::after {
   background: color-mix(in oklch, var(--background) 65%, transparent);
 }
 .film-control:focus-visible {
-  outline: 1.5px solid var(--metal-hi);
-  outline-offset: 2px;
+  outline: var(--outline-width) solid var(--metal-hi);
+  outline-offset: 0.125rem;
 }
 .film-replay svg {
   transition: rotate 700ms var(--ease-out-expo);

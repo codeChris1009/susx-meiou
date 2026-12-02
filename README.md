@@ -31,6 +31,7 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
 | `pnpm check`                          | 格式、lint、型別、測試、build，CI 跑的就是它 |
 | `GH_TOKEN=$(gh auth token) pnpm sync` | 用自己的 gh 登入重新掃描 GitHub              |
 | `pnpm shots`                          | 截新網站的圖                                 |
+| `pnpm tokens`                         | 改完 `src/theme/tokens.ts` 後重寫 tokens.css |
 
 ## 自動化
 
@@ -63,10 +64,14 @@ Repository variable（同一頁的 Variables 分頁）：
 
 ## 設計
 
-**色票**（[palette.ts](src/theme/palette.ts)）：兩種材質。中性色是 50–950 共 11 階的暖色階，全部落在金屬的色相
-（oklch 86°），從象牙紙到墨，沒有純白也沒有純黑；淺色模式是紙上的墨，深色模式反過來。金屬是三段漸層加最亮面：
-深色模式是香檳到暖灰，淺色模式是同一塊金屬的暗面。CSS 變數在 [index.css](src/index.css)，同一組 hex 由 palette.ts
-給 three.js 用，[palette.test.ts](scripts/palette.test.ts) 確保兩邊（含 404 頁）一致。
+**Token**（[tokens.ts](src/theme/tokens.ts)，唯一來源）：分三層，原始值（primitive）→ 語意（semantic，淺色與深色各一份）
+→ 元件（component）；功能模組只讀後兩層；改完 token 跑 `pnpm tokens` 寫出 [tokens.css](src/theme/tokens.css)
+（Tailwind `@theme` 與 CSS 變數），[tokens.test.ts](scripts/tokens.test.ts) 在兩者不同步時失敗，也確保 404 頁只用色票裡的值
+
+`pnpm lint` 用 Stylelint 擋樣式表裡的色碼、px、非 token 的 z-index 與 cubic-bezier，用 ESLint 擋 `src/theme` 以外的色碼字串
+
+**色票**：兩種材質；中性色是 50–950 共 11 階的暖色階，全部落在金屬的色相（oklch 86°），從象牙紙到墨，沒有純白也沒有純黑；
+淺色模式是紙上的墨，深色模式反過來；金屬是三段漸層加最亮面：深色模式是香檳到暖灰，淺色模式是同一塊金屬的暗面
 
 shadcn `radix-nova`；圓角一律 `--radius: 0.35rem`（直角帶一點圓，只有狀態圓點是圓的）。字體分工：英文與數字一律 Geist，
 中文 Noto Sans TC（自架、unicode-range 切片，只下載頁面用到的字），花體字 Stalemate 只用在進場字標、展間名牌與頁尾簽名（自架、只有 Latin）。

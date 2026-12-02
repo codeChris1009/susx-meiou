@@ -5,21 +5,26 @@
 
 /* Lifts and fades as it scrolls away (useScrollEffects writes --hero-progress); the column rules drift slower */
 .hero-content {
-  opacity: calc(1 - var(--hero-progress, 0) * 1.3);
-  transform: translateY(calc(var(--hero-progress, 0) * -64px));
+  opacity: calc(1 - var(--hero-progress, 0rem) * 1.3);
+  transform: translateY(calc(var(--hero-progress, 0rem) * -4rem));
   will-change: opacity, transform;
 }
 .hero-rules {
   background-image: linear-gradient(
     90deg,
-    color-mix(in oklch, var(--foreground) 6%, transparent) 1px,
-    transparent 1px
+    color-mix(in oklch, var(--foreground) 6%, transparent) var(--hairline),
+    transparent var(--hairline)
   );
   background-size: calc(100% / 6) 100%;
-  border-inline-end: 1px solid
+  border-inline-end: var(--hairline) solid
     color-mix(in oklch, var(--foreground) 6%, transparent);
-  mask-image: linear-gradient(transparent, #000 18%, #000 70%, transparent);
-  transform: translateY(calc(var(--hero-progress, 0) * 90px));
+  mask-image: linear-gradient(
+    transparent,
+    var(--opaque) 18%,
+    var(--opaque) 70%,
+    transparent
+  );
+  transform: translateY(calc(var(--hero-progress, 0rem) * 5.625rem));
   /* The rules draw down the page as the visitor arrives, a beat before the type */
   animation: rules-in 1800ms var(--ease-out-expo) 150ms backwards;
 }
@@ -48,14 +53,14 @@ html[data-intro] .hero-rules {
 html:not(.dark) .hero-light {
   background: radial-gradient(
     32rem circle at var(--lx, 70%) var(--ly, 30%),
-    color-mix(in oklch, var(--metal-dark-mid) 30%, transparent),
+    color-mix(in oklch, var(--metal-lit) 30%, transparent),
     transparent 70%
   );
 }
 
 /* The scroll cue leaves as soon as the page moves */
 .hero-cue {
-  opacity: calc(1 - var(--hero-progress, 0) * 6);
+  opacity: calc(1 - var(--hero-progress, 0rem) * 6);
 }
 
 /* The display face: Geist, large and tight. Han in a display line keeps its natural spacing (see .display-cjk) */
@@ -171,28 +176,31 @@ html:not(.dark) .hero-light {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 5;
+  z-index: var(--z-tip);
   display: flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0.6rem 1rem 0.65rem 0.7rem;
-  border: 1px solid color-mix(in oklch, var(--metal-hi) 28%, transparent);
+  border: var(--hairline) solid
+    color-mix(in oklch, var(--metal-hi) 28%, transparent);
   border-radius: calc(var(--radius) + 0.25rem);
   background: color-mix(in oklch, var(--background) 70%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(0.875rem) saturate(1.4);
   box-shadow:
-    0 1px 0 color-mix(in oklch, var(--metal-hi) 14%, transparent) inset,
-    0 22px 44px -22px color-mix(in oklch, var(--shade) 70%, transparent);
+    0 var(--hairline) 0 color-mix(in oklch, var(--metal-hi) 14%, transparent)
+      inset,
+    0 1.375rem 2.75rem -1.375rem
+      color-mix(in oklch, var(--shade) 70%, transparent);
   font: 500 0.75rem / 1.25 var(--font-sans);
   letter-spacing: normal;
   white-space: nowrap;
   color: var(--foreground);
   pointer-events: none;
-  translate: calc(var(--tip-x, 0px) + 1.1rem) calc(var(--tip-y, 0px) + 1.3rem);
+  translate: calc(var(--tip-x, 0rem) + 1.1rem) calc(var(--tip-y, 0rem) + 1.3rem);
   transform-origin: 0 0;
   opacity: 0;
   scale: 0.92;
-  filter: blur(3px);
+  filter: blur(0.1875rem);
   transition:
     opacity 280ms var(--ease-out-expo),
     scale 420ms var(--ease-out-expo),
@@ -200,8 +208,8 @@ html:not(.dark) .hero-light {
     translate 240ms var(--ease-out-expo);
 }
 .hello-tip[data-flip] {
-  translate: calc(var(--tip-x, 0px) - 100% - 1.1rem)
-    calc(var(--tip-y, 0px) + 1.3rem);
+  translate: calc(var(--tip-x, 0rem) - 100% - 1.1rem)
+    calc(var(--tip-y, 0rem) + 1.3rem);
   transform-origin: 100% 0;
 }
 .hello-tip[data-on] {
@@ -211,15 +219,15 @@ html:not(.dark) .hero-light {
 }
 .hello-tip-swatch {
   align-self: stretch;
-  width: 3px;
-  border-radius: 999px;
+  width: 0.1875rem;
+  border-radius: calc(infinity * 1rem);
   background: linear-gradient(
     180deg,
     var(--hello-1),
     var(--hello-2),
     var(--hello-3)
   );
-  box-shadow: 0 0 10px color-mix(in oklch, var(--hello-2) 60%, transparent);
+  box-shadow: 0 0 0.625rem color-mix(in oklch, var(--hello-2) 60%, transparent);
 }
 .hello-tip-text {
   display: grid;
@@ -281,7 +289,7 @@ html:not(.dark) .hero-light {
     url("/mark.svg") center / 97% 97% no-repeat;
   mask-composite: exclude;
   opacity: 0.55;
-  transform: translateY(calc(var(--hero-progress, 0) * -48px));
+  transform: translateY(calc(var(--hero-progress, 0rem) * -3rem));
 }
 /* Shadowed metal on paper carries more contrast than the lit face on ink: engrave it lighter there */
 html:not(.dark) .hero-mark {

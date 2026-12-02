@@ -36,7 +36,7 @@ export function SectionHeading({
       >
         <span
           aria-hidden
-          className="self-start pt-[0.6em] text-xs font-medium tracking-[0.2em] text-metal tabular-nums"
+          className="self-start pt-[0.6em] text-xs font-medium tracking-20 text-metal tabular-nums"
         >
           ({index})
         </span>
@@ -50,13 +50,13 @@ export function SectionHeading({
           >
             <span className="heading-rise-in">{title}</span>
           </span>
-          <span className="mt-3 block text-base font-medium tracking-[0.18em] text-muted-foreground sm:text-lg">
+          <span className="mt-3 block text-base font-medium tracking-18 text-muted-foreground sm:text-lg">
             {subtitle}
           </span>
         </h2>
         <p
           lang="en"
-          className="col-span-2 text-[0.7rem] tracking-[0.22em] text-muted-foreground uppercase tabular-nums sm:col-span-1 sm:pb-2"
+          className="col-span-2 text-eyebrow tracking-22 text-muted-foreground uppercase tabular-nums sm:col-span-1 sm:pb-2"
         >
           {note}
         </p>

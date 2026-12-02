@@ -82,7 +82,7 @@ export function CollectionToolbar({
       <div className="flex flex-wrap items-center gap-2">
         <p
           aria-live="polite"
-          className="min-w-24 pl-2 text-[0.6875rem] tracking-[0.2em] text-muted-foreground uppercase tabular-nums"
+          className="min-w-24 pl-2 text-label tracking-20 text-muted-foreground uppercase tabular-nums"
         >
           <span className="text-foreground">{pad(shown)}</span> / {pad(total)}{" "}
           {noun}
@@ -104,7 +104,7 @@ export function CollectionToolbar({
             placeholder="Filter by name stack or note"
             autoComplete="off"
             spellCheck={false}
-            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[0.7rem] placeholder:tracking-[0.16em] placeholder:text-muted-foreground/70 placeholder:uppercase"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-eyebrow placeholder:tracking-[0.16em] placeholder:text-muted-foreground/70 placeholder:uppercase"
           />
           {p.query === "" && (
             <kbd aria-hidden className="collection-kbd">
@@ -160,7 +160,7 @@ export function CollectionToolbar({
         </div>
         <p
           key={p.view}
-          className="toolbar-pitch ml-auto hidden pr-2 text-[0.6875rem] tracking-[0.2em] text-muted-foreground uppercase lg:block"
+          className="toolbar-pitch ml-auto hidden pr-2 text-label tracking-20 text-muted-foreground uppercase lg:block"
         >
           {VIEW_PITCH[p.view]}
         </p>

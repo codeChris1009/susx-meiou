@@ -159,12 +159,13 @@
 
 ## 13 設計 token
 
-- 三層：Primitive（原始值）→ Semantic（語意，分淺色與深色）→ Component（選用）；功能模組只讀第 2、3 層
-- 涵蓋顏色、間距、字級、圓角、陰影、動畫時間與緩動、z-index
-- 單一來源 `src/theme/tokens.ts`，一個小型產生器輸出 `tokens.css`（接 Tailwind `@theme`）與 TS 物件（給 canvas、WebGL、Remotion、PDF 與 PPTX 匯出）；取代現在分開的 `index.css` token 與 `palette.ts`
-- 命名遵循 DTCG 格式慣例，之後可以換成 Style Dictionary；DTCG 是否已發布穩定版 [不確定]
-- 進 `pnpm check` 的規則：Stylelint 禁止功能模組寫死色碼與 px，ESLint 禁止 `tokens.ts` 以外的色碼字串
-- 現有寫死值要清掉：`gallery.css`、`projects.css`、`hero.css`、`intro.css`、`spark-ring.css`、`sparks.ts`、`scene.ts`
+- 三層：Primitive（原始值）→ Semantic（語意，分淺色與深色，另有兩個主題共用的角色）→ Component（選用）；功能模組只讀第 2、3 層，Stylelint 擋樣式表直接讀 primitive
+- 涵蓋顏色、字級、字距、圓角、陰影、緩動、線寬與 z-index；動畫時長不做 token，因為進場的編排需要自由的延遲
+- 單一來源 `src/theme/tokens.ts`，自寫的小型產生器（`scripts/tokens-css.ts`，`pnpm tokens`）寫出 `src/theme/tokens.css`（Tailwind `@theme inline` 與 CSS 變數）並進 git，`scripts/tokens.test.ts` 在兩者不同步時失敗；TS 端直接 import 物件（three.js、canvas，之後的 Remotion、PDF 與 PPTX）；2026-12-02 決定不用 Style Dictionary：出口只有 CSS 與 TS，用不到它的多平台轉換；大型 design system 的做法是 Style Dictionary 加產物進 git（GitHub Primer、Atlassian），這裡沿用「產物進 git、檢查是否過期」的那一半
+- 命名照 DTCG 群組路徑以 `-` 串接（`metal.dark.hi` → `--metal-dark-hi`），之後要換 Style Dictionary 只需從 `tokens.ts` 多輸出一份 DTCG JSON；DTCG 2025.10 已於 2025-10-28 發布為第一個穩定版（Final Community Group Report，不在 W3C 標準軌道上）
+- 搬遷時零視覺變化：token 帶原值，n px 換成 n/16 rem，1px 線與 1.5px 外框保留 px 並成為 `--hairline`、`--outline-width`；驗證方式是全頁 computed style 前後比對（淺色、深色）加上把 token 值代回後與舊樣式表逐條比對
+- TSX 只收重複出現的任意值（`text-label`、`tracking-20`、`shadow-frame` 等），單次的版面值留著；`cn()` 由 `tokens.ts` 得知這些自訂刻度，否則 tailwind-merge 會把 `text-label` 當成文字顏色合併掉
+- 進 `pnpm lint` 的規則：Stylelint 18 擋色碼、具名色、數字色彩函式、直接讀 primitive、px、非 `--z-` 的 z-index、`cubic-bezier()`（`tokens.css` 除外）；ESLint 擋 `src/theme` 以外的色碼字串、色彩函式字串與 `0xrrggbb`
 
 ## 14 追蹤與隱私
 
