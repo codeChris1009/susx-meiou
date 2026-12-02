@@ -4,6 +4,7 @@ import { useMemo, useRef, type Ref, type RefObject } from "react"
 import { Roll, actionVariants } from "@/components/action"
 import { Segmented, type SegmentOption } from "@/components/segmented"
 import { useSlashFocus } from "@/hooks/use-slash-focus"
+import { type MessageKey, useI18n } from "@/i18n/i18n"
 import { pad } from "@/lib/format"
 
 import {
@@ -14,24 +15,29 @@ import {
   type View,
 } from "./collection"
 
-const VIEW_OPTIONS: readonly SegmentOption<View>[] = [
-  { value: "grid", label: "Grid", icon: LayoutGrid },
-  { value: "table", label: "Table", icon: Table2 },
-  { value: "list", label: "List", icon: List },
+/** An option whose label is a message, read in the page's language when the toolbar renders */
+type Labelled<T extends string> = Omit<SegmentOption<T>, "label"> & {
+  label: MessageKey
+}
+
+const VIEW_OPTIONS: readonly Labelled<View>[] = [
+  { value: "grid", label: "toolbar.grid", icon: LayoutGrid },
+  { value: "table", label: "toolbar.table", icon: Table2 },
+  { value: "list", label: "toolbar.list", icon: List },
 ]
 
-const GROUP_OPTIONS: readonly SegmentOption<GroupBy>[] = [
-  { value: "none", label: "None" },
-  { value: "stack", label: "Stack" },
-  { value: "host", label: "Host" },
-  { value: "year", label: "Year" },
+const GROUP_OPTIONS: readonly Labelled<GroupBy>[] = [
+  { value: "none", label: "toolbar.group.none" },
+  { value: "stack", label: "toolbar.group.stack" },
+  { value: "host", label: "toolbar.group.host" },
+  { value: "year", label: "toolbar.group.year" },
 ]
 
 /** What each view is for, said once under the switch */
-const VIEW_PITCH: Record<View, string> = {
-  grid: "Every site at a glance",
-  table: "Sort by any column",
-  list: "Hover a name to preview",
+const VIEW_PITCH: Record<View, MessageKey> = {
+  grid: "toolbar.hint.grid",
+  table: "toolbar.hint.table",
+  list: "toolbar.hint.list",
 }
 
 const ALL = "all"
@@ -69,16 +75,25 @@ export function CollectionToolbar({
   const set = (patch: Partial<Presentation>) => onChange({ ...p, ...patch })
   const field = useRef<HTMLInputElement>(null)
   useSlashFocus(field, scope, ".collection")
+  const { t, labels } = useI18n()
+  const viewOptions = useMemo(
+    () => VIEW_OPTIONS.map((o) => ({ ...o, label: t(o.label) })),
+    [t]
+  )
+  const groupOptions = useMemo(
+    () => GROUP_OPTIONS.map((o) => ({ ...o, label: t(o.label) })),
+    [t]
+  )
   const stackOptions = useMemo<SegmentOption<string>[]>(
     () => [
-      { value: ALL, label: "All" },
+      { value: ALL, label: t("toolbar.all") },
       ...stacks.map((s) => ({ value: s, label: s })),
     ],
-    [stacks]
+    [stacks, t]
   )
 
   return (
-    <div ref={ref} lang="en" className="collection-toolbar">
+    <div ref={ref} lang={labels} className="collection-toolbar">
       <div className="flex flex-wrap items-center gap-2">
         <p
           aria-live="polite"
@@ -93,7 +108,7 @@ export function CollectionToolbar({
             aria-hidden
             className="size-3.5 shrink-0 text-muted-foreground transition-[color,scale] duration-300 group-focus-within/search:scale-110 group-focus-within/search:text-foreground group-hover/search:text-foreground"
           />
-          <span className="sr-only">Filter {noun}</span>
+          <span className="sr-only">{t("toolbar.filter", { noun })}</span>
           <input
             ref={field}
             id={`${id}-filter`}
@@ -101,7 +116,7 @@ export function CollectionToolbar({
             type="search"
             value={p.query}
             onChange={(e) => set({ query: e.target.value })}
-            placeholder="Filter by name stack or note"
+            placeholder={t("toolbar.placeholder")}
             autoComplete="off"
             spellCheck={false}
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-eyebrow placeholder:tracking-[0.16em] placeholder:text-muted-foreground/70 placeholder:uppercase"
@@ -114,9 +129,9 @@ export function CollectionToolbar({
         </label>
 
         <Segmented
-          label="View"
+          label={t("toolbar.view")}
           value={p.view}
-          options={VIEW_OPTIONS}
+          options={viewOptions}
           onChange={(view) => set({ view })}
           iconsOnlyOnSmall
         />
@@ -134,15 +149,15 @@ export function CollectionToolbar({
             aria-hidden
             className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/reset:-rotate-45 group-active/reset:-rotate-90"
           />
-          <Roll>Reset</Roll>
+          <Roll>{t("projects.reset")}</Roll>
         </button>
       </div>
 
       <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-foreground/8 pt-2">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="toolbar-label">Stack</span>
+          <span className="toolbar-label">{t("toolbar.stack")}</span>
           <Segmented
-            label="Stack"
+            label={t("toolbar.stack")}
             value={p.stack ?? ALL}
             options={stackOptions}
             onChange={(stack) => set({ stack: stack === ALL ? null : stack })}
@@ -150,11 +165,11 @@ export function CollectionToolbar({
           />
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="toolbar-label">Group</span>
+          <span className="toolbar-label">{t("toolbar.group")}</span>
           <Segmented
-            label="Group"
+            label={t("toolbar.group")}
             value={p.group}
-            options={GROUP_OPTIONS}
+            options={groupOptions}
             onChange={(group) => set({ group })}
           />
         </div>
@@ -162,7 +177,7 @@ export function CollectionToolbar({
           key={p.view}
           className="toolbar-pitch ml-auto hidden pr-2 text-label tracking-20 text-muted-foreground uppercase lg:block"
         >
-          {VIEW_PITCH[p.view]}
+          {t(VIEW_PITCH[p.view])}
         </p>
       </div>
     </div>

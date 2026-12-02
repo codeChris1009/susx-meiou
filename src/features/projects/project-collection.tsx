@@ -2,6 +2,7 @@ import { RotateCcw } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import { Roll, actionVariants } from "@/components/action"
+import { useI18n } from "@/i18n/i18n"
 
 import {
   defaultPresentation,
@@ -20,13 +21,14 @@ import type { Project } from "./types"
 
 /** What a filter that leaves nothing shows: say so, and offer the way back */
 function EmptyResult({ onReset }: { onReset: () => void }) {
+  const { t, labels } = useI18n()
   return (
     <div
-      lang="en"
+      lang={labels}
       className="grid place-items-center gap-5 rounded-lg py-20 text-center ring-1 ring-foreground/8 ring-inset"
     >
       <p className="text-eyebrow tracking-24 text-muted-foreground uppercase">
-        Nothing matches
+        {t("projects.none")}
       </p>
       <button
         type="button"
@@ -40,7 +42,7 @@ function EmptyResult({ onReset }: { onReset: () => void }) {
           aria-hidden
           className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/reset:-rotate-45"
         />
-        <Roll>Reset</Roll>
+        <Roll>{t("projects.reset")}</Roll>
       </button>
     </div>
   )

@@ -4,6 +4,7 @@ import { createPortal } from "react-dom"
 
 import { SparkRing } from "@/components/spark-ring/spark-ring"
 import { burst } from "@/components/spark-ring/sparks"
+import { useI18n } from "@/i18n/i18n"
 
 import { type FilmPhase, FilmPlayer, type FilmState } from "./film-player"
 import { ART_ASPECT } from "./ring"
@@ -46,6 +47,7 @@ export function FilmPreview({
   const root = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const player = useRef<FilmPlayer | null>(null)
+  const { t, labels } = useI18n()
   const [state, setState] = useState<FilmState>({
     phase: "idle",
     progress: 0,
@@ -145,7 +147,7 @@ export function FilmPreview({
           <SparkRing
             key={state.seed}
             progress={state.phase === "painting" ? state.progress : 1}
-            label="宣傳影片載入中"
+            label={t("film.loading")}
             className="gallery-cursor-loader"
           />,
           cursor
@@ -154,7 +156,7 @@ export function FilmPreview({
         <button
           type="button"
           aria-pressed={sound}
-          aria-label="影片聲音"
+          aria-label={t("film.sound")}
           inert={!playing}
           onClick={toggle}
           {...hold}
@@ -165,18 +167,18 @@ export function FilmPreview({
           ) : (
             <VolumeX aria-hidden className="size-3.5" />
           )}
-          <span>Sound</span>
+          <span lang={labels}>{t("film.soundShort")}</span>
         </button>
         <button
           type="button"
-          aria-label="重播宣傳影片"
+          aria-label={t("film.replay")}
           inert={!primed}
           onClick={replay}
           {...hold}
           className="film-control film-replay"
         >
           <RotateCcw aria-hidden className="size-3.5" />
-          <span>Replay</span>
+          <span lang={labels}>{t("film.replayShort")}</span>
         </button>
       </div>
     </div>

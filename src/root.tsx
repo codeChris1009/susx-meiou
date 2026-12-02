@@ -1,11 +1,16 @@
 import { type ReactNode, useEffect } from "react"
-import { Links, Meta, Outlet, Scripts } from "react-router"
+import { Links, Meta, Outlet, Scripts, useRouteLoaderData } from "react-router"
 
 import "./index.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { pageReady, startIntro } from "@/features/intro/intro"
 import { startVisit } from "@/features/tracking/beacon"
+import { I18nProvider, useI18n } from "@/i18n/i18n"
+import { SOURCE, htmlLang } from "@/i18n/locales"
+import source from "@/i18n/messages/en-US.json"
 import { resolve, semantic } from "@/theme/tokens"
+
+import type { loader } from "./routes/home"
 
 /**
  * The document every page shares. No <ScrollRestoration />: it renders an inline script, which the
@@ -13,10 +18,12 @@ import { resolve, semantic } from "@/theme/tokens"
  * renders are allowed by their hashes, which scripts/csp.ts writes into the policy after each build.
  */
 export function Layout({ children }: { children: ReactNode }) {
+  // The page's language comes from its route; a page that failed to load falls back to the source language
+  const page = useRouteLoaderData<typeof loader>("routes/home")
+  const locale = page?.locale ?? SOURCE
   return (
-    // zh-Hant-TW, not en: the browser picks glyphs for shared Han code points by `lang`, so this keeps them
-    // Traditional. Hydration ignores the classes theme-init.js adds here before React runs
-    <html lang="zh-Hant-TW" suppressHydrationWarning>
+    // Hydration ignores the classes theme-init.js adds here before React runs
+    <html lang={htmlLang(locale)} suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -39,8 +46,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <script src="/theme-init.js" />
       </head>
       <body>
-        <Intro />
-        <div id="root">{children}</div>
+        <I18nProvider locale={locale} messages={page?.messages ?? source}>
+          <Intro />
+          <div id="root">{children}</div>
+        </I18nProvider>
         <Scripts />
       </body>
     </html>
@@ -53,6 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
  * to press ENTER, then an aperture opens on the page
  */
 function Intro() {
+  const { t, labels } = useI18n()
   return (
     <div id="intro" className="intro">
       <div className="intro-curtain" aria-hidden="true" />
@@ -68,21 +78,26 @@ function Intro() {
           <span className="intro-word-base">susx.meiou</span>
           <span className="intro-word-fill">susx.meiou</span>
         </div>
-        <p className="intro-status sr-only" aria-live="polite" lang="en">
-          Loading
+        <p
+          className="intro-status sr-only"
+          aria-live="polite"
+          lang={labels}
+          data-ready={t("intro.ready")}
+        >
+          {t("intro.loading")}
         </p>
         <div className="intro-gate">
-          <p className="intro-count" aria-hidden="true">
-            Loading
+          <p className="intro-count" aria-hidden="true" lang={labels}>
+            {t("intro.loading")}
             <span className="intro-count-rule" />
             <span className="intro-count-value">000</span>
           </p>
-          <button className="intro-enter" type="button" lang="en">
+          <button className="intro-enter" type="button" lang={labels}>
             <span className="roll">
               <span className="roll-in">
-                Enter
+                {t("intro.enter")}
                 <span className="roll-twin" aria-hidden="true">
-                  Enter
+                  {t("intro.enter")}
                 </span>
               </span>
             </span>

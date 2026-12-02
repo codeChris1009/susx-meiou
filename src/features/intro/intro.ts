@@ -205,7 +205,8 @@ export function startIntro(ready: Promise<unknown>) {
   const open = () => {
     phase = "ready"
     root.setAttribute("data-state", "ready")
-    if (status) status.textContent = "Ready. Press Enter to come in"
+    // In the page's language: the layout writes it on the element (src/root.tsx)
+    if (status) status.textContent = status.dataset.ready ?? ""
     root.addEventListener("click", go)
     window.addEventListener("keydown", onKey)
     enter.addEventListener("pointerenter", startHover)

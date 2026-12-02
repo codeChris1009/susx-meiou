@@ -11,14 +11,20 @@ import {
 } from "@/features/privacy/privacy-notice"
 import { notice } from "@/features/privacy/notice"
 import { useReveal } from "@/hooks/use-reveal"
+import { useI18n } from "@/i18n/i18n"
+import { LIVE, pathOf, SOURCE, type Locale } from "@/i18n/locales"
 import { cn } from "@/lib/utils"
 import { NAV, SECTION, href } from "@/sections"
 import { site } from "@/site"
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
+  const { labels } = useI18n()
   return (
     <div>
-      <p className="text-label tracking-26 text-muted-foreground uppercase">
+      <p
+        lang={labels}
+        className="text-label tracking-26 text-muted-foreground uppercase"
+      >
         {title}
       </p>
       <div className="mt-4 flex flex-col items-start gap-1">{children}</div>
@@ -29,24 +35,67 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 const quiet = actionVariants({ tone: "quiet", className: "-mx-2.5 h-8" })
 
 /**
- * The colophon. Four short columns, the way a catalogue closes (where things are, where else to find them, how it
- * was made, what a visit records), then the page signs off as the loader opened it: the mark and the script wordmark, in metal.
+ * Every published language, each named in itself. A machine-translated page says so here and points at the English it
+ * came from (docs/cv-site-design.md §11)
+ */
+function LanguageList({ current }: { current: Locale }) {
+  const { t } = useI18n()
+  const machine = LIVE.find((l) => l.tag === current)?.machine
+  return (
+    <>
+      {LIVE.map((l) => (
+        <a
+          key={l.tag}
+          href={pathOf(l.tag)}
+          hrefLang={l.tag}
+          lang={l.tag}
+          aria-current={l.tag === current ? "page" : undefined}
+          className={cn(quiet, "aria-[current=page]:text-foreground")}
+        >
+          <Roll>{l.name}</Roll>
+        </a>
+      ))}
+      {machine && (
+        <p className="mt-3 max-w-xs text-xs text-pretty text-muted-foreground">
+          {t("footer.machine")}{" "}
+          <a
+            href={pathOf(SOURCE)}
+            hrefLang={SOURCE}
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            {t("footer.original")}
+          </a>
+        </p>
+      )}
+    </>
+  )
+}
+
+/**
+ * The colophon. Five short columns, the way a catalogue closes (where things are, where else to find them, in which
+ * language, how it was made, what a visit records), then the page signs off as the loader opened it: the mark and the script wordmark, in metal.
  */
 export function SiteFooter() {
   const reveal = useReveal<HTMLDivElement>()
   const privacy = usePrivacyNotice()
+  const { t, labels, locale } = useI18n()
   return (
     <footer className="relative mt-12 overflow-hidden border-t">
       <div ref={reveal} className="reveal container-wide pt-20 pb-12">
-        <div lang="en" className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          <Column title="Index">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
+          <Column title={t("footer.index")}>
             {NAV.map((item) => (
-              <a key={item.id} href={href(item.id)} className={quiet}>
-                <Roll>{item.label}</Roll>
+              <a
+                key={item.id}
+                href={href(item.id)}
+                lang={labels}
+                className={quiet}
+              >
+                <Roll>{t(item.label)}</Roll>
               </a>
             ))}
           </Column>
-          <Column title="Elsewhere">
+          <Column title={t("footer.elsewhere")}>
             <a
               href={site.github}
               target="_blank"
@@ -61,13 +110,15 @@ export function SiteFooter() {
               />
             </a>
           </Column>
-          <Column title="Colophon">
+          <Column title={t("footer.language")}>
+            <LanguageList current={locale} />
+          </Column>
+          <Column title={t("footer.colophon")}>
             <p className="prose-cjk max-w-xs text-sm text-pretty text-muted-foreground">
-              Set in Geist, Noto Sans TC and Stalemate. Built with React and
-              three.js, served from Cloudflare Workers.
+              {t("footer.colophonText")}
             </p>
           </Column>
-          <Column title={notice.title}>
+          <Column title={t(notice.title)}>
             <PrivacySummary shown={privacy.shown} onToggle={privacy.toggle} />
           </Column>
         </div>
@@ -88,7 +139,7 @@ export function SiteFooter() {
         </div>
         <div className="hairline-metal mt-8" />
         <div
-          lang="en"
+          lang={labels}
           className="mt-5 flex flex-col gap-3 text-label tracking-20 text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between"
         >
           <p className="tabular-nums">
@@ -96,13 +147,13 @@ export function SiteFooter() {
             <span aria-hidden className="mx-3 opacity-40">
               /
             </span>
-            Synced {syncedOn}
+            {t("footer.synced", { date: syncedOn })}
           </p>
           <a
             href={href(SECTION.hero)}
             className={cn(quiet, "self-start sm:self-auto")}
           >
-            <Roll>Back to top</Roll>
+            <Roll>{t("footer.top")}</Roll>
             <ArrowUp
               aria-hidden
               className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/action:-translate-y-0.5"

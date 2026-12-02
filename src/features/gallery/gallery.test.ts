@@ -113,12 +113,11 @@ describe("buildGallery", () => {
     for (const { title } of HANG) expect(title).toMatch(/^[ -ÿ]+$/)
   })
 
-  it("labels every piece without punctuation, an English name over a Chinese line", () => {
-    for (const { title, name, caption } of HANG) {
-      for (const text of [title, name, caption])
-        expect(text).not.toMatch(/\p{P}/u)
+  // Each piece's caption is piece.<id> in src/i18n/messages, held to the same rule by scripts/i18n.test.ts
+  it("labels every piece without punctuation, an English name under a Latin title", () => {
+    for (const { title, name } of HANG) {
+      for (const text of [title, name]) expect(text).not.toMatch(/\p{P}/u)
       expect(name).toMatch(/^[\p{Script=Latin}\d ]+$/u)
-      expect(caption).toMatch(/\p{Script=Han}/u)
     }
   })
 })

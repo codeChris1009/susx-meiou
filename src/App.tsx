@@ -1,25 +1,51 @@
+import { LanguageHint } from "@/components/language-hint"
 import { SectionHeading } from "@/components/section-heading"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { featured, gallery, practice } from "@/content"
 import { GallerySection } from "@/features/gallery/gallery-section"
+import { useI18n } from "@/i18n/i18n"
 import { Hero } from "@/features/hero/hero"
 import { ProjectCollection } from "@/features/projects/project-collection"
 import { useScrollEffects } from "@/hooks/use-scroll-effects"
 import { pad } from "@/lib/format"
 import { SECTION } from "@/sections"
+import { useMemo } from "react"
 
 export function App() {
   useScrollEffects(SECTION.hero)
+  const { t, maybe } = useI18n()
+  // Descriptions and captions in the page's language; a project the sync has only just found keeps its own
+  const works = useMemo(
+    () =>
+      featured.map((p) => ({
+        ...p,
+        description: maybe(`project.${p.repo}`) ?? p.description,
+      })),
+    [maybe]
+  )
+  const studies = useMemo(
+    () =>
+      practice.map((p) => ({
+        ...p,
+        description: maybe(`project.${p.repo}`) ?? p.description,
+      })),
+    [maybe]
+  )
+  const pieces = useMemo(
+    () => gallery.map((p) => ({ ...p, caption: maybe(`piece.${p.id}`) ?? "" })),
+    [maybe]
+  )
 
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
+      <LanguageHint />
 
       <main className="flex-1">
         <Hero />
 
-        <GallerySection pieces={gallery} numeral="01" />
+        <GallerySection pieces={pieces} numeral="01" />
 
         <section
           className="container-wide py-28 lg:py-36"
@@ -28,19 +54,19 @@ export function App() {
           <SectionHeading
             id={SECTION.works}
             index="02"
-            title="Works"
-            subtitle="作品"
-            note={`${pad(featured.length)} projects`}
+            title={t("works.title")}
+            subtitle={t("works.subtitle")}
+            note={t("works.note", { count: pad(works.length) })}
           />
           <ProjectCollection
             id={SECTION.works}
-            projects={featured}
-            noun="works"
+            projects={works}
+            noun={t("works.noun")}
             density="feature"
           />
         </section>
 
-        {practice.length > 0 && (
+        {studies.length > 0 && (
           <section
             className="container-wide pb-28 lg:pb-36"
             aria-labelledby={SECTION.practice}
@@ -48,14 +74,14 @@ export function App() {
             <SectionHeading
               id={SECTION.practice}
               index="03"
-              title="Practice"
-              subtitle="早期練習"
-              note={`${pad(practice.length)} studies`}
+              title={t("practice.title")}
+              subtitle={t("practice.subtitle")}
+              note={t("practice.note", { count: pad(studies.length) })}
             />
             <ProjectCollection
               id={SECTION.practice}
-              projects={practice}
-              noun="studies"
+              projects={studies}
+              noun={t("practice.noun")}
               density="compact"
             />
           </section>

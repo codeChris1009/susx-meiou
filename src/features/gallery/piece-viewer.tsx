@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react"
 
 import { Roll, actionVariants } from "@/components/action"
 import { trackView } from "@/features/tracking/beacon"
+import { useI18n } from "@/i18n/i18n"
 
 import type { GalleryPiece } from "./pieces"
 
@@ -21,6 +22,7 @@ interface PieceViewerProps {
  */
 export function PieceViewer({ piece, onClose }: PieceViewerProps) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const { t, labels } = useI18n()
 
   useEffect(() => {
     const el = dialog.current
@@ -56,7 +58,7 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
               <video
                 src={piece.film}
                 poster={piece.image}
-                aria-label={`${piece.name} 宣傳影片`}
+                aria-label={t("viewer.film", { name: piece.name })}
                 controls
                 muted
                 playsInline
@@ -67,7 +69,7 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
             ) : (
               <img
                 src={piece.image}
-                alt={`${piece.name} 作品畫面`}
+                alt={t("viewer.shot", { name: piece.name })}
                 width={1200}
                 height={800}
                 decoding="async"
@@ -88,14 +90,14 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
             </p>
             {!piece.href && (
               <p
-                lang="en"
+                lang={labels}
                 className="mt-2 text-label tracking-24 text-muted-foreground uppercase"
               >
-                Team project{" "}
+                {t("viewer.team")}{" "}
                 <span aria-hidden className="mx-2 opacity-40">
                   /
                 </span>{" "}
-                Not public yet
+                {t("viewer.private")}
               </p>
             )}
           </div>
@@ -106,10 +108,10 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
                 href={piece.href}
                 target="_blank"
                 rel="noopener"
-                lang="en"
+                lang={labels}
                 className={actionVariants({ tone: "solid" })}
               >
-                <Roll>Open</Roll>
+                <Roll>{t("viewer.open")}</Roll>
                 <ArrowUpRight
                   aria-hidden
                   className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5"
@@ -118,7 +120,7 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
             )}
             <button
               type="button"
-              lang="en"
+              lang={labels}
               onClick={() => dialog.current?.close()}
               className={actionVariants({
                 tone: "outline",
@@ -129,7 +131,7 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
                 aria-hidden
                 className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/close:rotate-90"
               />
-              <Roll>Close</Roll>
+              <Roll>{t("viewer.close")}</Roll>
             </button>
           </div>
         </div>
