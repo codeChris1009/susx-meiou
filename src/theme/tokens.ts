@@ -158,6 +158,8 @@ const dark: Record<keyof typeof light, string> = {
 const shared = {
   /** The lit face of the metal, for the light that falls on paper too */
   "metal-lit": p("metal-dark-mid"),
+  /** The light page's paper, for the edges of a dark band that fade into it */
+  paper: light.background,
   /** Behind a dialog: the page dimmed to ink, in either theme */
   backdrop: fade(p("meiou-950"), 72),
   /** The 3D gallery's light, on its cursor and the loader's ring: white, with a cool halo */
@@ -171,6 +173,28 @@ const shared = {
 } as const
 
 export const semantic = { light, dark, shared } as const
+
+const pick = <Name extends keyof typeof dark>(names: readonly Name[]) =>
+  Object.fromEntries(names.map((name) => [name, dark[name]]))
+
+/**
+ * Places that take the other theme's roles. The header over the gallery vitrine: on paper it borrows the ink roles
+ * while the dark band is beneath it, so it does not sit as a pale strip on the vitrine. The gallery section sets
+ * data-header-dark on <html>.
+ */
+export const scope = {
+  "html[data-header-dark]:not(.dark) .site-header": pick([
+    "background",
+    "foreground",
+    "muted-foreground",
+    "accent",
+    "border",
+    "metal-hi",
+    "metal-mid",
+    "metal-lo",
+    "metal-photon",
+  ]),
+} as const
 
 /**
  * Stacking layers, low to high. The page's layers share one order across files; the low steps lift a part above its

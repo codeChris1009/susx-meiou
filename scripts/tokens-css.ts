@@ -4,6 +4,7 @@ import {
   line,
   primitives,
   root,
+  scope,
   semantic,
   theme,
 } from "../src/theme/tokens.ts"
@@ -35,5 +36,8 @@ export function tokensCss(): string {
       ...Object.entries(semantic.light),
     ]),
     block(".dark", Object.entries(semantic.dark)),
+    ...Object.entries(scope).map(([selector, roles]) =>
+      block(selector, Object.entries(roles))
+    ),
   ].join("\n")
 }

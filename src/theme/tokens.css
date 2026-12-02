@@ -115,6 +115,7 @@
   --z-grain: 60;
   --z-intro: 100;
   --metal-lit: var(--metal-dark-mid);
+  --paper: var(--meiou-100);
   --backdrop: color-mix(in oklch, var(--meiou-950) 72%, transparent);
   --glow: var(--white);
   --glow-cool: var(--ice-200);
@@ -198,6 +199,18 @@
   --sidebar-ring: var(--meiou-500);
   --shade: var(--meiou-1000);
   --live: var(--green-dark);
+  --metal-hi: var(--metal-dark-hi);
+  --metal-mid: var(--metal-dark-mid);
+  --metal-lo: var(--metal-dark-lo);
+  --metal-photon: var(--metal-dark-photon);
+}
+
+html[data-header-dark]:not(.dark) .site-header {
+  --background: var(--meiou-950);
+  --foreground: var(--meiou-100);
+  --muted-foreground: var(--meiou-400);
+  --accent: var(--meiou-800);
+  --border: color-mix(in oklch, var(--meiou-100) 10%, transparent);
   --metal-hi: var(--metal-dark-hi);
   --metal-mid: var(--metal-dark-mid);
   --metal-lo: var(--metal-dark-lo);

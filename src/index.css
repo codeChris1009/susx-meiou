@@ -55,8 +55,8 @@
     color: var(--foreground);
   }
   :focus-visible {
-    outline: 1.5px solid var(--metal-mid);
-    outline-offset: 3px;
+    outline: var(--outline-width) solid var(--metal-mid);
+    outline-offset: 0.1875rem;
   }
 }
 
@@ -68,15 +68,15 @@
   .dot-grid {
     background-image: radial-gradient(
       circle,
-      color-mix(in oklch, var(--foreground) 22%, transparent) 1px,
-      transparent 1px
+      color-mix(in oklch, var(--foreground) 22%, transparent) var(--hairline),
+      transparent var(--hairline)
     );
-    background-size: 24px 24px;
+    background-size: 1.5rem 1.5rem;
   }
 
   /* A hairline that fades in from both ends, like a rule engraved on a plate */
   .hairline-metal {
-    height: 1px;
+    height: var(--hairline);
     background-image: linear-gradient(
       90deg,
       transparent,
@@ -138,8 +138,8 @@
  */
 .js .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  filter: blur(6px);
+  transform: translateY(1.75rem);
+  filter: blur(0.375rem);
   transition:
     opacity 900ms var(--ease-out-expo),
     transform 1100ms var(--ease-out-expo),
@@ -169,8 +169,8 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
-    filter: blur(8px);
+    transform: translateY(1.5rem);
+    filter: blur(0.5rem);
   }
   to {
     opacity: 1;
@@ -285,12 +285,13 @@
 html[data-scrolled] .site-header {
   height: 3.5rem;
   background: color-mix(in oklch, var(--background) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 1px 0 color-mix(in oklch, var(--foreground) 8%, transparent);
+  backdrop-filter: blur(1.125rem) saturate(1.4);
+  box-shadow: 0 var(--hairline) 0
+    color-mix(in oklch, var(--foreground) 8%, transparent);
 }
 /* Reading progress: a metal rule that grows under the header as the page scrolls */
 .scroll-rule {
-  transform: scaleX(var(--scroll-progress, 0));
+  transform: scaleX(var(--scroll-progress, 0rem));
   transform-origin: left;
 }
 
@@ -333,7 +334,7 @@ html[data-scrolled] .site-header {
 
 /* Magnetic: useMagnetic writes the lean; it eases back when the pointer leaves */
 .magnetic {
-  translate: var(--mag-x, 0) var(--mag-y, 0);
+  translate: var(--mag-x, 0rem) var(--mag-y, 0rem);
   transition-property:
     transform, background-color, color, box-shadow, translate;
   transition-duration: 450ms, 250ms, 250ms, 450ms, 700ms;
@@ -367,13 +368,13 @@ html[data-scrolled] .site-header {
   background-image: linear-gradient(var(--metal-mid), var(--metal-mid));
   background-repeat: no-repeat;
   background-position: 0 100%;
-  background-size: 0% 1px;
+  background-size: 0% var(--hairline);
   transition: background-size 600ms var(--ease-out-expo);
 }
 .link-draw:hover,
 .link-draw:focus-visible,
 .group\/project:hover .link-draw {
-  background-size: 100% 1px;
+  background-size: 100% var(--hairline);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -427,20 +428,8 @@ html[data-scrolled] .site-header {
   filter: brightness(1.15);
 }
 
-/*
- * The header over the gallery vitrine: on paper it borrows the ink tokens while the dark band is beneath it, so it
- * does not sit as a pale strip on the vitrine. Set by the gallery section (data-header-dark on <html>).
- */
+/* The header over the gallery vitrine takes the ink roles (scope in src/theme/tokens.ts), and its type with them */
 html[data-header-dark]:not(.dark) .site-header {
-  --background: var(--meiou-950);
-  --foreground: var(--meiou-100);
-  --muted-foreground: var(--meiou-400);
-  --accent: var(--meiou-800);
-  --border: color-mix(in oklch, var(--meiou-100) 10%, transparent);
-  --metal-hi: var(--metal-dark-hi);
-  --metal-mid: var(--metal-dark-mid);
-  --metal-lo: var(--metal-dark-lo);
-  --metal-photon: var(--metal-dark-photon);
   color: var(--foreground);
 }
 
@@ -450,7 +439,7 @@ html[data-header-dark]:not(.dark) .site-header {
   position: absolute;
   inset-inline: 0.625rem;
   bottom: 0.3rem;
-  height: 1px;
+  height: var(--hairline);
   background: var(--metal-mid);
   transform: scaleX(0);
   transform-origin: left;
@@ -473,7 +462,7 @@ html[data-header-dark]:not(.dark) .site-header {
 }
 .img-reveal:not([data-loaded]) {
   opacity: 0;
-  filter: blur(10px);
+  filter: blur(0.625rem);
 }
 
 /*
@@ -484,7 +473,7 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: var(--z-grain);
   pointer-events: none;
   opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 1.6 -0.4%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");
