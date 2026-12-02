@@ -3,8 +3,9 @@
  *
  * Nothing is stored on the device. A visit is a random id this page makes at load and holds in memory only; a tracking
  * link's code (`?r=k3f9x2`) is read once and taken off the address bar, so a link passed on to a colleague carries no
- * code. Do Not Track and Global Privacy Control silence the beacon entirely. Beacons go with `navigator.sendBeacon` as
- * text/plain, which needs no CORS preflight and survives the page closing.
+ * code. Do Not Track and Global Privacy Control silence the beacon entirely, and so does any address but the site's
+ * own: a local preview or dev server runs the same build, and its visits are not visitors'. Beacons go with
+ * `navigator.sendBeacon` as text/plain, which needs no CORS preflight and survives the page closing.
  */
 import { site } from "@/site"
 
@@ -39,8 +40,18 @@ export function optedOut(
   return nav.doNotTrack === "1" || nav.globalPrivacyControl === true
 }
 
+/** Whether the page is the published site, by origin; localhost, a preview port or a copy elsewhere is not */
+export function onSite(origin: string, siteUrl: string = site.url): boolean {
+  return origin === new URL(siteUrl).origin
+}
+
 const visit = crypto.randomUUID()
-const quiet = typeof navigator === "undefined" || optedOut(navigator)
+// The prerender runs this module in Node, which has a navigator but no location
+const quiet =
+  typeof location === "undefined" ||
+  typeof navigator === "undefined" ||
+  !onSite(location.origin) ||
+  optedOut(navigator)
 
 /** Send one beacon; a no-op when the visitor opted out or the browser cannot send one */
 export function track(
