@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from "eslint/config"
 
 export default defineConfig([
   // api/ is Python; its vendored packages carry JavaScript that is not ours to lint
-  globalIgnores(["dist", "api"]),
+  globalIgnores(["dist", "build", ".react-router", "api"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [

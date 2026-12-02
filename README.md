@@ -10,7 +10,7 @@ meiou = Latin _mei_ + Greek _μου_，兩個都是「我的」。
 
 ```
 GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
-各站首頁  ──pnpm shots─▶ src/assets/shots/*.jpg ──┼─▶ vite build ─▶ Cloudflare Workers（純靜態資源）
+各站首頁  ──pnpm shots─▶ src/assets/shots/*.jpg ──┼─▶ react-router build（預先渲染）─▶ Cloudflare Workers（純靜態資源）
 手寫的取捨 ────────────▶ src/features/projects/curation.ts ┘
 ```
 
@@ -34,8 +34,12 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
 
 ## 自動化
 
+- **預先渲染**：React Router 框架模式（[react-router.config.ts](react-router.config.ts)）在 build 時把首頁畫成完整的 HTML，
+  瀏覽器載入 bundle 後再接手（hydration）。接手用的兩段內聯 script 由 [scripts/csp.ts](scripts/csp.ts) 算出 sha256，寫進
+  `build/client/_headers` 的 CSP，所以 CSP 仍然不允許任何其他內聯 script；元件不能用 `style` 屬性（預先渲染會寫成 HTML 屬性，
+  被 `style-src 'self'` 擋下），動態樣式要從 JS 設定（例：`useReveal` 的延遲）
 - **CI/CD**（[ci.yml](.github/workflows/ci.yml)）：PR 與 push 都跑 `pnpm check`；main 上通過後，把通過檢查的那份
-  `dist/` 原封不動部署到 Cloudflare（不重新 build），再對線上站做 smoke test（連同延遲載入的展間 chunk 與畫作），失敗就 rollback
+  `build/client/` 原封不動部署到 Cloudflare（不重新 build），再對線上站做 smoke test（連同延遲載入的展間 chunk 與畫作），失敗就 rollback
 - **Sync**（[sync.yml](.github/workflows/sync.yml)）：每週一 09:17（台北）重掃 GitHub 並截新圖，有變動才 commit，
   再觸發 CI/CD 部署。Actions 頁面的 Run workflow 可以隨時手動跑
 
@@ -67,7 +71,7 @@ Repository variable（同一頁的 Variables 分頁）：
 shadcn `radix-nova`；圓角一律 `--radius: 0.35rem`（直角帶一點圓，只有狀態圓點是圓的）。字體分工：英文與數字一律 Geist，
 中文 Noto Sans TC（自架、unicode-range 切片，只下載頁面用到的字），花體字 Stalemate 只用在進場字標、展間名牌與頁尾簽名（自架、只有 Latin）。
 
-**進場動畫**（[src/features/intro](src/features/intro)）：標記寫死在 `index.html`，bundle 還沒執行就先畫出來。品牌標記與
+**進場動畫**（[src/features/intro](src/features/intro)）：標記寫在 [src/root.tsx](src/root.tsx) 的 HTML 外框裡，隨預先渲染的頁面一起送出，bundle 還沒執行就先畫出來。品牌標記與
 花體字標由下往上注入金屬，進度曲線是慢、中、快、慢（首次 3.4 秒）。火花參照 3d art 展間的進場：香檳金圓形光點直線飛出、減速、縮小淡出，
 隨填滿越噴越密、越遠；100% 時從標記放煙火並從外框甩出帶冷色光暈的火花（canvas + 固定大小的粒子池，位置只由年齡決定，掉幀不亂飛）。
 到 100% 不會自己離開：等訪客按 ENTER（點任何地方、Enter 或 Space 也行），ENTER 爆出火花、標記上浮淡出，幕布從中心開出柔邊光圈，

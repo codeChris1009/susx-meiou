@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react"
-import type { CSSProperties } from "react"
 
 import { GithubMark } from "@/components/github-mark"
 import { useReveal } from "@/hooks/use-reveal"
@@ -31,14 +30,13 @@ export function ProjectCard({
   delayMs = 0,
   eager = false,
 }: ProjectCardProps) {
-  const reveal = useReveal<HTMLElement>()
+  const reveal = useReveal<HTMLElement>(delayMs)
   const feature = variant === "feature"
   const compact = variant === "compact"
 
   return (
     <article
       ref={reveal}
-      style={{ "--reveal-delay": `${delayMs}ms` } as CSSProperties}
       className={cn(
         "reveal group/project relative flex flex-col overflow-hidden rounded-lg bg-card text-card-foreground ring-1 ring-foreground/8",
         "shadow-[0_1px_2px_color-mix(in_oklch,var(--shade)_5%,transparent)] transition-[translate,scale,box-shadow,--tw-ring-color] duration-700 ease-(--ease-out-expo)",

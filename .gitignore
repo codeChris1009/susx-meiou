@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# React Router: the build (build/client is what Cloudflare serves) and its generated route types
+build
+.react-router
 *.local
 # Environment files hold tokens (api/.env: the local Cloudflare token for bench and tools); only an example is shared
 .env

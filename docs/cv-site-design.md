@@ -54,7 +54,10 @@
 - React Router 框架模式，build 時預先渲染（Prerender）每個網址：案例頁、中英兩種語言、`/present`
 - 改用真正的網址（`/work/<id>`），取代 `#` 錨點；每頁有自己的 title、description 與 `og:image`
 - 不用 Next.js：網站是靜態發布，SSR、ISR、Server Actions 都用不到；Server Actions 會跟 FastAPI 重疊；SSR 在 Workers 免費方案吃 10 ms CPU 預算
-- 實作前查證 React Router v8 的 `prerender` 設定 [不確定]
+- 2026-12-02 查證並實作（React Router 8.5.3）：`react-router.config.ts` 設 `ssr: false` 加 `prerender` 路徑清單，輸出到 `build/client`；第 3 段第 2 個 PR 先預先渲染 `/`，案例頁與語言路徑在各自的 PR 加進清單
+- 框架模式用內聯 script 接手頁面，跟 CSP 的 `script-src 'self'` 衝突；採 hash 型 strict CSP（web.dev 對靜態頁面的建議）：build 後算出每段內聯 script 的 sha256 寫進 `_headers`，其他內聯 script 照樣被擋。Next.js 的靜態輸出也有同樣問題，而且它的 nonce 做法需要每次請求動態產生頁面
+- `_headers` 每行上限 2,000 字元：hash 目前併在同一條 CSP；頁面多到超過時，build 會失敗並提示改成每頁一條規則（Cloudflare 上限 100 條規則，同名標頭會用逗號合併，要先用 `! Content-Security-Policy` 移除）
+- 預先渲染會把 `style` prop 寫成 HTML 屬性，被 `style-src 'self'` 擋下；動態樣式從 JS 用 CSSOM 設定
 
 ## 7 後端
 
