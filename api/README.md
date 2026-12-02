@@ -22,7 +22,7 @@ src/
         └── tracking/     # the visit beacon, network classification, 180-day retention and monthly totals
 migrations/               # D1 schema; CI applies it before each deploy
 tests/                  # mirrors features/; fakes.py swaps D1 and KV for SQLite and a dict
-bench/bench.py          # the performance gate
+bench/bench.py          # the performance gate (against production) and the budget check (of production)
 tools/links.py          # tracking links from the terminal: new, list, show (D1 over the HTTP API)
 tools/cloudflare.py     # the Cloudflare HTTP API client the bench and the tools share
 ```
@@ -68,6 +68,11 @@ Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
   full sample would have failed. Each gated row now needs 20 invocations, or the run is inconclusive and fails
 - A tail is the source of CPU numbers: it reports every invocation, where the GraphQL Analytics API offers only p50
   and p99. Tail cannot see version preview URLs, so the gate deploys a separate staging Worker
+- **A pull request is measured against production, in the same run**: the same code measured twice as slow on
+  2026-12-02 as on 2026-11-30, so a fixed budget blocked pull requests for Cloudflare's slow days. The gate sends
+  each request to staging and production in the same moments and fails only when the pull request is more than 40%
+  plus 3 ms slower; the absolute budget is checked on main and weekly, and breaking it opens an issue
+- **The bench deletes the visits its beacons open**, in production as on staging, so tracking never counts it
 - **The bench opens the tail through Cloudflare's API and reads its WebSocket**, rather than running `wrangler tail`:
   in CI, wrangler's tail recorded not one beacon in a six-minute run. The API's tail still drops some events, but
   enough arrive: every request from Taipei (25 of 25 per row), about two in three from CI (beacon 41 of 60 cold, 77

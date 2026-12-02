@@ -1,12 +1,19 @@
 """Measure a deployed API Worker against the performance budget (docs/cv-site-design.md §8).
 
     uv run --env-file .env python -m bench.bench --worker meiou-api-staging --database meiou-staging \
-        --url https://meiou-api-staging.susx.workers.dev
+        --url https://meiou-api-staging.susx.workers.dev \
+        [--compare-worker meiou-api --compare-database meiou --compare-url https://meiou-api.susx.workers.dev]
 
 Fires requests at each route, half on fresh connections (each may land on a cold isolate, as a recruiter's first click
 does) and half on one kept-alive connection (warm), while a tail records the CPU and wall time Cloudflare measured for
-every invocation. Prints percentiles per route and per connection kind, and exits 1 when a budget is broken. A tail
-is used rather than the GraphQL Analytics API because it reports every invocation, not sampled quantiles.
+every invocation. Prints percentiles per route and per connection kind, and exits 1 when the run fails. A tail is
+used rather than the GraphQL Analytics API because it reports every invocation, not sampled quantiles.
+
+Alone, a run checks one Worker against the absolute budget (main's deploy and the weekly check of production). With
+`--compare-*`, it is a pull request's gate: every request goes to both Workers, the pull request's on staging and
+production, in the same moments, and the run fails only when the pull request's version is slower than production by
+more than a margin. Cloudflare's own speed changes from day to day (the same code measured twice as slow on
+2026-12-02 as on 2026-11-30), so a fixed budget would block pull requests for what they did not do.
 
 The tail is opened through Cloudflare's API with CLOUDFLARE_API_TOKEN (Workers Tail Read, D1 Edit) and
 CLOUDFLARE_ACCOUNT_ID, as api/.env.example lists: locally from api/.env, in CI from the repository secrets. Each beacon
@@ -22,6 +29,7 @@ import sys
 import time
 import uuid
 from collections.abc import Callable, Iterable, Sequence
+from contextlib import ExitStack
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -34,22 +42,26 @@ from websockets.typing import Subprotocol
 ROUTES = ("/api/health", "/api/health/ready", "/api/beacon")
 """What the gate exercises; each slice adds the requests its visitors make. `/api/beacon` is sent as a visitor's
 browser sends it: a POST of text/plain JSON opening a new visit"""
-BUDGET_CPU_P95_MS = {"cold": 75.0, "warm": 15.0}
+BUDGET_CPU_P95_MS = {"cold": 50.0, "warm": 15.0}
 """
-CPU p95 per request, by connection kind
+CPU p95 per request, by connection kind, for production on main and weekly
 
 - `warm`: a kept-alive connection, mostly a warm isolate; about 11 ms measured once tail's dropped events were
   accounted for, D1 and KV reads being most of it. Above the Free plan's 10 ms limit at the tail, which in over
   2,000 requests failed none; the error budget catches it if it ever does
 - `cold`: a fresh connection, which may meet a fresh isolate where Pyodide is still warming; a guard against
-  changes that make cold starts heavier (measured 11 to 29 ms on 2026-11-30). Temporarily 75, up from 50: on
-  2026-12-02 the same code measured 59, Cloudflare being slower that day; back to 50 once the gate compares a pull
-  request with production measured in the same run (docs/cv-site-design.md §8)
+  changes that make cold starts heavier (measured 11 to 29 ms on 2026-11-30)
 """
-BUDGET_STARTUP_MS = 5000
+BUDGET_STARTUP_MS = 3000
 """The startup time `wrangler deploy` reports, which for Python is building the deploy snapshot (2.2 to 2.7 s on
-2026-11-30). Temporarily 5000, up from 3000: the same code reported 4495 on 2026-12-02; back to 3000 with the
-same-run comparison"""
+2026-11-30); checked on main"""
+GATE_SLOWER = 0.4
+"""How much slower than production a pull request's CPU p95 may be, per connection kind, measured in the same run"""
+GATE_SLACK_MS = 3.0
+"""Added to the gate's limit, so a few milliseconds of noise on small numbers (warm is 5 to 10 ms) block nothing"""
+GATE_STARTUP_CEILING_MS = 5000
+"""A pull request's deploy snapshot only has to stay under this. It cannot be measured against production's in the
+same moment, so the 3000 ms budget is checked on main, where breaking it opens an issue"""
 BUDGET_ERROR_RATE = 0.001
 """Share of requests that may fail"""
 USER_AGENT = "meiou-bench/0.1"
@@ -86,10 +98,20 @@ SETTLE_S = 8
 
 @dataclass
 class Sample:
+    worker: str
     route: str
     kind: str
     status: int
     client_ms: float
+
+
+@dataclass(frozen=True)
+class Target:
+    """A Worker the bench measures, and the D1 database its beacons write to"""
+
+    worker: str
+    url: str
+    database: str
 
 
 @dataclass
@@ -164,29 +186,41 @@ def interleave(cold: int, warm: int) -> list[str]:
     return ["cold" if (i + 1) * cold // total > i * cold // total else "warm" for i in range(total)]
 
 
-def fire(url: str, run: str, cold: int, warm_count: int, visits: list[str]) -> list[Sample]:
-    """Per route: `cold` requests on fresh connections, interleaved with `warm_count` on one kept-alive connection"""
+def slots(cold: int, warm: int) -> list[tuple[str, bool]]:
+    """One route's requests in order, as (kind, on the kept-alive connection): the unmeasured warm-up, each request
+    on the kept-alive connection then on a fresh one, and then the measured `cold` and `warm` requests interleaved"""
+    warmup = [("warmup", True), ("warmup", False)] * WARMUP
+    return warmup + [(kind, kind == "warm") for kind in interleave(cold, warm)]
+
+
+def fire(targets: Sequence[Target], run: str, cold: int, warm_count: int, visits: dict[str, list[str]]) -> list[Sample]:
+    """Per route: `cold` requests on fresh connections, interleaved with `warm_count` on one kept-alive connection per
+    Worker. With two Workers each request goes to both, which of them first alternating, so both see the same moments"""
     samples: list[Sample] = []
     headers = {"user-agent": USER_AGENT, RUN_HEADER: run}
     wait = paced(PACE_S)
-    with httpx.Client(headers=headers, timeout=30) as warm:
+
+    def one(target: Target, route: str, kind: str, kept: httpx.Client | None) -> None:
+        start = time.perf_counter()
+        if kept is None:
+            with httpx.Client(headers=headers, timeout=30) as fresh:
+                response = send(fresh, target.url, route, kind, visits[target.worker])
+        else:
+            response = send(kept, target.url, route, kind, visits[target.worker])
+        if kind != "warmup":
+            client_ms = round((time.perf_counter() - start) * 1000, 1)
+            samples.append(Sample(target.worker, route, kind, response.status_code, client_ms))
+
+    with ExitStack() as stack:
+        kept = {target.worker: stack.enter_context(httpx.Client(headers=headers, timeout=30)) for target in targets}
+        turn = 0
         for route in ROUTES:
-            for _ in range(WARMUP):
+            for kind, keep in slots(cold, warm_count):
                 wait()
-                send(warm, url, route, "warmup", visits)
-                wait()
-                with httpx.Client(headers=headers, timeout=30) as fresh:
-                    send(fresh, url, route, "warmup", visits)
-            for kind in interleave(cold, warm_count):
-                wait()
-                start = time.perf_counter()
-                if kind == "cold":
-                    with httpx.Client(headers=headers, timeout=30) as fresh:
-                        response = send(fresh, url, route, kind, visits)
-                else:
-                    response = send(warm, url, route, kind, visits)
-                client_ms = (time.perf_counter() - start) * 1000
-                samples.append(Sample(route, kind, response.status_code, round(client_ms, 1)))
+                order = targets if turn % 2 == 0 else list(reversed(targets))
+                for target in order:
+                    one(target, route, kind, kept[target.worker] if keep else None)
+                turn += 1
     return samples
 
 
@@ -269,26 +303,15 @@ def summarise(
     return report
 
 
-def table(title: str, rows: dict[str, Stats], baseline: dict[str, Stats] | None = None) -> str:
-    """Percentiles per row; with a baseline, p95 also shows the change from main"""
+def table(title: str, rows: dict[str, Stats]) -> str:
+    """Percentiles per row"""
     lines = [f"**{title}** (ms)", "", "| | n | p50 | p95 | p99 | max |", "| --- | --- | --- | --- | --- | --- |"]
-    for key, s in rows.items():
-        p95 = f"{s.p95}"
-        if baseline and key in baseline and baseline[key].p95:
-            change = (s.p95 - baseline[key].p95) / baseline[key].p95
-            p95 += f" ({change:+.0%})"
-        lines.append(f"| `{key}` | {s.n} | {s.p50} | {p95} | {s.p99} | {s.max} |")
+    lines += [f"| `{key}` | {s.n} | {s.p50} | {s.p95} | {s.p99} | {s.max} |" for key, s in rows.items()]
     return "\n".join(lines)
 
 
-def load_baseline(path: Path | None) -> dict[str, Stats] | None:
-    if path is None or not path.exists():
-        return None
-    raw: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
-    return {k: Stats(**v) for k, v in raw.get("cpu", {}).items()}
-
-
-def markdown(report: Report, baseline: dict[str, Stats] | None = None) -> str:
+def markdown(report: Report) -> str:
+    """One Worker against the absolute budget"""
     verdict = "✔ within budget" if report.passed else "✘ over budget"
     kinds = " · ".join(
         f"{kind} CPU p95 {report.cpu_kind[kind].p95 if kind in report.cpu_kind else 'n/a'} ms (< {budget})"
@@ -303,13 +326,76 @@ def markdown(report: Report, baseline: dict[str, Stats] | None = None) -> str:
         f"{kinds} · errors {report.errors}/{report.requests} (< {BUDGET_ERROR_RATE:.1%}) · "
         f"startup {startup} (< {BUDGET_STARTUP_MS} ms)\n"
     )
-    note = "p95 change is against the last main deploy" if baseline else "no main baseline yet"
-    tables = [
-        table("CPU", report.cpu, baseline),
-        table("Worker wall", report.wall),
-        table("Client", report.client),
+    tables = [table("CPU", report.cpu), table("Worker wall", report.wall), table("Client", report.client)]
+    return "\n\n".join([head, *tables])
+
+
+@dataclass
+class Gate:
+    """A pull request's version against production, both measured in the same run"""
+
+    candidate: Report
+    production: Report
+    limits: dict[str, float] = field(default_factory=dict)
+    """Per connection kind, the CPU p95 the pull request must stay at or under"""
+    thin: list[str] = field(default_factory=list)
+    passed: bool = False
+
+
+def compare(candidate: Report, production: Report) -> Gate:
+    """Pass when the pull request is not slower than production by more than the margin, fails no more requests than
+    the error budget allows, and builds its snapshot under the ceiling; inconclusive when either side has too few
+    samples"""
+    gate = Gate(candidate, production)
+    gate.limits = {
+        kind: round(production.cpu_kind[kind].p95 * (1 + GATE_SLOWER) + GATE_SLACK_MS, 1)
+        for kind in BUDGET_CPU_P95_MS
+        if kind in production.cpu_kind
+    }
+    gate.thin = [f"{row} (this pull request)" for row in candidate.thin] + [
+        f"{row} (production)" for row in production.thin
     ]
-    return "\n\n".join([head, *tables, f"_{note}_"])
+    gate.passed = (
+        not gate.thin
+        and all(
+            kind in gate.limits and kind in candidate.cpu_kind and candidate.cpu_kind[kind].p95 <= gate.limits[kind]
+            for kind in BUDGET_CPU_P95_MS
+        )
+        and candidate.error_rate < BUDGET_ERROR_RATE
+        and (candidate.startup_ms is None or candidate.startup_ms < GATE_STARTUP_CEILING_MS)
+    )
+    return gate
+
+
+def gate_markdown(gate: Gate) -> str:
+    """The pull request comment: the comparison first, then the numbers behind it"""
+    candidate, production = gate.candidate, gate.production
+    verdict = "✔ no slower than production" if gate.passed else "✘ slower than production"
+    if gate.thin:
+        verdict = "✘ inconclusive"
+    rows = ["| | production p95 | this pull request p95 | limit |", "| --- | --- | --- | --- |"]
+    for kind in BUDGET_CPU_P95_MS:
+        was = production.cpu_kind[kind].p95 if kind in production.cpu_kind else "n/a"
+        now = candidate.cpu_kind[kind].p95 if kind in candidate.cpu_kind else "n/a"
+        limit = gate.limits.get(kind)
+        mark = "✔" if limit is not None and isinstance(now, float) and now <= limit else "✘"
+        rows.append(f"| {kind} CPU | {was} | {now} | {limit if limit is not None else 'n/a'} {mark} |")
+    startup = "n/a" if candidate.startup_ms is None else f"{candidate.startup_ms} ms"
+    notes = [
+        f"limit = {1 + GATE_SLOWER:g} times production plus {GATE_SLACK_MS:g} ms, both measured in this run",
+        f"errors {candidate.errors}/{candidate.requests} (< {BUDGET_ERROR_RATE:.1%})",
+        f"startup {startup} (< {GATE_STARTUP_CEILING_MS} ms; the {BUDGET_STARTUP_MS} ms budget is checked on main)",
+    ]
+    if gate.thin:
+        notes.append(f"under {MIN_SAMPLES} samples: " + ", ".join(f"`{row}`" for row in gate.thin))
+    head = f"### API performance: {verdict}\n\n" + "\n".join(rows) + "\n\n" + " · ".join(notes) + "\n"
+    tables = [
+        table("CPU, this pull request", candidate.cpu),
+        table("CPU, production", production.cpu),
+        table("Worker wall, this pull request", candidate.wall),
+        table("Client, this pull request", candidate.client),
+    ]
+    return "\n\n".join([head, *tables])
 
 
 def drain(socket: ClientConnection) -> list[str | bytes]:
@@ -322,25 +408,36 @@ def drain(socket: ClientConnection) -> list[str | bytes]:
             return messages
 
 
-def record_tail[T](worker: str, run: Callable[[], T]) -> tuple[T, list[str | bytes]]:
-    """Run `run` while a tail records the Worker; returns its result and every message the tail sent.
+def close_tail(cloudflare: httpx.Client, api: str, tail: str) -> None:
+    """Delete a tail. One already gone is fine: Cloudflare drops a Worker's tails when it is deployed again (seen when
+    main deployed production during a run), and a tail also expires on its own"""
+    response = cloudflare.delete(f"{api}/{tail}")
+    if response.status_code != httpx.codes.NOT_FOUND:
+        response.raise_for_status()
 
-    `run` starts at once: events missed while the tail attaches belong to the warm-up, which no number counts
+
+def record_tails[T](workers: Sequence[str], run: Callable[[], T]) -> tuple[T, dict[str, list[str | bytes]]]:
+    """Run `run` while a tail records each Worker; returns its result and every message each tail sent.
+
+    `run` starts at once: events missed while the tails attach belong to the warm-up, which no number counts. Every
+    tail is closed on the way out, whatever happens
     """
     account, token = credentials()
-    api = TAIL_API.format(account=account, worker=worker)
-    with httpx.Client(headers={"authorization": f"Bearer {token}", "user-agent": USER_AGENT}, timeout=30) as cloudflare:
-        tail: dict[str, str] = cloudflare.post(api, json={}).raise_for_status().json()["result"]
-        try:
-            with connect(
-                tail["url"], subprotocols=[TAIL_PROTOCOL], user_agent_header=USER_AGENT, max_queue=TAIL_BUFFER
-            ) as socket:
-                result = run()
-                time.sleep(SETTLE_S)
-                messages = drain(socket)
-        finally:
-            cloudflare.delete(f"{api}/{tail['id']}").raise_for_status()
-    return result, messages
+    with (
+        httpx.Client(headers={"authorization": f"Bearer {token}", "user-agent": USER_AGENT}, timeout=30) as cloudflare,
+        ExitStack() as stack,
+    ):
+        sockets: dict[str, ClientConnection] = {}
+        for worker in workers:
+            api = TAIL_API.format(account=account, worker=worker)
+            tail: dict[str, str] = cloudflare.post(api, json={}).raise_for_status().json()["result"]
+            stack.callback(close_tail, cloudflare, api, tail["id"])
+            sockets[worker] = stack.enter_context(
+                connect(tail["url"], subprotocols=[TAIL_PROTOCOL], user_agent_header=USER_AGENT, max_queue=TAIL_BUFFER)
+            )
+        result = run()
+        time.sleep(SETTLE_S)
+        return result, {worker: drain(socket) for worker, socket in sockets.items()}
 
 
 FORGET = (
@@ -366,36 +463,52 @@ def main() -> int:
     parser.add_argument("--worker", required=True, help="Worker script name to tail")
     parser.add_argument("--url", required=True, help="Base URL of that Worker")
     parser.add_argument("--database", required=True, help="That Worker's D1 database, to delete the bench's visits")
+    parser.add_argument("--compare-worker", help="Production's Worker, to gate a pull request against")
+    parser.add_argument("--compare-url", help="Base URL of production's Worker")
+    parser.add_argument("--compare-database", help="Production's D1 database")
     parser.add_argument("--cold", type=int, default=60, help="Fresh-connection requests per route")
     parser.add_argument("--warm", type=int, default=120, help="Kept-alive requests per route, after the warm-up")
     parser.add_argument("--json", type=Path, help="Write the report here too")
     parser.add_argument("--markdown", type=Path, help="Write the PR comment here too")
     parser.add_argument("--by-version", action="store_true", help="Split rows by Worker version, for a gradual A/B")
-    parser.add_argument("--startup-ms", type=int, help="Startup time from the deploy output, to check against budget")
-    parser.add_argument("--baseline", type=Path, help="A report from main, to show the change")
+    parser.add_argument("--startup-ms", type=int, help="Startup time from the deploy output, to check")
     args = parser.parse_args()
+    compared = (args.compare_worker, args.compare_url, args.compare_database)
+    if any(compared) and not all(compared):
+        parser.error("--compare-worker, --compare-url and --compare-database go together")
 
+    targets = [Target(args.worker, args.url.rstrip("/"), args.database)]
+    if all(compared):
+        targets.append(Target(args.compare_worker, args.compare_url.rstrip("/"), args.compare_database))
     run = uuid.uuid4().hex
-    visits: list[str] = []
+    visits: dict[str, list[str]] = {target.worker: [] for target in targets}
     try:
-        samples, messages = record_tail(
-            args.worker, lambda: fire(args.url.rstrip("/"), run, args.cold, args.warm, visits)
+        samples, messages = record_tails(
+            [target.worker for target in targets], lambda: fire(targets, run, args.cold, args.warm, visits)
         )
     finally:
-        print(f"deleted the bench's {forget(args.database, visits)} visits from {args.database}", file=sys.stderr)
-    invocations = parse_tail(messages, run)
-    if not invocations:
-        print("the tail recorded no invocations", file=sys.stderr)
-        return 1
+        for target in targets:
+            deleted = forget(target.database, visits[target.worker])
+            print(f"deleted the bench's {deleted} visits from {target.database}", file=sys.stderr)
 
-    report = summarise(args.url, samples, invocations, by_version=args.by_version, startup_ms=args.startup_ms)
-    text = markdown(report, load_baseline(args.baseline))
+    reports: list[Report] = []
+    for target in targets:
+        invocations = parse_tail(messages[target.worker], run)
+        if not invocations:
+            print(f"the tail of {target.worker} recorded no invocations", file=sys.stderr)
+            return 1
+        mine = [sample for sample in samples if sample.worker == target.worker]
+        startup = args.startup_ms if target is targets[0] else None
+        reports.append(summarise(target.url, mine, invocations, by_version=args.by_version, startup_ms=startup))
+
+    result: Report | Gate = compare(*reports) if len(reports) == 2 else reports[0]
+    text = gate_markdown(result) if isinstance(result, Gate) else markdown(result)
     print(text)
     if args.json:
-        args.json.write_text(json.dumps(asdict(report), indent=2), encoding="utf-8")
+        args.json.write_text(json.dumps(asdict(result), indent=2), encoding="utf-8")
     if args.markdown:
         args.markdown.write_text(text + "\n", encoding="utf-8")
-    return 0 if report.passed else 1
+    return 0 if result.passed else 1
 
 
 if __name__ == "__main__":

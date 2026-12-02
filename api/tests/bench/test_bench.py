@@ -6,13 +6,19 @@ from bench.bench import (
     FORGET,
     MIN_SAMPLES,
     ROUTES,
+    WARMUP,
     Invocation,
+    Report,
     Sample,
+    close_tail,
+    compare,
     forget,
+    gate_markdown,
     interleave,
     markdown,
     parse_tail,
     percentile,
+    slots,
     summarise,
 )
 
@@ -49,7 +55,7 @@ def test_percentile_is_nearest_rank() -> None:
 
 
 def test_budget_counts_only_gated_routes() -> None:
-    samples = [Sample("/api/health", "warm", 200, 100.0)] * 2
+    samples = [Sample("w", "/api/health", "warm", 200, 100.0)] * 2
 
     report = summarise("https://x", samples, parse_tail(TAIL, "r1"))
 
@@ -66,7 +72,7 @@ def enough(kind: str, cpu: float = 1.0) -> list[Invocation]:
 
 def test_within_budget_needs_both_kinds_measured_and_low() -> None:
     calls = enough("cold") + enough("warm")
-    samples = [Sample("/api/health", "warm", 200, 1.0)]
+    samples = [Sample("w", "/api/health", "warm", 200, 1.0)]
 
     assert summarise("https://x", samples, calls).passed
     assert not summarise("https://x", samples, enough("cold")).passed
@@ -75,7 +81,7 @@ def test_within_budget_needs_both_kinds_measured_and_low() -> None:
 
 def test_a_server_error_breaks_the_error_budget() -> None:
     calls = enough("cold") + enough("warm")
-    samples = [Sample("/api/health", "warm", 200, 1.0)] * 99 + [Sample("/api/health", "warm", 503, 1.0)]
+    samples = [Sample("w", "/api/health", "warm", 200, 1.0)] * 99 + [Sample("w", "/api/health", "warm", 503, 1.0)]
 
     report = summarise("https://x", samples, calls)
 
@@ -86,7 +92,7 @@ def test_a_server_error_breaks_the_error_budget() -> None:
 def test_warmup_requests_count_nowhere() -> None:
     calls = [*enough("cold"), *enough("warm"), Invocation("/api/health", "warmup", "", 900.0, 900.0)]
 
-    report = summarise("https://x", [Sample("/api/health", "warm", 200, 1.0)], calls)
+    report = summarise("https://x", [Sample("w", "/api/health", "warm", 200, 1.0)], calls)
 
     assert report.passed
     assert all("warmup" not in key for key in report.cpu)
@@ -103,7 +109,7 @@ def test_interleave_spreads_cold_requests_evenly() -> None:
 def test_too_few_samples_is_inconclusive_however_fast() -> None:
     calls = enough("cold") + enough("warm")[:5]
 
-    report = summarise("https://x", [Sample("/api/health", "warm", 200, 1.0)], calls)
+    report = summarise("https://x", [Sample("w", "/api/health", "warm", 200, 1.0)], calls)
 
     assert not report.passed
     assert report.thin == [f"{route} warm" for route in ROUTES]
@@ -139,3 +145,69 @@ def test_forget_sends_every_id_as_one_parameter(monkeypatch: pytest.MonkeyPatch)
     assert forget("meiou-staging", ["v1", "v2"], httpx.MockTransport(cloudflare)) == 2
     assert sent == [{"sql": sql, "params": ['["v1", "v2"]']} for sql in FORGET]
     assert forget("meiou-staging", [], httpx.MockTransport(cloudflare)) == 0
+
+
+def report(cold: float, warm: float, *, errors: int = 0, startup_ms: int | None = None) -> Report:
+    """A full report whose every gated row has the given CPU"""
+    calls = enough("cold", cold) + enough("warm", warm)
+    samples = [Sample("w", "/api/health", "warm", 200, 1.0)] * (1000 - errors)
+    samples += [Sample("w", "/api/health", "warm", 503, 1.0)] * errors
+    return summarise("https://x", samples, calls, startup_ms=startup_ms)
+
+
+def test_the_gate_allows_production_plus_its_margin() -> None:
+    production = report(cold=30.0, warm=7.0)
+
+    gate = compare(report(cold=45.0, warm=12.8), production)
+
+    assert gate.limits == {"cold": 45.0, "warm": 12.8}
+    assert gate.passed
+    assert "no slower than production" in gate_markdown(gate)
+
+
+def test_the_gate_blocks_a_slower_pull_request_even_within_the_budget() -> None:
+    gate = compare(report(cold=10.0, warm=12.9), report(cold=10.0, warm=7.0))
+
+    assert not gate.passed
+    assert "slower than production" in gate_markdown(gate)
+
+
+def test_the_gate_passes_a_slow_day_that_slows_both_alike() -> None:
+    gate = compare(report(cold=59.0, warm=19.0), report(cold=55.0, warm=18.0))
+
+    assert gate.passed
+
+
+def test_the_gate_still_holds_errors_and_the_startup_ceiling() -> None:
+    production = report(cold=30.0, warm=7.0)
+
+    assert not compare(report(cold=30.0, warm=7.0, errors=2), production).passed
+    assert not compare(report(cold=30.0, warm=7.0, startup_ms=5000), production).passed
+    assert compare(report(cold=30.0, warm=7.0, startup_ms=4500), production).passed
+
+
+def test_the_gate_is_inconclusive_when_production_is_thin() -> None:
+    thin = summarise("https://x", [Sample("w", "/api/health", "warm", 200, 1.0)], enough("cold", 1.0))
+
+    gate = compare(report(cold=1.0, warm=1.0), thin)
+
+    assert not gate.passed
+    assert "inconclusive" in gate_markdown(gate)
+
+
+def test_slots_warm_up_on_both_connections_then_interleave() -> None:
+    order = slots(cold=1, warm=2)
+
+    assert order[: 2 * WARMUP] == [("warmup", True), ("warmup", False)] * WARMUP
+    assert order[2 * WARMUP :] == [("warm", True), ("warm", True), ("cold", False)]
+
+
+@pytest.mark.parametrize(("status", "raises"), [(200, False), (404, False), (403, True)])
+def test_closing_a_tail_already_gone_is_fine(status: int, raises: bool) -> None:
+    client = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(status, json={})))
+
+    if raises:
+        with pytest.raises(httpx.HTTPStatusError):
+            close_tail(client, "https://api/tails", "t1")
+    else:
+        close_tail(client, "https://api/tails", "t1")
