@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs"
 
 import { describe, expect, it } from "vitest"
 
-import { LOCALES, SOURCE } from "../src/i18n/locales.ts"
+import { LOCALES, SOURCE, htmlLang } from "../src/i18n/locales.ts"
 import type { Translation } from "../src/i18n/translation.ts"
 import { placeholders, sourceHash } from "./i18n-messages.ts"
 
@@ -42,5 +42,20 @@ describe("messages", () => {
       expect(placeholders(file[key]?.text ?? ""), key).toEqual(
         placeholders(text)
       )
+  })
+})
+
+describe("the static 404 page", () => {
+  // Cloudflare serves the nearest 404.html, and there is only the one at the root, so every language's paths get it
+  const notFound = readFileSync(
+    new URL("../public/404.html", import.meta.url),
+    "utf8"
+  )
+
+  it("speaks the source language", () => {
+    expect(notFound).toContain(`<html lang="${htmlLang(SOURCE)}">`)
+    expect(notFound).not.toMatch(
+      /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}/u
+    )
   })
 })

@@ -1,5 +1,5 @@
 /* A static page outside the bundle, so the palette (src/theme/tokens.ts) is repeated here as two values per theme */
-/* Geist, emitted at a fixed path by the build (notFoundFont in vite.config.ts); Han falls back to the system face */
+/* Geist, emitted at a fixed path by the build (notFoundFont in vite.config.ts) */
 @font-face {
   font-family: "Geist";
   src: url("/fonts/geist-latin.woff2") format("woff2");
