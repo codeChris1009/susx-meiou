@@ -55,7 +55,7 @@
 - 改用真正的網址（`/work/<id>`），取代 `#` 錨點；每頁有自己的 title、description 與 `og:image`
 - 不用 Next.js：網站是靜態發布，SSR、ISR、Server Actions 都用不到；Server Actions 會跟 FastAPI 重疊；SSR 在 Workers 免費方案吃 10 ms CPU 預算
 - 2026-12-02 查證並實作（React Router 8.5.3）：`react-router.config.ts` 設 `ssr: false` 加 `prerender` 路徑清單，輸出到 `build/client`；第 3 段第 2 個 PR 先預先渲染 `/`，案例頁與語言路徑在各自的 PR 加進清單
-- 框架模式用內聯 script 接手頁面，跟 CSP 的 `script-src 'self'` 衝突；採 hash 型 strict CSP（web.dev 對靜態頁面的建議）：build 後算出每段內聯 script 的 sha256 寫進 `_headers`，其他內聯 script 照樣被擋。Next.js 的靜態輸出也有同樣問題，而且它的 nonce 做法需要每次請求動態產生頁面
+- 框架模式用內聯 script 接手頁面，跟 CSP 的 `script-src 'self'` 衝突；採 hash 型 strict CSP（web.dev 對靜態頁面的建議）：build 後算出每段內聯 script 的 sha256 寫進 `_headers`，其他內聯 script 照樣被擋；Next.js 的靜態輸出也有同樣問題，而且它的 nonce 做法需要每次請求動態產生頁面
 - `_headers` 每行上限 2,000 字元：hash 目前併在同一條 CSP；頁面多到超過時，build 會失敗並提示改成每頁一條規則（Cloudflare 上限 100 條規則，同名標頭會用逗號合併，要先用 `! Content-Security-Policy` 移除）
 - 預先渲染會把 `style` prop 寫成 HTML 屬性，被 `style-src 'self'` 擋下；動態樣式從 JS 用 CSSOM 設定
 
@@ -103,7 +103,7 @@
 | 部署快照時間   | < 3 秒  | 部署輸出       | Python Workers 回報的 Startup Time 是建快照的時間，約 2 秒                                                                         |
 
 - 2026-11-30 依第 1 段實測修訂兩次：原本是「啟動 < 1 秒、CPU p95 < 7 ms」，先改成暖機 < 10 ms，再因為 tail 漏收保持連線的事件、補齊樣本後實測約 11 ms 而改成 < 15 ms；冷啟動的成本來自 Pyodide 在新 isolate 上暖機，Python 程式這邊已壓不下去，而 wrangler 回報的啟動時間量的是部署時建快照，不是訪客等待的時間
-- 2026-12-02：同一份程式在 11/30 量到冷啟動 p95 11–29 ms、部署快照 2.2–2.7 秒，12/02 量到 59 ms 與 4.5 秒，重跑一次又變成暖機 19 ms 超標；是 Cloudflare 當天變慢，不是程式變重。固定的絕對預算會讓跟 Worker 無關的 PR 也被擋下，所以改成兩件事分開回答（當天曾暫時放寬到 75 ms 與 5 秒，已還原）：
+- 2026-12-02：同一份程式在 11/30 量到冷啟動 p95 11–29 ms、部署快照 2.2–2.7 秒，12/02 量到 59 ms 與 4.5 秒，重跑一次又變成暖機 19 ms 超標；是 Cloudflare 當天變慢，不是程式變重；固定的絕對預算會讓跟 Worker 無關的 PR 也被擋下，所以改成兩件事分開回答（當天曾暫時放寬到 75 ms 與 5 秒，已還原）：
   - **PR 有沒有讓它變慢**：PR 部署到 staging，同一次執行裡 staging 與正式環境在同一時間收到同樣的請求；PR 版的 CPU p95 不超過「正式環境 × 1.4 + 3 ms」（冷啟動與暖機各自比），錯誤率 < 0.1% 就通過；部署快照在 PR 只顯示，超過 5 秒才擋；結果留言在 PR 上
   - **整體還在不在預算內**：上表的絕對預算由 main 部署後與每週對正式環境的量測負責，超標就開 GitHub Issue，不讓部署失敗（程式已經上線）
 - bench 也會打正式環境（PR 的對照組、main 部署後、每週），每次幾百個請求，遠低於免費方案每天 10 萬個；beacon 會寫進正式的 D1，bench 結束時（含中途失敗）刪掉自己建立的造訪與事件，不進入追蹤統計
