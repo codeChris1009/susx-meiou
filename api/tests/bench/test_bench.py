@@ -1,16 +1,22 @@
+import json
+
+import httpx2 as httpx
 import pytest
 from bench.bench import (
+    FORGET,
     MIN_SAMPLES,
     ROUTES,
     Invocation,
     Sample,
-    credentials,
+    forget,
     interleave,
     markdown,
     parse_tail,
     percentile,
     summarise,
 )
+
+from tests.fakes import SqliteDatabase
 
 TAIL: list[str | bytes] = [
     b"""{"cpuTime": 4, "wallTime": 5, "scriptVersion": {"id": "aaaaaaaa-1"}, "event": {"request": {
@@ -33,14 +39,6 @@ def test_parse_tail_reads_one_invocation_per_message_of_its_run() -> None:
     assert calls[0] == Invocation("/api/health", "warm", "aaaaaaaa", 4.0, 5.0)
     assert calls[1] == Invocation("/api/health", "other", "", 30.0, 31.0)
     assert len(calls) == 3
-
-
-def test_credentials_name_what_is_missing(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "account")
-    monkeypatch.delenv("CLOUDFLARE_API_TOKEN", raising=False)
-
-    with pytest.raises(SystemExit, match="CLOUDFLARE_API_TOKEN not set"):
-        credentials()
 
 
 def test_percentile_is_nearest_rank() -> None:
@@ -110,3 +108,34 @@ def test_too_few_samples_is_inconclusive_however_fast() -> None:
     assert not report.passed
     assert report.thin == [f"{route} warm" for route in ROUTES]
     assert "inconclusive" in markdown(report)
+
+
+def test_forget_deletes_only_the_given_visits_and_their_events() -> None:
+    db = SqliteDatabase().connection
+    for visit in ("a" * 36, "b" * 36):
+        db.execute(
+            "INSERT INTO visits (id, started_at, network) VALUES (?, '2026-12-02T00:00:00.000Z', 'unknown')", (visit,)
+        )
+        db.execute("INSERT INTO events (visit_id, at, type) VALUES (?, '2026-12-02T00:00:00.000Z', 'open')", (visit,))
+
+    for statement in FORGET:
+        db.execute(statement, (json.dumps(["a" * 36]),))
+
+    assert [tuple(row) for row in db.execute("SELECT id FROM visits")] == [("b" * 36,)]
+    assert [tuple(row) for row in db.execute("SELECT visit_id FROM events")] == [("b" * 36,)]
+
+
+def test_forget_sends_every_id_as_one_parameter(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "account")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "token")
+    sent: list[object] = []
+
+    def cloudflare(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET":
+            return httpx.Response(200, json={"result": [{"name": "meiou-staging", "uuid": "u2"}]})
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"success": True, "result": [{"results": []}]})
+
+    assert forget("meiou-staging", ["v1", "v2"], httpx.MockTransport(cloudflare)) == 2
+    assert sent == [{"sql": sql, "params": ['["v1", "v2"]']} for sql in FORGET]
+    assert forget("meiou-staging", [], httpx.MockTransport(cloudflare)) == 0

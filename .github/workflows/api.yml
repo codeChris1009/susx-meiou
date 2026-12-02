@@ -63,7 +63,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: >-
-          uv run --frozen python bench/bench.py --worker meiou-api-staging
+          uv run --frozen python -m bench.bench --worker meiou-api-staging --database meiou-staging
           --url https://meiou-api-staging.susx.workers.dev --cold 60 --warm 120
           --startup-ms "${{ steps.deploy.outputs.startup }}" --baseline baseline.json
           --json report.json --markdown report.md
@@ -115,8 +115,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: >-
-          uv run --frozen python bench/bench.py --worker meiou-api --url https://meiou-api.susx.workers.dev
-          --cold 60 --warm 120 --startup-ms "${{ steps.worker.outputs.startup }}" --json baseline.json || true
+          uv run --frozen python -m bench.bench --worker meiou-api --database meiou
+          --url https://meiou-api.susx.workers.dev --cold 60 --warm 120 --startup-ms "${{ steps.worker.outputs.startup }}" --json baseline.json || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: api-baseline
@@ -144,8 +144,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: >-
-          uv run --frozen python bench/bench.py --worker meiou-api --url https://meiou-api.susx.workers.dev
-          --cold 40 --warm 80 --markdown report.md
+          uv run --frozen python -m bench.bench --worker meiou-api --database meiou
+          --url https://meiou-api.susx.workers.dev --cold 40 --warm 80 --markdown report.md
       - name: Open an issue when the budget is broken
         if: failure() && hashFiles('api/report.md') != ''
         env:

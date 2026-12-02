@@ -1,30 +1,33 @@
 """Measure a deployed API Worker against the performance budget (docs/cv-site-design.md §8).
 
-    uv run --env-file .env python bench/bench.py --worker meiou-api-staging --url https://meiou-api-staging.susx.workers.dev
+    uv run --env-file .env python -m bench.bench --worker meiou-api-staging --database meiou-staging \
+        --url https://meiou-api-staging.susx.workers.dev
 
 Fires requests at each route, half on fresh connections (each may land on a cold isolate, as a recruiter's first click
 does) and half on one kept-alive connection (warm), while a tail records the CPU and wall time Cloudflare measured for
 every invocation. Prints percentiles per route and per connection kind, and exits 1 when a budget is broken. A tail
 is used rather than the GraphQL Analytics API because it reports every invocation, not sampled quantiles.
 
-The tail is opened through Cloudflare's API with CLOUDFLARE_API_TOKEN (Workers Tail Read) and CLOUDFLARE_ACCOUNT_ID,
-as api/.env.example lists: locally from api/.env, in CI from the repository secrets.
+The tail is opened through Cloudflare's API with CLOUDFLARE_API_TOKEN (Workers Tail Read, D1 Edit) and
+CLOUDFLARE_ACCOUNT_ID, as api/.env.example lists: locally from api/.env, in CI from the repository secrets. Each beacon
+opens a visit, as a visitor's would; when the run ends the bench deletes every visit it opened from the Worker's D1, so
+the tracking data never counts the bench.
 """
 
 import argparse
 import json
 import math
-import os
 import statistics
 import sys
 import time
 import uuid
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
 import httpx2 as httpx
+from tools.cloudflare import credentials, remote
 from websockets.sync.client import ClientConnection, connect
 from websockets.typing import Subprotocol
 
@@ -143,11 +146,14 @@ def stats(values: list[float]) -> Stats:
     )
 
 
-def send(client: httpx.Client, url: str, route: str, kind: str) -> httpx.Response:
-    """One request to a gated route, as a visitor makes it; the client carries the run's id"""
+def send(client: httpx.Client, url: str, route: str, kind: str, visits: list[str]) -> httpx.Response:
+    """One request to a gated route, as a visitor makes it; the client carries the run's id. A beacon opens a new
+    visit, whose id goes into `visits` so the run can delete it afterwards"""
     headers = {HEADER: kind}
     if route == "/api/beacon":
-        body = json.dumps({"visit": str(uuid.uuid4()), "type": "open", "locale": "en-US"})
+        visit = str(uuid.uuid4())
+        visits.append(visit)
+        body = json.dumps({"visit": visit, "type": "open", "locale": "en-US"})
         return client.post(url + route, content=body, headers={**headers, "content-type": "text/plain"})
     return client.get(url + route, headers=headers)
 
@@ -158,7 +164,7 @@ def interleave(cold: int, warm: int) -> list[str]:
     return ["cold" if (i + 1) * cold // total > i * cold // total else "warm" for i in range(total)]
 
 
-def fire(url: str, run: str, cold: int, warm_count: int) -> list[Sample]:
+def fire(url: str, run: str, cold: int, warm_count: int, visits: list[str]) -> list[Sample]:
     """Per route: `cold` requests on fresh connections, interleaved with `warm_count` on one kept-alive connection"""
     samples: list[Sample] = []
     headers = {"user-agent": USER_AGENT, RUN_HEADER: run}
@@ -167,18 +173,18 @@ def fire(url: str, run: str, cold: int, warm_count: int) -> list[Sample]:
         for route in ROUTES:
             for _ in range(WARMUP):
                 wait()
-                send(warm, url, route, "warmup")
+                send(warm, url, route, "warmup", visits)
                 wait()
                 with httpx.Client(headers=headers, timeout=30) as fresh:
-                    send(fresh, url, route, "warmup")
+                    send(fresh, url, route, "warmup", visits)
             for kind in interleave(cold, warm_count):
                 wait()
                 start = time.perf_counter()
                 if kind == "cold":
                     with httpx.Client(headers=headers, timeout=30) as fresh:
-                        response = send(fresh, url, route, kind)
+                        response = send(fresh, url, route, kind, visits)
                 else:
-                    response = send(warm, url, route, kind)
+                    response = send(warm, url, route, kind, visits)
                 client_ms = (time.perf_counter() - start) * 1000
                 samples.append(Sample(route, kind, response.status_code, round(client_ms, 1)))
     return samples
@@ -306,14 +312,6 @@ def markdown(report: Report, baseline: dict[str, Stats] | None = None) -> str:
     return "\n\n".join([head, *tables, f"_{note}_"])
 
 
-def credentials() -> tuple[str, str]:
-    """The account id and API token, from the environment"""
-    missing = [name for name in ("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN") if not os.environ.get(name)]
-    if missing:
-        raise SystemExit(f"{' and '.join(missing)} not set; api/.env.example lists what the bench needs")
-    return os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"]
-
-
 def drain(socket: ClientConnection) -> list[str | bytes]:
     """Every message received so far, without waiting for more"""
     messages: list[str | bytes] = []
@@ -345,10 +343,29 @@ def record_tail[T](worker: str, run: Callable[[], T]) -> tuple[T, list[str | byt
     return result, messages
 
 
+FORGET = (
+    "DELETE FROM events WHERE visit_id IN (SELECT value FROM json_each(?))",
+    "DELETE FROM visits WHERE id IN (SELECT value FROM json_each(?))",
+)
+"""Each takes the visit ids as one JSON array, so any number of them binds as a single parameter"""
+
+
+def forget(database: str, visits: Sequence[str], transport: httpx.BaseTransport | None = None) -> int:
+    """Delete the visits the bench opened, and their events; returns how many ids it was given"""
+    if not visits:
+        return 0
+    ids = json.dumps(list(visits))
+    with remote(database, transport) as query:
+        for statement in FORGET:
+            query(statement, ids)
+    return len(visits)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--worker", required=True, help="Worker script name to tail")
     parser.add_argument("--url", required=True, help="Base URL of that Worker")
+    parser.add_argument("--database", required=True, help="That Worker's D1 database, to delete the bench's visits")
     parser.add_argument("--cold", type=int, default=60, help="Fresh-connection requests per route")
     parser.add_argument("--warm", type=int, default=120, help="Kept-alive requests per route, after the warm-up")
     parser.add_argument("--json", type=Path, help="Write the report here too")
@@ -359,7 +376,13 @@ def main() -> int:
     args = parser.parse_args()
 
     run = uuid.uuid4().hex
-    samples, messages = record_tail(args.worker, lambda: fire(args.url.rstrip("/"), run, args.cold, args.warm))
+    visits: list[str] = []
+    try:
+        samples, messages = record_tail(
+            args.worker, lambda: fire(args.url.rstrip("/"), run, args.cold, args.warm, visits)
+        )
+    finally:
+        print(f"deleted the bench's {forget(args.database, visits)} visits from {args.database}", file=sys.stderr)
     invocations = parse_tail(messages, run)
     if not invocations:
         print("the tail recorded no invocations", file=sys.stderr)
