@@ -7,6 +7,8 @@ export const SECTION = {
   gallery: "gallery",
   works: "works",
   practice: "practice",
+  /** The privacy notice in the footer, which a link here opens */
+  privacy: "privacy",
 } as const
 
 export type SectionId = (typeof SECTION)[keyof typeof SECTION]

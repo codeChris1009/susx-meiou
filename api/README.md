@@ -68,7 +68,8 @@ Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
 - A tail is the source of CPU numbers: it reports every invocation, where the GraphQL Analytics API offers only p50
   and p99. Tail cannot see version preview URLs, so the gate deploys a separate staging Worker
 - **The bench opens the tail through Cloudflare's API and reads its WebSocket**, rather than running `wrangler tail`:
-  in CI, wrangler's tail recorded not one beacon in a six-minute run, where the API's tail recorded every request
-  (25 of 25 per row). Each run tags its requests with a random id, so a tail that also sees another run or a visitor
-  counts only its own
+  in CI, wrangler's tail recorded not one beacon in a six-minute run. The API's tail still drops some events, but
+  enough arrive: every request from Taipei (25 of 25 per row), about two in three from CI (beacon 41 of 60 cold, 77
+  of 120 warm), above the 20 each row needs. Each run tags its requests with a random id, so a tail that also sees
+  another run or a visitor counts only its own
 - D1 runs in APAC with read replication off; a query waits about 100 ms, which is wall time, not CPU
