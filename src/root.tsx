@@ -5,6 +5,7 @@ import "./index.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { pageReady, startIntro } from "@/features/intro/intro"
 import { startVisit } from "@/features/tracking/beacon"
+import { resolve, semantic } from "@/theme/tokens"
 
 /**
  * The document every page shares. No <ScrollRestoration />: it renders an inline script, which the
@@ -23,12 +24,12 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="color-scheme" content="light dark" />
         <meta
           name="theme-color"
-          content="#f6f4ef"
+          content={resolve(semantic.light.background)}
           media="(prefers-color-scheme: light)"
         />
         <meta
           name="theme-color"
-          content="#12110f"
+          content={resolve(semantic.dark.background)}
           media="(prefers-color-scheme: dark)"
         />
         <Meta />

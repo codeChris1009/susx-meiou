@@ -9,6 +9,9 @@
  * - Sparks: draws the pool on a 2D canvas from glow sprites rendered once per colour (the gallery made one DOM node with
  *   a box-shadow per spark; at a hundred sparks that is a hundred layers to composite).
  */
+
+import { withAlpha } from "@/theme/alpha"
+
 export const CAPACITY = 420
 const FIELDS = 8
 const [X, Y, DX, DY, AGE, LIFE, SIZE, END] = [0, 1, 2, 3, 4, 5, 6, 7] as const
@@ -159,13 +162,6 @@ const GLOW = 3
 const HALO_SCALE = 1.45
 const SPRITE_PX = 64
 
-function rgba(hex: string, alpha: number) {
-  const h = hex.replace("#", "")
-  const [r, g, b] = [0, 2, 4].map((at) => parseInt(h.slice(at, at + 2), 16))
-  const own = h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1
-  return `rgba(${r}, ${g}, ${b}, ${(alpha * own).toFixed(3)})`
-}
-
 /** One ember: a solid core and a glow falling away from it; on ink it glows wide, on paper it stays close */
 function sprite(colour: string, wide: boolean, halo: string | null) {
   const canvas = document.createElement("canvas")
@@ -178,19 +174,19 @@ function sprite(colour: string, wide: boolean, halo: string | null) {
   if (halo) {
     const cool = ctx.createRadialGradient(r, r, 0, r, r, r)
     // Faint: halos overlap and add up, and a hundred of them at full strength read as fog
-    cool.addColorStop(0, rgba(halo, 0.16))
-    cool.addColorStop(0.5, rgba(halo, 0.05))
-    cool.addColorStop(1, rgba(halo, 0))
+    cool.addColorStop(0, withAlpha(halo, 0.16))
+    cool.addColorStop(0.5, withAlpha(halo, 0.05))
+    cool.addColorStop(1, withAlpha(halo, 0))
     ctx.fillStyle = cool
     ctx.fillRect(0, 0, SPRITE_PX, SPRITE_PX)
   }
   const core = 0.5 / GLOW
   const warm = ctx.createRadialGradient(r, r, 0, r, r, r * reach)
-  warm.addColorStop(0, rgba(colour, 1))
-  warm.addColorStop(core * 0.8, rgba(colour, 1))
-  warm.addColorStop(core * 1.25, rgba(colour, wide ? 0.55 : 0.4))
-  warm.addColorStop(0.45, rgba(colour, wide ? 0.16 : 0.06))
-  warm.addColorStop(1, rgba(colour, 0))
+  warm.addColorStop(0, withAlpha(colour, 1))
+  warm.addColorStop(core * 0.8, withAlpha(colour, 1))
+  warm.addColorStop(core * 1.25, withAlpha(colour, wide ? 0.55 : 0.4))
+  warm.addColorStop(0.45, withAlpha(colour, wide ? 0.16 : 0.06))
+  warm.addColorStop(1, withAlpha(colour, 0))
   ctx.fillStyle = warm
   ctx.fillRect(0, 0, SPRITE_PX, SPRITE_PX)
   return canvas
@@ -205,7 +201,7 @@ export class Sparks {
   private readonly additive: boolean
 
   /**
-   * @param colours  the spark palette (EMBER.dark or EMBER.light)
+   * @param colours  the spark palette (component.ember.dark or .light in src/theme/tokens.ts)
    * @param halo  colour of the cool halo some sprays carry, or null for none (paper)
    */
   constructor(

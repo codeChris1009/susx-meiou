@@ -10,7 +10,7 @@
  *   enter  sparks burst off ENTER, the mark lifts away, and an aperture opens from the centre on the page coming into
  *          focus behind it (intro.css times the exit)
  */
-import { EMBER } from "@/theme/palette"
+import { component } from "@/theme/tokens"
 
 import { FULL, QUICK, progressAt, tick, type IntroTiming } from "./progress"
 import { markEntered } from "./entered"
@@ -142,8 +142,8 @@ export function startIntro(ready: Promise<unknown>) {
     ? null
     : new Sparks(
         canvas,
-        dark ? EMBER.dark : EMBER.light,
-        dark ? EMBER.halo : null,
+        dark ? component.ember.dark : component.ember.light,
+        dark ? component.ember.halo : null,
         dark
       )
 

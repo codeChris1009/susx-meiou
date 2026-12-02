@@ -1,8 +1,7 @@
 /*
- * Design tokens: shadcn radix-nova, neutral, monochrome oklch. Radius 0.35rem everywhere: square corners, softened.
- * Type: Geist for every Latin letter and digit, Noto Sans TC for Han, Stalemate (script) for the few signed words.
- * Ink on paper, with one material: a three-stop metal gradient (champagne in dark, its shadowed face in light) for
- * marks, numerals, hairlines and the scroll rule. Colour proper is left to the screenshots of the work.
+ * The page's global styles. The tokens they read (colour, type, motion, layers) come from src/theme/tokens.ts, written
+ * to src/theme/tokens.css by `pnpm tokens`. Type: Geist for every Latin letter and digit, Noto Sans TC for Han,
+ * Stalemate (script) for the few signed words.
  */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -11,6 +10,7 @@
 @import "@fontsource-variable/noto-sans-tc";
 /* Latin only: the script face sets one word, the loader's wordmark */
 @import "@fontsource/stalemate/latin-400.css";
+@import "./theme/tokens.css";
 @import "./features/intro/intro.css";
 @import "./features/hero/hello-fonts.css";
 @import "./features/hero/hero.css";
@@ -19,177 +19,6 @@
 @import "./features/gallery/gallery.css";
 
 @custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  /*
-   * Fallback runs glyph by glyph, so the order is the division of labour: Geist for Latin and digits, Noto Sans TC
-   * (self-hosted, unicode-range sliced, so a visitor downloads only the slices this page uses) for every Han glyph,
-   * the same on every platform. `lang="zh-Hant-TW"` on <html> keeps shared Han code points on Traditional glyphs.
-   */
-  --font-sans:
-    "Geist Variable", "Noto Sans TC Variable", ui-sans-serif, system-ui,
-    "PingFang TC", "Microsoft JhengHei", sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji";
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --color-live: var(--live);
-  --color-shade: var(--shade);
-  --color-metal: var(--metal-mid);
-  --color-metal-hi: var(--metal-hi);
-  --color-metal-lo: var(--metal-lo);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  /* A quick start and a long, soft settle: no overshoot, so nothing bounces */
-  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-/*
- * The palette (src/theme/palette.ts holds the same hex for three.js; palette.test.ts keeps them in step).
- * Neutral 50-950: ivory paper to ink on the metal's own hue (oklch 86°), never #fff or #000. Light mode is ink on
- * paper (100 / 900), dark mode paper on ink (950 / 100): the same two materials swapped, not two palettes.
- */
-:root {
-  --meiou-50: #fbfaf7;
-  --meiou-100: #f6f4ef;
-  --meiou-200: #ebe8e2;
-  --meiou-300: #e0ddd6;
-  --meiou-400: #a8a49c;
-  --meiou-500: #737068;
-  --meiou-600: #55524c;
-  --meiou-700: #35332e;
-  --meiou-800: #23211d;
-  --meiou-900: #1c1a17;
-  --meiou-950: #12110f;
-
-  /* Metal, both faces: the shadowed face for paper, the lit face for ink. Themes pick one below */
-  --metal-light-hi: #8c8578;
-  --metal-light-mid: #5e584c;
-  --metal-light-lo: #332e24;
-  --metal-light-photon: #3a3630;
-  --metal-dark-hi: #f5f0de;
-  --metal-dark-mid: #d2ccba;
-  --metal-dark-lo: #7b776f;
-  --metal-dark-photon: #f2efe6;
-
-  --background: var(--meiou-100);
-  --foreground: var(--meiou-900);
-  --card: var(--meiou-50);
-  --card-foreground: var(--meiou-900);
-  --popover: var(--meiou-50);
-  --popover-foreground: var(--meiou-900);
-  --primary: var(--meiou-800);
-  --primary-foreground: var(--meiou-100);
-  --secondary: var(--meiou-200);
-  --secondary-foreground: var(--meiou-800);
-  --muted: var(--meiou-200);
-  /* Step 500 is 4.49:1 on paper; a touch of 600 carries it past the 4.5:1 AA floor */
-  --muted-foreground: color-mix(
-    in oklch,
-    var(--meiou-500),
-    var(--meiou-600) 22%
-  );
-  --accent: var(--meiou-200);
-  --accent-foreground: var(--meiou-800);
-  --destructive: oklch(0.577 0.2 27);
-  --border: var(--meiou-300);
-  --input: var(--meiou-300);
-  --ring: var(--meiou-400);
-  --chart-1: var(--meiou-300);
-  --chart-2: var(--meiou-400);
-  --chart-3: var(--meiou-500);
-  --chart-4: var(--meiou-600);
-  --chart-5: var(--meiou-700);
-  --radius: 0.35rem;
-  --sidebar: var(--meiou-50);
-  --sidebar-foreground: var(--meiou-900);
-  --sidebar-primary: var(--meiou-800);
-  --sidebar-primary-foreground: var(--meiou-100);
-  --sidebar-accent: var(--meiou-200);
-  --sidebar-accent-foreground: var(--meiou-800);
-  --sidebar-border: var(--meiou-300);
-  --sidebar-ring: var(--meiou-400);
-  /* Shadows are ink, not black: a warm shade of the page's own darkest step */
-  --shade: var(--meiou-950);
-  /* The one hue on the page: the "online" dot */
-  --live: oklch(0.52 0.13 150);
-  /* Metal steps, same values as the brand mark: the shadowed face of the metal on paper */
-  --metal-hi: var(--metal-light-hi);
-  --metal-mid: var(--metal-light-mid);
-  --metal-lo: var(--metal-light-lo);
-  --metal-photon: var(--metal-light-photon);
-}
-
-.dark {
-  --background: var(--meiou-950);
-  --foreground: var(--meiou-100);
-  --card: var(--meiou-900);
-  --card-foreground: var(--meiou-100);
-  --popover: var(--meiou-900);
-  --popover-foreground: var(--meiou-100);
-  --primary: var(--meiou-200);
-  --primary-foreground: var(--meiou-900);
-  --secondary: var(--meiou-800);
-  --secondary-foreground: var(--meiou-100);
-  --muted: var(--meiou-800);
-  --muted-foreground: var(--meiou-400);
-  --accent: var(--meiou-800);
-  --accent-foreground: var(--meiou-100);
-  --destructive: oklch(0.704 0.17 22);
-  --border: color-mix(in oklch, var(--meiou-100) 10%, transparent);
-  --input: color-mix(in oklch, var(--meiou-100) 15%, transparent);
-  --ring: var(--meiou-500);
-  --sidebar: var(--meiou-900);
-  --sidebar-foreground: var(--meiou-100);
-  --sidebar-primary: var(--meiou-200);
-  --sidebar-primary-foreground: var(--meiou-900);
-  --sidebar-accent: var(--meiou-800);
-  --sidebar-accent-foreground: var(--meiou-100);
-  --sidebar-border: color-mix(in oklch, var(--meiou-100) 10%, transparent);
-  --sidebar-ring: var(--meiou-500);
-  --shade: #070605;
-  --live: oklch(0.72 0.15 150);
-  /* Champagne to warm grey: the lit face */
-  --metal-hi: var(--metal-dark-hi);
-  --metal-mid: var(--metal-dark-mid);
-  --metal-lo: var(--metal-dark-lo);
-  --metal-photon: var(--metal-dark-photon);
-}
 
 @layer base {
   * {

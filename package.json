@@ -10,6 +10,7 @@
     "build:site": "react-router build && node scripts/csp.ts",
     "preview": "vite preview --outDir build/client",
     "typecheck": "react-router typegen && tsc -b",
+    "tokens": "node scripts/tokens.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
