@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import tailwindcss from "@tailwindcss/vite"
-import react from "@vitejs/plugin-react"
+import { reactRouter } from "@react-router/dev/vite"
 import { defineConfig, type Plugin } from "vite"
 
 /**
@@ -16,6 +16,8 @@ function notFoundFont(): Plugin {
   return {
     name: "not-found-font",
     apply: "build",
+    // The prerender builds a server bundle too; the font belongs with the files Cloudflare serves
+    applyToEnvironment: (environment) => environment.name === "client",
     generateBundle() {
       this.emitFile({
         type: "asset",
@@ -28,7 +30,13 @@ function notFoundFont(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), notFoundFont()],
+  // React Router (react-router.config.ts) brings React's transform and refresh. Vitest runs plain modules and needs
+  // neither its routes nor its prerender
+  plugins: [
+    !process.env.VITEST && reactRouter(),
+    tailwindcss(),
+    notFoundFont(),
+  ],
   build: {
     // Fonts always ship as files: Vite inlines small assets as data: URIs, which the CSP (public/_headers) rightly
     // blocks under font-src 'self'. Other small assets keep the default inlining.

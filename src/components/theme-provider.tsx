@@ -84,7 +84,10 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const [theme, setThemeState] = React.useState<Theme>(() => {
-    const storedTheme = localStorage.getItem(storageKey)
+    // The prerender has no storage. Nothing renders from `theme` (it only sets the class on <html>), so the page
+    // it writes is the same either way
+    const storedTheme =
+      typeof window === "undefined" ? null : localStorage.getItem(storageKey)
     if (isTheme(storedTheme)) {
       return storedTheme
     }

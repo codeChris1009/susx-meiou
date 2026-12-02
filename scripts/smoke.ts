@@ -5,7 +5,7 @@
  * Edge locations pick up a new version unevenly (seen: over 30 s for the page and its assets to agree), so it
  * retries for about two minutes before failing.
  *
- *   pnpm smoke   # checks package.json "homepage" against the local dist/
+ *   pnpm smoke   # checks package.json "homepage" against the local build/client/
  */
 import { readFile } from "node:fs/promises"
 
@@ -13,13 +13,15 @@ const { homepage } = JSON.parse(
   await readFile(new URL("../package.json", import.meta.url), "utf8")
 ) as { homepage: string }
 const built = await readFile(
-  new URL("../dist/index.html", import.meta.url),
+  new URL("../build/client/index.html", import.meta.url),
   "utf8"
 )
-// The hashed entry script names this exact build
-const entry = /src="(\/assets\/index-[^"]+\.js)"/.exec(built)?.[1]
+// The hashed entry script names this exact build; React Router imports it from the page's inline bootstrap
+const entry = /import\("(\/assets\/entry\.client-[^"]+\.js)"\)/.exec(built)?.[1]
 if (!entry)
-  throw new Error("dist/index.html has no entry script; run the build first")
+  throw new Error(
+    "build/client/index.html has no entry script; run the build first"
+  )
 
 const ATTEMPTS = 12
 const WAIT_MS = 10_000

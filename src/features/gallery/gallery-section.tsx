@@ -76,9 +76,14 @@ export function GallerySection({ pieces, numeral }: GallerySectionProps) {
       setPrimed((s) => (s.has(film) ? s : new Set(s).add(film))),
     []
   )
-  /** Films play on their own only for readers who have not asked for less motion */
+  /**
+   * Films play on their own only for readers who have not asked for less motion. The prerender has no media
+   * queries; `still` only matters once the 3D ring is live, which happens in the browser
+   */
   const [still] = useState(
-    () => matchMedia("(prefers-reduced-motion: reduce)").matches
+    () =>
+      typeof window !== "undefined" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches
   )
   const [current, setCurrent] = useState(0)
   /** The piece under the pointer (3D only): the cursor says what a click will do */
