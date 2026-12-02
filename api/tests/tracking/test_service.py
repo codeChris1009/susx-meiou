@@ -31,6 +31,8 @@ async def link(db: SqliteDatabase, code: str = "k3f9x2") -> None:
         ("Taiwan Mobile Co., Ltd.", "consumer"),
         ("Comcast Cable Communications, LLC", "consumer"),
         ("Zscaler, Inc.", "consumer"),
+        ("Amazon Data Services Ireland Limited", "consumer"),
+        ("Amazon.com, Inc.", "company"),
         (None, "unknown"),
     ],
 )
