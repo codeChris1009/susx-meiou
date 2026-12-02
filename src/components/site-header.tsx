@@ -4,6 +4,7 @@ import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
 import { useTheme } from "@/components/theme-provider"
 import { useActiveSection } from "@/hooks/use-active-section"
+import { useI18n } from "@/i18n/i18n"
 import { NAV, SECTION, href } from "@/sections"
 import { site } from "@/site"
 
@@ -14,6 +15,7 @@ const iconButton = actionVariants({
 
 function ThemeToggle() {
   const { setTheme } = useTheme()
+  const { t } = useI18n()
   // Read the class, not `theme`: "system" says nothing about what is on screen right now
   const toggle = () =>
     setTheme(
@@ -24,7 +26,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="切換深淺色"
+      aria-label={t("header.theme")}
       className={iconButton}
     >
       {/* The two icons swap with a quarter turn; hover nudges the visible one */}
@@ -46,6 +48,7 @@ const NAV_IDS = NAV.map((item) => item.id)
 
 export function SiteHeader() {
   const active = useActiveSection(NAV_IDS)
+  const { t, labels } = useI18n()
   return (
     <header className="site-header sticky top-0 z-(--z-header)">
       <div className="intro-veil container-wide flex h-full items-center justify-between">
@@ -63,19 +66,22 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav className="flex items-center gap-1 sm:gap-2" aria-label="主要">
+        <nav
+          className="flex items-center gap-1 sm:gap-2"
+          aria-label={t("nav.main")}
+        >
           {NAV.map((item) => (
             <a
               key={item.id}
               href={href(item.id)}
               aria-current={active === item.id || undefined}
-              lang="en"
+              lang={labels}
               className={actionVariants({
                 tone: "quiet",
                 className: "nav-link hidden sm:inline-flex",
               })}
             >
-              <Roll>{item.label}</Roll>
+              <Roll>{t(item.label)}</Roll>
             </a>
           ))}
           <span

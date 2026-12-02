@@ -11,6 +11,7 @@ import { graphemes } from "@/components/decode-text/decode"
 import { DecodeText } from "@/components/decode-text/decode-text"
 import { SectionHeading } from "@/components/section-heading"
 import { burst } from "@/components/spark-ring/sparks"
+import { useI18n } from "@/i18n/i18n"
 import { pad } from "@/lib/format"
 import { SECTION } from "@/sections"
 
@@ -52,6 +53,7 @@ interface GallerySectionProps {
  * scene loads and stays if WebGL is unavailable. Turning the ring and pressing the buttons are the same action.
  */
 export function GallerySection({ pieces, numeral }: GallerySectionProps) {
+  const { t, labels } = useI18n()
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
@@ -231,7 +233,11 @@ export function GallerySection({ pieces, numeral }: GallerySectionProps) {
   }
   // What a click does: Wait while a film loads, then View like any piece (the viewer holds Open)
   const cursorLabel =
-    filmPhase === "painting" ? "Wait" : hovered === null ? "Drag" : "View"
+    filmPhase === "painting"
+      ? t("gallery.cursor.wait")
+      : hovered === null
+        ? t("gallery.cursor.drag")
+        : t("gallery.cursor.view")
 
   const onKey = (e: KeyboardEvent) => {
     setTouched(true)
@@ -255,9 +261,9 @@ export function GallerySection({ pieces, numeral }: GallerySectionProps) {
         <SectionHeading
           id={SECTION.gallery}
           index={numeral}
-          title="Gallery"
-          subtitle="精選展間"
-          note={`${pad(count)} pieces`}
+          title={t("gallery.title")}
+          subtitle={t("gallery.subtitle")}
+          note={t("gallery.note", { count: pad(count) })}
           className="mb-0"
         />
       </div>
@@ -266,7 +272,7 @@ export function GallerySection({ pieces, numeral }: GallerySectionProps) {
         ref={stage}
         role="group"
         aria-roledescription="carousel"
-        aria-label="精選作品展間，用左右方向鍵切換"
+        aria-label={t("gallery.label")}
         tabIndex={0}
         onKeyDown={onKey}
         className="gallery-stage relative mt-6 h-[clamp(38rem,94svh,60rem)]"
@@ -317,8 +323,11 @@ export function GallerySection({ pieces, numeral }: GallerySectionProps) {
             />
           </div>
           {mode === "loading" && (
-            <p className="metal-shine mt-4 text-center text-label tracking-30 uppercase">
-              Hanging the gallery
+            <p
+              lang={labels}
+              className="metal-shine mt-4 text-center text-label tracking-30 uppercase"
+            >
+              {t("gallery.hanging")}
             </p>
           )}
         </div>

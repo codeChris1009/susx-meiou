@@ -1,0 +1,636 @@
+{
+  "meta.title": {
+    "text": "susx.meiou — Portfolio",
+    "source": "efaf1fb5",
+    "status": "machine"
+  },
+  "meta.description": {
+    "text": "Les projets en ligne de susx : chacun s’ouvre et se joue dans le navigateur, déployé sur Cloudflare Workers et GitHub Pages",
+    "source": "85408098",
+    "status": "machine"
+  },
+  "intro.loading": {
+    "text": "Chargement",
+    "source": "dc380888",
+    "status": "machine"
+  },
+  "intro.enter": {
+    "text": "Entrer",
+    "source": "dc8659db",
+    "status": "machine"
+  },
+  "intro.ready": {
+    "text": "Prêt. Appuyez sur Entrée pour entrer",
+    "source": "ab44eed7",
+    "status": "machine"
+  },
+  "nav.main": {
+    "text": "Principal",
+    "source": "eb814be3",
+    "status": "machine"
+  },
+  "nav.gallery": {
+    "text": "Galerie",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "nav.works": { "text": "Projets", "source": "2b4c8c6d", "status": "machine" },
+  "nav.practice": {
+    "text": "Exercices",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "header.theme": {
+    "text": "Passer du clair au sombre",
+    "source": "19d8d295",
+    "status": "machine"
+  },
+  "hero.role": {
+    "text": "Ingénieur full-stack",
+    "source": "de4e2b7f",
+    "status": "machine"
+  },
+  "hero.selected": {
+    "text": "Sélection {year}",
+    "source": "2008f8e0",
+    "status": "machine"
+  },
+  "hero.live": {
+    "text": "{count} sites en ligne",
+    "source": "17787309",
+    "status": "machine"
+  },
+  "hero.hello": {
+    "text": "Bonjour le monde {name}",
+    "source": "6ae2b54d",
+    "status": "machine"
+  },
+  "hero.tagline": {
+    "text": "Chaque projet s’ouvre dans le navigateur",
+    "source": "49eb8d0b",
+    "status": "machine"
+  },
+  "hero.lede": {
+    "text": "Les projets en ligne de {name}, {role} : lecture de données, récits interactifs et scènes WebGPU, déployés sur Cloudflare Workers et GitHub Pages. GitHub Actions synchronise la liste chaque semaine.",
+    "source": "f3c554bc",
+    "status": "machine"
+  },
+  "hero.explore": {
+    "text": "Voir les projets",
+    "source": "c2774e13",
+    "status": "machine"
+  },
+  "hero.stat.works": {
+    "text": "Projets",
+    "source": "2b4c8c6d",
+    "status": "machine"
+  },
+  "hero.stat.practice": {
+    "text": "Exercices",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "hero.stat.platforms": {
+    "text": "Plateformes",
+    "source": "ab9bd758",
+    "status": "machine"
+  },
+  "hero.scrollLabel": {
+    "text": "Défiler jusqu’à la galerie",
+    "source": "027bdc7e",
+    "status": "machine"
+  },
+  "hero.scroll": {
+    "text": "Défiler",
+    "source": "291873e3",
+    "status": "machine"
+  },
+  "works.title": {
+    "text": "Projets",
+    "source": "2b4c8c6d",
+    "status": "machine"
+  },
+  "works.subtitle": {
+    "text": "Une sélection",
+    "source": "74713270",
+    "status": "machine"
+  },
+  "works.note": {
+    "text": "{count} projets",
+    "source": "cccd9c6b",
+    "status": "machine"
+  },
+  "works.noun": {
+    "text": "projets",
+    "source": "93f6e11d",
+    "status": "machine"
+  },
+  "practice.title": {
+    "text": "Exercices",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "practice.subtitle": {
+    "text": "Premières études",
+    "source": "65de24a2",
+    "status": "machine"
+  },
+  "practice.note": {
+    "text": "{count} études",
+    "source": "d98969b7",
+    "status": "machine"
+  },
+  "practice.noun": {
+    "text": "études",
+    "source": "48d492d0",
+    "status": "machine"
+  },
+  "gallery.title": {
+    "text": "Galerie",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "gallery.subtitle": {
+    "text": "La salle d’exposition",
+    "source": "5b82e430",
+    "status": "machine"
+  },
+  "gallery.note": {
+    "text": "{count} œuvres",
+    "source": "df77c9a7",
+    "status": "machine"
+  },
+  "gallery.label": {
+    "text": "Galerie des projets phares : changez d’œuvre avec les flèches gauche et droite",
+    "source": "e480db89",
+    "status": "machine"
+  },
+  "gallery.cursor.wait": {
+    "text": "Patience",
+    "source": "26b83994",
+    "status": "machine"
+  },
+  "gallery.cursor.drag": {
+    "text": "Glisser",
+    "source": "442e96ec",
+    "status": "machine"
+  },
+  "gallery.cursor.view": {
+    "text": "Voir",
+    "source": "dcc839a4",
+    "status": "machine"
+  },
+  "gallery.hanging": {
+    "text": "Accrochage de la galerie",
+    "source": "352f70ce",
+    "status": "machine"
+  },
+  "gallery.previous": {
+    "text": "Œuvre précédente",
+    "source": "da7d0a56",
+    "status": "machine"
+  },
+  "gallery.next": {
+    "text": "Œuvre suivante",
+    "source": "71b20b7a",
+    "status": "machine"
+  },
+  "gallery.view": { "text": "Voir", "source": "dcc839a4", "status": "machine" },
+  "gallery.hint.drag": {
+    "text": "Faites glisser ou utilisez les flèches",
+    "source": "545215d3",
+    "status": "machine"
+  },
+  "gallery.hint.click": {
+    "text": "Cliquez sur l’œuvre de face pour la voir",
+    "source": "d3e294ee",
+    "status": "machine"
+  },
+  "viewer.film": {
+    "text": "Film de lancement de {name}",
+    "source": "ad00db36",
+    "status": "machine"
+  },
+  "viewer.shot": {
+    "text": "Capture d’écran de {name}",
+    "source": "3f6373b3",
+    "status": "machine"
+  },
+  "viewer.team": {
+    "text": "Projet d’équipe",
+    "source": "3bd865f2",
+    "status": "machine"
+  },
+  "viewer.private": {
+    "text": "Pas encore public",
+    "source": "1927ba0a",
+    "status": "machine"
+  },
+  "viewer.open": {
+    "text": "Ouvrir",
+    "source": "ed077f3d",
+    "status": "machine"
+  },
+  "viewer.close": {
+    "text": "Fermer",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
+  "film.loading": {
+    "text": "Chargement du film de lancement",
+    "source": "2a92f196",
+    "status": "machine"
+  },
+  "film.sound": {
+    "text": "Son du film",
+    "source": "3ffa5ccd",
+    "status": "machine"
+  },
+  "film.soundShort": {
+    "text": "Son",
+    "source": "46124e02",
+    "status": "machine"
+  },
+  "film.replay": {
+    "text": "Revoir le film de lancement",
+    "source": "a9b17416",
+    "status": "machine"
+  },
+  "film.replayShort": {
+    "text": "Revoir",
+    "source": "c8dae637",
+    "status": "machine"
+  },
+  "projects.number": {
+    "text": "N° {n}",
+    "source": "066ff7d1",
+    "status": "machine"
+  },
+  "projects.open": {
+    "text": "Ouvrir le site",
+    "source": "69ad873c",
+    "status": "machine"
+  },
+  "projects.source": {
+    "text": "Code source de {title}",
+    "source": "e23fd039",
+    "status": "machine"
+  },
+  "projects.sourceShort": {
+    "text": "Code source",
+    "source": "bf046c73",
+    "status": "machine"
+  },
+  "projects.none": {
+    "text": "Aucun résultat",
+    "source": "965b516d",
+    "status": "machine"
+  },
+  "projects.reset": {
+    "text": "Réinitialiser",
+    "source": "daee7606",
+    "status": "machine"
+  },
+  "table.no": { "text": "N°", "source": "1ea442a1", "status": "machine" },
+  "table.project": {
+    "text": "Projet",
+    "source": "98595978",
+    "status": "machine"
+  },
+  "table.stack": {
+    "text": "Langage",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "table.host": {
+    "text": "Hébergeur",
+    "source": "4a823118",
+    "status": "machine"
+  },
+  "table.updated": {
+    "text": "Mis à jour",
+    "source": "3a5ecca1",
+    "status": "machine"
+  },
+  "toolbar.view": {
+    "text": "Affichage",
+    "source": "dcc839a4",
+    "status": "machine"
+  },
+  "toolbar.grid": {
+    "text": "Grille",
+    "source": "0d7d12ac",
+    "status": "machine"
+  },
+  "toolbar.table": {
+    "text": "Tableau",
+    "source": "16d1c905",
+    "status": "machine"
+  },
+  "toolbar.list": {
+    "text": "Liste",
+    "source": "6f202f54",
+    "status": "machine"
+  },
+  "toolbar.hint.grid": {
+    "text": "Tous les sites d’un coup d’œil",
+    "source": "db4b0653",
+    "status": "machine"
+  },
+  "toolbar.hint.table": {
+    "text": "Triez par n’importe quelle colonne",
+    "source": "90e04e5d",
+    "status": "machine"
+  },
+  "toolbar.hint.list": {
+    "text": "Survolez un nom pour l’aperçu",
+    "source": "a27f1505",
+    "status": "machine"
+  },
+  "toolbar.filter": {
+    "text": "Filtrer les {noun}",
+    "source": "a39166a5",
+    "status": "machine"
+  },
+  "toolbar.placeholder": {
+    "text": "Filtrer par nom, langage ou note",
+    "source": "0a9f0161",
+    "status": "machine"
+  },
+  "toolbar.stack": {
+    "text": "Langage",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.all": { "text": "Tous", "source": "a52ace42", "status": "machine" },
+  "toolbar.group": {
+    "text": "Grouper",
+    "source": "34ca0e76",
+    "status": "machine"
+  },
+  "toolbar.group.none": {
+    "text": "Aucun",
+    "source": "dc937b59",
+    "status": "machine"
+  },
+  "toolbar.group.stack": {
+    "text": "Langage",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.group.host": {
+    "text": "Hébergeur",
+    "source": "4a823118",
+    "status": "machine"
+  },
+  "toolbar.group.year": {
+    "text": "Année",
+    "source": "89f68325",
+    "status": "machine"
+  },
+  "footer.index": {
+    "text": "Index",
+    "source": "39c3be11",
+    "status": "machine"
+  },
+  "footer.elsewhere": {
+    "text": "Ailleurs",
+    "source": "e3373f2c",
+    "status": "machine"
+  },
+  "footer.colophon": {
+    "text": "Colophon",
+    "source": "40c03cd1",
+    "status": "machine"
+  },
+  "footer.colophonText": {
+    "text": "Composé en Geist, Noto Sans TC et Stalemate. Construit avec React et three.js, servi par Cloudflare Workers.",
+    "source": "734d2767",
+    "status": "machine"
+  },
+  "footer.synced": {
+    "text": "Synchronisé le {date}",
+    "source": "c2e4ea5b",
+    "status": "machine"
+  },
+  "footer.top": {
+    "text": "Retour en haut",
+    "source": "b05d95c6",
+    "status": "machine"
+  },
+  "footer.language": {
+    "text": "Langue",
+    "source": "a4fe6526",
+    "status": "machine"
+  },
+  "footer.machine": {
+    "text": "Traduit automatiquement de l’anglais.",
+    "source": "4f8db846",
+    "status": "machine"
+  },
+  "footer.original": {
+    "text": "Lire l’original",
+    "source": "2a5bda5e",
+    "status": "machine"
+  },
+  "language.hint": {
+    "text": "Cette page existe aussi en {language}",
+    "source": "2535a09a",
+    "status": "machine"
+  },
+  "language.dismiss": {
+    "text": "Fermer",
+    "source": "48845bff",
+    "status": "machine"
+  },
+  "privacy.title": {
+    "text": "Confidentialité",
+    "source": "54a57c31",
+    "status": "machine"
+  },
+  "privacy.summary": {
+    "text": "Ni cookies ni adresses IP. Une visite enregistre les projets que vous ouvrez et le nom du réseau d’où vous venez.",
+    "source": "02f14cc4",
+    "status": "machine"
+  },
+  "privacy.open": {
+    "text": "Lire la notice",
+    "source": "2b1b52ca",
+    "status": "machine"
+  },
+  "privacy.close": {
+    "text": "Fermer la notice",
+    "source": "4c4bf5f5",
+    "status": "machine"
+  },
+  "privacy.updated": {
+    "text": "Mise à jour le {date}",
+    "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.records.heading": {
+    "text": "Ce qu’une visite enregistre",
+    "source": "6f2b6ee1",
+    "status": "machine"
+  },
+  "privacy.records.p1": {
+    "text": "Au chargement de la page, et quand vous ouvrez ou fermez un projet, la page envoie une courte note à l’API du site : ce qui s’est passé, quelle page ou quel projet, combien de temps un projet est resté ouvert, et la langue de votre navigateur.",
+    "source": "fb9aee94",
+    "status": "machine"
+  },
+  "privacy.records.p2": {
+    "text": "Cloudflare, qui sert le site, y ajoute votre pays et le nom de l’organisation qui gère votre réseau : une entreprise, une université ou un fournisseur d’accès. L’API note si ce nom ressemble à celui d’une entreprise.",
+    "source": "5c1f4c49",
+    "status": "machine"
+  },
+  "privacy.records.p3": {
+    "text": "Si vous arrivez par un lien qu’Alan a joint à une candidature, la note porte le code de ce lien, pour qu’il sache que la candidature a été lue. La page retire aussitôt le code de la barre d’adresse : un lien que vous transmettez n’en porte aucun.",
+    "source": "c00b84d9",
+    "status": "machine"
+  },
+  "privacy.never.heading": {
+    "text": "Ce qu’elle n’enregistre jamais",
+    "source": "6a186a3b",
+    "status": "machine"
+  },
+  "privacy.never.p1": {
+    "text": "Aucun cookie, et rien n’est conservé dans votre navigateur. Une visite est un nombre aléatoire créé au chargement de la page et oublié quand vous partez : deux visites ne peuvent être reliées ni entre elles ni à vous.",
+    "source": "5b59a919",
+    "status": "machine"
+  },
+  "privacy.never.p2": {
+    "text": "Pas d’adresse IP, pas d’empreinte de l’appareil, ni analyse ni publicité de tiers.",
+    "source": "0bb44f79",
+    "status": "machine"
+  },
+  "privacy.kept.heading": {
+    "text": "Durée de conservation",
+    "source": "d63a99df",
+    "status": "machine"
+  },
+  "privacy.kept.p1": {
+    "text": "Le détail d’une visite est supprimé après {days} jours. Avant cela, il est ajouté à des totaux mensuels par type de réseau, pays et langue, qui ne contiennent aucun nom d’organisation ni aucune date plus fine que le mois, et qui sont conservés.",
+    "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.no.heading": {
+    "text": "Dire non",
+    "source": "cb1d57d8",
+    "status": "machine"
+  },
+  "privacy.no.p1": {
+    "text": "Si Do Not Track ou Global Privacy Control est activé dans votre navigateur, la page n’envoie rien, et l’API écarte tout ce qui arrive avec l’un de ces signaux.",
+    "source": "55ffd1e7",
+    "status": "machine"
+  },
+  "privacy.who.heading": {
+    "text": "Qui la voit",
+    "source": "957e5066",
+    "status": "machine"
+  },
+  "privacy.who.p1": {
+    "text": "Seulement Alan, pour savoir si ses candidatures sont lues et quels projets intéressent. Les données sont stockées chez Cloudflare et ne sont jamais vendues, partagées ni utilisées à des fins publicitaires.",
+    "source": "af6ce862",
+    "status": "machine"
+  },
+  "project.fovea": {
+    "text": "Les longs rapports et les chiffres de grandes entreprises, condensés en résumés, points clés et arguments pour et contre.",
+    "source": "dd571c9a",
+    "status": "machine"
+  },
+  "project.yi-64": {
+    "text": "Une archive post-humaine du Yi King : huit trigrammes et soixante-quatre hexagrammes, reconstruits en formes de vie machiniques par les intelligences qui ont survécu à leurs auteurs.",
+    "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.pokemon-ash": {
+    "text": "Un garçon qui s’est réveillé en retard a mis vingt-six ans à devenir le meilleur du monde. Pikachu sous huit casquettes, les attaques phares et les atouts de chaque génération, le Lucario de Galar : de Bourg Palette jusqu’au sommet du monde.",
+    "source": "97bc7987",
+    "status": "machine"
+  },
+  "project.pokemon-rivals": {
+    "text": "Les dossiers à la première personne de quinze rivaux légendaires et des Huit Maîtres, en dix dimensions chacun, mis en scène avec la pression d’un combat de boss : un monde d’orage en WebGPU, des arènes générées par IA et des transitions de rencontre cinématographiques.",
+    "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-gym-leaders": {
+    "text": "Mémoires à la première personne, tactiques de combat et profils en dix dimensions de 64 leaders de neuf régions (52 Champions d’Arène de sept régions, les quatre Doyens d’Alola et les huit Champions de la Ligue Majeure de Galar) et de 8 rivaux de la Ligue.",
+    "source": "da6fe868",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends": {
+    "text": "D’un vélo grillé par la foudre à un ruban coupé en deux, une promesse de check, le rugissement de dragon d’une championne, des cheveux coupés en guise de serment et une confession qui affronte de vieilles blessures, six compagnes répondent à une seule question : en voyageant aux côtés d’un garçon qui aura toujours dix ans, nous sommes devenues celles dont nous sommes le plus fières.",
+    "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-anti-org": {
+    "text": "Du capital à nu de la première génération aux dilemmes de sécurité écologique et à l’eugénisme esthétique des années intermédiaires, jusqu’aux boîtes noires technocratiques et aux enclaves scolaires des plus récentes : la pensée politique moderne, la machine d’État et l’histoire réelle que reflètent les méchants des jeux.",
+    "source": "23e68460",
+    "status": "machine"
+  },
+  "project.React-TodoList0": {
+    "text": "Mon premier projet React : une liste de tâches au style néon",
+    "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.demoIndieBookstore": {
+    "text": "Une page d’événements pour une librairie indépendante : un exercice de mise en page responsive en HTML et CSS",
+    "source": "aa9e0474",
+    "status": "machine"
+  },
+  "project.Py-Bookshelf0": {
+    "text": "Une bibliothèque au style néon : ajouter des livres et les lister",
+    "source": "39195974",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0": {
+    "text": "Une galerie d’art en 3D construite avec Three.js",
+    "source": "7332e911",
+    "status": "machine"
+  },
+  "piece.anthology": {
+    "text": "Un atlas du monde des questions sans réponse réalisé en équipe",
+    "source": "3ce128d5",
+    "status": "machine"
+  },
+  "piece.gym-leaders": {
+    "text": "Tous les Champions des Arènes du dessin animé Pokémon",
+    "source": "f9ad2c0f",
+    "status": "machine"
+  },
+  "piece.fovea": {
+    "text": "Une salle de lecture pour les longues lettres que publient les entreprises",
+    "source": "12f7c4e2",
+    "status": "machine"
+  },
+  "piece.ash": {
+    "text": "Sacha et ses huit casquettes en vingt six ans",
+    "source": "98761b9c",
+    "status": "machine"
+  },
+  "piece.heroines": {
+    "text": "Les héroïnes qui ont voyagé avec Sacha",
+    "source": "00b07552",
+    "status": "machine"
+  },
+  "piece.yi-64": {
+    "text": "Une lecture interactive des hexagrammes du Yi King",
+    "source": "35bb4ef1",
+    "status": "machine"
+  },
+  "piece.rivals": {
+    "text": "Les rivaux entre Sacha et les champions",
+    "source": "8a64dfec",
+    "status": "machine"
+  },
+  "piece.villain-orgs": {
+    "text": "Les équipes de méchants de neuf générations",
+    "source": "d526a6af",
+    "status": "machine"
+  },
+  "piece.art-gallery": {
+    "text": "Le prototype de cette galerie",
+    "source": "5d336b27",
+    "status": "machine"
+  }
+}

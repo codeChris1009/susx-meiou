@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Expand } from "lucide-react"
 
 import { Roll, actionVariants } from "@/components/action"
 import { useMagnetic } from "@/hooks/use-magnetic"
+import { useI18n } from "@/i18n/i18n"
 import { pad } from "@/lib/format"
 
 import type { GalleryPiece } from "./pieces"
@@ -46,6 +47,7 @@ export function GalleryPlaque({
   view,
 }: GalleryPlaqueProps) {
   const magnetic = useMagnetic<HTMLButtonElement>()
+  const { t, labels } = useI18n()
   const piece = pieces[current]
   if (!piece) return null
   const count = pieces.length
@@ -74,7 +76,7 @@ export function GalleryPlaque({
           <button
             type="button"
             onClick={() => step(-1)}
-            aria-label="上一件"
+            aria-label={t("gallery.previous")}
             className={actionVariants({ tone: "icon" })}
           >
             <ArrowLeft className="size-4 transition-transform duration-500 ease-(--ease-settle) group-hover/action:-translate-x-0.5" />
@@ -82,11 +84,11 @@ export function GalleryPlaque({
           <button
             ref={magnetic}
             type="button"
-            lang="en"
+            lang={labels}
             onClick={() => view(current)}
             className={actionVariants({ tone: "solid" })}
           >
-            <Roll>View</Roll>
+            <Roll>{t("gallery.view")}</Roll>
             <Expand
               aria-hidden
               className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/action:scale-110"
@@ -95,7 +97,7 @@ export function GalleryPlaque({
           <button
             type="button"
             onClick={() => step(1)}
-            aria-label="下一件"
+            aria-label={t("gallery.next")}
             className={actionVariants({ tone: "icon" })}
           >
             <ArrowRight className="size-4 transition-transform duration-500 ease-(--ease-settle) group-hover/action:translate-x-0.5" />
@@ -120,11 +122,11 @@ export function GalleryPlaque({
 
         <p
           data-hidden={touched || undefined}
-          lang="en"
+          lang={labels}
           className="gallery-hint mt-3 hidden text-label tracking-[0.28em] text-muted-foreground uppercase sm:block"
         >
-          Drag or use the arrow keys <span className="mx-2 opacity-40">/</span>{" "}
-          Click the front piece to view
+          {t("gallery.hint.drag")}
+          <span className="mx-2 opacity-40">/</span> {t("gallery.hint.click")}
         </p>
       </div>
     </div>

@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { GithubMark } from "@/components/github-mark"
+import { type MessageKey, useI18n } from "@/i18n/i18n"
 import { cn } from "@/lib/utils"
 
 import {
@@ -23,7 +24,7 @@ const SHOWN_FROM = {
 /** One column, header and cells together, so the two can never disagree on order or visibility */
 interface Column {
   key: SortKey
-  label: string
+  label: MessageKey
   /** Hidden below this breakpoint, so the table never needs a sideways scroll (which would unfreeze its header) */
   from?: keyof typeof SHOWN_FROM
   /** Width, set on the header: the table lays out fixed from its first row */
@@ -35,23 +36,33 @@ interface Column {
 const COLUMNS: readonly Column[] = [
   {
     key: "no",
-    label: "No",
+    label: "table.no",
     width: "w-14",
     cell: (p) => pad(p.no),
     cellClassName: "text-xs text-muted-foreground tabular-nums",
   },
-  { key: "name", label: "Project", cell: (p) => <ProjectCell project={p} /> },
-  { key: "stack", label: "Stack", from: "sm", width: "w-36", cell: stackOf },
+  {
+    key: "name",
+    label: "table.project",
+    cell: (p) => <ProjectCell project={p} />,
+  },
+  {
+    key: "stack",
+    label: "table.stack",
+    from: "sm",
+    width: "w-36",
+    cell: stackOf,
+  },
   {
     key: "host",
-    label: "Host",
+    label: "table.host",
     from: "md",
     width: "w-36",
     cell: (p) => HOST_LABEL[p.host],
   },
   {
     key: "updated",
-    label: "Updated",
+    label: "table.updated",
     from: "sm",
     width: "w-32",
     cell: (p) => displayDate(p.pushedAt),
@@ -112,10 +123,11 @@ export function ProjectTable({
   caption,
 }: ProjectTableProps) {
   const span = COLUMNS.length + 1
+  const { t, labels } = useI18n()
   return (
     <table className="collection-table w-full border-separate border-spacing-0 text-sm">
       <caption className="sr-only">{caption}</caption>
-      <thead lang="en">
+      <thead lang={labels}>
         <tr>
           {COLUMNS.map((col) => {
             const active = sort.key === col.key
@@ -137,7 +149,7 @@ export function ProjectTable({
                   className="table-sort pressable group/sort"
                   data-active={active || undefined}
                 >
-                  {col.label}
+                  {t(col.label)}
                   <Icon
                     aria-hidden
                     className="size-3 transition-[opacity,translate] duration-300 group-hover/sort:-translate-y-px"
@@ -147,7 +159,7 @@ export function ProjectTable({
             )
           })}
           <th scope="col" className="w-12">
-            <span className="sr-only">原始碼</span>
+            <span className="sr-only">{t("projects.sourceShort")}</span>
           </th>
         </tr>
       </thead>
@@ -182,7 +194,7 @@ export function ProjectTable({
                     href={p.sourceUrl}
                     target="_blank"
                     rel="noopener"
-                    aria-label={`${p.title} 原始碼`}
+                    aria-label={t("projects.source", { title: p.title })}
                     className="pressable relative z-10 inline-grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
                   >
                     <GithubMark aria-hidden className="size-3.5" />

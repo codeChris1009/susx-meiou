@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 
 import { GithubMark } from "@/components/github-mark"
 import { useReveal } from "@/hooks/use-reveal"
+import { useI18n } from "@/i18n/i18n"
 import { cn } from "@/lib/utils"
 import { HOST_LABEL, type Entry } from "./collection"
 import { displayUrl, pad } from "@/lib/format"
@@ -39,6 +40,7 @@ export function ProjectCard({
   eager = false,
 }: ProjectCardProps) {
   const reveal = useReveal<HTMLElement>(delayMs)
+  const { t, labels } = useI18n()
   const feature = variant === "feature"
   const compact = variant === "compact"
 
@@ -98,10 +100,10 @@ export function ProjectCard({
       >
         <div className="flex items-center justify-between gap-3">
           <span
-            lang="en"
+            lang={labels}
             className="text-eyebrow tracking-20 text-metal uppercase tabular-nums"
           >
-            No. {pad(project.no)}
+            {t("projects.number", { n: pad(project.no) })}
           </span>
           <span
             aria-hidden
@@ -145,11 +147,11 @@ export function ProjectCard({
           // The whole card is the link (the stretched title); this only says so, in the space a short description leaves
           <span
             aria-hidden
-            lang="en"
+            lang={labels}
             className="mt-2 inline-flex items-center gap-2 self-start text-xs tracking-18 text-foreground uppercase"
           >
             <span className="hairline-metal w-6 transition-[width] duration-700 ease-(--ease-out-expo) group-hover/project:w-12" />
-            Open the site
+            {t("projects.open")}
           </span>
         )}
 
@@ -180,7 +182,7 @@ export function ProjectCard({
                   href={project.sourceUrl}
                   target="_blank"
                   rel="noopener"
-                  aria-label={`${project.title} 原始碼`}
+                  aria-label={t("projects.source", { title: project.title })}
                   className="pressable relative z-10 grid size-7 place-items-center rounded-lg hover:bg-accent hover:text-foreground"
                 >
                   <GithubMark aria-hidden className="size-3.5" />

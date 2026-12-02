@@ -1,0 +1,596 @@
+{
+  "meta.title": {
+    "text": "susx.meiou — Portfolio",
+    "source": "efaf1fb5",
+    "status": "machine"
+  },
+  "meta.description": {
+    "text": "susx's live work: every piece opens and plays in the browser, deployed on Cloudflare Workers and GitHub Pages",
+    "source": "85408098",
+    "status": "machine"
+  },
+  "intro.loading": {
+    "text": "Loading",
+    "source": "dc380888",
+    "status": "machine"
+  },
+  "intro.enter": { "text": "Enter", "source": "dc8659db", "status": "machine" },
+  "intro.ready": {
+    "text": "Ready. Press Enter to come in",
+    "source": "ab44eed7",
+    "status": "machine"
+  },
+  "nav.main": { "text": "Main", "source": "eb814be3", "status": "machine" },
+  "nav.gallery": {
+    "text": "Gallery",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "nav.works": { "text": "Works", "source": "2b4c8c6d", "status": "machine" },
+  "nav.practice": {
+    "text": "Practice",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "header.theme": {
+    "text": "Switch between light and dark",
+    "source": "19d8d295",
+    "status": "machine"
+  },
+  "hero.role": {
+    "text": "Fullstack Engineer",
+    "source": "de4e2b7f",
+    "status": "machine"
+  },
+  "hero.selected": {
+    "text": "Selected work {year}",
+    "source": "2008f8e0",
+    "status": "machine"
+  },
+  "hero.live": {
+    "text": "{count} live sites",
+    "source": "17787309",
+    "status": "machine"
+  },
+  "hero.hello": {
+    "text": "Hello world {name}",
+    "source": "6ae2b54d",
+    "status": "machine"
+  },
+  "hero.tagline": {
+    "text": "Every work opens in the browser",
+    "source": "49eb8d0b",
+    "status": "machine"
+  },
+  "hero.lede": {
+    "text": "{role} {name}'s live work: data reading, interactive storytelling and WebGPU scenes, deployed on Cloudflare Workers and GitHub Pages. GitHub Actions syncs the list every week.",
+    "source": "f3c554bc",
+    "status": "machine"
+  },
+  "hero.explore": {
+    "text": "Explore works",
+    "source": "c2774e13",
+    "status": "machine"
+  },
+  "hero.stat.works": {
+    "text": "Works",
+    "source": "2b4c8c6d",
+    "status": "machine"
+  },
+  "hero.stat.practice": {
+    "text": "Practice",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "hero.stat.platforms": {
+    "text": "Platforms",
+    "source": "ab9bd758",
+    "status": "machine"
+  },
+  "hero.scrollLabel": {
+    "text": "Scroll to the gallery",
+    "source": "027bdc7e",
+    "status": "machine"
+  },
+  "hero.scroll": {
+    "text": "Scroll",
+    "source": "291873e3",
+    "status": "machine"
+  },
+  "works.title": { "text": "Works", "source": "2b4c8c6d", "status": "machine" },
+  "works.subtitle": {
+    "text": "Selected projects",
+    "source": "74713270",
+    "status": "machine"
+  },
+  "works.note": {
+    "text": "{count} projects",
+    "source": "cccd9c6b",
+    "status": "machine"
+  },
+  "works.noun": { "text": "works", "source": "93f6e11d", "status": "machine" },
+  "practice.title": {
+    "text": "Practice",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "practice.subtitle": {
+    "text": "Early studies",
+    "source": "65de24a2",
+    "status": "machine"
+  },
+  "practice.note": {
+    "text": "{count} studies",
+    "source": "d98969b7",
+    "status": "machine"
+  },
+  "practice.noun": {
+    "text": "studies",
+    "source": "48d492d0",
+    "status": "machine"
+  },
+  "gallery.title": {
+    "text": "Gallery",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "gallery.subtitle": {
+    "text": "Featured room",
+    "source": "5b82e430",
+    "status": "machine"
+  },
+  "gallery.note": {
+    "text": "{count} pieces",
+    "source": "df77c9a7",
+    "status": "machine"
+  },
+  "gallery.label": {
+    "text": "Gallery of featured works: switch pieces with the left and right arrow keys",
+    "source": "e480db89",
+    "status": "machine"
+  },
+  "gallery.cursor.wait": {
+    "text": "Wait",
+    "source": "26b83994",
+    "status": "machine"
+  },
+  "gallery.cursor.drag": {
+    "text": "Drag",
+    "source": "442e96ec",
+    "status": "machine"
+  },
+  "gallery.cursor.view": {
+    "text": "View",
+    "source": "dcc839a4",
+    "status": "machine"
+  },
+  "gallery.hanging": {
+    "text": "Hanging the gallery",
+    "source": "352f70ce",
+    "status": "machine"
+  },
+  "gallery.previous": {
+    "text": "Previous piece",
+    "source": "da7d0a56",
+    "status": "machine"
+  },
+  "gallery.next": {
+    "text": "Next piece",
+    "source": "71b20b7a",
+    "status": "machine"
+  },
+  "gallery.view": { "text": "View", "source": "dcc839a4", "status": "machine" },
+  "gallery.hint.drag": {
+    "text": "Drag or use the arrow keys",
+    "source": "545215d3",
+    "status": "machine"
+  },
+  "gallery.hint.click": {
+    "text": "Click the front piece to view",
+    "source": "d3e294ee",
+    "status": "machine"
+  },
+  "viewer.film": {
+    "text": "{name} launch film",
+    "source": "ad00db36",
+    "status": "machine"
+  },
+  "viewer.shot": {
+    "text": "{name} screenshot",
+    "source": "3f6373b3",
+    "status": "machine"
+  },
+  "viewer.team": {
+    "text": "Team project",
+    "source": "3bd865f2",
+    "status": "machine"
+  },
+  "viewer.private": {
+    "text": "Not public yet",
+    "source": "1927ba0a",
+    "status": "machine"
+  },
+  "viewer.open": { "text": "Open", "source": "ed077f3d", "status": "machine" },
+  "viewer.close": {
+    "text": "Close",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
+  "film.loading": {
+    "text": "Loading the launch film",
+    "source": "2a92f196",
+    "status": "machine"
+  },
+  "film.sound": {
+    "text": "Film sound",
+    "source": "3ffa5ccd",
+    "status": "machine"
+  },
+  "film.soundShort": {
+    "text": "Sound",
+    "source": "46124e02",
+    "status": "machine"
+  },
+  "film.replay": {
+    "text": "Replay the launch film",
+    "source": "a9b17416",
+    "status": "machine"
+  },
+  "film.replayShort": {
+    "text": "Replay",
+    "source": "c8dae637",
+    "status": "machine"
+  },
+  "projects.number": {
+    "text": "No. {n}",
+    "source": "066ff7d1",
+    "status": "machine"
+  },
+  "projects.open": {
+    "text": "Open the site",
+    "source": "69ad873c",
+    "status": "machine"
+  },
+  "projects.source": {
+    "text": "{title} source code",
+    "source": "e23fd039",
+    "status": "machine"
+  },
+  "projects.sourceShort": {
+    "text": "Source code",
+    "source": "bf046c73",
+    "status": "machine"
+  },
+  "projects.none": {
+    "text": "Nothing matches",
+    "source": "965b516d",
+    "status": "machine"
+  },
+  "projects.reset": {
+    "text": "Reset",
+    "source": "daee7606",
+    "status": "machine"
+  },
+  "table.no": { "text": "No", "source": "1ea442a1", "status": "machine" },
+  "table.project": {
+    "text": "Project",
+    "source": "98595978",
+    "status": "machine"
+  },
+  "table.stack": { "text": "Stack", "source": "e5516412", "status": "machine" },
+  "table.host": { "text": "Host", "source": "4a823118", "status": "machine" },
+  "table.updated": {
+    "text": "Updated",
+    "source": "3a5ecca1",
+    "status": "machine"
+  },
+  "toolbar.view": { "text": "View", "source": "dcc839a4", "status": "machine" },
+  "toolbar.grid": { "text": "Grid", "source": "0d7d12ac", "status": "machine" },
+  "toolbar.table": {
+    "text": "Table",
+    "source": "16d1c905",
+    "status": "machine"
+  },
+  "toolbar.list": { "text": "List", "source": "6f202f54", "status": "machine" },
+  "toolbar.hint.grid": {
+    "text": "Every site at a glance",
+    "source": "db4b0653",
+    "status": "machine"
+  },
+  "toolbar.hint.table": {
+    "text": "Sort by any column",
+    "source": "90e04e5d",
+    "status": "machine"
+  },
+  "toolbar.hint.list": {
+    "text": "Hover a name to preview",
+    "source": "a27f1505",
+    "status": "machine"
+  },
+  "toolbar.filter": {
+    "text": "Filter {noun}",
+    "source": "a39166a5",
+    "status": "machine"
+  },
+  "toolbar.placeholder": {
+    "text": "Filter by name, stack or note",
+    "source": "0a9f0161",
+    "status": "machine"
+  },
+  "toolbar.stack": {
+    "text": "Stack",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.all": { "text": "All", "source": "a52ace42", "status": "machine" },
+  "toolbar.group": {
+    "text": "Group",
+    "source": "34ca0e76",
+    "status": "machine"
+  },
+  "toolbar.group.none": {
+    "text": "None",
+    "source": "dc937b59",
+    "status": "machine"
+  },
+  "toolbar.group.stack": {
+    "text": "Stack",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.group.host": {
+    "text": "Host",
+    "source": "4a823118",
+    "status": "machine"
+  },
+  "toolbar.group.year": {
+    "text": "Year",
+    "source": "89f68325",
+    "status": "machine"
+  },
+  "footer.index": {
+    "text": "Index",
+    "source": "39c3be11",
+    "status": "machine"
+  },
+  "footer.elsewhere": {
+    "text": "Elsewhere",
+    "source": "e3373f2c",
+    "status": "machine"
+  },
+  "footer.colophon": {
+    "text": "Colophon",
+    "source": "40c03cd1",
+    "status": "machine"
+  },
+  "footer.colophonText": {
+    "text": "Set in Geist, Noto Sans TC and Stalemate. Built with React and three.js, served from Cloudflare Workers.",
+    "source": "734d2767",
+    "status": "machine"
+  },
+  "footer.synced": {
+    "text": "Synced {date}",
+    "source": "c2e4ea5b",
+    "status": "machine"
+  },
+  "footer.top": {
+    "text": "Back to top",
+    "source": "b05d95c6",
+    "status": "machine"
+  },
+  "footer.language": {
+    "text": "Language",
+    "source": "a4fe6526",
+    "status": "machine"
+  },
+  "footer.machine": {
+    "text": "Machine-translated from English.",
+    "source": "4f8db846",
+    "status": "machine"
+  },
+  "footer.original": {
+    "text": "Read the original",
+    "source": "2a5bda5e",
+    "status": "machine"
+  },
+  "language.hint": {
+    "text": "This page is also in {language}",
+    "source": "2535a09a",
+    "status": "machine"
+  },
+  "language.dismiss": {
+    "text": "Dismiss",
+    "source": "48845bff",
+    "status": "machine"
+  },
+  "privacy.title": {
+    "text": "Privacy",
+    "source": "54a57c31",
+    "status": "machine"
+  },
+  "privacy.summary": {
+    "text": "No cookies, no IP addresses. A visit records which works you open, and the name of the network you came from.",
+    "source": "02f14cc4",
+    "status": "machine"
+  },
+  "privacy.open": {
+    "text": "Read the notice",
+    "source": "2b1b52ca",
+    "status": "machine"
+  },
+  "privacy.close": {
+    "text": "Close the notice",
+    "source": "4c4bf5f5",
+    "status": "machine"
+  },
+  "privacy.updated": {
+    "text": "Last updated {date}",
+    "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.records.heading": {
+    "text": "What a visit records",
+    "source": "6f2b6ee1",
+    "status": "machine"
+  },
+  "privacy.records.p1": {
+    "text": "When the page loads, and when you open or close a work, the page sends a short note to this site's API: what happened, which page or work, how long a work stayed open, and your browser's language.",
+    "source": "fb9aee94",
+    "status": "machine"
+  },
+  "privacy.records.p2": {
+    "text": "Cloudflare, which serves the site, adds your country and the name of the organisation that runs the network you are on: a company, a university or an internet provider. The API notes whether that name looks like a company's.",
+    "source": "5c1f4c49",
+    "status": "machine"
+  },
+  "privacy.records.p3": {
+    "text": "If you came through a link Alan sent with an application, the note carries the link's code, so he can see that the application was read. The page takes the code off the address bar at once, so a link you pass on carries none.",
+    "source": "c00b84d9",
+    "status": "machine"
+  },
+  "privacy.never.heading": {
+    "text": "What it never records",
+    "source": "6a186a3b",
+    "status": "machine"
+  },
+  "privacy.never.p1": {
+    "text": "No cookies, and nothing kept in your browser. A visit is a random number the page makes when it loads and forgets when you leave, so two visits cannot be linked to each other or to you.",
+    "source": "5b59a919",
+    "status": "machine"
+  },
+  "privacy.never.p2": {
+    "text": "No IP address, no device fingerprint, and no third-party analytics or advertising.",
+    "source": "0bb44f79",
+    "status": "machine"
+  },
+  "privacy.kept.heading": {
+    "text": "How long it is kept",
+    "source": "d63a99df",
+    "status": "machine"
+  },
+  "privacy.kept.p1": {
+    "text": "A visit's details are deleted after {days} days. Before that, they are added to monthly totals by network type, country and language, which hold no organisation name and no time finer than the month, and are kept.",
+    "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.no.heading": {
+    "text": "Saying no",
+    "source": "cb1d57d8",
+    "status": "machine"
+  },
+  "privacy.no.p1": {
+    "text": "With Do Not Track or Global Privacy Control turned on in your browser, the page sends nothing, and the API discards anything that arrives with either signal.",
+    "source": "55ffd1e7",
+    "status": "machine"
+  },
+  "privacy.who.heading": {
+    "text": "Who sees it",
+    "source": "957e5066",
+    "status": "machine"
+  },
+  "privacy.who.p1": {
+    "text": "Only Alan, to learn whether his applications are read and which works interest people. It is stored with Cloudflare, and it is never sold, shared or used for advertising.",
+    "source": "af6ce862",
+    "status": "machine"
+  },
+  "project.fovea": {
+    "text": "Long reports and figures from major companies, distilled into summaries, key points and both sides of the argument.",
+    "source": "dd571c9a",
+    "status": "machine"
+  },
+  "project.yi-64": {
+    "text": "A post-human archive of the I Ching. Eight trigrams, sixty-four hexagrams, rebuilt as machine lifeforms by the intelligences that outlived their authors.",
+    "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.pokemon-ash": {
+    "text": "A boy who overslept took twenty-six years to become the best in the world. Pikachu in eight caps, each generation's signature moves and aces, Galar's Lucario: from Pallet Town all the way to the top of the world.",
+    "source": "97bc7987",
+    "status": "machine"
+  },
+  "project.pokemon-rivals": {
+    "text": "First-person files on fifteen legendary rivals and the Masters Eight, ten dimensions each, staged with the pressure of a boss fight: a WebGPU storm world, AI-generated arenas and cinematic encounter transitions.",
+    "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-gym-leaders": {
+    "text": "First-person memoirs, battle tactics and ten-dimension profiles of 64 leaders across nine regions (52 Gym Leaders from seven regions, Alola's four Island Kahunas and Galar's eight Major League Gym Leaders) and 8 League rivals.",
+    "source": "da6fe868",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends": {
+    "text": "From a bike fried by lightning to a ribbon cut in two, a promised high five, a champion's dragon roar, hair cut short as a vow and a heartfelt confession that faces old wounds, six companions answer one question: travelling beside a boy who is forever ten, we grew into the selves we are proudest of.",
+    "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-anti-org": {
+    "text": "From the naked capital of the first generation, through the ecological security dilemmas and aesthetic eugenics of the middle years, to the technocratic black boxes and campus enclaves of recent ones: the modern political thought, state machinery and real history the games' villains reflect.",
+    "source": "23e68460",
+    "status": "machine"
+  },
+  "project.React-TodoList0": {
+    "text": "My first React project: a neon to-do list",
+    "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.demoIndieBookstore": {
+    "text": "An events page for an independent bookshop: a responsive HTML and CSS layout exercise",
+    "source": "aa9e0474",
+    "status": "machine"
+  },
+  "project.Py-Bookshelf0": {
+    "text": "A neon bookshelf: add books and list them",
+    "source": "39195974",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0": {
+    "text": "A 3D art gallery built with Three.js",
+    "source": "7332e911",
+    "status": "machine"
+  },
+  "piece.anthology": {
+    "text": "A world atlas of unanswered questions made as a team",
+    "source": "3ce128d5",
+    "status": "machine"
+  },
+  "piece.gym-leaders": {
+    "text": "Every Gym Leader of the Pokémon anime",
+    "source": "f9ad2c0f",
+    "status": "machine"
+  },
+  "piece.fovea": {
+    "text": "A reading room for the long letters companies publish",
+    "source": "12f7c4e2",
+    "status": "machine"
+  },
+  "piece.ash": {
+    "text": "Ash and his eight caps across twenty six years",
+    "source": "98761b9c",
+    "status": "machine"
+  },
+  "piece.heroines": {
+    "text": "The heroines who travelled with Ash",
+    "source": "00b07552",
+    "status": "machine"
+  },
+  "piece.yi-64": {
+    "text": "An interactive reading of the I Ching hexagrams",
+    "source": "35bb4ef1",
+    "status": "machine"
+  },
+  "piece.rivals": {
+    "text": "The rivals who stood between Ash and the champions",
+    "source": "8a64dfec",
+    "status": "machine"
+  },
+  "piece.villain-orgs": {
+    "text": "The villain teams of nine generations",
+    "source": "d526a6af",
+    "status": "machine"
+  },
+  "piece.art-gallery": {
+    "text": "The prototype of this gallery",
+    "source": "5d336b27",
+    "status": "machine"
+  }
+}

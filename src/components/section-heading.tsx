@@ -1,4 +1,5 @@
 import { useReveal } from "@/hooks/use-reveal"
+import { useI18n } from "@/i18n/i18n"
 import { cn } from "@/lib/utils"
 
 interface SectionHeadingProps {
@@ -28,6 +29,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const reveal = useReveal<HTMLDivElement>()
   const rule = useReveal<HTMLDivElement>()
+  const { labels } = useI18n()
   return (
     <div className={cn("mb-12", className)}>
       <div
@@ -45,7 +47,7 @@ export function SectionHeading({
           className="group/heading cursor-default transition-transform duration-500 ease-(--ease-settle) select-none active:scale-[0.985]"
         >
           <span
-            lang="en"
+            lang={labels}
             className="heading-display heading-rise text-[clamp(3rem,8.5vw,7.5rem)] transition-[letter-spacing] duration-700 ease-(--ease-out-expo) group-hover/heading:tracking-[-0.03em]"
           >
             <span className="heading-rise-in">{title}</span>
@@ -55,7 +57,7 @@ export function SectionHeading({
           </span>
         </h2>
         <p
-          lang="en"
+          lang={labels}
           className="col-span-2 text-eyebrow tracking-22 text-muted-foreground uppercase tabular-nums sm:col-span-1 sm:pb-2"
         >
           {note}

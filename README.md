@@ -32,10 +32,11 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
 | `GH_TOKEN=$(gh auth token) pnpm sync` | 用自己的 gh 登入重新掃描 GitHub              |
 | `pnpm shots`                          | 截新網站的圖                                 |
 | `pnpm tokens`                         | 改完 `src/theme/tokens.ts` 後重寫 tokens.css |
+| `pnpm i18n`                           | 改完翻譯後記下各筆翻譯對應的英文原文         |
 
 ## 自動化
 
-- **預先渲染**：React Router 框架模式（[react-router.config.ts](react-router.config.ts)）在 build 時把首頁畫成完整的 HTML，
+- **預先渲染**：React Router 框架模式（[react-router.config.ts](react-router.config.ts)）在 build 時把首頁的每個上線語言（`/`、`/zh-TW/` 等，見 [locales.ts](src/i18n/locales.ts)）畫成完整的 HTML，
   瀏覽器載入 bundle 後再接手（hydration）。接手用的兩段內聯 script 由 [scripts/csp.ts](scripts/csp.ts) 算出 sha256，寫進
   `build/client/_headers` 的 CSP，所以 CSP 仍然不允許任何其他內聯 script；元件不能用 `style` 屬性（預先渲染會寫成 HTML 屬性，
   被 `style-src 'self'` 擋下），動態樣式要從 JS 設定（例：`useReveal` 的延遲）

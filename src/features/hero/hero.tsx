@@ -5,6 +5,7 @@ import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
 import { featured, platforms, practice, year } from "@/content"
 import { useMagnetic } from "@/hooks/use-magnetic"
+import { useI18n } from "@/i18n/i18n"
 import { pad } from "@/lib/format"
 import { SECTION, href } from "@/sections"
 import { site } from "@/site"
@@ -72,6 +73,8 @@ export function Hero() {
   const { section, light } = useRakingLight()
   const explore = useMagnetic<HTMLAnchorElement>()
   const github = useMagnetic<HTMLAnchorElement>()
+  const { t, labels } = useI18n()
+  const role = t("hero.role")
   return (
     <section
       ref={section}
@@ -98,24 +101,28 @@ export function Hero() {
 
       <div className="hero-content container-wide relative flex min-h-[calc(88svh-4rem)] flex-col justify-between gap-16 pt-8 pb-12 sm:min-h-[calc(100svh-4rem)] lg:pb-28">
         <p
-          lang="en"
+          lang={labels}
           className="animate-rise grid grid-cols-2 gap-4 border-b border-foreground/10 pb-4 text-label tracking-24 text-muted-foreground uppercase sm:grid-cols-4"
         >
           <span>{site.brand}</span>
-          <span>{site.role}</span>
-          <span className="hidden sm:block">Selected work {year}</span>
+          <span>{role}</span>
+          <span className="hidden sm:block">
+            {t("hero.selected", { year })}
+          </span>
           <span className="hidden text-right tabular-nums sm:block">
-            {pad(featured.length + practice.length)} live sites
+            {t("hero.live", { count: pad(featured.length + practice.length) })}
           </span>
         </p>
 
         <div>
           <h1
             id="hero-title"
-            lang="en"
+            lang={labels}
             className="heading-display hero-title group/headline origin-left cursor-default transition-[scale] duration-500 ease-(--ease-settle) select-none active:scale-[0.985]"
           >
-            <span className="sr-only">Hello world {site.name}</span>
+            <span className="sr-only">
+              {t("hero.hello", { name: site.name })}
+            </span>
             <span aria-hidden className="animate-rise block">
               {/* The first line leans in under the pointer, as the headline's first line always did */}
               <span className="inline-block transition-[translate] duration-700 ease-(--ease-out-expo) group-hover/headline:translate-x-1.5">
@@ -133,15 +140,15 @@ export function Hero() {
           <div className="mt-12 grid gap-10 border-t border-foreground/10 pt-8 lg:grid-cols-12 lg:items-end">
             <div className="animate-rise [--rise-delay:260ms] lg:col-span-5">
               <p className="text-lg font-medium tracking-[0.12em] sm:text-xl">
-                每一個作品都能直接打開
+                {t("hero.tagline")}
               </p>
               <p className="prose-cjk mt-3 max-w-md text-sm text-pretty text-muted-foreground sm:text-lede">
-                {`${site.role} ${site.name} 的線上作品：資料閱讀、互動敘事與 WebGPU 場景，部署在 Cloudflare Workers 與 GitHub Pages，清單每週由 GitHub Actions 自動同步。`}
+                {t("hero.lede", { role, name: site.name })}
               </p>
             </div>
 
             <div
-              lang="en"
+              lang={labels}
               className="animate-rise flex flex-wrap gap-3 [--rise-delay:360ms] lg:col-span-4 lg:col-start-6"
             >
               <a
@@ -149,7 +156,7 @@ export function Hero() {
                 href={href(SECTION.gallery)}
                 className={actionVariants({ tone: "solid" })}
               >
-                <Roll>Explore works</Roll>
+                <Roll>{t("hero.explore")}</Roll>
                 <ArrowDown className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/action:translate-y-0.5" />
               </a>
               <a
@@ -168,12 +175,12 @@ export function Hero() {
             </div>
 
             <dl
-              lang="en"
+              lang={labels}
               className="animate-rise grid grid-cols-3 gap-6 [--rise-delay:460ms] lg:col-span-3"
             >
-              <Stat value={featured.length} label="Works" />
-              <Stat value={practice.length} label="Practice" />
-              <Stat value={platforms} label="Platforms" />
+              <Stat value={featured.length} label={t("hero.stat.works")} />
+              <Stat value={practice.length} label={t("hero.stat.practice")} />
+              <Stat value={platforms} label={t("hero.stat.platforms")} />
             </dl>
           </div>
         </div>
@@ -181,11 +188,11 @@ export function Hero() {
 
       <a
         href={href(SECTION.gallery)}
-        lang="en"
-        aria-label="Scroll to the gallery"
+        lang={labels}
+        aria-label={t("hero.scrollLabel")}
         className="hero-cue pressable group/cue absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-label tracking-30 text-muted-foreground uppercase hover:text-foreground sm:right-6 lg:flex"
       >
-        Scroll
+        {t("hero.scroll")}
         <span className="scroll-cue-line block h-12 w-px bg-foreground/15 transition-[height] duration-500 ease-(--ease-out-expo) group-hover/cue:h-16" />
       </a>
     </section>

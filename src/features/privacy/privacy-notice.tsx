@@ -3,7 +3,9 @@ import { useEffect, useState, useSyncExternalStore } from "react"
 import { Roll, actionVariants } from "@/components/action"
 import { SECTION, href } from "@/sections"
 
-import { notice } from "./notice"
+import { useI18n } from "@/i18n/i18n"
+
+import { RETENTION_DAYS, UPDATED, notice } from "./notice"
 
 const quiet = actionVariants({ tone: "quiet", className: "-mx-2.5 h-8" })
 
@@ -54,19 +56,21 @@ export function PrivacySummary({
   shown: boolean
   onToggle: () => void
 }) {
+  const { t, labels } = useI18n()
   return (
     <>
       <p className="prose-cjk max-w-xs text-sm text-pretty text-muted-foreground">
-        {notice.summary}
+        {t(notice.summary)}
       </p>
       <button
         type="button"
         aria-expanded={shown}
         aria-controls={SECTION.privacy}
         onClick={onToggle}
+        lang={labels}
         className={quiet}
       >
-        <Roll>{shown ? notice.close : notice.open}</Roll>
+        <Roll>{t(shown ? notice.close : notice.open)}</Roll>
       </button>
     </>
   )
@@ -83,39 +87,48 @@ export function PrivacyPanel({
   shown: boolean
   onClose: () => void
 }) {
+  const { t, labels, locale } = useI18n()
+  // The date sits among the labels, so it takes their language
+  const updated = new Intl.DateTimeFormat(labels ?? locale, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(UPDATED))
   return (
     <section
       id={SECTION.privacy}
-      lang="en"
       hidden={!shown}
       aria-labelledby={`${SECTION.privacy}-title`}
       className="mt-16 border-t pt-12"
     >
       <h2
         id={`${SECTION.privacy}-title`}
+        lang={labels}
         className="text-label tracking-26 text-muted-foreground uppercase"
       >
-        {notice.title}
+        {t(notice.title)}
       </h2>
       <div className="mt-8 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {notice.sections.map((section) => (
           <div key={section.heading}>
-            <h3 className="text-sm font-medium">{section.heading}</h3>
+            <h3 className="text-sm font-medium">{t(section.heading)}</h3>
             {section.paragraphs.map((paragraph) => (
               <p
                 key={paragraph}
                 className="mt-3 max-w-prose text-sm text-pretty text-muted-foreground"
               >
-                {paragraph}
+                {t(paragraph, { days: RETENTION_DAYS })}
               </p>
             ))}
           </div>
         ))}
       </div>
-      <div className="mt-10 flex items-center justify-between gap-6 text-label tracking-20 text-muted-foreground uppercase">
-        <p>{notice.updated}</p>
+      <div
+        lang={labels}
+        className="mt-10 flex items-center justify-between gap-6 text-label tracking-20 text-muted-foreground uppercase"
+      >
+        <p>{t(notice.updated, { date: updated })}</p>
         <button type="button" onClick={onClose} className={quiet}>
-          <Roll>{notice.close}</Roll>
+          <Roll>{t(notice.close)}</Roll>
         </button>
       </div>
     </section>

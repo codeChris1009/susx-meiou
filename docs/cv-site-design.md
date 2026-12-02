@@ -148,6 +148,12 @@
 - 翻譯流程：`en-US` 是唯一的來源語言；每筆翻譯記錄翻譯當時原文的 hash，原文改了就標成 stale；`just translate` 交給 Claude Code 依術語表與各語言語氣指南翻譯，透過後台 API 寫回 D1，狀態 `machine`；人工看過改成 `reviewed`；不呼叫付費 API
 - `machine` 語言依語言設定：上線並標示 machine-translated，或不上線；初始值：`en-US`、`en-GB`、`zh-TW` 檢查後上線，`ja` 先不上線，`fr`、`it`、`es`、`nl`、`de` 上線並標示
 - 日文字型要切子集
+- 2026-12-02 實作（第 3 段 PR 4）：文字先放 repo 的 `src/i18n/messages/<tag>.json`（後台上線後由發布流程把 D1 匯出成同樣的 JSON）；不加 i18n 套件，route loader 依網址載入該語言的字典，預先渲染時每頁只帶自己的語言（Next.js 官方 i18n 指南的字典做法）；`t()` 的鍵有型別，日期用 `Intl`
+- 每筆翻譯存成 `{ text, source, status }`：翻譯寫成純字串，`pnpm i18n` 記下當時 en-US 原文 SHA-256 的前 8 碼並標成 `machine`；`scripts/i18n.test.ts` 在缺鍵、多鍵、原文已變（stale）或 placeholder 不一致時失敗
+- 網址：en-US 在 `/`，其他語言是 `/<tag>/`，帶結尾斜線，因為 Cloudflare 靜態資源的 `auto-trailing-slash` 會把 `/<tag>` 轉址到 `/<tag>/`，canonical 與 hreflang 指向不需要轉址的網址；`/en-US` 與未上線的語言回 404
+- zh-TW 沿用原本網站的排法：大寫標籤（Works、Enter）維持英文並標 `lang="en"`，內文、副標題與 aria-label 用中文；其他語言全部翻譯
+- 專案說明與展品說明改為 `project.<repo>` 與 `piece.<id>`，各語言一份；每週同步只會為新專案帶入網站 meta 的說明作為暫時文字，既有專案的說明不再隨同步改變
+- 瀏覽器語言提示不記住「關閉」，因為隱私聲明承諾不在瀏覽器留下任何東西；`ja` 已翻譯但不上線，為了符合「檔案不用 U+3002」的規則，日文與中文句子以「：」「；」「、」連接，`ja` 上線前要人工檢查語感
 
 ## 12 案例頁章節
 
