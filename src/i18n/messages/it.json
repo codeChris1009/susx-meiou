@@ -499,8 +499,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Nessun cookie e niente salvato nel tuo browser. Una visita è un numero casuale che la pagina crea al caricamento e dimentica quando esci: due visite non possono essere collegate tra loro né a te.",
-    "source": "5b59a919",
+    "text": "Nessun cookie. Il tuo browser conserva solo il tema chiaro o scuro, se ne scegli uno, e non lo lascia mai uscire. Una visita è un numero casuale che la pagina crea al caricamento e dimentica quando esci: due visite non possono essere collegate tra loro né a te.",
+    "source": "01635209",
     "status": "machine"
   },
   "privacy.never.p2": {

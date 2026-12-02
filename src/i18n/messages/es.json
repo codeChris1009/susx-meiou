@@ -499,8 +499,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Ni cookies ni nada guardado en tu navegador. Una visita es un número aleatorio que la página crea al cargarse y olvida cuando te vas, así que dos visitas no pueden vincularse entre sí ni contigo.",
-    "source": "5b59a919",
+    "text": "Sin cookies. Tu navegador solo guarda el tema claro u oscuro, si eliges uno, y nunca sale de él. Una visita es un número aleatorio que la página crea al cargarse y olvida cuando te vas, así que dos visitas no pueden vincularse entre sí ni contigo.",
+    "source": "01635209",
     "status": "machine"
   },
   "privacy.never.p2": {

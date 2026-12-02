@@ -9,6 +9,9 @@
  *   ready  ENTER takes the count's place; the page waits for the visitor, and sparks rise off ENTER under the pointer
  *   enter  sparks burst off ENTER, the mark lifts away, and an aperture opens from the centre on the page coming into
  *          focus behind it (intro.css times the exit)
+ *
+ * It plays only for a visitor arriving from elsewhere: public/theme-init.js raises it (<html data-intro>) before the
+ * first paint unless the referrer is this site, so a language switch lands straight on the page.
  */
 import { component } from "@/theme/tokens"
 
@@ -16,7 +19,6 @@ import { FULL, QUICK, progressAt, tick, type IntroTiming } from "./progress"
 import { markEntered } from "./entered"
 import { Sparks, type Box, type Spray } from "./sparks"
 
-const SEEN_KEY = "intro-seen"
 /** Never hold the page longer than this, whatever is still loading */
 const MAX_WAIT_MS = 6000
 /** The exit is timed by intro.css (~2.4s); this only covers a transitionend that never comes (a hidden tab, say) */
@@ -82,16 +84,14 @@ const DEPART: Spray = {
   halo: true,
 }
 
-/** Records this visit and reports whether the session had already seen the intro */
-function seenBeforeThisSession(): boolean {
-  try {
-    const seen = sessionStorage.getItem(SEEN_KEY) === "1"
-    sessionStorage.setItem(SEEN_KEY, "1")
-    return seen
-  } catch {
-    return false
-  }
-}
+/**
+ * A reload the loader still rose for (the browser kept the first referrer): the visitor saw it a moment ago. Read
+ * from the navigation itself, so the browser keeps nothing
+ */
+const reloaded = () =>
+  (
+    performance.getEntriesByType("navigation") as PerformanceNavigationTiming[]
+  )[0]?.type === "reload"
 
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -123,7 +123,18 @@ export function startIntro(ready: Promise<unknown>) {
   const canvas = root?.querySelector<HTMLCanvasElement>(".intro-sparks")
   const enter = root?.querySelector<HTMLButtonElement>(".intro-enter")
   const status = root?.querySelector<HTMLElement>(".intro-status")
-  if (!root || !page || !mark || !word || !count || !canvas || !enter) {
+  // Not raised (a visitor coming from this site), or a piece is missing: there is no loader to pass
+  const raised = "intro" in html.dataset
+  if (
+    !raised ||
+    !root ||
+    !page ||
+    !mark ||
+    !word ||
+    !count ||
+    !canvas ||
+    !enter
+  ) {
     root?.remove()
     delete html.dataset.intro
     markEntered()
@@ -136,7 +147,7 @@ export function startIntro(ready: Promise<unknown>) {
   html.classList.add("intro-lock")
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
-  const timing: IntroTiming = seenBeforeThisSession() || reduced ? QUICK : FULL
+  const timing: IntroTiming = reloaded() || reduced ? QUICK : FULL
   const dark = html.classList.contains("dark")
   const sparks = reduced
     ? null

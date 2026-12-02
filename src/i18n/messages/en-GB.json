@@ -459,8 +459,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "No cookies, and nothing kept in your browser. A visit is a random number the page makes when it loads and forgets when you leave, so two visits cannot be linked to each other or to you.",
-    "source": "5b59a919",
+    "text": "No cookies. The only thing kept in your browser is the light or dark theme, if you choose one, and it never leaves your browser. A visit is a random number the page makes when it loads and forgets when you leave, so two visits cannot be linked to each other or to you.",
+    "source": "01635209",
     "status": "machine"
   },
   "privacy.never.p2": {

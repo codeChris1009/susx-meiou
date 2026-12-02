@@ -8,9 +8,10 @@
  *   enter            ENTER bursts, the mark lifts away, and an aperture opens from the centre of the curtain on the page
  *                    coming into focus behind it; the sparks drift on over the page and the whole loader fades last
  *
- * Shown only while <html data-intro> (set by public/theme-init.js, so never without JS). Until intro.ts arms it, a
- * failsafe lifts the curtain after eight seconds: if the bundle never runs, a loader must not be why the page is lost.
- * Once armed, the failsafe must not fire: the gate waits for the visitor as long as they like.
+ * Shown only while <html data-intro> (set by public/theme-init.js: never without JS, nor for a visitor coming from
+ * another page of this site). Until intro.ts arms it, a failsafe lifts the curtain after eight seconds: if the bundle
+ * never runs, a loader must not be why the page is lost. Once armed, the failsafe must not fire: the gate waits for the
+ * visitor as long as they like.
  */
 .intro {
   display: none;
