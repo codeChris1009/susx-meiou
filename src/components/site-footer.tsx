@@ -4,6 +4,12 @@ import type { ReactNode } from "react"
 import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
 import { syncedOn, year } from "@/content"
+import {
+  PrivacyPanel,
+  PrivacySummary,
+  usePrivacyNotice,
+} from "@/features/privacy/privacy-notice"
+import { notice } from "@/features/privacy/notice"
 import { useReveal } from "@/hooks/use-reveal"
 import { cn } from "@/lib/utils"
 import { NAV, SECTION, href } from "@/sections"
@@ -23,15 +29,16 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 const quiet = actionVariants({ tone: "quiet", className: "-mx-2.5 h-8" })
 
 /**
- * The colophon. Three short columns, the way a catalogue closes (where things are, where else to find them, how it
- * was made), then the page signs off as the loader opened it: the mark and the script wordmark, in metal.
+ * The colophon. Four short columns, the way a catalogue closes (where things are, where else to find them, how it
+ * was made, what a visit records), then the page signs off as the loader opened it: the mark and the script wordmark, in metal.
  */
 export function SiteFooter() {
   const reveal = useReveal<HTMLDivElement>()
+  const privacy = usePrivacyNotice()
   return (
     <footer className="relative mt-12 overflow-hidden border-t">
       <div ref={reveal} className="reveal container-wide pt-20 pb-12">
-        <div lang="en" className="grid gap-12 sm:grid-cols-3">
+        <div lang="en" className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <Column title="Index">
             {NAV.map((item) => (
               <a key={item.id} href={href(item.id)} className={quiet}>
@@ -60,7 +67,12 @@ export function SiteFooter() {
               three.js, served from Cloudflare Workers.
             </p>
           </Column>
+          <Column title={notice.title}>
+            <PrivacySummary shown={privacy.shown} onToggle={privacy.toggle} />
+          </Column>
         </div>
+
+        <PrivacyPanel shown={privacy.shown} onClose={privacy.close} />
 
         <div className="mt-20 flex items-center gap-5 sm:gap-7">
           <span
