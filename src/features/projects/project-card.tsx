@@ -90,7 +90,7 @@ export function ProjectCard({
         <div className="flex items-center justify-between gap-3">
           <span
             lang="en"
-            className="text-[0.7rem] tracking-[0.2em] text-metal uppercase tabular-nums"
+            className="text-eyebrow tracking-20 text-metal uppercase tabular-nums"
           >
             No. {pad(project.no)}
           </span>
@@ -125,7 +125,7 @@ export function ProjectCard({
               compact
                 ? "line-clamp-2 text-xs"
                 : feature
-                  ? "line-clamp-4 text-[0.95rem]"
+                  ? "line-clamp-4 text-lede"
                   : "line-clamp-2 text-sm"
             )}
           >
@@ -137,7 +137,7 @@ export function ProjectCard({
           <span
             aria-hidden
             lang="en"
-            className="mt-2 inline-flex items-center gap-2 self-start text-xs tracking-[0.18em] text-foreground uppercase"
+            className="mt-2 inline-flex items-center gap-2 self-start text-xs tracking-18 text-foreground uppercase"
           >
             <span className="hairline-metal w-6 transition-[width] duration-700 ease-(--ease-out-expo) group-hover/project:w-12" />
             Open the site

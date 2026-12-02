@@ -56,16 +56,16 @@ export function GalleryPlaque({
           {piece.title} {piece.name} {piece.caption}
         </p>
         <div key={piece.id} aria-hidden className="plaque-swap">
-          <p className="text-[0.6875rem] tracking-[0.32em] text-muted-foreground tabular-nums">
+          <p className="text-label tracking-[0.32em] text-muted-foreground tabular-nums">
             {pad(current + 1)} / {pad(count)}
           </p>
           <h3
             lang="en"
-            className="mt-2.5 text-base font-medium tracking-[0.04em] sm:text-lg"
+            className="mt-2.5 text-base font-medium tracking-4 sm:text-lg"
           >
             {piece.name}
           </h3>
-          <p className="mt-1 text-sm tracking-[0.14em] text-balance text-muted-foreground">
+          <p className="mt-1 text-sm tracking-14 text-balance text-muted-foreground">
             {piece.caption}
           </p>
         </div>
@@ -121,7 +121,7 @@ export function GalleryPlaque({
         <p
           data-hidden={touched || undefined}
           lang="en"
-          className="gallery-hint mt-3 hidden text-[0.6875rem] tracking-[0.28em] text-muted-foreground uppercase sm:block"
+          className="gallery-hint mt-3 hidden text-label tracking-[0.28em] text-muted-foreground uppercase sm:block"
         >
           Drag or use the arrow keys <span className="mx-2 opacity-40">/</span>{" "}
           Click the front piece to view

@@ -93,7 +93,7 @@ export function PrivacyPanel({
     >
       <h2
         id={`${SECTION.privacy}-title`}
-        className="text-[0.6875rem] tracking-[0.26em] text-muted-foreground uppercase"
+        className="text-label tracking-26 text-muted-foreground uppercase"
       >
         {notice.title}
       </h2>
@@ -112,7 +112,7 @@ export function PrivacyPanel({
           </div>
         ))}
       </div>
-      <div className="mt-10 flex items-center justify-between gap-6 text-[0.6875rem] tracking-[0.2em] text-muted-foreground uppercase">
+      <div className="mt-10 flex items-center justify-between gap-6 text-label tracking-20 text-muted-foreground uppercase">
         <p>{notice.updated}</p>
         <button type="button" onClick={onClose} className={quiet}>
           <Roll>{notice.close}</Roll>

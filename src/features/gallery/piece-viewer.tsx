@@ -51,7 +51,7 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
           >
             {piece.title}
           </p>
-          <div className="piece-viewer-frame mt-4 rounded-[3px] bg-metal p-[3px] shadow-[0_40px_80px_-30px_color-mix(in_oklch,var(--shade)_80%,transparent)]">
+          <div className="piece-viewer-frame mt-4 rounded-frame bg-metal p-frame shadow-frame">
             {piece.film ? (
               <video
                 src={piece.film}
@@ -62,7 +62,7 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
                 playsInline
                 autoPlay={!still()}
                 preload="metadata"
-                className="block aspect-[3/2] w-full rounded-[1px] bg-black object-contain"
+                className="block aspect-[3/2] w-full rounded-frame-inner bg-black object-contain"
               />
             ) : (
               <img
@@ -71,7 +71,7 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
                 width={1200}
                 height={800}
                 decoding="async"
-                className="block aspect-[3/2] w-full rounded-[1px] bg-background object-cover"
+                className="block aspect-[3/2] w-full rounded-frame-inner bg-background object-cover"
               />
             )}
           </div>
@@ -79,17 +79,17 @@ export function PieceViewer({ piece, onClose }: PieceViewerProps) {
             <h2
               id="piece-viewer-name"
               lang="en"
-              className="text-lg font-medium tracking-[0.04em]"
+              className="text-lg font-medium tracking-4"
             >
               {piece.name}
             </h2>
-            <p className="text-sm tracking-[0.14em] text-muted-foreground">
+            <p className="text-sm tracking-14 text-muted-foreground">
               {piece.caption}
             </p>
             {!piece.href && (
               <p
                 lang="en"
-                className="mt-2 text-[0.6875rem] tracking-[0.24em] text-muted-foreground uppercase"
+                className="mt-2 text-label tracking-24 text-muted-foreground uppercase"
               >
                 Team project{" "}
                 <span aria-hidden className="mx-2 opacity-40">

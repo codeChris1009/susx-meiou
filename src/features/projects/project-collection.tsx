@@ -25,7 +25,7 @@ function EmptyResult({ onReset }: { onReset: () => void }) {
       lang="en"
       className="grid place-items-center gap-5 rounded-lg py-20 text-center ring-1 ring-foreground/8 ring-inset"
     >
-      <p className="text-[0.7rem] tracking-[0.24em] text-muted-foreground uppercase">
+      <p className="text-eyebrow tracking-24 text-muted-foreground uppercase">
         Nothing matches
       </p>
       <button

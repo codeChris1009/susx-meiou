@@ -18,7 +18,7 @@ import { site } from "@/site"
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <p className="text-[0.6875rem] tracking-[0.26em] text-muted-foreground uppercase">
+      <p className="text-label tracking-26 text-muted-foreground uppercase">
         {title}
       </p>
       <div className="mt-4 flex flex-col items-start gap-1">{children}</div>
@@ -89,7 +89,7 @@ export function SiteFooter() {
         <div className="hairline-metal mt-8" />
         <div
           lang="en"
-          className="mt-5 flex flex-col gap-3 text-[0.6875rem] tracking-[0.2em] text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between"
+          className="mt-5 flex flex-col gap-3 text-label tracking-20 text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between"
         >
           <p className="tabular-nums">
             © {year} {site.name}

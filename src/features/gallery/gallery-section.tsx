@@ -305,7 +305,7 @@ export function GallerySection({ pieces, numeral }: GallerySectionProps) {
           data-hidden={!flat || undefined}
           className="gallery-flat pointer-events-none absolute inset-x-0 top-[17%] mx-auto w-[min(84%,48rem)]"
         >
-          <div className="rounded-[3px] bg-metal p-[3px] shadow-[0_40px_80px_-30px_color-mix(in_oklch,var(--shade)_80%,transparent)]">
+          <div className="rounded-frame bg-metal p-frame shadow-frame">
             <img
               key={piece.id}
               src={piece.image}
@@ -313,11 +313,11 @@ export function GallerySection({ pieces, numeral }: GallerySectionProps) {
               width={1200}
               height={800}
               decoding="async"
-              className="gallery-flat-img block aspect-[3/2] w-full rounded-[1px] bg-background object-cover"
+              className="gallery-flat-img block aspect-[3/2] w-full rounded-frame-inner bg-background object-cover"
             />
           </div>
           {mode === "loading" && (
-            <p className="metal-shine mt-4 text-center text-[0.6875rem] tracking-[0.3em] uppercase">
+            <p className="metal-shine mt-4 text-center text-label tracking-30 uppercase">
               Hanging the gallery
             </p>
           )}
