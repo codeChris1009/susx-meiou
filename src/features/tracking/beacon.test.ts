@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest"
 
-import { linkCode, optedOut, withoutCode } from "./beacon"
+import { site } from "@/site"
+
+import { linkCode, onSite, optedOut, withoutCode } from "./beacon"
 
 describe("linkCode", () => {
   it("reads a link code from the query string", () => {
@@ -34,5 +36,22 @@ describe("optedOut", () => {
       })
     ).toBe(true)
     expect(optedOut({ doNotTrack: "0" } as Navigator)).toBe(false)
+  })
+})
+
+describe("onSite", () => {
+  it("is the published site's origin, so the live page reports its visits", () => {
+    expect(onSite(new URL(site.url).origin)).toBe(true)
+  })
+
+  it("is nowhere else: a local preview, a dev server or another host stays silent", () => {
+    for (const origin of [
+      "http://localhost:5180",
+      "http://localhost:5179",
+      "http://127.0.0.1:4173",
+      "http://susx-meiou.susx.workers.dev",
+      "https://copy.example.com",
+    ])
+      expect(onSite(origin), origin).toBe(false)
   })
 })
