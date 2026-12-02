@@ -1,5 +1,6 @@
-# The API Worker (api/): its performance budget on every pull request, its deploy on main, and a weekly check of
-# production. Lint, types and tests run in CI/CD's `pnpm check`; this workflow covers what needs Cloudflare.
+# The API Worker (api/): on every pull request, a performance gate against production measured in the same run; on
+# main, the deploy and a check of production against the absolute budget; weekly, the same check. Lint, types and
+# tests run in CI/CD's `pnpm check`; this workflow covers what needs Cloudflare.
 #
 # Budget and method: docs/cv-site-design.md §8 and api/bench/bench.py. Needs the repository secrets CLOUDFLARE_API_TOKEN
 # (Workers Scripts Edit, Workers Tail Read, D1 Edit, Workers KV Storage Edit) and CLOUDFLARE_ACCOUNT_ID.
@@ -32,7 +33,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,25 +48,18 @@ jobs:
           uv run --frozen pywrangler d1 migrations apply meiou-staging --env staging --remote
           uv run --frozen pywrangler deploy --env staging | tee deploy.log
           echo "startup=$(grep -oE 'Worker Startup Time: [0-9]+' deploy.log | grep -oE '[0-9]+$')" >> "$GITHUB_OUTPUT"
-      - name: Fetch the main baseline
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow api.yml --branch main --event push --status success \
-            --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -n "$run" ]; then
-            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name api-baseline --dir api || true
-          fi
-      - name: Measure
+      # Staging and production take the same requests in the same moments; the pull request fails only when its
+      # version is slower than production by more than the margin in api/bench/bench.py
+      - name: Measure against production
         working-directory: api
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: >-
-          uv run --frozen python bench/bench.py --worker meiou-api-staging
-          --url https://meiou-api-staging.susx.workers.dev --cold 60 --warm 120
-          --startup-ms "${{ steps.deploy.outputs.startup }}" --baseline baseline.json
-          --json report.json --markdown report.md
+          uv run --frozen python -m bench.bench --worker meiou-api-staging --database meiou-staging
+          --url https://meiou-api-staging.susx.workers.dev --compare-worker meiou-api --compare-database meiou
+          --compare-url https://meiou-api.susx.workers.dev --cold 60 --warm 120
+          --startup-ms "${{ steps.deploy.outputs.startup }}" --json report.json --markdown report.md
       - name: Comment the numbers on the pull request
         if: always() && hashFiles('api/report.md') != ''
         env:
@@ -83,6 +76,9 @@ jobs:
     concurrency:
       group: api-production
       cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -108,21 +104,25 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: uv run --frozen pywrangler rollback --yes --message "smoke test failed for ${GITHUB_SHA::7}"
-      # The numbers pull requests are compared against. Recorded, not gated: main already passed its pull request
-      - name: Measure the new baseline
+      # The absolute budget. The code is already live, so breaking it opens an issue rather than failing the deploy
+      - name: Measure production against the budget
+        id: bench
+        continue-on-error: true
         working-directory: api
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: >-
-          uv run --frozen python bench/bench.py --worker meiou-api --url https://meiou-api.susx.workers.dev
-          --cold 60 --warm 120 --startup-ms "${{ steps.worker.outputs.startup }}" --json baseline.json || true
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: api-baseline
-          path: api/baseline.json
-          retention-days: 90
-          if-no-files-found: warn
+          uv run --frozen python -m bench.bench --worker meiou-api --database meiou
+          --url https://meiou-api.susx.workers.dev --cold 60 --warm 120
+          --startup-ms "${{ steps.worker.outputs.startup }}" --markdown report.md
+      - name: Open an issue when the budget is broken
+        if: steps.bench.outcome == 'failure' && hashFiles('api/report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "API over its performance budget after ${GITHUB_SHA::7}"
+          --body-file api/report.md
 
   watch:
     name: Weekly check of production
@@ -144,8 +144,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: >-
-          uv run --frozen python bench/bench.py --worker meiou-api --url https://meiou-api.susx.workers.dev
-          --cold 40 --warm 80 --markdown report.md
+          uv run --frozen python -m bench.bench --worker meiou-api --database meiou
+          --url https://meiou-api.susx.workers.dev --cold 40 --warm 80 --markdown report.md
       - name: Open an issue when the budget is broken
         if: failure() && hashFiles('api/report.md') != ''
         env:
