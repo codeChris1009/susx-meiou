@@ -1,0 +1,596 @@
+{
+  "meta.title": {
+    "text": "susx.meiou — 作品集",
+    "source": "efaf1fb5",
+    "status": "machine"
+  },
+  "meta.description": {
+    "text": "susx 的線上作品：每一個都能直接打開來玩，部署在 Cloudflare Workers 與 GitHub Pages",
+    "source": "85408098",
+    "status": "machine"
+  },
+  "intro.loading": {
+    "text": "Loading",
+    "source": "dc380888",
+    "status": "machine"
+  },
+  "intro.enter": { "text": "Enter", "source": "dc8659db", "status": "machine" },
+  "intro.ready": {
+    "text": "Ready. Press Enter to come in",
+    "source": "ab44eed7",
+    "status": "machine"
+  },
+  "nav.main": { "text": "主要", "source": "eb814be3", "status": "machine" },
+  "nav.gallery": {
+    "text": "Gallery",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "nav.works": { "text": "Works", "source": "2b4c8c6d", "status": "machine" },
+  "nav.practice": {
+    "text": "Practice",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "header.theme": {
+    "text": "切換深淺色",
+    "source": "19d8d295",
+    "status": "machine"
+  },
+  "hero.role": {
+    "text": "Fullstack Engineer",
+    "source": "de4e2b7f",
+    "status": "machine"
+  },
+  "hero.selected": {
+    "text": "Selected work {year}",
+    "source": "2008f8e0",
+    "status": "machine"
+  },
+  "hero.live": {
+    "text": "{count} live sites",
+    "source": "17787309",
+    "status": "machine"
+  },
+  "hero.hello": {
+    "text": "Hello world {name}",
+    "source": "6ae2b54d",
+    "status": "machine"
+  },
+  "hero.tagline": {
+    "text": "每一個作品都能直接打開",
+    "source": "49eb8d0b",
+    "status": "machine"
+  },
+  "hero.lede": {
+    "text": "{role} {name} 的線上作品：資料閱讀、互動敘事與 WebGPU 場景，部署在 Cloudflare Workers 與 GitHub Pages，清單每週由 GitHub Actions 自動同步",
+    "source": "f3c554bc",
+    "status": "machine"
+  },
+  "hero.explore": {
+    "text": "Explore works",
+    "source": "c2774e13",
+    "status": "machine"
+  },
+  "hero.stat.works": {
+    "text": "Works",
+    "source": "2b4c8c6d",
+    "status": "machine"
+  },
+  "hero.stat.practice": {
+    "text": "Practice",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "hero.stat.platforms": {
+    "text": "Platforms",
+    "source": "ab9bd758",
+    "status": "machine"
+  },
+  "hero.scrollLabel": {
+    "text": "Scroll to the gallery",
+    "source": "027bdc7e",
+    "status": "machine"
+  },
+  "hero.scroll": {
+    "text": "Scroll",
+    "source": "291873e3",
+    "status": "machine"
+  },
+  "works.title": { "text": "Works", "source": "2b4c8c6d", "status": "machine" },
+  "works.subtitle": {
+    "text": "作品",
+    "source": "74713270",
+    "status": "machine"
+  },
+  "works.note": {
+    "text": "{count} projects",
+    "source": "cccd9c6b",
+    "status": "machine"
+  },
+  "works.noun": { "text": "works", "source": "93f6e11d", "status": "machine" },
+  "practice.title": {
+    "text": "Practice",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "practice.subtitle": {
+    "text": "早期練習",
+    "source": "65de24a2",
+    "status": "machine"
+  },
+  "practice.note": {
+    "text": "{count} studies",
+    "source": "d98969b7",
+    "status": "machine"
+  },
+  "practice.noun": {
+    "text": "studies",
+    "source": "48d492d0",
+    "status": "machine"
+  },
+  "gallery.title": {
+    "text": "Gallery",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "gallery.subtitle": {
+    "text": "精選展間",
+    "source": "5b82e430",
+    "status": "machine"
+  },
+  "gallery.note": {
+    "text": "{count} pieces",
+    "source": "df77c9a7",
+    "status": "machine"
+  },
+  "gallery.label": {
+    "text": "精選作品展間，用左右方向鍵切換",
+    "source": "e480db89",
+    "status": "machine"
+  },
+  "gallery.cursor.wait": {
+    "text": "Wait",
+    "source": "26b83994",
+    "status": "machine"
+  },
+  "gallery.cursor.drag": {
+    "text": "Drag",
+    "source": "442e96ec",
+    "status": "machine"
+  },
+  "gallery.cursor.view": {
+    "text": "View",
+    "source": "dcc839a4",
+    "status": "machine"
+  },
+  "gallery.hanging": {
+    "text": "Hanging the gallery",
+    "source": "352f70ce",
+    "status": "machine"
+  },
+  "gallery.previous": {
+    "text": "上一件",
+    "source": "da7d0a56",
+    "status": "machine"
+  },
+  "gallery.next": {
+    "text": "下一件",
+    "source": "71b20b7a",
+    "status": "machine"
+  },
+  "gallery.view": { "text": "View", "source": "dcc839a4", "status": "machine" },
+  "gallery.hint.drag": {
+    "text": "Drag or use the arrow keys",
+    "source": "545215d3",
+    "status": "machine"
+  },
+  "gallery.hint.click": {
+    "text": "Click the front piece to view",
+    "source": "d3e294ee",
+    "status": "machine"
+  },
+  "viewer.film": {
+    "text": "{name} 宣傳影片",
+    "source": "ad00db36",
+    "status": "machine"
+  },
+  "viewer.shot": {
+    "text": "{name} 作品畫面",
+    "source": "3f6373b3",
+    "status": "machine"
+  },
+  "viewer.team": {
+    "text": "Team project",
+    "source": "3bd865f2",
+    "status": "machine"
+  },
+  "viewer.private": {
+    "text": "Not public yet",
+    "source": "1927ba0a",
+    "status": "machine"
+  },
+  "viewer.open": { "text": "Open", "source": "ed077f3d", "status": "machine" },
+  "viewer.close": {
+    "text": "Close",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
+  "film.loading": {
+    "text": "宣傳影片載入中",
+    "source": "2a92f196",
+    "status": "machine"
+  },
+  "film.sound": {
+    "text": "影片聲音",
+    "source": "3ffa5ccd",
+    "status": "machine"
+  },
+  "film.soundShort": {
+    "text": "Sound",
+    "source": "46124e02",
+    "status": "machine"
+  },
+  "film.replay": {
+    "text": "重播宣傳影片",
+    "source": "a9b17416",
+    "status": "machine"
+  },
+  "film.replayShort": {
+    "text": "Replay",
+    "source": "c8dae637",
+    "status": "machine"
+  },
+  "projects.number": {
+    "text": "No. {n}",
+    "source": "066ff7d1",
+    "status": "machine"
+  },
+  "projects.open": {
+    "text": "Open the site",
+    "source": "69ad873c",
+    "status": "machine"
+  },
+  "projects.source": {
+    "text": "{title} 原始碼",
+    "source": "e23fd039",
+    "status": "machine"
+  },
+  "projects.sourceShort": {
+    "text": "原始碼",
+    "source": "bf046c73",
+    "status": "machine"
+  },
+  "projects.none": {
+    "text": "Nothing matches",
+    "source": "965b516d",
+    "status": "machine"
+  },
+  "projects.reset": {
+    "text": "Reset",
+    "source": "daee7606",
+    "status": "machine"
+  },
+  "table.no": { "text": "No", "source": "1ea442a1", "status": "machine" },
+  "table.project": {
+    "text": "Project",
+    "source": "98595978",
+    "status": "machine"
+  },
+  "table.stack": { "text": "Stack", "source": "e5516412", "status": "machine" },
+  "table.host": { "text": "Host", "source": "4a823118", "status": "machine" },
+  "table.updated": {
+    "text": "Updated",
+    "source": "3a5ecca1",
+    "status": "machine"
+  },
+  "toolbar.view": { "text": "View", "source": "dcc839a4", "status": "machine" },
+  "toolbar.grid": { "text": "Grid", "source": "0d7d12ac", "status": "machine" },
+  "toolbar.table": {
+    "text": "Table",
+    "source": "16d1c905",
+    "status": "machine"
+  },
+  "toolbar.list": { "text": "List", "source": "6f202f54", "status": "machine" },
+  "toolbar.hint.grid": {
+    "text": "Every site at a glance",
+    "source": "db4b0653",
+    "status": "machine"
+  },
+  "toolbar.hint.table": {
+    "text": "Sort by any column",
+    "source": "90e04e5d",
+    "status": "machine"
+  },
+  "toolbar.hint.list": {
+    "text": "Hover a name to preview",
+    "source": "a27f1505",
+    "status": "machine"
+  },
+  "toolbar.filter": {
+    "text": "Filter {noun}",
+    "source": "a39166a5",
+    "status": "machine"
+  },
+  "toolbar.placeholder": {
+    "text": "Filter by name, stack or note",
+    "source": "0a9f0161",
+    "status": "machine"
+  },
+  "toolbar.stack": {
+    "text": "Stack",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.all": { "text": "All", "source": "a52ace42", "status": "machine" },
+  "toolbar.group": {
+    "text": "Group",
+    "source": "34ca0e76",
+    "status": "machine"
+  },
+  "toolbar.group.none": {
+    "text": "None",
+    "source": "dc937b59",
+    "status": "machine"
+  },
+  "toolbar.group.stack": {
+    "text": "Stack",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.group.host": {
+    "text": "Host",
+    "source": "4a823118",
+    "status": "machine"
+  },
+  "toolbar.group.year": {
+    "text": "Year",
+    "source": "89f68325",
+    "status": "machine"
+  },
+  "footer.index": {
+    "text": "Index",
+    "source": "39c3be11",
+    "status": "machine"
+  },
+  "footer.elsewhere": {
+    "text": "Elsewhere",
+    "source": "e3373f2c",
+    "status": "machine"
+  },
+  "footer.colophon": {
+    "text": "Colophon",
+    "source": "40c03cd1",
+    "status": "machine"
+  },
+  "footer.colophonText": {
+    "text": "字體用 Geist、Noto Sans TC 與 Stalemate；以 React 與 three.js 打造，由 Cloudflare Workers 提供",
+    "source": "734d2767",
+    "status": "machine"
+  },
+  "footer.synced": {
+    "text": "Synced {date}",
+    "source": "c2e4ea5b",
+    "status": "machine"
+  },
+  "footer.top": {
+    "text": "Back to top",
+    "source": "b05d95c6",
+    "status": "machine"
+  },
+  "footer.language": {
+    "text": "Language",
+    "source": "a4fe6526",
+    "status": "machine"
+  },
+  "footer.machine": {
+    "text": "由英文機器翻譯",
+    "source": "4f8db846",
+    "status": "machine"
+  },
+  "footer.original": {
+    "text": "閱讀英文原文",
+    "source": "2a5bda5e",
+    "status": "machine"
+  },
+  "language.hint": {
+    "text": "這個頁面也有{language}版",
+    "source": "2535a09a",
+    "status": "machine"
+  },
+  "language.dismiss": {
+    "text": "關閉",
+    "source": "48845bff",
+    "status": "machine"
+  },
+  "privacy.title": {
+    "text": "Privacy",
+    "source": "54a57c31",
+    "status": "machine"
+  },
+  "privacy.summary": {
+    "text": "不用 cookie，不記 IP 位址；一次造訪只記下你打開了哪些作品，以及你所在網路的名稱",
+    "source": "02f14cc4",
+    "status": "machine"
+  },
+  "privacy.open": {
+    "text": "Read the notice",
+    "source": "2b1b52ca",
+    "status": "machine"
+  },
+  "privacy.close": {
+    "text": "Close the notice",
+    "source": "4c4bf5f5",
+    "status": "machine"
+  },
+  "privacy.updated": {
+    "text": "Last updated {date}",
+    "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.records.heading": {
+    "text": "一次造訪記下什麼",
+    "source": "6f2b6ee1",
+    "status": "machine"
+  },
+  "privacy.records.p1": {
+    "text": "頁面載入時，以及你打開或關上一件作品時，頁面會送一則簡短的紀錄給本站的 API：發生了什麼、是哪一頁或哪件作品、作品開了多久，以及你瀏覽器的語言",
+    "source": "fb9aee94",
+    "status": "machine"
+  },
+  "privacy.records.p2": {
+    "text": "提供本站的 Cloudflare 會加上你所在的國家，以及經營你所用網路的組織名稱：一家公司、一所大學或一家網路業者；API 會註記這個名稱看起來是否屬於公司",
+    "source": "5c1f4c49",
+    "status": "machine"
+  },
+  "privacy.records.p3": {
+    "text": "如果你是從 Alan 隨應徵附上的連結進來，紀錄會帶上這個連結的代碼，讓他知道應徵資料有人讀過；頁面會立刻把代碼從網址列拿掉，所以你轉傳的連結不帶任何代碼",
+    "source": "c00b84d9",
+    "status": "machine"
+  },
+  "privacy.never.heading": {
+    "text": "從來不記什麼",
+    "source": "6a186a3b",
+    "status": "machine"
+  },
+  "privacy.never.p1": {
+    "text": "不用 cookie，也不在你的瀏覽器裡留下任何東西；一次造訪只是頁面載入時產生、離開時就忘掉的一個隨機數字，所以兩次造訪無法互相連結，也連不到你",
+    "source": "5b59a919",
+    "status": "machine"
+  },
+  "privacy.never.p2": {
+    "text": "不記 IP 位址、不做裝置指紋，也沒有第三方分析或廣告",
+    "source": "0bb44f79",
+    "status": "machine"
+  },
+  "privacy.kept.heading": {
+    "text": "保留多久",
+    "source": "d63a99df",
+    "status": "machine"
+  },
+  "privacy.kept.p1": {
+    "text": "一次造訪的細節會在 {days} 天後刪除；刪除前，它們會併入依網路類型、國家與語言分類的每月總計；總計不含組織名稱，時間只精確到月，會保留下來",
+    "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.no.heading": {
+    "text": "拒絕的方法",
+    "source": "cb1d57d8",
+    "status": "machine"
+  },
+  "privacy.no.p1": {
+    "text": "瀏覽器開啟 Do Not Track 或 Global Privacy Control 時，頁面什麼都不送，API 也會丟掉任何帶有這兩種訊號的紀錄",
+    "source": "55ffd1e7",
+    "status": "machine"
+  },
+  "privacy.who.heading": {
+    "text": "誰看得到",
+    "source": "957e5066",
+    "status": "machine"
+  },
+  "privacy.who.p1": {
+    "text": "只有 Alan，用來了解他的應徵資料有沒有人讀，以及大家對哪些作品有興趣；資料存放在 Cloudflare，絕不出售、分享或用於廣告",
+    "source": "af6ce862",
+    "status": "machine"
+  },
+  "project.fovea": {
+    "text": "重要公司的長文本與數據，整理成摘要、重點與正反兩面",
+    "source": "dd571c9a",
+    "status": "machine"
+  },
+  "project.yi-64": {
+    "text": "易經的後人類檔案：八卦與六十四卦，由比作者活得更久的智慧重建成機械生命",
+    "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.pokemon-ash": {
+    "text": "一個睡過頭的少年，花了二十六年走到世界第一；八頂帽子的皮卡丘、每一代的招牌招式與王牌、伽勒爾的路卡利歐——從真新鎮出發，一路打到世界之巔",
+    "source": "97bc7987",
+    "status": "machine"
+  },
+  "project.pokemon-rivals": {
+    "text": "十五位傳奇宿敵與世界錦標賽八大師的第一人稱十大維度檔案，以 Boss 戰的壓迫感重新呈現：WebGPU 風暴世界、AI 生成的競技場與電影感遭遇換場",
+    "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-gym-leaders": {
+    "text": "收錄九大地區共 64 位館主（七大地區 52 位道館館主＋阿羅拉四位島嶼之王／女王＋伽勒爾一軍八位館主）與 8 位聯盟勁敵之第一人稱回憶錄、戰術體系與十大維度全景剖析",
+    "source": "da6fe868",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends": {
+    "text": "從一輛被電焦的腳踏車，到剖成兩半的緞帶、並肩擊掌的約定、登頂冠軍的龍之長嘯、剪髮明志的蔚藍誓言，再到直面創傷、破繭救贖的深情告白——我們六個人回答了同一個問題：和一個永遠十歲的少年同行，我們長成了最驕傲的自己",
+    "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-anti-org": {
+    "text": "從第一代赤裸的黑金資本滲透，到中期的生態兩極安全困境與審美優生學，再到近代的技術官僚黑箱與校園創傷自治飛地——揭示遊戲文本背後，深層映射的人類近代政治思潮、國家機器運作與真實歷史投影",
+    "source": "23e68460",
+    "status": "machine"
+  },
+  "project.React-TodoList0": {
+    "text": "第一個 React 專案：霓虹風格的待辦清單",
+    "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.demoIndieBookstore": {
+    "text": "獨立書店的活動推廣頁，HTML / CSS 響應式版面練習",
+    "source": "aa9e0474",
+    "status": "machine"
+  },
+  "project.Py-Bookshelf0": {
+    "text": "霓虹風格的書櫃：新增書籍與書單列表",
+    "source": "39195974",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0": {
+    "text": "Three.js 打造的 3D 藝廊展間",
+    "source": "7332e911",
+    "status": "machine"
+  },
+  "piece.anthology": {
+    "text": "未竟之問的世界地圖 團隊專案",
+    "source": "3ce128d5",
+    "status": "machine"
+  },
+  "piece.gym-leaders": {
+    "text": "寶可夢動畫歷代道館館主",
+    "source": "f9ad2c0f",
+    "status": "machine"
+  },
+  "piece.fovea": {
+    "text": "公司官方長文的閱讀站",
+    "source": "12f7c4e2",
+    "status": "machine"
+  },
+  "piece.ash": {
+    "text": "小智的二十六年與八頂帽子",
+    "source": "98761b9c",
+    "status": "machine"
+  },
+  "piece.heroines": {
+    "text": "陪小智走過旅途的女主角們",
+    "source": "00b07552",
+    "status": "machine"
+  },
+  "piece.yi-64": {
+    "text": "易經六十四卦的互動閱讀",
+    "source": "35bb4ef1",
+    "status": "machine"
+  },
+  "piece.rivals": {
+    "text": "站在小智與冠軍之間的勁敵",
+    "source": "8a64dfec",
+    "status": "machine"
+  },
+  "piece.villain-orgs": {
+    "text": "九個世代的反派組織",
+    "source": "d526a6af",
+    "status": "machine"
+  },
+  "piece.art-gallery": {
+    "text": "這座展間的原型",
+    "source": "5d336b27",
+    "status": "machine"
+  }
+}

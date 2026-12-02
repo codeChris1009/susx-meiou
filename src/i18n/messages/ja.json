@@ -1,0 +1,600 @@
+{
+  "meta.title": {
+    "text": "susx.meiou — ポートフォリオ",
+    "source": "efaf1fb5",
+    "status": "machine"
+  },
+  "meta.description": {
+    "text": "susx のオンライン作品：どれもブラウザでそのまま開いて遊べる、Cloudflare Workers と GitHub Pages で公開中",
+    "source": "85408098",
+    "status": "machine"
+  },
+  "intro.loading": {
+    "text": "読み込み中",
+    "source": "dc380888",
+    "status": "machine"
+  },
+  "intro.enter": { "text": "入る", "source": "dc8659db", "status": "machine" },
+  "intro.ready": {
+    "text": "準備完了、Enter キーで入れます",
+    "source": "ab44eed7",
+    "status": "machine"
+  },
+  "nav.main": { "text": "メイン", "source": "eb814be3", "status": "machine" },
+  "nav.gallery": {
+    "text": "ギャラリー",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "nav.works": { "text": "作品", "source": "2b4c8c6d", "status": "machine" },
+  "nav.practice": { "text": "練習", "source": "d3857b12", "status": "machine" },
+  "header.theme": {
+    "text": "ライトとダークを切り替える",
+    "source": "19d8d295",
+    "status": "machine"
+  },
+  "hero.role": {
+    "text": "フルスタックエンジニア",
+    "source": "de4e2b7f",
+    "status": "machine"
+  },
+  "hero.selected": {
+    "text": "{year} 年の作品選",
+    "source": "2008f8e0",
+    "status": "machine"
+  },
+  "hero.live": {
+    "text": "公開中のサイト {count}",
+    "source": "17787309",
+    "status": "machine"
+  },
+  "hero.hello": {
+    "text": "ハローワールド {name}",
+    "source": "6ae2b54d",
+    "status": "machine"
+  },
+  "hero.tagline": {
+    "text": "どの作品もブラウザでそのまま開ける",
+    "source": "49eb8d0b",
+    "status": "machine"
+  },
+  "hero.lede": {
+    "text": "{role} {name} のオンライン作品：データを読むサイト、インタラクティブな物語、WebGPU のシーンを Cloudflare Workers と GitHub Pages で公開し、一覧は GitHub Actions が毎週同期",
+    "source": "f3c554bc",
+    "status": "machine"
+  },
+  "hero.explore": {
+    "text": "作品を見る",
+    "source": "c2774e13",
+    "status": "machine"
+  },
+  "hero.stat.works": {
+    "text": "作品",
+    "source": "2b4c8c6d",
+    "status": "machine"
+  },
+  "hero.stat.practice": {
+    "text": "練習",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "hero.stat.platforms": {
+    "text": "プラットフォーム",
+    "source": "ab9bd758",
+    "status": "machine"
+  },
+  "hero.scrollLabel": {
+    "text": "ギャラリーまでスクロール",
+    "source": "027bdc7e",
+    "status": "machine"
+  },
+  "hero.scroll": {
+    "text": "スクロール",
+    "source": "291873e3",
+    "status": "machine"
+  },
+  "works.title": { "text": "作品", "source": "2b4c8c6d", "status": "machine" },
+  "works.subtitle": {
+    "text": "選りすぐりのプロジェクト",
+    "source": "74713270",
+    "status": "machine"
+  },
+  "works.note": {
+    "text": "{count} 件のプロジェクト",
+    "source": "cccd9c6b",
+    "status": "machine"
+  },
+  "works.noun": { "text": "作品", "source": "93f6e11d", "status": "machine" },
+  "practice.title": {
+    "text": "練習",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "practice.subtitle": {
+    "text": "初期の習作",
+    "source": "65de24a2",
+    "status": "machine"
+  },
+  "practice.note": {
+    "text": "{count} 件の習作",
+    "source": "d98969b7",
+    "status": "machine"
+  },
+  "practice.noun": {
+    "text": "習作",
+    "source": "48d492d0",
+    "status": "machine"
+  },
+  "gallery.title": {
+    "text": "ギャラリー",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "gallery.subtitle": {
+    "text": "展示室",
+    "source": "5b82e430",
+    "status": "machine"
+  },
+  "gallery.note": {
+    "text": "{count} 点",
+    "source": "df77c9a7",
+    "status": "machine"
+  },
+  "gallery.label": {
+    "text": "注目作品のギャラリー：左右の矢印キーで作品を切り替え",
+    "source": "e480db89",
+    "status": "machine"
+  },
+  "gallery.cursor.wait": {
+    "text": "待機",
+    "source": "26b83994",
+    "status": "machine"
+  },
+  "gallery.cursor.drag": {
+    "text": "ドラッグ",
+    "source": "442e96ec",
+    "status": "machine"
+  },
+  "gallery.cursor.view": {
+    "text": "見る",
+    "source": "dcc839a4",
+    "status": "machine"
+  },
+  "gallery.hanging": {
+    "text": "ギャラリーを展示中",
+    "source": "352f70ce",
+    "status": "machine"
+  },
+  "gallery.previous": {
+    "text": "前の作品",
+    "source": "da7d0a56",
+    "status": "machine"
+  },
+  "gallery.next": {
+    "text": "次の作品",
+    "source": "71b20b7a",
+    "status": "machine"
+  },
+  "gallery.view": { "text": "見る", "source": "dcc839a4", "status": "machine" },
+  "gallery.hint.drag": {
+    "text": "ドラッグするか矢印キーを使う",
+    "source": "545215d3",
+    "status": "machine"
+  },
+  "gallery.hint.click": {
+    "text": "手前の作品をクリックして見る",
+    "source": "d3e294ee",
+    "status": "machine"
+  },
+  "viewer.film": {
+    "text": "{name} のローンチ映像",
+    "source": "ad00db36",
+    "status": "machine"
+  },
+  "viewer.shot": {
+    "text": "{name} のスクリーンショット",
+    "source": "3f6373b3",
+    "status": "machine"
+  },
+  "viewer.team": {
+    "text": "チームプロジェクト",
+    "source": "3bd865f2",
+    "status": "machine"
+  },
+  "viewer.private": {
+    "text": "まだ非公開",
+    "source": "1927ba0a",
+    "status": "machine"
+  },
+  "viewer.open": { "text": "開く", "source": "ed077f3d", "status": "machine" },
+  "viewer.close": {
+    "text": "閉じる",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
+  "film.loading": {
+    "text": "ローンチ映像を読み込み中",
+    "source": "2a92f196",
+    "status": "machine"
+  },
+  "film.sound": {
+    "text": "映像の音声",
+    "source": "3ffa5ccd",
+    "status": "machine"
+  },
+  "film.soundShort": {
+    "text": "音声",
+    "source": "46124e02",
+    "status": "machine"
+  },
+  "film.replay": {
+    "text": "ローンチ映像をもう一度再生",
+    "source": "a9b17416",
+    "status": "machine"
+  },
+  "film.replayShort": {
+    "text": "再生",
+    "source": "c8dae637",
+    "status": "machine"
+  },
+  "projects.number": {
+    "text": "No. {n}",
+    "source": "066ff7d1",
+    "status": "machine"
+  },
+  "projects.open": {
+    "text": "サイトを開く",
+    "source": "69ad873c",
+    "status": "machine"
+  },
+  "projects.source": {
+    "text": "{title} のソースコード",
+    "source": "e23fd039",
+    "status": "machine"
+  },
+  "projects.sourceShort": {
+    "text": "ソースコード",
+    "source": "bf046c73",
+    "status": "machine"
+  },
+  "projects.none": {
+    "text": "該当なし",
+    "source": "965b516d",
+    "status": "machine"
+  },
+  "projects.reset": {
+    "text": "リセット",
+    "source": "daee7606",
+    "status": "machine"
+  },
+  "table.no": { "text": "No", "source": "1ea442a1", "status": "machine" },
+  "table.project": {
+    "text": "プロジェクト",
+    "source": "98595978",
+    "status": "machine"
+  },
+  "table.stack": { "text": "言語", "source": "e5516412", "status": "machine" },
+  "table.host": { "text": "ホスト", "source": "4a823118", "status": "machine" },
+  "table.updated": {
+    "text": "更新日",
+    "source": "3a5ecca1",
+    "status": "machine"
+  },
+  "toolbar.view": { "text": "表示", "source": "dcc839a4", "status": "machine" },
+  "toolbar.grid": {
+    "text": "グリッド",
+    "source": "0d7d12ac",
+    "status": "machine"
+  },
+  "toolbar.table": {
+    "text": "テーブル",
+    "source": "16d1c905",
+    "status": "machine"
+  },
+  "toolbar.list": {
+    "text": "リスト",
+    "source": "6f202f54",
+    "status": "machine"
+  },
+  "toolbar.hint.grid": {
+    "text": "すべてのサイトをひと目で",
+    "source": "db4b0653",
+    "status": "machine"
+  },
+  "toolbar.hint.table": {
+    "text": "どの列でも並べ替え",
+    "source": "90e04e5d",
+    "status": "machine"
+  },
+  "toolbar.hint.list": {
+    "text": "名前にカーソルを合わせてプレビュー",
+    "source": "a27f1505",
+    "status": "machine"
+  },
+  "toolbar.filter": {
+    "text": "{noun}を絞り込む",
+    "source": "a39166a5",
+    "status": "machine"
+  },
+  "toolbar.placeholder": {
+    "text": "名前、言語、メモで絞り込む",
+    "source": "0a9f0161",
+    "status": "machine"
+  },
+  "toolbar.stack": {
+    "text": "言語",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.all": {
+    "text": "すべて",
+    "source": "a52ace42",
+    "status": "machine"
+  },
+  "toolbar.group": {
+    "text": "グループ",
+    "source": "34ca0e76",
+    "status": "machine"
+  },
+  "toolbar.group.none": {
+    "text": "なし",
+    "source": "dc937b59",
+    "status": "machine"
+  },
+  "toolbar.group.stack": {
+    "text": "言語",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.group.host": {
+    "text": "ホスト",
+    "source": "4a823118",
+    "status": "machine"
+  },
+  "toolbar.group.year": {
+    "text": "年",
+    "source": "89f68325",
+    "status": "machine"
+  },
+  "footer.index": { "text": "索引", "source": "39c3be11", "status": "machine" },
+  "footer.elsewhere": {
+    "text": "ほかの場所",
+    "source": "e3373f2c",
+    "status": "machine"
+  },
+  "footer.colophon": {
+    "text": "奥付",
+    "source": "40c03cd1",
+    "status": "machine"
+  },
+  "footer.colophonText": {
+    "text": "書体は Geist、Noto Sans TC、Stalemate、React と three.js で作り、Cloudflare Workers から配信",
+    "source": "734d2767",
+    "status": "machine"
+  },
+  "footer.synced": {
+    "text": "{date} に同期",
+    "source": "c2e4ea5b",
+    "status": "machine"
+  },
+  "footer.top": {
+    "text": "ページの先頭へ",
+    "source": "b05d95c6",
+    "status": "machine"
+  },
+  "footer.language": {
+    "text": "言語",
+    "source": "a4fe6526",
+    "status": "machine"
+  },
+  "footer.machine": {
+    "text": "英語からの機械翻訳です",
+    "source": "4f8db846",
+    "status": "machine"
+  },
+  "footer.original": {
+    "text": "原文を読む",
+    "source": "2a5bda5e",
+    "status": "machine"
+  },
+  "language.hint": {
+    "text": "このページは{language}でも読めます",
+    "source": "2535a09a",
+    "status": "machine"
+  },
+  "language.dismiss": {
+    "text": "閉じる",
+    "source": "48845bff",
+    "status": "machine"
+  },
+  "privacy.title": {
+    "text": "プライバシー",
+    "source": "54a57c31",
+    "status": "machine"
+  },
+  "privacy.summary": {
+    "text": "Cookie も IP アドレスも使わず、訪問ごとに記録するのは開いた作品と接続元ネットワークの名前だけ",
+    "source": "02f14cc4",
+    "status": "machine"
+  },
+  "privacy.open": {
+    "text": "通知を読む",
+    "source": "2b1b52ca",
+    "status": "machine"
+  },
+  "privacy.close": {
+    "text": "通知を閉じる",
+    "source": "4c4bf5f5",
+    "status": "machine"
+  },
+  "privacy.updated": {
+    "text": "最終更新 {date}",
+    "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.records.heading": {
+    "text": "訪問で記録すること",
+    "source": "6f2b6ee1",
+    "status": "machine"
+  },
+  "privacy.records.p1": {
+    "text": "ページの読み込み時と作品を開閉したとき、ページはこのサイトの API に短いメモを送ります：何が起きたか、どのページや作品か、作品を開いていた時間、ブラウザの言語",
+    "source": "fb9aee94",
+    "status": "machine"
+  },
+  "privacy.records.p2": {
+    "text": "サイトを配信する Cloudflare が、あなたの国と、利用中のネットワークを運営する組織（企業、大学、インターネットプロバイダー）の名前を加え、API はその名前が企業らしいかどうかを記録します",
+    "source": "5c1f4c49",
+    "status": "machine"
+  },
+  "privacy.records.p3": {
+    "text": "Alan が応募書類に添えたリンクから来た場合、メモにはそのリンクのコードが含まれ、応募が読まれたことが彼に分かりますが、コードはすぐにアドレスバーから消えるため、あなたが転送したリンクには含まれません",
+    "source": "c00b84d9",
+    "status": "machine"
+  },
+  "privacy.never.heading": {
+    "text": "決して記録しないこと",
+    "source": "6a186a3b",
+    "status": "machine"
+  },
+  "privacy.never.p1": {
+    "text": "Cookie は使わず、ブラウザにも何も残しません：訪問はページの読み込み時に生まれ、離れると忘れられる乱数にすぎないため、二つの訪問を互いに、あるいはあなたに結びつけることはできません",
+    "source": "5b59a919",
+    "status": "machine"
+  },
+  "privacy.never.p2": {
+    "text": "IP アドレス、端末のフィンガープリント、第三者による解析や広告はいずれもありません",
+    "source": "0bb44f79",
+    "status": "machine"
+  },
+  "privacy.kept.heading": {
+    "text": "保存期間",
+    "source": "d63a99df",
+    "status": "machine"
+  },
+  "privacy.kept.p1": {
+    "text": "訪問の詳細は {days} 日後に削除され、それまでにネットワークの種類、国、言語別の月間集計に加えられます：集計には組織名も月より細かい時刻も含まれず、こちらは保存されます",
+    "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.no.heading": {
+    "text": "拒否するには",
+    "source": "cb1d57d8",
+    "status": "machine"
+  },
+  "privacy.no.p1": {
+    "text": "ブラウザで Do Not Track または Global Privacy Control を有効にすると、ページは何も送らず、API もいずれかの信号付きで届いたものをすべて破棄します",
+    "source": "55ffd1e7",
+    "status": "machine"
+  },
+  "privacy.who.heading": {
+    "text": "誰が見るか",
+    "source": "957e5066",
+    "status": "machine"
+  },
+  "privacy.who.p1": {
+    "text": "見るのは Alan だけで、応募が読まれたかどうかと、どの作品が関心を集めたかを知るためのものです：データは Cloudflare に保存され、販売、共有、広告への利用は一切ありません",
+    "source": "af6ce862",
+    "status": "machine"
+  },
+  "project.fovea": {
+    "text": "大企業の長文レポートと数字を、要約、要点、賛否の両面に整理",
+    "source": "dd571c9a",
+    "status": "machine"
+  },
+  "project.yi-64": {
+    "text": "易経のポストヒューマン・アーカイブ：八卦と六十四卦を、作者より長く生き延びた知性が機械の生命体として再構築",
+    "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.pokemon-ash": {
+    "text": "寝坊した少年が世界一になるまでの二十六年：八つの帽子をかぶったピカチュウ、各世代の決め技と切り札、ガラルのルカリオ、マサラタウンから世界の頂点まで",
+    "source": "97bc7987",
+    "status": "machine"
+  },
+  "project.pokemon-rivals": {
+    "text": "十五人の伝説のライバルとマスターズエイトを一人称で十の次元から描くファイル、ボス戦の緊張感で再構成：WebGPU の嵐の世界、AI が生成したスタジアム、映画のような遭遇演出",
+    "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-gym-leaders": {
+    "text": "九つの地方の 64 人のリーダー（七地方のジムリーダー 52 人、アローラのしまキング・しまクイーン四人、ガラルのメジャーリーグのジムリーダー八人）とリーグのライバル 8 人の一人称の回想、戦術、十の次元での分析",
+    "source": "da6fe868",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends": {
+    "text": "雷で焦げた自転車から、二つに切ったリボン、約束のハイタッチ、チャンピオンの竜の咆哮、誓いの断髪、古傷と向き合う告白まで、六人の仲間がひとつの問いに答える：永遠に十歳の少年と旅をして、私たちは誇れる自分になった",
+    "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-anti-org": {
+    "text": "第一世代のむき出しの資本から、中期の生態系の安全保障のジレンマと美的優生学、近年のテクノクラートのブラックボックスと学園の自治区まで、ゲームの悪役が映し出す近代の政治思想、国家機構、現実の歴史",
+    "source": "23e68460",
+    "status": "machine"
+  },
+  "project.React-TodoList0": {
+    "text": "初めての React プロジェクト：ネオン風の ToDo リスト",
+    "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.demoIndieBookstore": {
+    "text": "独立系書店のイベントページ：HTML と CSS のレスポンシブレイアウトの練習",
+    "source": "aa9e0474",
+    "status": "machine"
+  },
+  "project.Py-Bookshelf0": {
+    "text": "ネオン風の本棚：本を追加して一覧表示",
+    "source": "39195974",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0": {
+    "text": "Three.js で作った 3D アートギャラリー",
+    "source": "7332e911",
+    "status": "machine"
+  },
+  "piece.anthology": {
+    "text": "答えの出ない問いの世界地図 チームで制作",
+    "source": "3ce128d5",
+    "status": "machine"
+  },
+  "piece.gym-leaders": {
+    "text": "ポケモンアニメの歴代ジムリーダー",
+    "source": "f9ad2c0f",
+    "status": "machine"
+  },
+  "piece.fovea": {
+    "text": "企業が公開する長い手紙の閲覧室",
+    "source": "12f7c4e2",
+    "status": "machine"
+  },
+  "piece.ash": {
+    "text": "サトシの二十六年と八つの帽子",
+    "source": "98761b9c",
+    "status": "machine"
+  },
+  "piece.heroines": {
+    "text": "サトシと旅をしたヒロインたち",
+    "source": "00b07552",
+    "status": "machine"
+  },
+  "piece.yi-64": {
+    "text": "易経六十四卦をインタラクティブに読む",
+    "source": "35bb4ef1",
+    "status": "machine"
+  },
+  "piece.rivals": {
+    "text": "サトシとチャンピオンの間に立つライバル",
+    "source": "8a64dfec",
+    "status": "machine"
+  },
+  "piece.villain-orgs": {
+    "text": "九世代の悪の組織",
+    "source": "d526a6af",
+    "status": "machine"
+  },
+  "piece.art-gallery": {
+    "text": "このギャラリーの原型",
+    "source": "5d336b27",
+    "status": "machine"
+  }
+}

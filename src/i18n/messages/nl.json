@@ -1,0 +1,640 @@
+{
+  "meta.title": {
+    "text": "susx.meiou — Portfolio",
+    "source": "efaf1fb5",
+    "status": "machine"
+  },
+  "meta.description": {
+    "text": "Het online werk van susx: elk project opent en speelt in de browser, gepubliceerd op Cloudflare Workers en GitHub Pages",
+    "source": "85408098",
+    "status": "machine"
+  },
+  "intro.loading": {
+    "text": "Laden",
+    "source": "dc380888",
+    "status": "machine"
+  },
+  "intro.enter": {
+    "text": "Binnen",
+    "source": "dc8659db",
+    "status": "machine"
+  },
+  "intro.ready": {
+    "text": "Klaar. Druk op Enter om binnen te komen",
+    "source": "ab44eed7",
+    "status": "machine"
+  },
+  "nav.main": {
+    "text": "Hoofdmenu",
+    "source": "eb814be3",
+    "status": "machine"
+  },
+  "nav.gallery": {
+    "text": "Galerie",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "nav.works": {
+    "text": "Projecten",
+    "source": "2b4c8c6d",
+    "status": "machine"
+  },
+  "nav.practice": {
+    "text": "Oefeningen",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "header.theme": {
+    "text": "Wissel tussen licht en donker",
+    "source": "19d8d295",
+    "status": "machine"
+  },
+  "hero.role": {
+    "text": "Fullstack-engineer",
+    "source": "de4e2b7f",
+    "status": "machine"
+  },
+  "hero.selected": {
+    "text": "Selectie {year}",
+    "source": "2008f8e0",
+    "status": "machine"
+  },
+  "hero.live": {
+    "text": "{count} live sites",
+    "source": "17787309",
+    "status": "machine"
+  },
+  "hero.hello": {
+    "text": "Hallo wereld {name}",
+    "source": "6ae2b54d",
+    "status": "machine"
+  },
+  "hero.tagline": {
+    "text": "Elk project opent in de browser",
+    "source": "49eb8d0b",
+    "status": "machine"
+  },
+  "hero.lede": {
+    "text": "Het online werk van {name}, {role}: data lezen, interactieve verhalen en WebGPU-scènes, gepubliceerd op Cloudflare Workers en GitHub Pages. GitHub Actions synchroniseert de lijst elke week.",
+    "source": "f3c554bc",
+    "status": "machine"
+  },
+  "hero.explore": {
+    "text": "Bekijk projecten",
+    "source": "c2774e13",
+    "status": "machine"
+  },
+  "hero.stat.works": {
+    "text": "Projecten",
+    "source": "2b4c8c6d",
+    "status": "machine"
+  },
+  "hero.stat.practice": {
+    "text": "Oefeningen",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "hero.stat.platforms": {
+    "text": "Platforms",
+    "source": "ab9bd758",
+    "status": "machine"
+  },
+  "hero.scrollLabel": {
+    "text": "Scroll naar de galerie",
+    "source": "027bdc7e",
+    "status": "machine"
+  },
+  "hero.scroll": {
+    "text": "Scroll",
+    "source": "291873e3",
+    "status": "machine"
+  },
+  "works.title": {
+    "text": "Projecten",
+    "source": "2b4c8c6d",
+    "status": "machine"
+  },
+  "works.subtitle": {
+    "text": "Een selectie",
+    "source": "74713270",
+    "status": "machine"
+  },
+  "works.note": {
+    "text": "{count} projecten",
+    "source": "cccd9c6b",
+    "status": "machine"
+  },
+  "works.noun": {
+    "text": "projecten",
+    "source": "93f6e11d",
+    "status": "machine"
+  },
+  "practice.title": {
+    "text": "Oefeningen",
+    "source": "d3857b12",
+    "status": "machine"
+  },
+  "practice.subtitle": {
+    "text": "Vroege studies",
+    "source": "65de24a2",
+    "status": "machine"
+  },
+  "practice.note": {
+    "text": "{count} studies",
+    "source": "d98969b7",
+    "status": "machine"
+  },
+  "practice.noun": {
+    "text": "studies",
+    "source": "48d492d0",
+    "status": "machine"
+  },
+  "gallery.title": {
+    "text": "Galerie",
+    "source": "352cfc74",
+    "status": "machine"
+  },
+  "gallery.subtitle": {
+    "text": "De tentoonstellingszaal",
+    "source": "5b82e430",
+    "status": "machine"
+  },
+  "gallery.note": {
+    "text": "{count} werken",
+    "source": "df77c9a7",
+    "status": "machine"
+  },
+  "gallery.label": {
+    "text": "Galerie met uitgelichte projecten: wissel van werk met de pijltjestoetsen links en rechts",
+    "source": "e480db89",
+    "status": "machine"
+  },
+  "gallery.cursor.wait": {
+    "text": "Wacht",
+    "source": "26b83994",
+    "status": "machine"
+  },
+  "gallery.cursor.drag": {
+    "text": "Sleep",
+    "source": "442e96ec",
+    "status": "machine"
+  },
+  "gallery.cursor.view": {
+    "text": "Bekijk",
+    "source": "dcc839a4",
+    "status": "machine"
+  },
+  "gallery.hanging": {
+    "text": "De galerie wordt ingericht",
+    "source": "352f70ce",
+    "status": "machine"
+  },
+  "gallery.previous": {
+    "text": "Vorig werk",
+    "source": "da7d0a56",
+    "status": "machine"
+  },
+  "gallery.next": {
+    "text": "Volgend werk",
+    "source": "71b20b7a",
+    "status": "machine"
+  },
+  "gallery.view": {
+    "text": "Bekijk",
+    "source": "dcc839a4",
+    "status": "machine"
+  },
+  "gallery.hint.drag": {
+    "text": "Sleep of gebruik de pijltjestoetsen",
+    "source": "545215d3",
+    "status": "machine"
+  },
+  "gallery.hint.click": {
+    "text": "Klik op het voorste werk om het te bekijken",
+    "source": "d3e294ee",
+    "status": "machine"
+  },
+  "viewer.film": {
+    "text": "Lanceringsfilm van {name}",
+    "source": "ad00db36",
+    "status": "machine"
+  },
+  "viewer.shot": {
+    "text": "Schermafbeelding van {name}",
+    "source": "3f6373b3",
+    "status": "machine"
+  },
+  "viewer.team": {
+    "text": "Teamproject",
+    "source": "3bd865f2",
+    "status": "machine"
+  },
+  "viewer.private": {
+    "text": "Nog niet openbaar",
+    "source": "1927ba0a",
+    "status": "machine"
+  },
+  "viewer.open": {
+    "text": "Openen",
+    "source": "ed077f3d",
+    "status": "machine"
+  },
+  "viewer.close": {
+    "text": "Sluiten",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
+  "film.loading": {
+    "text": "De lanceringsfilm wordt geladen",
+    "source": "2a92f196",
+    "status": "machine"
+  },
+  "film.sound": {
+    "text": "Geluid van de film",
+    "source": "3ffa5ccd",
+    "status": "machine"
+  },
+  "film.soundShort": {
+    "text": "Geluid",
+    "source": "46124e02",
+    "status": "machine"
+  },
+  "film.replay": {
+    "text": "Lanceringsfilm opnieuw afspelen",
+    "source": "a9b17416",
+    "status": "machine"
+  },
+  "film.replayShort": {
+    "text": "Opnieuw",
+    "source": "c8dae637",
+    "status": "machine"
+  },
+  "projects.number": {
+    "text": "Nr. {n}",
+    "source": "066ff7d1",
+    "status": "machine"
+  },
+  "projects.open": {
+    "text": "Open de site",
+    "source": "69ad873c",
+    "status": "machine"
+  },
+  "projects.source": {
+    "text": "Broncode van {title}",
+    "source": "e23fd039",
+    "status": "machine"
+  },
+  "projects.sourceShort": {
+    "text": "Broncode",
+    "source": "bf046c73",
+    "status": "machine"
+  },
+  "projects.none": {
+    "text": "Geen resultaten",
+    "source": "965b516d",
+    "status": "machine"
+  },
+  "projects.reset": {
+    "text": "Herstel",
+    "source": "daee7606",
+    "status": "machine"
+  },
+  "table.no": { "text": "Nr.", "source": "1ea442a1", "status": "machine" },
+  "table.project": {
+    "text": "Project",
+    "source": "98595978",
+    "status": "machine"
+  },
+  "table.stack": { "text": "Taal", "source": "e5516412", "status": "machine" },
+  "table.host": {
+    "text": "Hosting",
+    "source": "4a823118",
+    "status": "machine"
+  },
+  "table.updated": {
+    "text": "Bijgewerkt",
+    "source": "3a5ecca1",
+    "status": "machine"
+  },
+  "toolbar.view": {
+    "text": "Weergave",
+    "source": "dcc839a4",
+    "status": "machine"
+  },
+  "toolbar.grid": {
+    "text": "Raster",
+    "source": "0d7d12ac",
+    "status": "machine"
+  },
+  "toolbar.table": {
+    "text": "Tabel",
+    "source": "16d1c905",
+    "status": "machine"
+  },
+  "toolbar.list": {
+    "text": "Lijst",
+    "source": "6f202f54",
+    "status": "machine"
+  },
+  "toolbar.hint.grid": {
+    "text": "Alle sites in één oogopslag",
+    "source": "db4b0653",
+    "status": "machine"
+  },
+  "toolbar.hint.table": {
+    "text": "Sorteer op elke kolom",
+    "source": "90e04e5d",
+    "status": "machine"
+  },
+  "toolbar.hint.list": {
+    "text": "Wijs een naam aan voor een voorbeeld",
+    "source": "a27f1505",
+    "status": "machine"
+  },
+  "toolbar.filter": {
+    "text": "Filter {noun}",
+    "source": "a39166a5",
+    "status": "machine"
+  },
+  "toolbar.placeholder": {
+    "text": "Filter op naam, taal of notitie",
+    "source": "0a9f0161",
+    "status": "machine"
+  },
+  "toolbar.stack": {
+    "text": "Taal",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.all": { "text": "Alle", "source": "a52ace42", "status": "machine" },
+  "toolbar.group": {
+    "text": "Groeperen",
+    "source": "34ca0e76",
+    "status": "machine"
+  },
+  "toolbar.group.none": {
+    "text": "Geen",
+    "source": "dc937b59",
+    "status": "machine"
+  },
+  "toolbar.group.stack": {
+    "text": "Taal",
+    "source": "e5516412",
+    "status": "machine"
+  },
+  "toolbar.group.host": {
+    "text": "Hosting",
+    "source": "4a823118",
+    "status": "machine"
+  },
+  "toolbar.group.year": {
+    "text": "Jaar",
+    "source": "89f68325",
+    "status": "machine"
+  },
+  "footer.index": {
+    "text": "Index",
+    "source": "39c3be11",
+    "status": "machine"
+  },
+  "footer.elsewhere": {
+    "text": "Elders",
+    "source": "e3373f2c",
+    "status": "machine"
+  },
+  "footer.colophon": {
+    "text": "Colofon",
+    "source": "40c03cd1",
+    "status": "machine"
+  },
+  "footer.colophonText": {
+    "text": "Gezet in Geist, Noto Sans TC en Stalemate. Gebouwd met React en three.js, geleverd door Cloudflare Workers.",
+    "source": "734d2767",
+    "status": "machine"
+  },
+  "footer.synced": {
+    "text": "Gesynchroniseerd op {date}",
+    "source": "c2e4ea5b",
+    "status": "machine"
+  },
+  "footer.top": {
+    "text": "Terug naar boven",
+    "source": "b05d95c6",
+    "status": "machine"
+  },
+  "footer.language": {
+    "text": "Taal",
+    "source": "a4fe6526",
+    "status": "machine"
+  },
+  "footer.machine": {
+    "text": "Automatisch vertaald uit het Engels.",
+    "source": "4f8db846",
+    "status": "machine"
+  },
+  "footer.original": {
+    "text": "Lees het origineel",
+    "source": "2a5bda5e",
+    "status": "machine"
+  },
+  "language.hint": {
+    "text": "Deze pagina is ook beschikbaar in het {language}",
+    "source": "2535a09a",
+    "status": "machine"
+  },
+  "language.dismiss": {
+    "text": "Sluiten",
+    "source": "48845bff",
+    "status": "machine"
+  },
+  "privacy.title": {
+    "text": "Privacy",
+    "source": "54a57c31",
+    "status": "machine"
+  },
+  "privacy.summary": {
+    "text": "Geen cookies, geen IP-adressen. Een bezoek legt vast welke projecten je opent en de naam van het netwerk waarvandaan je komt.",
+    "source": "02f14cc4",
+    "status": "machine"
+  },
+  "privacy.open": {
+    "text": "Lees de verklaring",
+    "source": "2b1b52ca",
+    "status": "machine"
+  },
+  "privacy.close": {
+    "text": "Sluit de verklaring",
+    "source": "4c4bf5f5",
+    "status": "machine"
+  },
+  "privacy.updated": {
+    "text": "Bijgewerkt op {date}",
+    "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.records.heading": {
+    "text": "Wat een bezoek vastlegt",
+    "source": "6f2b6ee1",
+    "status": "machine"
+  },
+  "privacy.records.p1": {
+    "text": "Wanneer de pagina laadt, en wanneer je een project opent of sluit, stuurt de pagina een korte notitie naar de API van deze site: wat er gebeurde, welke pagina of welk project, hoelang een project open bleef en de taal van je browser.",
+    "source": "fb9aee94",
+    "status": "machine"
+  },
+  "privacy.records.p2": {
+    "text": "Cloudflare, dat de site levert, voegt je land toe en de naam van de organisatie die je netwerk beheert: een bedrijf, een universiteit of een internetprovider. De API noteert of die naam op die van een bedrijf lijkt.",
+    "source": "5c1f4c49",
+    "status": "machine"
+  },
+  "privacy.records.p3": {
+    "text": "Kwam je via een link die Alan bij een sollicitatie meestuurde, dan draagt de notitie de code van die link, zodat hij ziet dat de sollicitatie is gelezen. De pagina haalt de code meteen uit de adresbalk, dus een link die je doorstuurt bevat er geen.",
+    "source": "c00b84d9",
+    "status": "machine"
+  },
+  "privacy.never.heading": {
+    "text": "Wat het nooit vastlegt",
+    "source": "6a186a3b",
+    "status": "machine"
+  },
+  "privacy.never.p1": {
+    "text": "Geen cookies en niets dat in je browser wordt bewaard. Een bezoek is een willekeurig getal dat de pagina bij het laden maakt en vergeet zodra je weggaat, dus twee bezoeken kunnen niet aan elkaar of aan jou worden gekoppeld.",
+    "source": "5b59a919",
+    "status": "machine"
+  },
+  "privacy.never.p2": {
+    "text": "Geen IP-adres, geen apparaatvingerafdruk en geen analyse of advertenties van derden.",
+    "source": "0bb44f79",
+    "status": "machine"
+  },
+  "privacy.kept.heading": {
+    "text": "Hoelang het bewaard blijft",
+    "source": "d63a99df",
+    "status": "machine"
+  },
+  "privacy.kept.p1": {
+    "text": "De details van een bezoek worden na {days} dagen verwijderd. Daarvoor worden ze opgeteld bij maandtotalen per netwerktype, land en taal, die geen organisatienaam en geen tijd fijner dan de maand bevatten, en die bewaard blijven.",
+    "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.no.heading": {
+    "text": "Nee zeggen",
+    "source": "cb1d57d8",
+    "status": "machine"
+  },
+  "privacy.no.p1": {
+    "text": "Met Do Not Track of Global Privacy Control ingeschakeld in je browser stuurt de pagina niets, en de API gooit alles weg wat met een van beide signalen binnenkomt.",
+    "source": "55ffd1e7",
+    "status": "machine"
+  },
+  "privacy.who.heading": {
+    "text": "Wie het ziet",
+    "source": "957e5066",
+    "status": "machine"
+  },
+  "privacy.who.p1": {
+    "text": "Alleen Alan, om te weten of zijn sollicitaties gelezen worden en welke projecten mensen interesseren. Het staat bij Cloudflare en wordt nooit verkocht, gedeeld of voor advertenties gebruikt.",
+    "source": "af6ce862",
+    "status": "machine"
+  },
+  "project.fovea": {
+    "text": "Lange rapporten en cijfers van grote bedrijven, samengevat in overzichten, kernpunten en de argumenten voor en tegen.",
+    "source": "dd571c9a",
+    "status": "machine"
+  },
+  "project.yi-64": {
+    "text": "Een posthumaan archief van de I Tjing: acht trigrammen en vierenzestig hexagrammen, herbouwd als machinale levensvormen door de intelligenties die hun makers overleefden.",
+    "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.pokemon-ash": {
+    "text": "Een jongen die zich versliep deed zesentwintig jaar over de weg naar de wereldtop. Pikachu onder acht petten, de kenmerkende aanvallen en troeven van elke generatie, de Lucario uit Galar: van Pallet Town helemaal naar de top van de wereld.",
+    "source": "97bc7987",
+    "status": "machine"
+  },
+  "project.pokemon-rivals": {
+    "text": "Dossiers in de eerste persoon over vijftien legendarische rivalen en de Masters Eight, elk in tien dimensies, gebracht met de spanning van een eindbaasgevecht: een stormwereld in WebGPU, door AI gegenereerde arena's en filmische overgangen naar elk treffen.",
+    "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-gym-leaders": {
+    "text": "Memoires in de eerste persoon, gevechtstactieken en profielen in tien dimensies van 64 leiders uit negen regio's (52 Gym Leaders uit zeven regio's, de vier Island Kahuna's van Alola en de acht Major League Gym Leaders van Galar) en 8 rivalen uit de League.",
+    "source": "da6fe868",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends": {
+    "text": "Van een fiets die door de bliksem werd geschroeid tot een lint dat in tweeën werd geknipt, een beloofde high five, de drakenbrul van een kampioen, haar dat als gelofte werd afgeknipt en een bekentenis die oude wonden onder ogen ziet: zes reisgenoten geven antwoord op één vraag. Naast een jongen die altijd tien blijft, groeiden we uit tot wie we het trotst zijn.",
+    "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-anti-org": {
+    "text": "Van het naakte kapitaal van de eerste generatie, via de ecologische veiligheidsdilemma's en esthetische eugenetica van de middenjaren, tot de technocratische zwarte dozen en schoolenclaves van de laatste: het moderne politieke denken, de staatsmachine en de echte geschiedenis die de schurken van de games weerspiegelen.",
+    "source": "23e68460",
+    "status": "machine"
+  },
+  "project.React-TodoList0": {
+    "text": "Mijn eerste React-project: een takenlijst in neonstijl",
+    "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.demoIndieBookstore": {
+    "text": "Een evenementenpagina voor een onafhankelijke boekhandel: een oefening in responsive opmaak met HTML en CSS",
+    "source": "aa9e0474",
+    "status": "machine"
+  },
+  "project.Py-Bookshelf0": {
+    "text": "Een boekenkast in neonstijl: boeken toevoegen en oplijsten",
+    "source": "39195974",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0": {
+    "text": "Een 3D-kunstgalerie gebouwd met Three.js",
+    "source": "7332e911",
+    "status": "machine"
+  },
+  "piece.anthology": {
+    "text": "Een wereldatlas van onbeantwoorde vragen gemaakt als team",
+    "source": "3ce128d5",
+    "status": "machine"
+  },
+  "piece.gym-leaders": {
+    "text": "Alle Gym Leaders uit de Pokémon anime",
+    "source": "f9ad2c0f",
+    "status": "machine"
+  },
+  "piece.fovea": {
+    "text": "Een leeszaal voor de lange brieven die bedrijven publiceren",
+    "source": "12f7c4e2",
+    "status": "machine"
+  },
+  "piece.ash": {
+    "text": "Ash en zijn acht petten in zesentwintig jaar",
+    "source": "98761b9c",
+    "status": "machine"
+  },
+  "piece.heroines": {
+    "text": "De heldinnen die met Ash meereisden",
+    "source": "00b07552",
+    "status": "machine"
+  },
+  "piece.yi-64": {
+    "text": "Een interactieve lezing van de hexagrammen van de I Tjing",
+    "source": "35bb4ef1",
+    "status": "machine"
+  },
+  "piece.rivals": {
+    "text": "De rivalen tussen Ash en de kampioenen",
+    "source": "8a64dfec",
+    "status": "machine"
+  },
+  "piece.villain-orgs": {
+    "text": "De schurkenteams van negen generaties",
+    "source": "d526a6af",
+    "status": "machine"
+  },
+  "piece.art-gallery": {
+    "text": "Het prototype van deze galerie",
+    "source": "5d336b27",
+    "status": "machine"
+  }
+}
