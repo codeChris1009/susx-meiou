@@ -452,15 +452,17 @@ html[data-header-dark]:not(.dark) .site-header {
   transform: scaleX(1);
 }
 
-/* Screenshots arrive softly instead of popping in */
-/* Only the waiting state declares a filter, so a loaded image keeps the hover brightness its utilities give it */
+/*
+ * Screenshots arrive softly instead of popping in. Only the waiting state declares a filter, so a loaded image keeps
+ * the hover brightness its utilities give it; `js` scopes the wait, so a no-JS visit shows every screenshot.
+ */
 .img-reveal {
   transition:
     opacity 900ms var(--ease-out-expo),
     filter 900ms var(--ease-out-expo),
     scale 1400ms var(--ease-out-expo);
 }
-.img-reveal:not([data-loaded]) {
+.js .img-reveal:not([data-loaded]) {
   opacity: 0;
   filter: blur(0.625rem);
 }
@@ -480,7 +482,7 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .img-reveal:not([data-loaded]) {
+  .js .img-reveal:not([data-loaded]) {
     filter: none;
   }
   .js .reveal .heading-rise-in {

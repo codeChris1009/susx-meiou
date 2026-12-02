@@ -6,6 +6,14 @@ import { cn } from "@/lib/utils"
 import { HOST_LABEL, type Entry } from "./collection"
 import { displayUrl, pad } from "@/lib/format"
 
+/**
+ * A screenshot that finished loading before the page hydrated fired its load event with nobody listening, so it is
+ * marked here, as React attaches the element; later loads arrive through onLoad
+ */
+function markLoaded(img: HTMLImageElement | null) {
+  if (img?.complete && img.naturalWidth > 0) img.setAttribute("data-loaded", "")
+}
+
 export type CardVariant = "feature" | "default" | "compact"
 
 interface ProjectCardProps {
@@ -69,6 +77,7 @@ export function ProjectCard({
             height={800}
             loading={eager ? "eager" : "lazy"}
             decoding="async"
+            ref={markLoaded}
             onLoad={(e) => e.currentTarget.setAttribute("data-loaded", "")}
             className="img-reveal size-full object-cover object-top group-hover/project:scale-[1.045] group-hover/project:brightness-[1.04]"
           />
