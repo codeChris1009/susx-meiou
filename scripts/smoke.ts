@@ -4,6 +4,8 @@
  * broken deploy would otherwise hide until someone scrolls down.
  * Edge locations pick up a new version unevenly (seen: over 30 s for the page and its assets to agree), so it
  * retries for about two minutes before failing.
+ * Every body it does not read is cancelled: Node's fetch keeps an unread body's connection open, and those kept the
+ * process alive for 100 to 400 s after the check had passed.
  *
  *   pnpm smoke   # checks package.json "homepage" against the local build/client/
  */
@@ -28,7 +30,10 @@ const WAIT_MS = 10_000
 
 async function check(): Promise<string | null> {
   const page = await fetch(homepage, { cache: "no-store" })
-  if (!page.ok) return `GET ${homepage} → ${page.status}`
+  if (!page.ok) {
+    await page.body?.cancel()
+    return `GET ${homepage} → ${page.status}`
+  }
   const html = await page.text()
   if (!html.includes(entry!)) return `live page does not reference ${entry} yet`
   const linked = [
@@ -42,8 +47,12 @@ async function check(): Promise<string | null> {
     if (seen.has(path)) continue
     seen.add(path)
     const res = await fetch(new URL(path, homepage))
-    if (!res.ok) return `GET ${path} → ${res.status}`
-    if (!path.endsWith(".js")) continue
+    // Only scripts are read, for the chunks and frames they load; the status is all the rest has to show
+    if (!res.ok || !path.endsWith(".js")) {
+      await res.body?.cancel()
+      if (!res.ok) return `GET ${path} → ${res.status}`
+      continue
+    }
     const code = await res.text()
     for (const ref of code.matchAll(/assets\/[\w.-]+\.(?:js|webp)/g)) {
       queue.push(`/${ref[0]}`)
