@@ -56,9 +56,17 @@ BUDGET_STARTUP_MS = 3000
 """The startup time `wrangler deploy` reports, which for Python is building the deploy snapshot (2.2 to 2.7 s on
 2026-11-30); checked on main"""
 GATE_SLOWER = 0.4
-"""How much slower than production a pull request's CPU p95 may be, per connection kind, measured in the same run"""
+"""
+How much slower than production a pull request's CPU median (p50) may be, per connection kind, measured in the same run
+
+The median, not p95: of about 150 invocations per kind in whole milliseconds, p95 is the 8th slowest, so a few isolate
+starts or collections move it. Production's own p95 measured 7 to 62 ms (cold) and 10 to 16 ms (warm) across runs of
+the same code, and comparing two such numbers failed 2 of 5 pull requests that did not touch the measured routes
+(2026-12-03). A change that costs CPU on every request still moves the median; p95 stays in the report, and its budget
+is checked on main and weekly
+"""
 GATE_SLACK_MS = 3.0
-"""Added to the gate's limit, so a few milliseconds of noise on small numbers (warm is 5 to 10 ms) block nothing"""
+"""Added to the gate's limit, so a few milliseconds of noise on small numbers (a median is 3 to 10 ms) block nothing"""
 GATE_STARTUP_CEILING_MS = 5000
 """A pull request's deploy snapshot only has to stay under this. It cannot be measured against production's in the
 same moment, so the 3000 ms budget is checked on main, where breaking it opens an issue"""
@@ -337,7 +345,7 @@ class Gate:
     candidate: Report
     production: Report
     limits: dict[str, float] = field(default_factory=dict)
-    """Per connection kind, the CPU p95 the pull request must stay at or under"""
+    """Per connection kind, the CPU median the pull request must stay at or under"""
     thin: list[str] = field(default_factory=list)
     passed: bool = False
 
@@ -348,7 +356,7 @@ def compare(candidate: Report, production: Report) -> Gate:
     samples"""
     gate = Gate(candidate, production)
     gate.limits = {
-        kind: round(production.cpu_kind[kind].p95 * (1 + GATE_SLOWER) + GATE_SLACK_MS, 1)
+        kind: round(production.cpu_kind[kind].p50 * (1 + GATE_SLOWER) + GATE_SLACK_MS, 1)
         for kind in BUDGET_CPU_P95_MS
         if kind in production.cpu_kind
     }
@@ -358,7 +366,7 @@ def compare(candidate: Report, production: Report) -> Gate:
     gate.passed = (
         not gate.thin
         and all(
-            kind in gate.limits and kind in candidate.cpu_kind and candidate.cpu_kind[kind].p95 <= gate.limits[kind]
+            kind in gate.limits and kind in candidate.cpu_kind and candidate.cpu_kind[kind].p50 <= gate.limits[kind]
             for kind in BUDGET_CPU_P95_MS
         )
         and candidate.error_rate < BUDGET_ERROR_RATE
@@ -373,16 +381,24 @@ def gate_markdown(gate: Gate) -> str:
     verdict = "✔ no slower than production" if gate.passed else "✘ slower than production"
     if gate.thin:
         verdict = "✘ inconclusive"
-    rows = ["| | production p95 | this pull request p95 | limit |", "| --- | --- | --- | --- |"]
+    rows = [
+        "| | production p50 | this pull request p50 | limit | production p95 | this pull request p95 |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
     for kind in BUDGET_CPU_P95_MS:
-        was = production.cpu_kind[kind].p95 if kind in production.cpu_kind else "n/a"
-        now = candidate.cpu_kind[kind].p95 if kind in candidate.cpu_kind else "n/a"
+        was = production.cpu_kind.get(kind)
+        now = candidate.cpu_kind.get(kind)
         limit = gate.limits.get(kind)
-        mark = "✔" if limit is not None and isinstance(now, float) and now <= limit else "✘"
-        rows.append(f"| {kind} CPU | {was} | {now} | {limit if limit is not None else 'n/a'} {mark} |")
+        mark = "✔" if limit is not None and now is not None and now.p50 <= limit else "✘"
+        rows.append(
+            f"| {kind} CPU | {was.p50 if was else 'n/a'} | {now.p50 if now else 'n/a'} "
+            f"| {limit if limit is not None else 'n/a'} {mark} "
+            f"| {was.p95 if was else 'n/a'} | {now.p95 if now else 'n/a'} |"
+        )
     startup = "n/a" if candidate.startup_ms is None else f"{candidate.startup_ms} ms"
     notes = [
-        f"limit = {1 + GATE_SLOWER:g} times production plus {GATE_SLACK_MS:g} ms, both measured in this run",
+        f"limit = {1 + GATE_SLOWER:g} times production's median plus {GATE_SLACK_MS:g} ms, both measured in this run; "
+        "p95 is shown, and its budget is checked on main",
         f"errors {candidate.errors}/{candidate.requests} (< {BUDGET_ERROR_RATE:.1%})",
         f"startup {startup} (< {GATE_STARTUP_CEILING_MS} ms; the {BUDGET_STARTUP_MS} ms budget is checked on main)",
     ]

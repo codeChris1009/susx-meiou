@@ -172,6 +172,38 @@ def test_the_gate_blocks_a_slower_pull_request_even_within_the_budget() -> None:
     assert "slower than production" in gate_markdown(gate)
 
 
+def spread(kind: str, typical: float, outlier: float) -> list[Invocation]:
+    """A full sample of one kind on every gated route: 90% at `typical`, the slowest 10% at `outlier`"""
+    count = MIN_SAMPLES
+    slow = count // 10
+    return [
+        Invocation(route, kind, "", cpu, cpu)
+        for route in ROUTES
+        for cpu in [typical] * (count - slow) + [outlier] * slow
+    ]
+
+
+def test_the_gate_compares_medians_so_a_few_slow_isolates_block_nothing() -> None:
+    samples = [Sample("w", "/api/health", "warm", 200, 1.0)]
+    production = summarise("https://x", samples, spread("cold", 5.0, 7.0) + spread("warm", 4.0, 6.0))
+    candidate = summarise("https://x", samples, spread("cold", 5.0, 40.0) + spread("warm", 4.0, 20.0))
+
+    gate = compare(candidate, production)
+
+    assert candidate.cpu_kind["cold"].p95 > 2 * production.cpu_kind["cold"].p95
+    assert gate.limits == {"cold": 10.0, "warm": 8.6}
+    assert gate.passed
+    assert "| cold CPU | 5.0 | 5.0 | 10.0 ✔ |" in gate_markdown(gate)
+
+
+def test_the_gate_blocks_a_pull_request_that_moves_the_median() -> None:
+    samples = [Sample("w", "/api/health", "warm", 200, 1.0)]
+    production = summarise("https://x", samples, spread("cold", 5.0, 7.0) + spread("warm", 4.0, 6.0))
+    candidate = summarise("https://x", samples, spread("cold", 5.0, 7.0) + spread("warm", 9.0, 11.0))
+
+    assert not compare(candidate, production).passed
+
+
 def test_the_gate_passes_a_slow_day_that_slows_both_alike() -> None:
     gate = compare(report(cold=59.0, warm=19.0), report(cold=55.0, warm=18.0))
 
