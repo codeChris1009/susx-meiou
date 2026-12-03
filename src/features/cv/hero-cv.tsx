@@ -111,7 +111,7 @@ function Timeline({
 export function HeroCv() {
   const { t } = useI18n()
   return (
-    <div className="animate-rise mt-8 [--rise-delay:200ms]">
+    <div className="animate-rise mt-6 [--rise-delay:200ms]">
       <p className="text-xl font-medium text-pretty sm:text-2xl">
         {t("cv.positioning")}
       </p>

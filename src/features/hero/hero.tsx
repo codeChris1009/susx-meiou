@@ -100,7 +100,7 @@ export function Hero() {
         <span className="hero-mark absolute inset-0" />
       </div>
 
-      <div className="hero-content container-wide relative flex min-h-[calc(88svh-4rem)] flex-col justify-between gap-16 pt-8 pb-12 sm:min-h-[calc(100svh-4rem)] lg:pb-28">
+      <div className="hero-content container-wide relative flex min-h-[calc(88svh-4rem)] flex-col justify-between gap-8 pt-8 pb-12 sm:min-h-[calc(100svh-4rem)] lg:pb-28">
         <p
           lang={labels}
           className="animate-rise grid grid-cols-2 gap-4 border-b border-foreground/10 pb-4 text-label tracking-24 text-muted-foreground uppercase sm:grid-cols-4"
@@ -140,7 +140,7 @@ export function Hero() {
 
           <HeroCv />
 
-          <div className="mt-12 grid gap-10 border-t border-foreground/10 pt-8 lg:grid-cols-12 lg:items-end">
+          <div className="mt-8 grid gap-10 border-t border-foreground/10 pt-8 lg:grid-cols-12 lg:items-end">
             <div className="animate-rise [--rise-delay:260ms] lg:col-span-5">
               <p className="text-lg font-medium tracking-[0.12em] sm:text-xl">
                 {t("hero.tagline")}
