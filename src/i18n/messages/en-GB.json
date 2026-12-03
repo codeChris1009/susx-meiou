@@ -199,6 +199,94 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "contact.open": {
+    "text": "Contact",
+    "source": "2b5c3d26",
+    "status": "machine"
+  },
+  "contact.title": {
+    "text": "Write to {name}",
+    "source": "3367c9dc",
+    "status": "machine"
+  },
+  "contact.lede": {
+    "text": "About a role, a project or a question. {name} reads every message and replies by email.",
+    "source": "633590b7",
+    "status": "machine"
+  },
+  "contact.name": { "text": "Name", "source": "dcd1d522", "status": "machine" },
+  "contact.email": {
+    "text": "Email",
+    "source": "969ccbd3",
+    "status": "machine"
+  },
+  "contact.company": {
+    "text": "Company",
+    "source": "de4743c8",
+    "status": "machine"
+  },
+  "contact.optional": {
+    "text": "(optional)",
+    "source": "0059798b",
+    "status": "machine"
+  },
+  "contact.message": {
+    "text": "Message",
+    "source": "2f77668a",
+    "status": "machine"
+  },
+  "contact.note": {
+    "text": "Your message is kept for {days} days and only {name} reads it. This form loads Cloudflare Turnstile, which checks that a person is writing.",
+    "source": "02e228f6",
+    "status": "machine"
+  },
+  "contact.send": { "text": "Send", "source": "f6f4688f", "status": "machine" },
+  "contact.sending": {
+    "text": "Sending",
+    "source": "e595f17f",
+    "status": "machine"
+  },
+  "contact.waiting": {
+    "text": "One moment: the check that you are a person has not finished yet.",
+    "source": "edca6196",
+    "status": "machine"
+  },
+  "contact.unavailable": {
+    "text": "The check that you are a person could not load, so the form cannot send. Reload the page and try again.",
+    "source": "30ac7dbc",
+    "status": "machine"
+  },
+  "contact.refused": {
+    "text": "The check that you are a person did not pass. It has started again; send once more.",
+    "source": "dd50885f",
+    "status": "machine"
+  },
+  "contact.invalid": {
+    "text": "Something in the form was not accepted. Check the email address and try again.",
+    "source": "7191ec18",
+    "status": "machine"
+  },
+  "contact.failed": {
+    "text": "The message did not go through. Try again in a moment.",
+    "source": "a06feea0",
+    "status": "machine"
+  },
+  "contact.sent.title": {
+    "text": "Message sent",
+    "source": "0a1f2fbc",
+    "status": "machine"
+  },
+  "contact.sent.body": {
+    "text": "Thank you. {name} will reply to {email}.",
+    "source": "ddfc00d8",
+    "status": "machine"
+  },
+  "contact.done": { "text": "Done", "source": "11a6767d", "status": "machine" },
+  "contact.close": {
+    "text": "Close",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
   "works.title": { "text": "Works", "source": "2b4c8c6d", "status": "machine" },
   "works.subtitle": {
     "text": "Selected projects",
@@ -573,6 +661,21 @@
   "privacy.kept.p1": {
     "text": "A visit's details are deleted after {days} days. Before that, they are added to monthly totals by network type, country and language, which hold no organisation name and no time finer than the month, and are kept.",
     "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.contact.heading": {
+    "text": "If you write to Alan",
+    "source": "f3f5903b",
+    "status": "machine"
+  },
+  "privacy.contact.p1": {
+    "text": "The contact form sends what you type in it: your name, email address, company if you give one, and the message, with the page's language. They are kept for {messageDays} days, then deleted, and only Alan reads them.",
+    "source": "0da986cd",
+    "status": "machine"
+  },
+  "privacy.contact.p2": {
+    "text": "Opening the form loads Cloudflare Turnstile, which looks at signals from your browser to tell a person from a bot. It loads only when you open the form and does not read what you type.",
+    "source": "bde57fac",
     "status": "machine"
   },
   "privacy.no.heading": {

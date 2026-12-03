@@ -211,6 +211,102 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "contact.open": {
+    "text": "Contact",
+    "source": "2b5c3d26",
+    "status": "machine"
+  },
+  "contact.title": {
+    "text": "Schrijf {name}",
+    "source": "3367c9dc",
+    "status": "machine"
+  },
+  "contact.lede": {
+    "text": "Over een functie, een project of een vraag. {name} leest elk bericht en antwoordt per e-mail.",
+    "source": "633590b7",
+    "status": "machine"
+  },
+  "contact.name": { "text": "Naam", "source": "dcd1d522", "status": "machine" },
+  "contact.email": {
+    "text": "E-mail",
+    "source": "969ccbd3",
+    "status": "machine"
+  },
+  "contact.company": {
+    "text": "Bedrijf",
+    "source": "de4743c8",
+    "status": "machine"
+  },
+  "contact.optional": {
+    "text": "(optioneel)",
+    "source": "0059798b",
+    "status": "machine"
+  },
+  "contact.message": {
+    "text": "Bericht",
+    "source": "2f77668a",
+    "status": "machine"
+  },
+  "contact.note": {
+    "text": "Je bericht wordt {days} dagen bewaard en alleen {name} leest het. Dit formulier laadt Cloudflare Turnstile, dat controleert of er een mens schrijft.",
+    "source": "02e228f6",
+    "status": "machine"
+  },
+  "contact.send": {
+    "text": "Versturen",
+    "source": "f6f4688f",
+    "status": "machine"
+  },
+  "contact.sending": {
+    "text": "Versturen",
+    "source": "e595f17f",
+    "status": "machine"
+  },
+  "contact.waiting": {
+    "text": "Een ogenblik: de controle of je een mens bent is nog niet klaar.",
+    "source": "edca6196",
+    "status": "machine"
+  },
+  "contact.unavailable": {
+    "text": "De controle of je een mens bent kon niet laden, dus het formulier kan niet worden verstuurd. Laad de pagina opnieuw en probeer het nog eens.",
+    "source": "30ac7dbc",
+    "status": "machine"
+  },
+  "contact.refused": {
+    "text": "De controle of je een mens bent is niet geslaagd. Ze is opnieuw begonnen; verstuur nog een keer.",
+    "source": "dd50885f",
+    "status": "machine"
+  },
+  "contact.invalid": {
+    "text": "Een veld in het formulier werd niet geaccepteerd. Controleer het e-mailadres en probeer het opnieuw.",
+    "source": "7191ec18",
+    "status": "machine"
+  },
+  "contact.failed": {
+    "text": "Het bericht is niet verstuurd. Probeer het zo meteen opnieuw.",
+    "source": "a06feea0",
+    "status": "machine"
+  },
+  "contact.sent.title": {
+    "text": "Bericht verstuurd",
+    "source": "0a1f2fbc",
+    "status": "machine"
+  },
+  "contact.sent.body": {
+    "text": "Dank je. {name} antwoordt naar {email}.",
+    "source": "ddfc00d8",
+    "status": "machine"
+  },
+  "contact.done": {
+    "text": "Klaar",
+    "source": "11a6767d",
+    "status": "machine"
+  },
+  "contact.close": {
+    "text": "Sluiten",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
   "works.title": {
     "text": "Projecten",
     "source": "2b4c8c6d",
@@ -617,6 +713,21 @@
   "privacy.kept.p1": {
     "text": "De details van een bezoek worden na {days} dagen verwijderd. Daarvoor worden ze opgeteld bij maandtotalen per netwerktype, land en taal, die geen organisatienaam en geen tijd fijner dan de maand bevatten, en die bewaard blijven.",
     "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.contact.heading": {
+    "text": "Als je Alan schrijft",
+    "source": "f3f5903b",
+    "status": "machine"
+  },
+  "privacy.contact.p1": {
+    "text": "Het contactformulier verstuurt wat je erin typt: je naam, je e-mailadres, je bedrijf als je dat opgeeft en het bericht, met de taal van de pagina. Dit wordt {messageDays} dagen bewaard en daarna verwijderd, en alleen Alan leest het.",
+    "source": "0da986cd",
+    "status": "machine"
+  },
+  "privacy.contact.p2": {
+    "text": "Het openen van het formulier laadt Cloudflare Turnstile, dat signalen van je browser bekijkt om een mens van een bot te onderscheiden. Het laadt alleen als je het formulier opent en leest niet wat je typt.",
+    "source": "bde57fac",
     "status": "machine"
   },
   "privacy.no.heading": {

@@ -1,14 +1,18 @@
-"""The D1 and KV adapters: the Workers runtime side of `meiou.kernel.storage`.
+"""The D1, KV and fetch adapters: the Workers runtime side of `meiou.kernel.storage` and `meiou.kernel.outbound`.
 
 Imports `pyodide.ffi`, which exists only inside the Workers runtime, so only the entrypoint imports
 this module; slices and tests depend on the interfaces in `meiou.kernel.storage` and never load it.
 """
 
-from collections.abc import Sequence
+import json
+from collections.abc import Mapping, Sequence
+from http import HTTPMethod
 from typing import Any
 
-from pyodide.ffi import jsnull
+from pyodide.ffi import JsException, jsnull
+from workers import fetch
 
+from meiou.kernel.outbound import Outbound
 from meiou.kernel.storage import Database, KeyValue, Param, Row, Statement, Stores
 
 
@@ -65,6 +69,19 @@ class KV(KeyValue):
             await self._kv.put(key, value)
             return
         await self._kv.put(key, value, {"expirationTtl": ttl})  # the SDK converts the dict to a JS options object
+
+
+class Fetch(Outbound):
+    """`Outbound` over the runtime's `fetch`"""
+
+    async def post_json(self, url: str, body: Mapping[str, str]) -> object:
+        try:
+            response = await fetch(
+                url, method=HTTPMethod.POST, headers={"content-type": "application/json"}, body=json.dumps(dict(body))
+            )
+            return await response.json()
+        except JsException as error:  # unreachable, or a reply that is not JSON
+            raise OSError(str(error)) from error
 
 
 def stores(env: Any) -> Stores:

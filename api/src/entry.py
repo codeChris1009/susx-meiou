@@ -20,9 +20,11 @@ from typing import Any
 from workers import WorkerEntrypoint, asgi, wait_until
 
 from meiou.app import PRIMED, create_app
+from meiou.features.contact import service as contact
 from meiou.features.tracking import service as tracking
-from meiou.kernel.cloudflare import stores
+from meiou.kernel.cloudflare import Fetch, stores
 from meiou.kernel.edge import SCOPE_KEY, from_cf
+from meiou.kernel.outbound import SCOPE_KEY as OUTBOUND
 from meiou.kernel.prime import prime
 from meiou.kernel.storage import SCOPE_KEY as STORES
 
@@ -36,6 +38,9 @@ primed = prime(app, PRIMED)
 # it added about 0.8 s to building the deploy snapshot, for the little garbage import and priming leave behind.
 gc.freeze()
 
+outbound = Fetch()
+"""Outbound HTTP, the same for every request"""
+
 
 class Default(WorkerEntrypoint):
     async def fetch(self, request: Any) -> object:
@@ -46,6 +51,7 @@ class Default(WorkerEntrypoint):
         async def with_context(scope: dict[str, Any], receive: Any, send: Any) -> None:
             scope[SCOPE_KEY] = edge
             scope[STORES] = bound
+            scope[OUTBOUND] = outbound
             await app(scope, receive, send)
 
         response, streaming = await asgi.process_request(with_context, request, self.env, self.ctx)
@@ -54,6 +60,9 @@ class Default(WorkerEntrypoint):
         return response
 
     async def scheduled(self, controller: Any, env: Any = None, ctx: Any = None) -> None:
-        """The daily cron (wrangler.jsonc): forget visits past the retention period. Bindings come from `self.env`,
-        as in `fetch`; the runtime passed `env` here as None when tried locally"""
-        await tracking.forget(stores(self.env).db, datetime.now(UTC))
+        """The daily cron (wrangler.jsonc): forget visits and messages past their retention periods. Bindings come
+        from `self.env`, as in `fetch`; the runtime passed `env` here as None when tried locally"""
+        db = stores(self.env).db
+        now = datetime.now(UTC)
+        await tracking.forget(db, now)
+        await contact.forget(db, now)

@@ -211,6 +211,102 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "contact.open": {
+    "text": "Contact",
+    "source": "2b5c3d26",
+    "status": "machine"
+  },
+  "contact.title": {
+    "text": "Écrire à {name}",
+    "source": "3367c9dc",
+    "status": "machine"
+  },
+  "contact.lede": {
+    "text": "Pour un poste, un projet ou une question. {name} lit chaque message et répond par e-mail.",
+    "source": "633590b7",
+    "status": "machine"
+  },
+  "contact.name": { "text": "Nom", "source": "dcd1d522", "status": "machine" },
+  "contact.email": {
+    "text": "E-mail",
+    "source": "969ccbd3",
+    "status": "machine"
+  },
+  "contact.company": {
+    "text": "Entreprise",
+    "source": "de4743c8",
+    "status": "machine"
+  },
+  "contact.optional": {
+    "text": "(facultatif)",
+    "source": "0059798b",
+    "status": "machine"
+  },
+  "contact.message": {
+    "text": "Message",
+    "source": "2f77668a",
+    "status": "machine"
+  },
+  "contact.note": {
+    "text": "Votre message est conservé {days} jours et seul {name} le lit. Ce formulaire charge Cloudflare Turnstile, qui vérifie qu'une personne écrit.",
+    "source": "02e228f6",
+    "status": "machine"
+  },
+  "contact.send": {
+    "text": "Envoyer",
+    "source": "f6f4688f",
+    "status": "machine"
+  },
+  "contact.sending": {
+    "text": "Envoi",
+    "source": "e595f17f",
+    "status": "machine"
+  },
+  "contact.waiting": {
+    "text": "Un instant : la vérification que vous êtes une personne n'est pas encore terminée.",
+    "source": "edca6196",
+    "status": "machine"
+  },
+  "contact.unavailable": {
+    "text": "La vérification que vous êtes une personne n'a pas pu se charger, le formulaire ne peut donc pas être envoyé. Rechargez la page et réessayez.",
+    "source": "30ac7dbc",
+    "status": "machine"
+  },
+  "contact.refused": {
+    "text": "La vérification que vous êtes une personne n'a pas abouti. Elle a recommencé ; envoyez à nouveau.",
+    "source": "dd50885f",
+    "status": "machine"
+  },
+  "contact.invalid": {
+    "text": "Un champ du formulaire n'a pas été accepté. Vérifiez l'adresse e-mail et réessayez.",
+    "source": "7191ec18",
+    "status": "machine"
+  },
+  "contact.failed": {
+    "text": "Le message n'est pas parti. Réessayez dans un instant.",
+    "source": "a06feea0",
+    "status": "machine"
+  },
+  "contact.sent.title": {
+    "text": "Message envoyé",
+    "source": "0a1f2fbc",
+    "status": "machine"
+  },
+  "contact.sent.body": {
+    "text": "Merci. {name} répondra à {email}.",
+    "source": "ddfc00d8",
+    "status": "machine"
+  },
+  "contact.done": {
+    "text": "Terminé",
+    "source": "11a6767d",
+    "status": "machine"
+  },
+  "contact.close": {
+    "text": "Fermer",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
   "works.title": {
     "text": "Projets",
     "source": "2b4c8c6d",
@@ -617,6 +713,21 @@
   "privacy.kept.p1": {
     "text": "Le détail d’une visite est supprimé après {days} jours. Avant cela, il est ajouté à des totaux mensuels par type de réseau, pays et langue, qui ne contiennent aucun nom d’organisation ni aucune date plus fine que le mois, et qui sont conservés.",
     "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.contact.heading": {
+    "text": "Si vous écrivez à Alan",
+    "source": "f3f5903b",
+    "status": "machine"
+  },
+  "privacy.contact.p1": {
+    "text": "Le formulaire de contact envoie ce que vous y saisissez : votre nom, votre adresse e-mail, votre entreprise si vous l'indiquez et le message, avec la langue de la page. Ces données sont conservées {messageDays} jours, puis supprimées, et seul Alan les lit.",
+    "source": "0da986cd",
+    "status": "machine"
+  },
+  "privacy.contact.p2": {
+    "text": "L'ouverture du formulaire charge Cloudflare Turnstile, qui examine des signaux de votre navigateur pour distinguer une personne d'un robot. Il ne se charge que lorsque vous ouvrez le formulaire et ne lit pas ce que vous saisissez.",
+    "source": "bde57fac",
     "status": "machine"
   },
   "privacy.no.heading": {

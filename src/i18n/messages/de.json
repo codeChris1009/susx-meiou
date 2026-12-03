@@ -215,6 +215,102 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "contact.open": {
+    "text": "Kontakt",
+    "source": "2b5c3d26",
+    "status": "machine"
+  },
+  "contact.title": {
+    "text": "Schreib {name}",
+    "source": "3367c9dc",
+    "status": "machine"
+  },
+  "contact.lede": {
+    "text": "Zu einer Stelle, einem Projekt oder einer Frage. {name} liest jede Nachricht und antwortet per E-Mail.",
+    "source": "633590b7",
+    "status": "machine"
+  },
+  "contact.name": { "text": "Name", "source": "dcd1d522", "status": "machine" },
+  "contact.email": {
+    "text": "E-Mail",
+    "source": "969ccbd3",
+    "status": "machine"
+  },
+  "contact.company": {
+    "text": "Unternehmen",
+    "source": "de4743c8",
+    "status": "machine"
+  },
+  "contact.optional": {
+    "text": "(optional)",
+    "source": "0059798b",
+    "status": "machine"
+  },
+  "contact.message": {
+    "text": "Nachricht",
+    "source": "2f77668a",
+    "status": "machine"
+  },
+  "contact.note": {
+    "text": "Deine Nachricht wird {days} Tage aufbewahrt und nur {name} liest sie. Dieses Formular lädt Cloudflare Turnstile, das prüft, ob ein Mensch schreibt.",
+    "source": "02e228f6",
+    "status": "machine"
+  },
+  "contact.send": {
+    "text": "Senden",
+    "source": "f6f4688f",
+    "status": "machine"
+  },
+  "contact.sending": {
+    "text": "Wird gesendet",
+    "source": "e595f17f",
+    "status": "machine"
+  },
+  "contact.waiting": {
+    "text": "Einen Moment: Die Prüfung, ob du ein Mensch bist, ist noch nicht fertig.",
+    "source": "edca6196",
+    "status": "machine"
+  },
+  "contact.unavailable": {
+    "text": "Die Prüfung, ob du ein Mensch bist, konnte nicht geladen werden, daher lässt sich das Formular nicht senden. Lade die Seite neu und versuch es noch einmal.",
+    "source": "30ac7dbc",
+    "status": "machine"
+  },
+  "contact.refused": {
+    "text": "Die Prüfung, ob du ein Mensch bist, ist nicht bestanden. Sie hat neu begonnen; sende noch einmal.",
+    "source": "dd50885f",
+    "status": "machine"
+  },
+  "contact.invalid": {
+    "text": "Ein Feld im Formular wurde nicht angenommen. Prüf die E-Mail-Adresse und versuch es noch einmal.",
+    "source": "7191ec18",
+    "status": "machine"
+  },
+  "contact.failed": {
+    "text": "Die Nachricht ist nicht angekommen. Versuch es gleich noch einmal.",
+    "source": "a06feea0",
+    "status": "machine"
+  },
+  "contact.sent.title": {
+    "text": "Nachricht gesendet",
+    "source": "0a1f2fbc",
+    "status": "machine"
+  },
+  "contact.sent.body": {
+    "text": "Danke. {name} antwortet an {email}.",
+    "source": "ddfc00d8",
+    "status": "machine"
+  },
+  "contact.done": {
+    "text": "Fertig",
+    "source": "11a6767d",
+    "status": "machine"
+  },
+  "contact.close": {
+    "text": "Schließen",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
   "works.title": {
     "text": "Projekte",
     "source": "2b4c8c6d",
@@ -625,6 +721,21 @@
   "privacy.kept.p1": {
     "text": "Die Details eines Besuchs werden nach {days} Tagen gelöscht. Vorher fließen sie in Monatssummen nach Netzwerktyp, Land und Sprache ein, die keinen Organisationsnamen und keine Zeit genauer als den Monat enthalten und aufbewahrt werden.",
     "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.contact.heading": {
+    "text": "Wenn du Alan schreibst",
+    "source": "f3f5903b",
+    "status": "machine"
+  },
+  "privacy.contact.p1": {
+    "text": "Das Kontaktformular sendet, was du eingibst: deinen Namen, deine E-Mail-Adresse, dein Unternehmen, falls du es angibst, und die Nachricht, dazu die Sprache der Seite. Diese Daten werden {messageDays} Tage aufbewahrt, dann gelöscht, und nur Alan liest sie.",
+    "source": "0da986cd",
+    "status": "machine"
+  },
+  "privacy.contact.p2": {
+    "text": "Beim Öffnen des Formulars wird Cloudflare Turnstile geladen, das Signale deines Browsers prüft, um einen Menschen von einem Bot zu unterscheiden. Es lädt nur, wenn du das Formular öffnest, und liest nicht, was du eingibst.",
+    "source": "bde57fac",
     "status": "machine"
   },
   "privacy.no.heading": {

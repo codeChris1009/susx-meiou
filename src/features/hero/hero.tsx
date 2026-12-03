@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
 import { featured, platforms, practice, year } from "@/content"
+import { ContactAction } from "@/features/contact/contact-dialog"
 import { HeroCv } from "@/features/cv/hero-cv"
 import { useMagnetic } from "@/hooks/use-magnetic"
 import { useI18n } from "@/i18n/i18n"
@@ -162,6 +163,7 @@ export function Hero() {
                 <Roll>{t("hero.explore")}</Roll>
                 <ArrowDown className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/action:translate-y-0.5" />
               </a>
+              <ContactAction />
               <a
                 ref={github}
                 href={site.github}

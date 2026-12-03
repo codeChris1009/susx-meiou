@@ -211,6 +211,106 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "contact.open": {
+    "text": "Contacto",
+    "source": "2b5c3d26",
+    "status": "machine"
+  },
+  "contact.title": {
+    "text": "Escribir a {name}",
+    "source": "3367c9dc",
+    "status": "machine"
+  },
+  "contact.lede": {
+    "text": "Sobre un puesto, un proyecto o una pregunta. {name} lee cada mensaje y responde por correo.",
+    "source": "633590b7",
+    "status": "machine"
+  },
+  "contact.name": {
+    "text": "Nombre",
+    "source": "dcd1d522",
+    "status": "machine"
+  },
+  "contact.email": {
+    "text": "Correo electrónico",
+    "source": "969ccbd3",
+    "status": "machine"
+  },
+  "contact.company": {
+    "text": "Empresa",
+    "source": "de4743c8",
+    "status": "machine"
+  },
+  "contact.optional": {
+    "text": "(opcional)",
+    "source": "0059798b",
+    "status": "machine"
+  },
+  "contact.message": {
+    "text": "Mensaje",
+    "source": "2f77668a",
+    "status": "machine"
+  },
+  "contact.note": {
+    "text": "Tu mensaje se guarda durante {days} días y solo lo lee {name}. Este formulario carga Cloudflare Turnstile, que comprueba que escribe una persona.",
+    "source": "02e228f6",
+    "status": "machine"
+  },
+  "contact.send": {
+    "text": "Enviar",
+    "source": "f6f4688f",
+    "status": "machine"
+  },
+  "contact.sending": {
+    "text": "Enviando",
+    "source": "e595f17f",
+    "status": "machine"
+  },
+  "contact.waiting": {
+    "text": "Un momento: la comprobación de que eres una persona aún no ha terminado.",
+    "source": "edca6196",
+    "status": "machine"
+  },
+  "contact.unavailable": {
+    "text": "No se pudo cargar la comprobación de que eres una persona, así que el formulario no puede enviarse. Recarga la página e inténtalo de nuevo.",
+    "source": "30ac7dbc",
+    "status": "machine"
+  },
+  "contact.refused": {
+    "text": "La comprobación de que eres una persona no se superó. Ha vuelto a empezar; envía otra vez.",
+    "source": "dd50885f",
+    "status": "machine"
+  },
+  "contact.invalid": {
+    "text": "Algún campo del formulario no se aceptó. Revisa la dirección de correo e inténtalo de nuevo.",
+    "source": "7191ec18",
+    "status": "machine"
+  },
+  "contact.failed": {
+    "text": "El mensaje no se envió. Inténtalo de nuevo en un momento.",
+    "source": "a06feea0",
+    "status": "machine"
+  },
+  "contact.sent.title": {
+    "text": "Mensaje enviado",
+    "source": "0a1f2fbc",
+    "status": "machine"
+  },
+  "contact.sent.body": {
+    "text": "Gracias. {name} responderá a {email}.",
+    "source": "ddfc00d8",
+    "status": "machine"
+  },
+  "contact.done": {
+    "text": "Hecho",
+    "source": "11a6767d",
+    "status": "machine"
+  },
+  "contact.close": {
+    "text": "Cerrar",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
   "works.title": {
     "text": "Proyectos",
     "source": "2b4c8c6d",
@@ -613,6 +713,21 @@
   "privacy.kept.p1": {
     "text": "Los detalles de una visita se borran a los {days} días. Antes se suman a totales mensuales por tipo de red, país e idioma, que no contienen nombres de organizaciones ni fechas más precisas que el mes, y que se conservan.",
     "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.contact.heading": {
+    "text": "Si escribes a Alan",
+    "source": "f3f5903b",
+    "status": "machine"
+  },
+  "privacy.contact.p1": {
+    "text": "El formulario de contacto envía lo que escribes en él: tu nombre, tu correo electrónico, tu empresa si la indicas y el mensaje, junto con el idioma de la página. Se guardan durante {messageDays} días, después se eliminan, y solo Alan los lee.",
+    "source": "0da986cd",
+    "status": "machine"
+  },
+  "privacy.contact.p2": {
+    "text": "Al abrir el formulario se carga Cloudflare Turnstile, que examina señales de tu navegador para distinguir a una persona de un bot. Solo se carga cuando abres el formulario y no lee lo que escribes.",
+    "source": "bde57fac",
     "status": "machine"
   },
   "privacy.no.heading": {

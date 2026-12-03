@@ -1,9 +1,10 @@
-"""In-memory stand-ins for D1 and KV, so slices run under plain CPython"""
+"""In-memory stand-ins for D1, KV and outbound HTTP, so slices run under plain CPython"""
 
 import sqlite3
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
+from meiou.kernel.outbound import Outbound
 from meiou.kernel.storage import Database, KeyValue, Param, Row, Statement
 
 MIGRATIONS = Path(__file__).parent.parent / "migrations"
@@ -77,3 +78,17 @@ class MemoryKeyValue(KeyValue):
     async def put(self, key: str, value: str, *, ttl: int | None = None) -> None:
         self.values[key] = value
         self.ttls[key] = ttl
+
+
+class ScriptedOutbound(Outbound):
+    """`Outbound` that answers every POST with one reply, or raises when given an `OSError`; records what was sent"""
+
+    def __init__(self, reply: object) -> None:
+        self.reply = reply
+        self.sent: list[tuple[str, dict[str, str]]] = []
+
+    async def post_json(self, url: str, body: Mapping[str, str]) -> object:
+        self.sent.append((url, dict(body)))
+        if isinstance(self.reply, OSError):
+            raise self.reply
+        return self.reply

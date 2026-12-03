@@ -191,6 +191,98 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "contact.open": {
+    "text": "お問い合わせ",
+    "source": "2b5c3d26",
+    "status": "machine"
+  },
+  "contact.title": {
+    "text": "{name} へのメッセージ",
+    "source": "3367c9dc",
+    "status": "machine"
+  },
+  "contact.lede": {
+    "text": "求人、プロジェクト、ご質問など何でもどうぞ：{name} はすべてのメッセージを読み、メールで返信します",
+    "source": "633590b7",
+    "status": "machine"
+  },
+  "contact.name": {
+    "text": "お名前",
+    "source": "dcd1d522",
+    "status": "machine"
+  },
+  "contact.email": {
+    "text": "メールアドレス",
+    "source": "969ccbd3",
+    "status": "machine"
+  },
+  "contact.company": {
+    "text": "会社名",
+    "source": "de4743c8",
+    "status": "machine"
+  },
+  "contact.optional": {
+    "text": "（任意）",
+    "source": "0059798b",
+    "status": "machine"
+  },
+  "contact.message": {
+    "text": "メッセージ",
+    "source": "2f77668a",
+    "status": "machine"
+  },
+  "contact.note": {
+    "text": "メッセージは {days} 日間保存され、読むのは {name} だけです：このフォームは Cloudflare Turnstile を読み込み、人が書いていることを確認します",
+    "source": "02e228f6",
+    "status": "machine"
+  },
+  "contact.send": { "text": "送信", "source": "f6f4688f", "status": "machine" },
+  "contact.sending": {
+    "text": "送信中",
+    "source": "e595f17f",
+    "status": "machine"
+  },
+  "contact.waiting": {
+    "text": "少々お待ちください：人であることの確認がまだ終わっていません",
+    "source": "edca6196",
+    "status": "machine"
+  },
+  "contact.unavailable": {
+    "text": "人であることの確認を読み込めなかったため、送信できません：ページを再読み込みして、もう一度お試しください",
+    "source": "30ac7dbc",
+    "status": "machine"
+  },
+  "contact.refused": {
+    "text": "人であることの確認に通りませんでした：確認をやり直したので、もう一度送信してください",
+    "source": "dd50885f",
+    "status": "machine"
+  },
+  "contact.invalid": {
+    "text": "受け付けられない項目がありました：メールアドレスを確認して、もう一度お試しください",
+    "source": "7191ec18",
+    "status": "machine"
+  },
+  "contact.failed": {
+    "text": "メッセージを送信できませんでした：少し時間をおいて、もう一度お試しください",
+    "source": "a06feea0",
+    "status": "machine"
+  },
+  "contact.sent.title": {
+    "text": "送信しました",
+    "source": "0a1f2fbc",
+    "status": "machine"
+  },
+  "contact.sent.body": {
+    "text": "ありがとうございます：{name} から {email} へ返信します",
+    "source": "ddfc00d8",
+    "status": "machine"
+  },
+  "contact.done": { "text": "完了", "source": "11a6767d", "status": "machine" },
+  "contact.close": {
+    "text": "閉じる",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
   "works.title": { "text": "作品", "source": "2b4c8c6d", "status": "machine" },
   "works.subtitle": {
     "text": "選りすぐりのプロジェクト",
@@ -573,6 +665,21 @@
   "privacy.kept.p1": {
     "text": "訪問の詳細は {days} 日後に削除され、それまでにネットワークの種類、国、言語別の月間集計に加えられます：集計には組織名も月より細かい時刻も含まれず、こちらは保存されます",
     "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.contact.heading": {
+    "text": "Alan にメッセージを送る場合",
+    "source": "f3f5903b",
+    "status": "machine"
+  },
+  "privacy.contact.p1": {
+    "text": "お問い合わせフォームは、入力された内容（お名前、メールアドレス、記入があれば会社名、メッセージ）とページの言語を送信します：これらは {messageDays} 日後に削除され、読むのは Alan だけです",
+    "source": "0da986cd",
+    "status": "machine"
+  },
+  "privacy.contact.p2": {
+    "text": "フォームを開くと Cloudflare Turnstile が読み込まれ、ブラウザからの信号で人とボットを見分けます：読み込まれるのはフォームを開いたときだけで、入力内容は読みません",
+    "source": "bde57fac",
     "status": "machine"
   },
   "privacy.no.heading": {

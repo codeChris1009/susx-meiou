@@ -1,19 +1,14 @@
 """Recording beacons, and forgetting them after the retention period"""
 
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 
 from meiou.features.tracking.network import classify
 from meiou.features.tracking.schemas import Beacon
 from meiou.kernel.edge import Edge
-from meiou.kernel.storage import Database
+from meiou.kernel.storage import Database, stamp
 
 RETENTION = timedelta(days=180)
 """How long a visit and its events are kept (docs/cv-site-design.md §14)"""
-
-
-def stamp(moment: datetime) -> str:
-    """The one timestamp format in D1: UTC, millisecond ISO 8601, sorting as text"""
-    return moment.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S.") + f"{moment.microsecond // 1000:03d}Z"
 
 
 async def record(db: Database, beacon: Beacon, edge: Edge, now: datetime) -> None:

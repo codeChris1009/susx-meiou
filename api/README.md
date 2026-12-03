@@ -16,14 +16,17 @@ src/
     │   ├── cloudflare.py # their D1 and KV adapters: runtime-only, imported by the entrypoint alone
     │   ├── bindings.py   # FastAPI dependencies that hand a request its stores
     │   ├── edge.py       # the visitor's network as Cloudflare's edge saw it (organisation, country)
+    │   ├── outbound.py   # HTTP to other services (Turnstile), as an interface; its fetch adapter is in cloudflare.py
     │   └── prime.py      # requests each route once before the snapshot
     └── features/         # one folder per slice: router, schemas, service
         ├── health/
-        └── tracking/     # the visit beacon, network classification, 180-day retention and monthly totals
+        ├── tracking/     # the visit beacon, network classification, 180-day retention and monthly totals
+        └── contact/      # the contact form: Turnstile's Siteverify, then D1; 365-day retention
 migrations/               # D1 schema; CI applies it before each deploy
 tests/                  # mirrors features/; fakes.py swaps D1 and KV for SQLite and a dict
 bench/bench.py          # the performance gate (against production) and the budget check (of production)
 tools/links.py          # tracking links from the terminal: new, list, show (D1 over the HTTP API)
+tools/messages.py       # contact messages from the terminal, newest first
 tools/cloudflare.py     # the Cloudflare HTTP API client the bench and the tools share
 ```
 
@@ -34,15 +37,19 @@ tested under plain CPython
 
 Run from `api/`; `pnpm check` at the repo root runs the checks too
 
-| Command                                                                                                                                             | What it does                                                             |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `uv run pywrangler dev`                                                                                                                             | Local Worker on workerd, with local D1 and KV                            |
-| `uv run pytest`                                                                                                                                     | Tests                                                                    |
-| `uv run ruff check . && uv run mypy src tests bench tools`                                                                                          | Lint and strict types                                                    |
-| `uv run pywrangler deploy --env staging`                                                                                                            | Deploy `meiou-api-staging`, which the gate measures                      |
-| `uv run --env-file .env python -m bench.bench --worker meiou-api-staging --database meiou-staging --url https://meiou-api-staging.susx.workers.dev` | Measure against the budget; `.env` as [.env.example](.env.example) lists |
+| Command                                                                                                                                             | What it does                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `uv run pywrangler dev`                                                                                                                             | Local Worker on workerd, with local D1 and KV; copy [.dev.vars.example](.dev.vars.example) to `.dev.vars` first |
+| `uv run pytest`                                                                                                                                     | Tests                                                                                                           |
+| `uv run ruff check . && uv run mypy src tests bench tools`                                                                                          | Lint and strict types                                                                                           |
+| `uv run pywrangler deploy --env staging`                                                                                                            | Deploy `meiou-api-staging`, which the gate measures                                                             |
+| `uv run --env-file .env python -m bench.bench --worker meiou-api-staging --database meiou-staging --url https://meiou-api-staging.susx.workers.dev` | Measure against the budget; `.env` as [.env.example](.env.example) lists                                        |
 
 Production deploys from CI on a push to main ([api.yml](../.github/workflows/api.yml))
+
+The contact form needs the Turnstile widget's secret key set once on the production Worker, from `api/`:
+`uv run pywrangler secret put TURNSTILE_SECRET`. Until then `/api/contact` answers 503; staging uses Turnstile's
+published test secret ([wrangler.jsonc](wrangler.jsonc))
 
 ## Performance notes
 

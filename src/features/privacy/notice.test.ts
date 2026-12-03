@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest"
 
+import contact from "../../../api/src/meiou/features/contact/service.py?raw"
 import service from "../../../api/src/meiou/features/tracking/service.py?raw"
 import beacon from "../tracking/beacon.ts?raw"
 
-import { RETENTION_DAYS } from "./notice"
+import { MESSAGE_RETENTION_DAYS, RETENTION_DAYS } from "./notice"
 
 /** The notice in every language, as each message file holds it */
 const files = import.meta.glob<Record<string, string | { text: string }>>(
@@ -26,6 +27,16 @@ describe("the privacy notice", () => {
     // Every language fills the number in from RETENTION_DAYS, so none can state another
     for (const [tag, text] of texts)
       expect(text("privacy.kept.p1"), tag).toContain("{days}")
+  })
+
+  it("states how long the API keeps a message", () => {
+    const enforced = /^RETENTION = timedelta\(days=(\d+)\)$/m.exec(contact)
+
+    expect(Number(enforced?.[1])).toBe(MESSAGE_RETENTION_DAYS)
+    for (const [tag, text] of texts) {
+      expect(text("privacy.contact.p1"), tag).toContain("{messageDays}")
+      expect(text("contact.note"), tag).toContain("{days}")
+    }
   })
 
   it("names both signals the beacon honours", () => {

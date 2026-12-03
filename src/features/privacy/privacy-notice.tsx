@@ -5,7 +5,12 @@ import { SECTION, href } from "@/sections"
 
 import { useI18n } from "@/i18n/i18n"
 
-import { RETENTION_DAYS, UPDATED, notice } from "./notice"
+import {
+  MESSAGE_RETENTION_DAYS,
+  RETENTION_DAYS,
+  UPDATED,
+  notice,
+} from "./notice"
 
 const quiet = actionVariants({ tone: "quiet", className: "-mx-2.5 h-8" })
 
@@ -116,7 +121,10 @@ export function PrivacyPanel({
                 key={paragraph}
                 className="mt-3 max-w-prose text-sm text-pretty text-muted-foreground"
               >
-                {t(paragraph, { days: RETENTION_DAYS })}
+                {t(paragraph, {
+                  days: RETENTION_DAYS,
+                  messageDays: MESSAGE_RETENTION_DAYS,
+                })}
               </p>
             ))}
           </div>
