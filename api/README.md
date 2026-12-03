@@ -84,8 +84,12 @@ Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
   and p99. Tail cannot see version preview URLs, so the gate deploys a separate staging Worker
 - **A pull request is measured against production, in the same run**: the same code measured twice as slow on
   2026-12-02 as on 2026-11-30, so a fixed budget blocked pull requests for Cloudflare's slow days. The gate sends
-  each request to staging and production in the same moments and fails only when the pull request is more than 40%
-  plus 3 ms slower; the absolute budget is checked on main and weekly, and breaking it opens an issue
+  each request to staging and production in the same moments and fails only when the pull request's CPU median is
+  more than 40% plus 3 ms above production's; the absolute budget is checked on main and weekly, and breaking it opens
+  an issue
+- **The gate compares medians, not p95**: production's own p95 measured 7 to 62 ms (cold) across runs of the same
+  code, and comparing two p95s failed 2 of 5 pull requests that did not touch the measured routes (2026-12-03). A
+  change that costs CPU on every request still moves the median; p95 stays in the comment
 - **The bench deletes the visits its beacons open**, in production as on staging, so tracking never counts it
 - **The bench opens the tail through Cloudflare's API and reads its WebSocket**, rather than running `wrangler tail`:
   in CI, wrangler's tail recorded not one beacon in a six-minute run. The API's tail still drops some events, but
