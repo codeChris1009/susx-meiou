@@ -72,11 +72,13 @@ jobs:
     name: Deploy
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Deploy, then up to two measurements of about five minutes each
+    timeout-minutes: 25
     concurrency:
       group: api-production
       cancel-in-progress: false
     permissions:
+      actions: read
       contents: read
       issues: write
     steps:
@@ -104,7 +106,23 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: uv run --frozen pywrangler rollback --yes --message "smoke test failed for ${GITHUB_SHA::7}"
-      # The absolute budget. The code is already live, so breaking it opens an issue rather than failing the deploy
+      # Startup breaks the budget only when the previous deploy on main broke it too (BUDGET_STARTUP_MS in bench.py);
+      # empty when that run or its log cannot be read, and then this deploy is judged alone
+      - name: Read the previous deploy's startup time
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow api.yml --branch main --event push --status success \
+            --limit 5 --json databaseId --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID)][0].databaseId // empty")
+          ms=""
+          if [ -n "$run" ]; then
+            ms=$(gh run view "$run" --repo "$GITHUB_REPOSITORY" --log 2>/dev/null \
+              | grep -oE 'Worker Startup Time: [0-9]+' | head -1 | grep -oE '[0-9]+$' || true)
+          fi
+          echo "startup=$ms" >> "$GITHUB_OUTPUT"
+      # The absolute budget. The code is already live, so breaking it opens an issue rather than failing the deploy.
+      # A single run's p95 moves with a few slow isolates, so a broken budget is measured once more before it counts
       - name: Measure production against the budget
         id: bench
         continue-on-error: true
@@ -115,9 +133,23 @@ jobs:
         run: >-
           uv run --frozen python -m bench.bench --worker meiou-api --database meiou
           --url https://meiou-api.susx.workers.dev --cold 60 --warm 120
-          --startup-ms "${{ steps.worker.outputs.startup }}" --markdown report.md
+          --startup-ms "${{ steps.worker.outputs.startup }}"
+          --previous-startup-ms "${{ steps.previous.outputs.startup }}" --markdown report.md
+      - name: Measure again before calling the budget broken
+        id: again
+        if: steps.bench.outcome == 'failure'
+        continue-on-error: true
+        working-directory: api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          uv run --frozen python -m bench.bench --worker meiou-api --database meiou
+          --url https://meiou-api.susx.workers.dev --cold 60 --warm 120
+          --startup-ms "${{ steps.worker.outputs.startup }}"
+          --previous-startup-ms "${{ steps.previous.outputs.startup }}" --markdown report.md
       - name: Open an issue when the budget is broken
-        if: steps.bench.outcome == 'failure' && hashFiles('api/report.md') != ''
+        if: steps.again.outcome == 'failure' && hashFiles('api/report.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
@@ -139,6 +171,18 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Measure production
         id: bench
+        continue-on-error: true
+        working-directory: api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          uv run --frozen python -m bench.bench --worker meiou-api --database meiou
+          --url https://meiou-api.susx.workers.dev --cold 40 --warm 80 --markdown report.md
+      # As on main: a broken budget is measured once more before it counts
+      - name: Measure again before calling the budget broken
+        id: again
+        if: steps.bench.outcome == 'failure'
         working-directory: api
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -147,7 +191,7 @@ jobs:
           uv run --frozen python -m bench.bench --worker meiou-api --database meiou
           --url https://meiou-api.susx.workers.dev --cold 40 --warm 80 --markdown report.md
       - name: Open an issue when the budget is broken
-        if: failure() && hashFiles('api/report.md') != ''
+        if: failure() && steps.again.outcome == 'failure' && hashFiles('api/report.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-

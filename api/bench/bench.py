@@ -53,8 +53,12 @@ CPU p95 per request, by connection kind, for production on main and weekly
   changes that make cold starts heavier (measured 11 to 29 ms on 2026-11-30)
 """
 BUDGET_STARTUP_MS = 3000
-"""The startup time `wrangler deploy` reports, which for Python is building the deploy snapshot (2.2 to 2.7 s on
-2026-11-30); checked on main"""
+"""
+The startup time `wrangler deploy` reports, which for Python is building the deploy snapshot (2.2 to 2.7 s on
+2026-11-30); checked on main, and broken only when the previous deploy on main broke it too: on 2026-12-03 the same
+code measured 2.0 to 7.1 s from one deploy to the next, so a single reading says more about Cloudflare's moment than
+about the code, while code that grew heavier stays over in every deploy after it
+"""
 GATE_SLOWER = 0.4
 """
 How much slower than production a pull request's CPU median (p50) may be, per connection kind, measured in the same run
@@ -156,6 +160,8 @@ class Report:
     cpu_all: Stats | None = None
     cpu_kind: dict[str, Stats] = field(default_factory=dict)
     startup_ms: int | None = None
+    previous_startup_ms: int | None = None
+    """The previous deploy's startup time on main; with it, startup breaks the budget only when both did"""
     thin: list[str] = field(default_factory=list)
     passed: bool = False
 
@@ -263,13 +269,27 @@ def parse_tail(messages: Iterable[str | bytes], run: str) -> list[Invocation]:
     return invocations
 
 
+@dataclass(frozen=True)
+class Startup:
+    """The startup times `wrangler deploy` reported: this deploy's, and the previous one's on main when known"""
+
+    ms: int | None = None
+    previous_ms: int | None = None
+
+    def over(self) -> bool:
+        """Whether startup breaks its budget: this deploy over it, and the previous one too when it is known"""
+        if self.ms is None or self.ms < BUDGET_STARTUP_MS:
+            return False
+        return self.previous_ms is None or self.previous_ms >= BUDGET_STARTUP_MS
+
+
 def summarise(
     url: str,
     samples: list[Sample],
     invocations: list[Invocation],
     *,
     by_version: bool = False,
-    startup_ms: int | None = None,
+    startup: Startup | None = None,
 ) -> Report:
     errors = sum(1 for s in samples if s.status >= 500)
     report = Report(url=url, requests=len(samples), errors=errors, error_rate=round(errors / len(samples), 4))
@@ -292,7 +312,9 @@ def summarise(
     report.cpu = rows(cpu)
     report.wall = rows(wall)
     report.cpu_kind = {k.removeprefix("kind:"): stats(v) for k, v in sorted(cpu.items()) if k.startswith("kind:")}
-    report.startup_ms = startup_ms
+    startup = startup or Startup()
+    report.startup_ms = startup.ms
+    report.previous_startup_ms = startup.previous_ms
     report.client = {k: stats(v) for k, v in sorted(client.items())}
     report.cpu_all = stats(cpu["all"]) if cpu.get("all") else None
     report.thin = [
@@ -306,7 +328,7 @@ def summarise(
         and all(kind in report.cpu_kind for kind in BUDGET_CPU_P95_MS)
         and all(report.cpu_kind[kind].p95 < budget for kind, budget in BUDGET_CPU_P95_MS.items())
         and report.error_rate < BUDGET_ERROR_RATE
-        and (startup_ms is None or startup_ms < BUDGET_STARTUP_MS)
+        and not startup.over()
     )
     return report
 
@@ -326,13 +348,14 @@ def markdown(report: Report) -> str:
         for kind, budget in BUDGET_CPU_P95_MS.items()
     )
     startup = "n/a" if report.startup_ms is None else f"{report.startup_ms} ms"
+    previous = "" if report.previous_startup_ms is None else f", previous deploy {report.previous_startup_ms} ms"
     if report.thin:
         verdict = "✘ inconclusive" if not report.passed else verdict
         kinds += f" · under {MIN_SAMPLES} samples: " + ", ".join(f"`{row}`" for row in report.thin)
     head = (
         f"### API performance: {verdict}\n\n"
         f"{kinds} · errors {report.errors}/{report.requests} (< {BUDGET_ERROR_RATE:.1%}) · "
-        f"startup {startup} (< {BUDGET_STARTUP_MS} ms)\n"
+        f"startup {startup}{previous} (< {BUDGET_STARTUP_MS} ms)\n"
     )
     tables = [table("CPU", report.cpu), table("Worker wall", report.wall), table("Client", report.client)]
     return "\n\n".join([head, *tables])
@@ -474,6 +497,11 @@ def forget(database: str, visits: Sequence[str], transport: httpx.BaseTransport 
     return len(visits)
 
 
+def whole_ms(text: str) -> int | None:
+    """A millisecond count from a workflow output, which is empty when the deploy log had none"""
+    return int(text) if text.strip() else None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--worker", required=True, help="Worker script name to tail")
@@ -487,7 +515,10 @@ def main() -> int:
     parser.add_argument("--json", type=Path, help="Write the report here too")
     parser.add_argument("--markdown", type=Path, help="Write the PR comment here too")
     parser.add_argument("--by-version", action="store_true", help="Split rows by Worker version, for a gradual A/B")
-    parser.add_argument("--startup-ms", type=int, help="Startup time from the deploy output, to check")
+    parser.add_argument("--startup-ms", type=whole_ms, help="Startup time from the deploy output, to check")
+    parser.add_argument(
+        "--previous-startup-ms", type=whole_ms, help="The previous deploy's startup time on main; empty when unknown"
+    )
     args = parser.parse_args()
     compared = (args.compare_worker, args.compare_url, args.compare_database)
     if any(compared) and not all(compared):
@@ -514,8 +545,16 @@ def main() -> int:
             print(f"the tail of {target.worker} recorded no invocations", file=sys.stderr)
             return 1
         mine = [sample for sample in samples if sample.worker == target.worker]
-        startup = args.startup_ms if target is targets[0] else None
-        reports.append(summarise(target.url, mine, invocations, by_version=args.by_version, startup_ms=startup))
+        first = target is targets[0]
+        reports.append(
+            summarise(
+                target.url,
+                mine,
+                invocations,
+                by_version=args.by_version,
+                startup=Startup(args.startup_ms, args.previous_startup_ms) if first else None,
+            )
+        )
 
     result: Report | Gate = compare(*reports) if len(reports) == 2 else reports[0]
     text = gate_markdown(result) if isinstance(result, Gate) else markdown(result)

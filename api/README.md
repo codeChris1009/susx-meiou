@@ -90,6 +90,10 @@ Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
 - **The gate compares medians, not p95**: production's own p95 measured 7 to 62 ms (cold) across runs of the same
   code, and comparing two p95s failed 2 of 5 pull requests that did not touch the measured routes (2026-12-03). A
   change that costs CPU on every request still moves the median; p95 stays in the comment
+- **On main and weekly, a broken budget must hold twice before it opens an issue**: on 2026-12-03 all three deploys
+  opened one, for a startup time of 7.1 s and 4.9 s and a warm p95 of 16 ms, while the same code measured 2.0 s and
+  11 ms in between. A broken CPU budget is measured once more at once; a startup time counts only when the previous
+  deploy on main was over it too, read from that run's log
 - **The bench deletes the visits its beacons open**, in production as on staging, so tracking never counts it
 - **The bench opens the tail through Cloudflare's API and reads its WebSocket**, rather than running `wrangler tail`:
   in CI, wrangler's tail recorded not one beacon in a six-minute run. The API's tail still drops some events, but
