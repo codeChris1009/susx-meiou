@@ -47,9 +47,16 @@ Run from `api/`; `pnpm check` at the repo root runs the checks too
 
 Production deploys from CI on a push to main ([api.yml](../.github/workflows/api.yml))
 
-The contact form needs the Turnstile widget's secret key set once on the production Worker, from `api/`:
-`uv run pywrangler secret put TURNSTILE_SECRET`. Until then `/api/contact` answers 503; staging uses Turnstile's
-published test secret ([wrangler.jsonc](wrangler.jsonc))
+The contact form needs the Turnstile widget's secret key set once on the production Worker. Until then
+`/api/contact` answers 503; staging uses Turnstile's published test secret ([wrangler.jsonc](wrangler.jsonc)). Set it
+in the dashboard (meiou-api → Settings → Variables and secrets, type Secret), or with your own Wrangler login from
+`api/`: `mv .env .env.off && uv run pywrangler secret put TURNSTILE_SECRET --env=""; mv .env.off .env`. Wrangler
+loads `api/.env` on its own, and that token (Tail Read, D1 Edit) cannot write secrets, so with `.env` in place the
+put fails with "No access to the specified resource"
+
+When the form answers 403, `uv run pywrangler tail meiou-api` shows why: Siteverify's error-codes
+(`invalid-input-secret` is a wrong secret, `timeout-or-duplicate` a used or stale token) or the hostname and action the
+token was issued for
 
 ## Performance notes
 
