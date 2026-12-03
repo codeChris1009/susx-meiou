@@ -13,5 +13,5 @@ export const site = {
    * The contact form's Cloudflare Turnstile site key: public, and valid only on site.url's hostname. Its secret key
    * is a Worker secret on the API (api/README.md)
    */
-  turnstile: "1x00000000000000000000AA",
+  turnstile: "0x4AAAAAAGdowDSLbRPd-1Gr",
 } as const

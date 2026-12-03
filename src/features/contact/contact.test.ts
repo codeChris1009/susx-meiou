@@ -52,6 +52,11 @@ describe("sending the contact form", () => {
 })
 
 describe("the Turnstile site key", () => {
+  it("is the site's own, not the test key that only a test secret accepts", () => {
+    // Shipping the test key would get every message on the live site refused (403)
+    expect(site.turnstile).not.toBe(TEST_SITE_KEY)
+  })
+
   it("is the site's own only on the site, and the test key anywhere else", () => {
     expect(siteKey(new URL(site.url).origin)).toBe(site.turnstile)
     expect(siteKey("http://localhost:5179")).toBe(TEST_SITE_KEY)
