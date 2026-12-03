@@ -114,6 +114,103 @@
     "source": "291873e3",
     "status": "machine"
   },
+  "cv.positioning": {
+    "text": "Fullstack-engineer die expressieve webproducten bouwt.",
+    "source": "ba7e18f1",
+    "status": "machine"
+  },
+  "cv.years": {
+    "text": "{count}+ jaar",
+    "source": "98a45d6f",
+    "status": "machine"
+  },
+  "cv.place": {
+    "text": "Taipei (UTC+8)",
+    "source": "a99786fe",
+    "status": "machine"
+  },
+  "cv.remote": {
+    "text": "Open voor remote werk",
+    "source": "21355e15",
+    "status": "machine"
+  },
+  "cv.close": { "text": "Sluiten", "source": "7d9eb7ac", "status": "machine" },
+  "cv.now": { "text": "heden", "source": "4d4c7eee", "status": "machine" },
+  "cv.experience": {
+    "text": "Ervaring",
+    "source": "8eab0f09",
+    "status": "machine"
+  },
+  "cv.job.trading": {
+    "text": "Platform voor vermogenshandel over front-, middle- en backoffice: validatie van banktransacties en messaging met RabbitMQ.",
+    "source": "fca6826c",
+    "status": "machine"
+  },
+  "cv.job.crm": {
+    "text": "Detachering bij een grote elektronicafabrikant: CRM-integratie met Dynamics 365 via OData.",
+    "source": "de11b060",
+    "status": "machine"
+  },
+  "cv.job.cards": {
+    "text": "Kaartbetalingen: API’s voor uitgifte, autorisatie en clearing van Visa en Mastercard, parsing van VCF-bestanden en geplande validatietaken; de services van .NET Core 3.1 naar .NET 6 gemigreerd, samen met een Go-team.",
+    "source": "fa525640",
+    "status": "machine"
+  },
+  "cv.education": {
+    "text": "Opleiding",
+    "source": "512ab3c6",
+    "status": "machine"
+  },
+  "cv.edu.university": {
+    "text": "Informatiemanagement, National Taipei University of Business (lopend)",
+    "source": "f0009736",
+    "status": "machine"
+  },
+  "cv.edu.bootcamp": {
+    "text": "Bootcamp C# en .NET, Institute for Information Industry",
+    "source": "447dbead",
+    "status": "machine"
+  },
+  "cv.before": {
+    "text": "Vóór software",
+    "source": "9d62685b",
+    "status": "machine"
+  },
+  "cv.before.text": {
+    "text": "Zes jaar onderhoud aan AH-1W-gevechtshelikopters bij de legerluchtvaart, en digitalisering van de onderhoudsregistratie.",
+    "source": "1b3efeb8",
+    "status": "machine"
+  },
+  "cv.skill.dotnet": {
+    "text": "Meer dan {count} jaar backends in productie: API’s voor kaartbetalingen, een platform voor vermogenshandel en een CRM-integratie, van .NET Core 3.1 tot .NET 8, met EF Core, Dapper, SQL Server en PostgreSQL.",
+    "source": "b1eaefd9",
+    "status": "machine"
+  },
+  "cv.skill.typescript": {
+    "text": "Alle uitgelichte projecten op deze pagina, en deze site zelf. Op het werk: front-ends op Razor en Kendo UI.",
+    "source": "7c56662a",
+    "status": "machine"
+  },
+  "cv.skill.react": {
+    "text": "Deze site, vooraf gerenderd in {languages} talen met React Router, en een React-takenapp bij de oefeningen.",
+    "source": "5128def4",
+    "status": "machine"
+  },
+  "cv.skill.python": {
+    "text": "De API van deze site: FastAPI op Cloudflare Python Workers met D1 en KV, binnen een CPU-budget dat CI bewaakt.",
+    "source": "91fcbab3",
+    "status": "machine"
+  },
+  "cv.authorization": {
+    "text": "Werkvergunning",
+    "source": "4c522376",
+    "status": "machine"
+  },
+  "cv.authorization.text": {
+    "text": "Taiwanees staatsburger. Open voor remote functies; functies op locatie in het buitenland vereisen visumsponsoring.",
+    "source": "68edaba8",
+    "status": "machine"
+  },
   "works.title": {
     "text": "Projecten",
     "source": "2b4c8c6d",

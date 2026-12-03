@@ -139,6 +139,9 @@
 - 展開互動：桌機 hover 浮出 popover、點擊固定、`Esc` 或點外面收起；手機點擊展開成抽屜；`Tab` 等同 hover、`Enter` 等同點擊；動畫 200 ms 內，`prefers-reduced-motion` 時直接出現
 - 展開內容寫在預先渲染的 HTML 裡，只是預設隱藏
 - Download CV 直接下載目前語言的 PDF
+- 2026-12-03 實作（第 3 段 PR 5，`src/features/cv/`）：逐項展開，第一層每個事實是一個按鈕，各開一張卡片：年資開經歷、學歷與 Before software，每個技能開用在哪裡，地點開工作授權；卡片是原生 Popover API（`popover="auto"`），點擊固定、`Esc`、點外面與開另一張由瀏覽器處理，同一時間只開一張；hover 與鍵盤聚焦的預覽由 `card.ts` 的小狀態機負責（closed、peek、pinned），預覽中點擊會固定而不是關閉
+- 卡片用 anchor positioning 掛在事實旁，`anchor-scope` 讓六個事實共用一個 anchor 名稱，上下哪邊空間多就放哪邊，仍放不下就在卡片內捲動；寬度 40rem 以下，或瀏覽器缺 anchor positioning 或 `anchor-scope` 時，改成視窗底部的抽屜；開啟 180 ms，`prefers-reduced-motion` 時直接出現
+- Download CV 等第 6 段的 PDF、Contact 等 PR 6 的聯絡表單上線時才加進 hero，現在不放假按鈕；工作授權寫「台灣籍、可遠端、海外駐點需簽證擔保」
 - 作品先維持 9 個；Pokémon 系列之後整併成一個站時再調整精選
 
 ## 11 多語系與翻譯
@@ -195,4 +198,4 @@
 
 ## 15 尚未決定
 
-- 經歷、成果的實際文字：Alan 從後台填原始描述，再改寫成 XYZ
+- 經歷、成果的實際文字：Alan 從後台填原始描述，再改寫成 XYZ；2026-12-03 先依 2025 履歷的事實寫了 en-US 草稿（`cv.*` 訊息，雇主匿名），沒有量化成果，Y 等 Alan 補數字，不自行編寫；同日 Alan 審過英文草稿，照此上線，其他語言仍是機器翻譯

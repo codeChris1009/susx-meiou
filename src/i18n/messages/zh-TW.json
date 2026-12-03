@@ -102,6 +102,103 @@
     "source": "291873e3",
     "status": "machine"
   },
+  "cv.positioning": {
+    "text": "全端工程師，打造有表現力的網頁產品",
+    "source": "ba7e18f1",
+    "status": "machine"
+  },
+  "cv.years": {
+    "text": "{count}+ 年經驗",
+    "source": "98a45d6f",
+    "status": "machine"
+  },
+  "cv.place": {
+    "text": "台北（UTC+8）",
+    "source": "a99786fe",
+    "status": "machine"
+  },
+  "cv.remote": {
+    "text": "可遠端工作",
+    "source": "21355e15",
+    "status": "machine"
+  },
+  "cv.close": { "text": "關閉", "source": "7d9eb7ac", "status": "machine" },
+  "cv.now": { "text": "至今", "source": "4d4c7eee", "status": "machine" },
+  "cv.experience": {
+    "text": "Experience",
+    "source": "8eab0f09",
+    "status": "machine"
+  },
+  "cv.job.trading": {
+    "text": "資產交易平台，涵蓋前台、中台與後台：銀行交易驗證與 RabbitMQ 訊息整合",
+    "source": "fca6826c",
+    "status": "machine"
+  },
+  "cv.job.crm": {
+    "text": "派駐大型電子製造商的約聘職：透過 OData 整合 Dynamics 365 CRM",
+    "source": "de11b060",
+    "status": "machine"
+  },
+  "cv.job.cards": {
+    "text": "信用卡支付：Visa 與 Mastercard 的發卡、授權與清算 API，VCF 檔案解析與排程驗證作業；與 Go 團隊合作，把服務從 .NET Core 3.1 升級到 .NET 6",
+    "source": "fa525640",
+    "status": "machine"
+  },
+  "cv.education": {
+    "text": "Education",
+    "source": "512ab3c6",
+    "status": "machine"
+  },
+  "cv.edu.university": {
+    "text": "國立臺北商業大學 資訊管理系（在學）",
+    "source": "f0009736",
+    "status": "machine"
+  },
+  "cv.edu.bootcamp": {
+    "text": "資策會 C# 與 .NET 就業養成班",
+    "source": "447dbead",
+    "status": "machine"
+  },
+  "cv.before": {
+    "text": "Before software",
+    "source": "9d62685b",
+    "status": "machine"
+  },
+  "cv.before.text": {
+    "text": "在陸軍航空部隊保修 AH-1W 攻擊直升機六年，並把保修紀錄數位化",
+    "source": "1b3efeb8",
+    "status": "machine"
+  },
+  "cv.skill.dotnet": {
+    "text": "{count} 年以上的正式環境後端：信用卡支付 API、資產交易平台與 CRM 整合，從 .NET Core 3.1 到 .NET 8，搭配 EF Core、Dapper、SQL Server 與 PostgreSQL",
+    "source": "b1eaefd9",
+    "status": "machine"
+  },
+  "cv.skill.typescript": {
+    "text": "這頁每一個精選作品，還有這個網站本身；工作上用在 Razor 與 Kendo UI 的前端",
+    "source": "7c56662a",
+    "status": "machine"
+  },
+  "cv.skill.react": {
+    "text": "這個網站：用 React Router 預先渲染成 {languages} 種語言；練習清單裡也有一個 React 待辦事項 app",
+    "source": "5128def4",
+    "status": "machine"
+  },
+  "cv.skill.python": {
+    "text": "這個網站的 API：跑在 Cloudflare Python Workers 上的 FastAPI，搭配 D1 與 KV，CPU 用量由 CI 把關",
+    "source": "91fcbab3",
+    "status": "machine"
+  },
+  "cv.authorization": {
+    "text": "Work authorization",
+    "source": "4c522376",
+    "status": "machine"
+  },
+  "cv.authorization.text": {
+    "text": "台灣籍；可接受遠端職位，海外駐點的職位需要簽證擔保",
+    "source": "68edaba8",
+    "status": "machine"
+  },
   "works.title": { "text": "Works", "source": "2b4c8c6d", "status": "machine" },
   "works.subtitle": {
     "text": "作品",

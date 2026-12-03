@@ -110,6 +110,103 @@
     "source": "291873e3",
     "status": "machine"
   },
+  "cv.positioning": {
+    "text": "Ingegnere full-stack, che crea prodotti web espressivi.",
+    "source": "ba7e18f1",
+    "status": "machine"
+  },
+  "cv.years": {
+    "text": "{count}+ anni",
+    "source": "98a45d6f",
+    "status": "machine"
+  },
+  "cv.place": {
+    "text": "Taipei (UTC+8)",
+    "source": "a99786fe",
+    "status": "machine"
+  },
+  "cv.remote": {
+    "text": "Disponibile da remoto",
+    "source": "21355e15",
+    "status": "machine"
+  },
+  "cv.close": { "text": "Chiudi", "source": "7d9eb7ac", "status": "machine" },
+  "cv.now": { "text": "oggi", "source": "4d4c7eee", "status": "machine" },
+  "cv.experience": {
+    "text": "Esperienza",
+    "source": "8eab0f09",
+    "status": "machine"
+  },
+  "cv.job.trading": {
+    "text": "Piattaforma di trading di asset per front, middle e back office: validazione delle transazioni bancarie e messaggistica RabbitMQ.",
+    "source": "fca6826c",
+    "status": "machine"
+  },
+  "cv.job.crm": {
+    "text": "Incarico a contratto presso un grande produttore di elettronica: integrazione CRM con Dynamics 365 tramite OData.",
+    "source": "de11b060",
+    "status": "machine"
+  },
+  "cv.job.cards": {
+    "text": "Pagamenti con carta: API di emissione, autorizzazione e clearing Visa e Mastercard, parsing di file VCF e job di validazione pianificati; migrazione dei servizi da .NET Core 3.1 a .NET 6 insieme a un team Go.",
+    "source": "fa525640",
+    "status": "machine"
+  },
+  "cv.education": {
+    "text": "Formazione",
+    "source": "512ab3c6",
+    "status": "machine"
+  },
+  "cv.edu.university": {
+    "text": "Sistemi informativi aziendali, National Taipei University of Business (in corso)",
+    "source": "f0009736",
+    "status": "machine"
+  },
+  "cv.edu.bootcamp": {
+    "text": "Bootcamp C# e .NET, Institute for Information Industry",
+    "source": "447dbead",
+    "status": "machine"
+  },
+  "cv.before": {
+    "text": "Prima del software",
+    "source": "9d62685b",
+    "status": "machine"
+  },
+  "cv.before.text": {
+    "text": "Sei anni di manutenzione di elicotteri d’attacco AH-1W nell’aviazione dell’esercito, e digitalizzazione dei loro registri di manutenzione.",
+    "source": "1b3efeb8",
+    "status": "machine"
+  },
+  "cv.skill.dotnet": {
+    "text": "Oltre {count} anni di backend in produzione: API di pagamento con carta, una piattaforma di trading di asset e un’integrazione CRM, da .NET Core 3.1 a .NET 8, con EF Core, Dapper, SQL Server e PostgreSQL.",
+    "source": "b1eaefd9",
+    "status": "machine"
+  },
+  "cv.skill.typescript": {
+    "text": "Tutti i progetti in evidenza in questa pagina, e questo sito stesso. Al lavoro, front-end su Razor e Kendo UI.",
+    "source": "7c56662a",
+    "status": "machine"
+  },
+  "cv.skill.react": {
+    "text": "Questo sito, prerenderizzato in {languages} lingue con React Router, e un’app di to-do in React tra gli esercizi.",
+    "source": "5128def4",
+    "status": "machine"
+  },
+  "cv.skill.python": {
+    "text": "L’API di questo sito: FastAPI su Cloudflare Python Workers con D1 e KV, entro un budget di CPU verificato in CI.",
+    "source": "91fcbab3",
+    "status": "machine"
+  },
+  "cv.authorization": {
+    "text": "Autorizzazione al lavoro",
+    "source": "4c522376",
+    "status": "machine"
+  },
+  "cv.authorization.text": {
+    "text": "Cittadino taiwanese. Disponibile per ruoli da remoto; per ruoli in sede all’estero serve la sponsorizzazione del visto.",
+    "source": "68edaba8",
+    "status": "machine"
+  },
   "works.title": {
     "text": "Progetti",
     "source": "2b4c8c6d",

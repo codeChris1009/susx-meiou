@@ -1,0 +1,173 @@
+/*
+ * The hero's CV (hero-cv.tsx). The facts read as one line of text, each a quiet button with a dotted rule under it; the
+ * card a fact opens is a native popover, in the top layer above the hero.
+ *
+ * Each card hangs below its fact by anchor positioning, the anchor name scoped to its item so six facts can share one
+ * name. The card takes whichever side of the fact has more room, and scrolls if even that is short. Where anchor
+ * positioning or its scoping is missing, and on narrow screens, the card is a drawer at the bottom
+ * of the viewport instead. Opening takes under 200 ms; with reduced motion it simply appears.
+ */
+.cv-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  row-gap: 0.25rem;
+  font-size: 1rem;
+  color: var(--muted-foreground);
+}
+.cv-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.cv-sep {
+  opacity: 0.6;
+}
+.cv-fact {
+  color: var(--foreground);
+  text-decoration: underline dotted
+    color-mix(in oklch, var(--foreground) 35%, transparent);
+  text-decoration-thickness: var(--outline-width);
+  text-underline-offset: 0.3em;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: text-decoration-color 200ms var(--ease-out-expo);
+}
+.cv-fact:hover,
+.cv-item:has(:popover-open) .cv-fact {
+  text-decoration-color: var(--foreground);
+}
+.cv-fact:focus-visible {
+  outline: var(--outline-width) solid var(--ring);
+  outline-offset: 0.25rem;
+}
+
+.cv-card {
+  position: fixed;
+  inset: auto 0 0;
+  width: auto;
+  max-height: 75svh;
+  margin: 0;
+  padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background: color-mix(in oklch, var(--background) 96%, transparent);
+  backdrop-filter: blur(1.125rem) saturate(1.4);
+  box-shadow:
+    var(--shadow-outline),
+    0 1.5rem 3rem -1.25rem
+      color-mix(in oklch, var(--foreground) 28%, transparent);
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 180ms var(--ease-out-expo),
+    translate 180ms var(--ease-out-expo),
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+.cv-card:popover-open {
+  opacity: 1;
+  translate: 0;
+}
+@starting-style {
+  .cv-card:popover-open {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+.cv-card::backdrop {
+  background: color-mix(in oklch, var(--foreground) 12%, transparent);
+}
+
+@media (width >= 40rem) {
+  @supports (position-area: bottom) and (anchor-scope: all) {
+    .cv-item {
+      anchor-scope: --cv-fact;
+    }
+    .cv-fact {
+      anchor-name: --cv-fact;
+    }
+    .cv-card {
+      position-anchor: --cv-fact;
+      position-area: bottom span-right;
+      /* Below or above, whichever has more room; a card taller than that scrolls inside its area */
+      position-try:
+        most-height flip-block,
+        flip-inline;
+      inset: auto;
+      width: max-content;
+      max-width: min(36rem, calc(100vw - 2rem));
+      max-height: 100%;
+      margin: 0.75rem 0;
+      padding: 1.25rem;
+      border-radius: var(--radius-xl);
+      translate: 0 -0.25rem;
+    }
+    @starting-style {
+      .cv-card:popover-open {
+        translate: 0 -0.25rem;
+      }
+    }
+    .cv-card::backdrop {
+      background: none;
+    }
+  }
+}
+
+.cv-close {
+  float: right;
+  display: grid;
+  place-items: center;
+  margin: -0.5rem -0.5rem 0 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: calc(infinity * 1rem);
+  color: var(--muted-foreground);
+}
+.cv-close:hover {
+  color: var(--foreground);
+}
+
+.cv-group + .cv-group {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: var(--hairline) solid
+    color-mix(in oklch, var(--foreground) 10%, transparent);
+}
+.cv-heading {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-22);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.cv-timeline {
+  display: grid;
+  gap: 0.5rem;
+}
+/* Years beside the text; on a narrow drawer, above it */
+.cv-timeline li {
+  display: grid;
+  gap: 0.125rem;
+}
+@media (width >= 40rem) {
+  .cv-timeline li {
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem;
+  }
+}
+.cv-years {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-card {
+    transition: none;
+  }
+}
