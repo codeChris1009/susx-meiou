@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
 import { featured, platforms, practice, year } from "@/content"
+import { HeroCv } from "@/features/cv/hero-cv"
 import { useMagnetic } from "@/hooks/use-magnetic"
 import { useI18n } from "@/i18n/i18n"
 import { pad } from "@/lib/format"
@@ -136,6 +137,8 @@ export function Hero() {
               {site.name}
             </span>
           </h1>
+
+          <HeroCv />
 
           <div className="mt-12 grid gap-10 border-t border-foreground/10 pt-8 lg:grid-cols-12 lg:items-end">
             <div className="animate-rise [--rise-delay:260ms] lg:col-span-5">
