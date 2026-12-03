@@ -23,6 +23,10 @@
   "kv_namespaces": [
     { "binding": "KV", "id": "083bdb03fd2342e6a411d2d4cf8db668" },
   ],
+  // The contact form (src/meiou/features/contact): the site whose pages may read its replies and whose hostname
+  // Turnstile must name. TURNSTILE_SECRET is a Worker secret (`uv run pywrangler secret put TURNSTILE_SECRET`), never
+  // written here; without it the form answers 503
+  "vars": { "SITE_ORIGIN": "https://susx-meiou.susx.workers.dev" },
   "env": {
     // meiou-api-staging: what the pull request performance gate deploys and measures. Its own D1 and KV, so test
     // traffic never lands in production data; bindings are not inherited across environments, hence repeated here
@@ -39,6 +43,11 @@
       "kv_namespaces": [
         { "binding": "KV", "id": "398bc38e08484a3286bf1e4f971d5fb1" },
       ],
+      // Turnstile's published test secret key, which accepts any token: staging never checks a real person
+      "vars": {
+        "SITE_ORIGIN": "https://susx-meiou.susx.workers.dev",
+        "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA",
+      },
     },
   },
 }

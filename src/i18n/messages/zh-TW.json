@@ -199,6 +199,94 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "contact.open": {
+    "text": "Contact",
+    "source": "2b5c3d26",
+    "status": "machine"
+  },
+  "contact.title": {
+    "text": "寫信給 {name}",
+    "source": "3367c9dc",
+    "status": "machine"
+  },
+  "contact.lede": {
+    "text": "職缺、專案或問題都可以；{name} 每封都會讀，並用 Email 回覆",
+    "source": "633590b7",
+    "status": "machine"
+  },
+  "contact.name": { "text": "姓名", "source": "dcd1d522", "status": "machine" },
+  "contact.email": {
+    "text": "Email",
+    "source": "969ccbd3",
+    "status": "machine"
+  },
+  "contact.company": {
+    "text": "公司",
+    "source": "de4743c8",
+    "status": "machine"
+  },
+  "contact.optional": {
+    "text": "（選填）",
+    "source": "0059798b",
+    "status": "machine"
+  },
+  "contact.message": {
+    "text": "訊息",
+    "source": "2f77668a",
+    "status": "machine"
+  },
+  "contact.note": {
+    "text": "訊息保存 {days} 天，只有 {name} 會讀；這個表單會載入 Cloudflare Turnstile，確認是真人在寫",
+    "source": "02e228f6",
+    "status": "machine"
+  },
+  "contact.send": { "text": "Send", "source": "f6f4688f", "status": "machine" },
+  "contact.sending": {
+    "text": "Sending",
+    "source": "e595f17f",
+    "status": "machine"
+  },
+  "contact.waiting": {
+    "text": "請稍候：確認你是真人的檢查還沒完成",
+    "source": "edca6196",
+    "status": "machine"
+  },
+  "contact.unavailable": {
+    "text": "確認真人的檢查載入失敗，表單無法送出；請重新整理頁面再試一次",
+    "source": "30ac7dbc",
+    "status": "machine"
+  },
+  "contact.refused": {
+    "text": "確認真人的檢查沒有通過；它已重新開始，請再送一次",
+    "source": "dd50885f",
+    "status": "machine"
+  },
+  "contact.invalid": {
+    "text": "表單有欄位沒被接受；請檢查 Email 地址後再試一次",
+    "source": "7191ec18",
+    "status": "machine"
+  },
+  "contact.failed": {
+    "text": "訊息沒有送出；請稍後再試一次",
+    "source": "a06feea0",
+    "status": "machine"
+  },
+  "contact.sent.title": {
+    "text": "訊息已送出",
+    "source": "0a1f2fbc",
+    "status": "machine"
+  },
+  "contact.sent.body": {
+    "text": "謝謝；{name} 會回覆到 {email}",
+    "source": "ddfc00d8",
+    "status": "machine"
+  },
+  "contact.done": { "text": "Done", "source": "11a6767d", "status": "machine" },
+  "contact.close": {
+    "text": "關閉",
+    "source": "7d9eb7ac",
+    "status": "machine"
+  },
   "works.title": { "text": "Works", "source": "2b4c8c6d", "status": "machine" },
   "works.subtitle": {
     "text": "作品",
@@ -573,6 +661,21 @@
   "privacy.kept.p1": {
     "text": "一次造訪的細節會在 {days} 天後刪除；刪除前，它們會併入依網路類型、國家與語言分類的每月總計；總計不含組織名稱，時間只精確到月，會保留下來",
     "source": "16c75e9f",
+    "status": "machine"
+  },
+  "privacy.contact.heading": {
+    "text": "如果你寫信給 Alan",
+    "source": "f3f5903b",
+    "status": "machine"
+  },
+  "privacy.contact.p1": {
+    "text": "聯絡表單會送出你填的內容：姓名、Email、公司（如果有填）與訊息，以及頁面的語言；這些資料保存 {messageDays} 天後刪除，只有 Alan 會讀",
+    "source": "0da986cd",
+    "status": "machine"
+  },
+  "privacy.contact.p2": {
+    "text": "打開表單時會載入 Cloudflare Turnstile，它依瀏覽器提供的訊號分辨真人與機器人；只有打開表單時才載入，也不會讀你輸入的內容",
+    "source": "bde57fac",
     "status": "machine"
   },
   "privacy.no.heading": {

@@ -9,4 +9,9 @@ export const site = {
   url: "https://susx-meiou.susx.workers.dev",
   /** meiou's API (api/), which receives the visit beacon; public/_headers allows it in connect-src */
   api: "https://meiou-api.susx.workers.dev",
+  /**
+   * The contact form's Cloudflare Turnstile site key: public, and valid only on site.url's hostname. Its secret key
+   * is a Worker secret on the API (api/README.md)
+   */
+  turnstile: "1x00000000000000000000AA",
 } as const

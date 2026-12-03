@@ -1,0 +1,135 @@
+/*
+ * The contact form (contact-dialog.tsx): a native modal dialog over a dimmed page, the same glass as the CV cards. The
+ * fields are hairline plates that take the focus ring; name and email share a row where there is room. Opening takes
+ * 200 ms; with reduced motion it simply appears.
+ */
+.contact-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100svh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-xl);
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--background) 96%, transparent);
+  backdrop-filter: blur(1.125rem) saturate(1.4);
+  box-shadow:
+    var(--shadow-outline),
+    0 1.5rem 3rem -1.25rem
+      color-mix(in oklch, var(--foreground) 28%, transparent);
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 200ms var(--ease-out-expo),
+    translate 200ms var(--ease-out-expo),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+.contact-dialog[open] {
+  opacity: 1;
+  translate: 0;
+}
+@starting-style {
+  .contact-dialog[open] {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+.contact-dialog::backdrop {
+  background: color-mix(in oklch, var(--foreground) 16%, transparent);
+  backdrop-filter: blur(0.25rem);
+}
+
+.contact-panel {
+  max-height: calc(100svh - 2rem);
+  padding: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (width >= 40rem) {
+  .contact-panel {
+    padding: 2rem;
+  }
+}
+
+.contact-close {
+  float: right;
+  display: grid;
+  place-items: center;
+  margin: -0.5rem -0.5rem 0 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: calc(infinity * 1rem);
+  color: var(--muted-foreground);
+}
+.contact-close:hover {
+  color: var(--foreground);
+}
+.contact-close:focus-visible {
+  outline: var(--outline-width) solid var(--ring);
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.contact-pair {
+  display: grid;
+  gap: 1rem;
+}
+@media (width >= 40rem) {
+  .contact-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.contact-field {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+.contact-input {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--foreground) 3%, transparent);
+  box-shadow: var(--shadow-outline);
+  font-size: 1rem;
+  transition: box-shadow 200ms var(--ease-out-expo);
+}
+.contact-input:hover {
+  box-shadow: var(--shadow-outline-metal);
+}
+.contact-input:focus-visible {
+  outline: var(--outline-width) solid var(--ring);
+  outline-offset: 0.125rem;
+}
+textarea.contact-input {
+  min-height: 8rem;
+  resize: vertical;
+}
+/* Room for the widget before its script arrives, so the form does not jump when it does */
+.contact-turnstile {
+  min-height: 4.0625rem;
+}
+.contact-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.contact-send [role="status"]:empty {
+  display: none;
+}
+.contact-send button {
+  margin-inline-start: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-dialog {
+    transition: none;
+  }
+}

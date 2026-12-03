@@ -18,6 +18,8 @@ build
 .env
 .env.*
 !.env.example
+# Local Worker variables (api/.dev.vars); only the example is shared
+.dev.vars
 
 # Editor directories and files
 .vscode/*

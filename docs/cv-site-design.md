@@ -64,6 +64,10 @@
 - uv、FastAPI on Cloudflare Python Workers（`from workers import asgi`）、Vertical Slice 程式碼結構
 - 功能：
   - **聯絡表單**：寫進 D1、寄通知信、Turnstile 防濫用
+    - 2026-12-03 實作（第 3 段 PR 6，`api/src/meiou/features/contact/`）：`POST /api/contact` 收 text/plain 的 JSON（CORS 簡單請求，不需要 preflight），回應帶 `Access-Control-Allow-Origin` 只給 `SITE_ORIGIN`；先用 Siteverify 兌換 Turnstile token（不送訪客 IP），檢查 hostname 與 action `contact`，通過才寫進 D1 `messages`；Turnstile 連不上回 503，token 不被接受回 403，缺 `TURNSTILE_SECRET` 或 `SITE_ORIGIN` 時表單整個關閉（503）
+    - 通知信仍等第 5 段決定管道；在那之前用 `api/tools/messages.py` 從終端機看新訊息（使用者選擇，2026-12-03）
+    - 欄位：姓名、Email、公司（選填）、訊息；Email 只檢查格式
+    - 這個路由不在部署前的 priming 裡：它要等真的 fetch 到 Turnstile，priming 沒有 event loop 推不動
   - **追蹤連結** `/r/<slug>`：記錄開啟、看了哪些案例、是否下載 PDF；用 `request.cf.asOrganization` 識別公司網路，只存組織名稱，不存 IP；儀表板分「已識別的公司」與「一般網路」
   - **內容管理**：D1 只存顯示文字與連結；顏色、字型、排版留在程式，走第 13 節的設計 token
 - 未確認：Python Workers 是 GA 還是 beta、Python 存取 D1 的寫法（FFI）、Pyodide 在 10 ms CPU 內的表現
@@ -142,6 +146,7 @@
 - 2026-12-03 實作（第 3 段 PR 5，`src/features/cv/`）：逐項展開，第一層每個事實是一個按鈕，各開一張卡片：年資開經歷、學歷與 Before software，每個技能開用在哪裡，地點開工作授權；卡片是原生 Popover API（`popover="auto"`），點擊固定、`Esc`、點外面與開另一張由瀏覽器處理，同一時間只開一張；hover 與鍵盤聚焦的預覽由 `card.ts` 的小狀態機負責（closed、peek、pinned），預覽中點擊會固定而不是關閉
 - 卡片用 anchor positioning 掛在事實旁，`anchor-scope` 讓六個事實共用一個 anchor 名稱，上下哪邊空間多就放哪邊，仍放不下就在卡片內捲動；寬度 40rem 以下，或瀏覽器缺 anchor positioning 或 `anchor-scope` 時，改成視窗底部的抽屜；開啟 180 ms，`prefers-reduced-motion` 時直接出現
 - Download CV 等第 6 段的 PDF、Contact 等 PR 6 的聯絡表單上線時才加進 hero，現在不放假按鈕；工作授權寫「台灣籍、可遠端、海外駐點需簽證擔保」
+- Contact（2026-12-03，PR 6）：hero 的動作列加一顆 Contact，開原生 `<dialog>` 表單，不另開頁底聯絡區塊（使用者選擇）；Turnstile 的 script 在第一次打開時才載入，沒打開表單的訪客不載任何第三方 script；1280 寬時 GitHub 按鈕換到第二行，按鈕與數字仍在第一屏內（數字底部 753px，與加按鈕前相同）
 - 第一屏（2026-12-03）：加了 CV 之後，1280×800 與 1366×768 的按鈕與數字被擠出第一屏；縮小 hero 的間距，問候語字級加上視窗高度的上限 17svh（800 高時 146→136px，1080 高以上不變），四個常見桌機尺寸的按鈕與數字都在第一屏內；1280 與 1366 的 Scroll 提示仍在第一屏外，要放進去得把問候語縮掉三成，海報感太弱，不採用
 - 作品先維持 9 個；Pokémon 系列之後整併成一個站時再調整精選
 
@@ -189,6 +194,8 @@
 - 追蹤連結是隨機代碼（`?r=k3f9x2`，6 碼，不含易混淆字元），前端送出 `open` 之後把代碼從網址列拿掉
 - 第 2 段不做通知；第一次開啟的通知與聯絡表單的通知留到第 5 段決定管道（`workers.dev` 沒有網域，用不了 Cloudflare 的寄信）
 - 聯絡表單移到第 3 段，跟首屏的 Contact 與 Turnstile 一起做
+- 聯絡訊息保存 365 天，每天的排程刪除超過的（使用者選擇，2026-12-03）；隱私聲明新增「如果你寫信給 Alan」一節，寫出送出的欄位、保存天數，以及打開表單才載入 Cloudflare Turnstile；`notice.test.ts` 比對聲明與 API 的保存天數
+- CSP 為 Turnstile 開 `script-src` 與 `frame-src` 的 `https://challenges.cloudflare.com`（Cloudflare 文件列的兩項）；本機用正式 `_headers` 跑過，沒有違規
 - 法規判斷不是法律意見 [不確定]
 - 儀表板：
   - 每個追蹤連結：第一次開啟時間、次數、組織、看了哪些案例與停留時間、下載 CV 與語言、是否進入報告模式、是否送出聯絡表單

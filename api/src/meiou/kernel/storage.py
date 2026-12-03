@@ -12,6 +12,7 @@ lookups). See docs/cv-site-design.md §7.
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Any
 
 type Row = dict[str, Any]
@@ -59,3 +60,8 @@ class Stores:
 
     db: Database
     kv: KeyValue
+
+
+def stamp(moment: datetime) -> str:
+    """The one timestamp format in D1: UTC, millisecond ISO 8601, sorting as text"""
+    return moment.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S.") + f"{moment.microsecond // 1000:03d}Z"

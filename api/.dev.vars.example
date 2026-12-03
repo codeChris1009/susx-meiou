@@ -1,0 +1,4 @@
+# Copy to api/.dev.vars (gitignored) for `uv run pywrangler dev`, which reads it in place of wrangler.jsonc "vars".
+# Turnstile's published test secret key accepts any token; the origin is the site's dev server (pnpm dev --port 5179).
+SITE_ORIGIN=http://localhost:5179
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
