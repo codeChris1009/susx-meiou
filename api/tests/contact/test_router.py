@@ -1,4 +1,5 @@
 import json
+import logging
 
 import pytest
 from fastapi import FastAPI
@@ -79,6 +80,27 @@ def test_a_token_siteverify_does_not_vouch_for_stores_nothing(
     assert response.status_code == 403
     assert response.headers["access-control-allow-origin"] == SITE
     assert db.connection.execute("SELECT count(*) FROM messages").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize(
+    ("reply", "logged"),
+    [
+        ({"success": False, "error-codes": ["invalid-input-secret"]}, "error-codes=['invalid-input-secret']"),
+        (PERSON | {"hostname": "elsewhere.example"}, "hostname=elsewhere.example action=contact"),
+        ("not json", "not a JSON object"),
+    ],
+)
+def test_a_refusal_logs_why_without_the_token_or_the_secret(
+    client: TestClient, turnstile: ScriptedOutbound, caplog: pytest.LogCaptureFixture, reply: object, logged: str
+) -> None:
+    turnstile.reply = reply
+
+    with caplog.at_level(logging.WARNING, logger="meiou.features.contact.turnstile"):
+        assert client.post("/api/contact", content=json.dumps(MESSAGE)).status_code == 403
+
+    assert logged in caplog.text
+    assert WIDGET_KEY not in caplog.text
+    assert MESSAGE["token"] not in caplog.text
 
 
 def test_turnstiles_test_secret_is_taken_at_its_word(
