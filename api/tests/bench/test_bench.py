@@ -10,6 +10,7 @@ from bench.bench import (
     Invocation,
     Report,
     Sample,
+    Startup,
     close_tail,
     compare,
     forget,
@@ -20,6 +21,7 @@ from bench.bench import (
     percentile,
     slots,
     summarise,
+    whole_ms,
 )
 
 from tests.fakes import SqliteDatabase
@@ -76,7 +78,7 @@ def test_within_budget_needs_both_kinds_measured_and_low() -> None:
 
     assert summarise("https://x", samples, calls).passed
     assert not summarise("https://x", samples, enough("cold")).passed
-    assert not summarise("https://x", samples, calls, startup_ms=5000).passed
+    assert not summarise("https://x", samples, calls, startup=Startup(5000)).passed
 
 
 def test_a_server_error_breaks_the_error_budget() -> None:
@@ -152,7 +154,7 @@ def report(cold: float, warm: float, *, errors: int = 0, startup_ms: int | None 
     calls = enough("cold", cold) + enough("warm", warm)
     samples = [Sample("w", "/api/health", "warm", 200, 1.0)] * (1000 - errors)
     samples += [Sample("w", "/api/health", "warm", 503, 1.0)] * errors
-    return summarise("https://x", samples, calls, startup_ms=startup_ms)
+    return summarise("https://x", samples, calls, startup=Startup(startup_ms))
 
 
 def test_the_gate_allows_production_plus_its_margin() -> None:
@@ -225,6 +227,37 @@ def test_the_gate_is_inconclusive_when_production_is_thin() -> None:
 
     assert not gate.passed
     assert "inconclusive" in gate_markdown(gate)
+
+
+@pytest.mark.parametrize(
+    ("startup", "previous", "over"),
+    [
+        (2500, 7000, False),
+        (7000, 2500, False),
+        (5000, 4000, True),
+        (5000, None, True),
+        (None, 5000, False),
+    ],
+)
+def test_startup_breaks_the_budget_only_two_deploys_in_a_row(
+    startup: int | None, previous: int | None, over: bool
+) -> None:
+    assert Startup(startup, previous).over() is over
+
+
+def test_a_single_slow_snapshot_opens_no_issue() -> None:
+    calls = enough("cold") + enough("warm")
+    samples = [Sample("w", "/api/health", "warm", 200, 1.0)]
+
+    report = summarise("https://x", samples, calls, startup=Startup(7076, 2178))
+
+    assert report.passed
+    assert "startup 7076 ms, previous deploy 2178 ms (< 3000 ms)" in markdown(report)
+
+
+def test_a_missing_startup_reads_as_unknown() -> None:
+    assert whole_ms("") is None
+    assert whole_ms("2936") == 2936
 
 
 def test_slots_warm_up_on_both_connections_then_interleave() -> None:
