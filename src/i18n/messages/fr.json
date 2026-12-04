@@ -1844,5 +1844,10 @@
     "text": "Remettre le minuteur à zéro",
     "source": "1cdc09a0",
     "status": "machine"
+  },
+  "present.print": {
+    "text": "Enregistrer en PDF ou imprimer",
+    "source": "bf39f20e",
+    "status": "machine"
   }
 }

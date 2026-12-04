@@ -1776,5 +1776,10 @@
     "text": "タイマーをリセット",
     "source": "1cdc09a0",
     "status": "machine"
+  },
+  "present.print": {
+    "text": "PDF に保存または印刷",
+    "source": "bf39f20e",
+    "status": "machine"
   }
 }

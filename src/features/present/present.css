@@ -189,6 +189,41 @@ html:has(.deck-dialog[open]) {
   color: var(--muted-foreground);
 }
 
+/*
+ * Print (deck.tsx PrintCopy): every slide on its own 1920×1080 page (120rem by 67.5rem; the root is 16px), in the colours it has on screen; the rest of the
+ * page, the case behind the dialog included, is left out
+ */
+.deck-print {
+  display: none;
+}
+@page slide {
+  size: 120rem 67.5rem;
+  margin: 0;
+}
+@media print {
+  html:has(> body > .deck-print) {
+    overflow: visible;
+  }
+  html:has(> body > .deck-print) body > :not(.deck-print) {
+    display: none;
+  }
+  .deck-print {
+    display: block;
+    background: var(--background);
+    color: var(--foreground);
+    print-color-adjust: exact;
+  }
+  .deck-sheet {
+    page: slide;
+  }
+  .deck-sheet + .deck-sheet {
+    break-before: page;
+  }
+  .deck-sheet > .deck-frame {
+    width: 120rem;
+  }
+}
+
 /* The canvas */
 .slide {
   --u: calc(100cqw / 1920);

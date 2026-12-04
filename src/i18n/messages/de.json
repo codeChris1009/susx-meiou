@@ -1844,5 +1844,10 @@
     "text": "Timer zurücksetzen",
     "source": "1cdc09a0",
     "status": "machine"
+  },
+  "present.print": {
+    "text": "Als PDF speichern oder drucken",
+    "source": "bf39f20e",
+    "status": "machine"
   }
 }

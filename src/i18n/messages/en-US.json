@@ -372,5 +372,6 @@
   "present.elapsed": "Time elapsed",
   "present.pause": "Pause the timer",
   "present.resume": "Resume the timer",
-  "present.reset": "Reset the timer"
+  "present.reset": "Reset the timer",
+  "present.print": "Save as PDF or print"
 }

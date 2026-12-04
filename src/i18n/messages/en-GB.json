@@ -1780,5 +1780,10 @@
     "text": "Reset the timer",
     "source": "1cdc09a0",
     "status": "machine"
+  },
+  "present.print": {
+    "text": "Save as PDF or print",
+    "source": "bf39f20e",
+    "status": "machine"
   }
 }

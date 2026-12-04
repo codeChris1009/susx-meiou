@@ -3,9 +3,11 @@ import {
   ChevronRight,
   Maximize,
   NotebookText,
+  Printer,
   X,
 } from "lucide-react"
 import { useEffect, useRef } from "react"
+import { createPortal } from "react-dom"
 import { useSearchParams } from "react-router"
 
 import { track } from "@/features/tracking/beacon"
@@ -57,7 +59,8 @@ interface DeckProps {
  * A deck of slides on a fixed 16:9 canvas that scales to the window (docs/cv-site-design.md §3). The address keeps
  * the slide as `?p=N`, so a reload or a shared link opens the same one; moving replaces the entry rather than adding
  * one, so Back leaves the deck instead of stepping through it. Keys: arrows, Space and Page Up/Down move, Home and End
- * go to the ends, number keys jump to a section, F toggles full screen, P opens the speaker view, Esc leaves. With
+ * go to the ends, number keys jump to a section, F toggles full screen, P opens the speaker view, Esc leaves. Printing
+ * gives every slide, one to a page. With
  * `?view=speaker` the same deck is the speaker view, kept in step over a BroadcastChannel (deck-parts.tsx).
  *
  * The prerendered HTML shows the first slide, so hydration matches it; once hydrated the deck mounts again on the slide
@@ -74,11 +77,34 @@ export function Deck(props: DeckProps) {
   }, [hydrated, speaker, props.target])
   if (hydrated && speaker) return <SpeakerView start={start} {...props} />
   return (
-    <AudienceView
-      key={hydrated ? "live" : "prerendered"}
-      start={start}
-      {...props}
-    />
+    <>
+      <AudienceView
+        key={hydrated ? "live" : "prerendered"}
+        start={start}
+        {...props}
+      />
+      {hydrated && <PrintCopy slides={props.slides} />}
+    </>
+  )
+}
+
+/**
+ * Every slide, one to a printed page of 1920×1080 (present.css), so printing the deck, or saving it as PDF from the
+ * print dialog, gives the whole talk in vector text. Hidden on screen; a direct child of <body>, so the print styles
+ * can leave out everything else on the page, the case behind the dialog included.
+ */
+function PrintCopy({ slides }: { slides: readonly DeckSlide[] }) {
+  return createPortal(
+    <div className="deck-print" aria-hidden>
+      {slides.map((slide, i) => (
+        <div key={slide.id} className="deck-sheet">
+          <div className="deck-frame">
+            <Canvas slide={slide} at={i} total={slides.length} />
+          </div>
+        </div>
+      ))}
+    </div>,
+    document.body
   )
 }
 
@@ -147,6 +173,14 @@ function AudienceView({
             onClick={() => openSpeaker(current.current)}
           >
             <NotebookText aria-hidden className="size-4" />
+          </button>
+          <button
+            type="button"
+            className="deck-button pressable"
+            aria-label={t("present.print")}
+            onClick={() => window.print()}
+          >
+            <Printer aria-hidden className="size-4" />
           </button>
           <button
             type="button"
