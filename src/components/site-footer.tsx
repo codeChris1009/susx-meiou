@@ -1,9 +1,12 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
+import { Link } from "react-router"
 
 import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
 import { syncedOn, year } from "@/content"
+import { casePath } from "@/features/cases/case"
+import { SITE_CASE } from "@/features/cases/cases"
 import {
   PrivacyPanel,
   PrivacySummary,
@@ -12,9 +15,9 @@ import {
 import { notice } from "@/features/privacy/notice"
 import { useReveal } from "@/hooks/use-reveal"
 import { useI18n } from "@/i18n/i18n"
-import { LIVE, pathOf, SOURCE, type Locale } from "@/i18n/locales"
+import { LIVE, SOURCE, type Locale } from "@/i18n/locales"
 import { cn } from "@/lib/utils"
-import { NAV, SECTION, href } from "@/sections"
+import { NAV, SECTION, useSectionHref } from "@/sections"
 import { site } from "@/site"
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
@@ -39,14 +42,14 @@ const quiet = actionVariants({ tone: "quiet", className: "-mx-2.5 h-8" })
  * came from (docs/cv-site-design.md §11)
  */
 function LanguageList({ current }: { current: Locale }) {
-  const { t } = useI18n()
+  const { t, pathIn } = useI18n()
   const machine = LIVE.find((l) => l.tag === current)?.machine
   return (
     <>
       {LIVE.map((l) => (
         <a
           key={l.tag}
-          href={pathOf(l.tag)}
+          href={pathIn(l.tag)}
           hrefLang={l.tag}
           lang={l.tag}
           aria-current={l.tag === current ? "page" : undefined}
@@ -59,7 +62,7 @@ function LanguageList({ current }: { current: Locale }) {
         <p className="mt-3 max-w-xs text-xs text-pretty text-muted-foreground">
           {t("footer.machine")}{" "}
           <a
-            href={pathOf(SOURCE)}
+            href={pathIn(SOURCE)}
             hrefLang={SOURCE}
             className="underline underline-offset-4 hover:text-foreground"
           >
@@ -79,6 +82,7 @@ export function SiteFooter() {
   const reveal = useReveal<HTMLDivElement>()
   const privacy = usePrivacyNotice()
   const { t, labels, locale } = useI18n()
+  const href = useSectionHref()
   return (
     <footer className="relative mt-12 overflow-hidden border-t">
       <div ref={reveal} className="reveal container-wide pt-20 pb-12">
@@ -117,6 +121,12 @@ export function SiteFooter() {
             <p className="prose-cjk max-w-xs text-sm text-pretty text-muted-foreground">
               {t("footer.colophonText")}
             </p>
+            <Link
+              to={casePath(locale, SITE_CASE)}
+              className={cn(quiet, "mt-2")}
+            >
+              <Roll>{t("footer.howBuilt")}</Roll>
+            </Link>
           </Column>
           <Column title={t(notice.title)}>
             <PrivacySummary shown={privacy.shown} onToggle={privacy.toggle} />

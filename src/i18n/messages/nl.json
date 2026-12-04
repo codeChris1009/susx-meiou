@@ -635,6 +635,11 @@
     "source": "2a5bda5e",
     "status": "machine"
   },
+  "footer.howBuilt": {
+    "text": "Hoe deze site gemaakt is",
+    "source": "ac5eca0c",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "Deze pagina is ook beschikbaar in het {language}",
     "source": "2535a09a",
@@ -848,6 +853,302 @@
   "piece.art-gallery": {
     "text": "Het prototype van deze galerie",
     "source": "5d336b27",
+    "status": "machine"
+  },
+  "study.label": {
+    "text": "Casestudy",
+    "source": "2dcee86d",
+    "status": "machine"
+  },
+  "study.open": {
+    "text": "Casestudy: {title}",
+    "source": "699e706f",
+    "status": "machine"
+  },
+  "study.back": {
+    "text": "Alle werken",
+    "source": "a24cca09",
+    "status": "machine"
+  },
+  "study.visit": {
+    "text": "Open de site",
+    "source": "49193e74",
+    "status": "machine"
+  },
+  "study.source": {
+    "text": "Broncode",
+    "source": "0e570ca6",
+    "status": "machine"
+  },
+  "study.stack": {
+    "text": "Gemaakt met",
+    "source": "39e511f4",
+    "status": "machine"
+  },
+  "study.contents": {
+    "text": "Hoofdstukken",
+    "source": "9831375b",
+    "status": "machine"
+  },
+  "study.diagram": {
+    "text": "Hoe het in elkaar past",
+    "source": "08d4696a",
+    "status": "machine"
+  },
+  "study.chose": {
+    "text": "Gekozen",
+    "source": "8d499d2c",
+    "status": "machine"
+  },
+  "study.gaveUp": {
+    "text": "Afgezien van",
+    "source": "1600b18a",
+    "status": "machine"
+  },
+  "study.why": { "text": "Waarom", "source": "d3ae14a5", "status": "machine" },
+  "study.metaTitle": {
+    "text": "{title}, een casestudy van {name}",
+    "source": "8f38fae6",
+    "status": "machine"
+  },
+  "study.chapter.overview": {
+    "text": "Overzicht",
+    "source": "d4b1ea57",
+    "status": "machine"
+  },
+  "study.chapter.problem": {
+    "text": "Probleem",
+    "source": "a1c5ae7b",
+    "status": "machine"
+  },
+  "study.chapter.constraints": {
+    "text": "Randvoorwaarden",
+    "source": "2b59190c",
+    "status": "machine"
+  },
+  "study.chapter.architecture": {
+    "text": "Architectuur",
+    "source": "cd74053c",
+    "status": "machine"
+  },
+  "study.chapter.decisions": {
+    "text": "Beslissingen",
+    "source": "cfa6a08a",
+    "status": "machine"
+  },
+  "study.chapter.hard-parts": {
+    "text": "Lastige delen",
+    "source": "bdd78610",
+    "status": "machine"
+  },
+  "study.chapter.results": {
+    "text": "Resultaten",
+    "source": "219c4a6c",
+    "status": "machine"
+  },
+  "study.chapter.next": {
+    "text": "Volgende stappen",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "case.susx-meiou.lede": {
+    "text": "Een cv-site in acht talen, vooraf gerenderd en als statische bestanden geserveerd vanaf Cloudflare, met een kleine FastAPI-backend op Python Workers. Hij draait op het gratis abonnement van Cloudflare en kost niets.",
+    "source": "a2840ff1",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.body": {
+    "text": "susx.meiou is het portfolio en cv van Alan Su. Een recruiter vindt op het eerste scherm de functie, de vaardigheden en een manier om contact op te nemen; een hiring manager vindt alle live projecten op één plek; een tech lead vindt pagina's zoals deze.\n\nDe frontend is React Router 8 in framework-modus, bij de build vooraf gerenderd tot één pagina per taal. De backend, meiou-api, is FastAPI op Cloudflare Python Workers: die registreert bezoeken zonder cookies en ontvangt het contactformulier, dat Cloudflare Turnstile controleert. GitHub Actions zet beide uit, en elke pull request die de API raakt, wordt vóór het mergen tegen productie gemeten.",
+    "source": "c6dfdfe0",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.notes": {
+    "text": "Begin met de drie lezers en de drie lagen: het eerste scherm, de werken, de casestudy's. Dan de verdeling: een statische frontend en een kleine Python-API, allebei op het gratis abonnement van Cloudflare.",
+    "source": "8730d5cf",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.body": {
+    "text": "Een recruiter beslist in seconden; een tech lead wil zien hoe een systeem gebouwd is en waarom. Eén pagina kan die twee niet allebei bedienen, en bezoekers vragen wie ze zijn zet een stap vóór alles wat ze kwamen lezen.\n\nDus onthult de site zich in drie lagen die elk op zichzelf staan: een eerste scherm dat in tien seconden gelezen is, projectkaarten die van probleem naar techniek naar resultaat gaan, en casestudy's met de architectuur, de beslissingen en de cijfers. Elke laag heeft een eigen adres en kan los gedeeld worden.",
+    "source": "2fdfa235",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.notes": {
+    "text": "Er is geen schakelaar die lezers vraagt wie ze zijn: elke laag is op zichzelf compleet en heeft een eigen link.",
+    "source": "d9aa533e",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.body": {
+    "text": "Nul uitgaven. De site gebruikt alleen diensten die bij de grenzen van het gratis abonnement met een fout stoppen in plaats van meer te rekenen: Workers, D1 en KV. Een eigen domein kost een jaarlijks bedrag, dus de site blijft op workers.dev.\n\nTien milliseconden CPU. Een Worker op het gratis abonnement heeft 10 ms CPU per verzoek, waardoor al het renderen naar de build verschuift en elke milliseconde van de opstart van Python telt.\n\nPrivacy zonder banner. Geen cookies, geen IP-adressen, en niets in de browser bewaard behalve het thema dat de bezoeker kiest. Do Not Track en Global Privacy Control zetten het volgen uit.",
+    "source": "2849ab22",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.notes": {
+    "text": "Het gratis abonnement is een ontwerpgegeven, geen voetnoot: het bepaalde het domein, het rendermodel en hoe ver de opstart van Python moest worden afgesteld.",
+    "source": "01135f2d",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.body": {
+    "text": "Pagina's worden één keer gerenderd, bij de build: één HTML-bestand per taal, als statisch bestand geserveerd vanaf Workers, dat de browser daarna hydrateert. De twee inline scripts die de hydratatie nodig heeft, worden toegestaan via hun SHA-256-hashes, die een stap in de build in de Content-Security-Policy schrijft.\n\nDe API is een eigen Worker. Elke functie is een verticale slice (tracking, contact, health) boven op een kleine kernel van poorten, Database, KeyValue en Outbound, met Cloudflare-adapters in productie en SQLite- of vooraf ingevulde nepversies in de tests. D1 bevat de feiten; KV bevat alleen opzoektabellen die uit D1 opnieuw op te bouwen zijn. Een dagelijkse taak telt bezoeken op tot maandtotalen en verwijdert daarna bezoekdetails na 180 dagen en berichten na 365.\n\nDe design tokens staan in één TypeScript-bestand. Een kleine generator schrijft er de CSS-variabelen uit, en lintregels voorkomen dat stylesheets ruwe waarden lezen.",
+    "source": "76a869ad",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.notes": {
+    "text": "Loop de banen van boven naar beneden door: een pagina, een bezoek, een bericht, een wijziging, de dagelijkse taak.",
+    "source": "1e9df0b8",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.page": {
+    "text": "Een pagina, één keer gebouwd",
+    "source": "9c6baed0",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.visit": {
+    "text": "Een bezoek",
+    "source": "f042d64c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.message": {
+    "text": "Een bericht",
+    "source": "08fcd51e",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.change": {
+    "text": "Een wijziging",
+    "source": "207f6b5c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.daily": {
+    "text": "Elke dag",
+    "source": "c4e42b97",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.body": {
+    "text": "Elke beslissing vermeldt wat gekozen is, waarvan is afgezien, en waarom.",
+    "source": "896851c5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.notes": {
+    "text": "Kies er twee om te bespreken: de CSP en de prestatiepoort laten de randvoorwaarden aan het werk zien.",
+    "source": "b3615064",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.chose": {
+    "text": "React Router in framework-modus, met elke pagina vooraf gerenderd bij de build",
+    "source": "0c9f4574",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.gaveUp": {
+    "text": "Next.js",
+    "source": "30b7f848",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.why": {
+    "text": "De site wordt als statische bestanden gepubliceerd, dus server rendering, ISR en Server Actions zouden ongebruikt blijven. Server Actions zouden overlappen met de FastAPI-backend, en renderen op een Worker zou bij elk verzoek de CPU van het gratis abonnement opmaken.",
+    "source": "9e21d844",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.chose": {
+    "text": "Een strikte Content-Security-Policy, opgebouwd uit de hashes van de inline scripts",
+    "source": "c8b1da88",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.gaveUp": {
+    "text": "Nonces",
+    "source": "a0902ff9",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.why": {
+    "text": "Een nonce moet bij elk antwoord veranderen, en daarvoor is een server nodig die elke pagina rendert. Hashes passen bij statische pagina's: één keer berekend na de build laten ze precies de scripts door die het framework schreef, en verder niets.",
+    "source": "5dba4fa0",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.chose": {
+    "text": "Een kleine tokengenerator: één TypeScript-bron, met de gegenereerde CSS in de repository en gecontroleerd op afwijkingen",
+    "source": "952f87dc",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.gaveUp": {
+    "text": "Style Dictionary",
+    "source": "3d125a27",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.why": {
+    "text": "Er zijn maar twee uitvoerformaten nodig, CSS en TypeScript, dus de omzettingen voor andere platforms zouden ongebruikt blijven. De tokennamen volgen de groepspaden van DTCG, zodat later overstappen op Style Dictionary neerkomt op één bestand extra wegschrijven.",
+    "source": "473f2181",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.chose": {
+    "text": "Elke pull request vergelijken met productie, gemeten in dezelfde run, op de mediane CPU-tijd",
+    "source": "119c9c1d",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.gaveUp": {
+    "text": "Een vast budget voor pull requests, en het vergelijken van p95",
+    "source": "566ba8a3",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.why": {
+    "text": "Dezelfde code mat op de ene dag twee keer zo traag als op de andere, dus een vast budget blokkeerde pull requests op de trage dagen van Cloudflare; beide versies op dezelfde momenten meten heft dat op. Het vergelijken van p95, de achtste traagste van zo'n 150 metingen, liet twee van de vijf pull requests falen die de gemeten routes niet raakten. De mediaan beweegt alleen als elk verzoek meer kost.",
+    "source": "bab7df86",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.chose": {
+    "text": "D1 voor alle feiten, en KV alleen voor opzoektabellen die uit D1 opnieuw op te bouwen zijn",
+    "source": "e35d089c",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.gaveUp": {
+    "text": "Tellers in KV",
+    "source": "45b2e3f5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.why": {
+    "text": "KV accepteert één schrijfactie per seconde op dezelfde sleutel, wat een teller meteen doorbreekt, en een opslag die uit D1 opnieuw op te bouwen is, kan uitvallen zonder iets te verliezen.",
+    "source": "890b2ecd",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.chose": {
+    "text": "Een bezoek in het geheugen houden, en de referrer laten bepalen of de intro speelt",
+    "source": "d3980b67",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.gaveUp": {
+    "text": "Cookies en local storage",
+    "source": "4f15ba48",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.why": {
+    "text": "De privacyverklaring belooft dat de browser niets bewaart behalve het thema van de bezoeker, en een test leest de broncode om de code daaraan te houden. Een bezoek is een willekeurige id in het geheugen van de pagina, en een bezoeker die van een andere pagina van de site komt, heeft de intro al gezien, wat de referrer vertelt zonder iets op te slaan.",
+    "source": "396449c0",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.body": {
+    "text": "De opstart van Python op Workers. Met het standaardinstappunt van de SDK kostte een koude /api/health 20 ms CPU op de mediaan en 129 ms op p95. De app voorbereiden vóór de deploy-snapshot en de lifespan per verzoek overslaan bracht dat naar 7,5 en 31 ms. De routes async maken haalde de omweg van FastAPI via een threadpool weg en halveerde de warme CPU ongeveer, en de opstartheap bevriezen maakte een eind aan de pieken van 14 tot 20 ms van de garbage collector.\n\nÜberhaupt meten. De CPU-cijfers komen uit een tail van de Worker, die gebeurtenissen mist als verzoeken snel binnenkomen: zonder tussenpozen kwamen er 14 van de 80 aan, met een halve seconde ertussen 47 van de 80. De benchmark houdt tussenpozen aan, laat elke nieuwe versie opwarmen voordat hij telt, en weigert een run te beoordelen met minder dan 20 metingen in een rij.\n\nRuis. De p95 van één run beweegt met een paar trage isolates, en de deploy-snapshot deed er voor dezelfde code op één dag tussen 2,0 en 7,1 seconden over. Een budget op main telt nu alleen als het twee keer achter elkaar wordt overschreden, en een run die niet kan afronden meldt dat in plaats van stilletjes te slagen.",
+    "source": "7833d463",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.notes": {
+    "text": "Alle cijfers komen van het gratis abonnement, gemeten vanuit Taipei en geserveerd vanuit Singapore.",
+    "source": "301f3275",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.body": {
+    "text": "Warme verzoeken aan de API gebruikten 5 tot 8 ms CPU op de mediaan en 12 ms op p95, tegen 11 en 32 ms met de standaardinstellingen van de SDK; koude 5 tot 9 en 27 ms, tegen 12 en 87 ms (gemeten op 2026-11-30).\n\nDe site staat live in acht talen, met een negende vertaald en klaar om te verschijnen, op het gratis abonnement van Cloudflare en zonder kosten. Elke wijziging gaat door opmaak, lint, typecontroles, tests en een volledige build, en wijzigingen aan de API worden bovendien naar staging uitgerold en vóór het mergen tegen productie gemeten.",
+    "source": "53a50b31",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.notes": {
+    "text": "Begin met de CPU-cijfers: daar kwamen de lastige delen op uit.",
+    "source": "23f13a6b",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.body": {
+    "text": "Een beheer-Worker achter Cloudflare Access en inloggen met GitHub, zodat de inhoud in een browser te bewerken is; een publicatiestraat die de inhoud uit D1 exporteert, valideert en de site opnieuw bouwt; meldingen bij een eerste bezoek en bij een nieuw bericht; en het cv als PDF en PowerPoint geëxporteerd uit dezelfde inhoud.",
+    "source": "7c657c23",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.notes": {
+    "text": "Dit is gepland, nog niet gebouwd.",
+    "source": "3002ea4d",
     "status": "machine"
   }
 }

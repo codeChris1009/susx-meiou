@@ -583,6 +583,11 @@
     "source": "2a5bda5e",
     "status": "machine"
   },
+  "footer.howBuilt": {
+    "text": "這個網站怎麼做的",
+    "source": "ac5eca0c",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "這個頁面也有{language}版",
     "source": "2535a09a",
@@ -796,6 +801,298 @@
   "piece.art-gallery": {
     "text": "這座展間的原型",
     "source": "5d336b27",
+    "status": "machine"
+  },
+  "study.label": {
+    "text": "Case study",
+    "source": "2dcee86d",
+    "status": "machine"
+  },
+  "study.open": {
+    "text": "案例：{title}",
+    "source": "699e706f",
+    "status": "machine"
+  },
+  "study.back": {
+    "text": "All works",
+    "source": "a24cca09",
+    "status": "machine"
+  },
+  "study.visit": {
+    "text": "Visit the site",
+    "source": "49193e74",
+    "status": "machine"
+  },
+  "study.source": {
+    "text": "Source",
+    "source": "0e570ca6",
+    "status": "machine"
+  },
+  "study.stack": {
+    "text": "Built with",
+    "source": "39e511f4",
+    "status": "machine"
+  },
+  "study.contents": {
+    "text": "章節",
+    "source": "9831375b",
+    "status": "machine"
+  },
+  "study.diagram": {
+    "text": "各部分如何組在一起",
+    "source": "08d4696a",
+    "status": "machine"
+  },
+  "study.chose": { "text": "Chose", "source": "8d499d2c", "status": "machine" },
+  "study.gaveUp": {
+    "text": "Gave up",
+    "source": "1600b18a",
+    "status": "machine"
+  },
+  "study.why": { "text": "Why", "source": "d3ae14a5", "status": "machine" },
+  "study.metaTitle": {
+    "text": "{title}：{name} 的案例",
+    "source": "8f38fae6",
+    "status": "machine"
+  },
+  "study.chapter.overview": {
+    "text": "概觀",
+    "source": "d4b1ea57",
+    "status": "machine"
+  },
+  "study.chapter.problem": {
+    "text": "問題",
+    "source": "a1c5ae7b",
+    "status": "machine"
+  },
+  "study.chapter.constraints": {
+    "text": "限制",
+    "source": "2b59190c",
+    "status": "machine"
+  },
+  "study.chapter.architecture": {
+    "text": "架構",
+    "source": "cd74053c",
+    "status": "machine"
+  },
+  "study.chapter.decisions": {
+    "text": "決策",
+    "source": "cfa6a08a",
+    "status": "machine"
+  },
+  "study.chapter.hard-parts": {
+    "text": "難題",
+    "source": "bdd78610",
+    "status": "machine"
+  },
+  "study.chapter.results": {
+    "text": "成果",
+    "source": "219c4a6c",
+    "status": "machine"
+  },
+  "study.chapter.next": {
+    "text": "下一步",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "case.susx-meiou.lede": {
+    "text": "一個有八種語言的 CV 網站：預先渲染成靜態檔案，由 Cloudflare 提供，後面是一個跑在 Python Workers 上的小型 FastAPI 後端；整個網站在 Cloudflare 免費方案上運作，不花一毛錢",
+    "source": "a2840ff1",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.body": {
+    "text": "susx.meiou 是 Alan Su 的作品集與 CV；招募人員在第一屏就看到職稱、技能與聯絡方式，Hiring Manager 在同一個地方看到每一個線上作品，Tech Lead 則看到像這樣的案例頁\n\n前端是框架模式的 React Router 8，build 時依語言預先渲染成一頁一頁；後端 meiou-api 是跑在 Cloudflare Python Workers 上的 FastAPI：它不用 cookie 記錄造訪，並接收經過 Cloudflare Turnstile 檢查的聯絡表單；GitHub Actions 負責部署兩者，每個動到 API 的 pull request 在合併前都會先跟正式環境比較效能",
+    "source": "c6dfdfe0",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.notes": {
+    "text": "先講三種讀者與三層內容：第一屏、作品、案例頁；再講分工：靜態的前端與小型的 Python API，兩者都在 Cloudflare 免費方案上",
+    "source": "8730d5cf",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.body": {
+    "text": "招募人員幾秒內就做決定；Tech Lead 則想看一個系統怎麼建、為什麼這樣建；一個頁面無法同時滿足兩者，而先問訪客是哪一種人，又會在他們想讀的內容前面多擋一步\n\n所以網站分三層揭露，每一層都能獨立成立：十秒讀完的第一屏、從問題到技術到成果的作品卡，以及包含架構、決策與數字的案例頁；每一層都有自己的網址，可以單獨分享",
+    "source": "2fdfa235",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.notes": {
+    "text": "沒有讓讀者選身分的切換：每一層都完整，也都有自己的連結",
+    "source": "d9aa533e",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.body": {
+    "text": "零花費：網站只用超過免費額度時會直接報錯、而不是加收費用的服務：Workers、D1 與 KV；自有網域要年費，所以網站留在 workers.dev\n\n10 毫秒的 CPU：免費方案的 Worker 每個請求有 10 ms 的 CPU，所以所有渲染都移到 build 時，Python 啟動的每一毫秒都要計較\n\n不用同意橫幅的隱私：不用 cookie、不存 IP，瀏覽器裡除了訪客選的深淺色以外什麼都不留；Do Not Track 與 Global Privacy Control 會關閉追蹤",
+    "source": "2849ab22",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.notes": {
+    "text": "免費方案是設計的輸入，不是附註：它決定了網域、渲染方式，以及 Python 的啟動要調到什麼程度",
+    "source": "01135f2d",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.body": {
+    "text": "頁面只在 build 時渲染一次：每種語言一個 HTML 檔，由 Workers 當作靜態資源提供，瀏覽器再接手（hydration）；接手需要的兩段內聯 script 以 SHA-256 hash 放行，由 build 步驟寫進 Content-Security-Policy\n\nAPI 是另一個獨立的 Worker；每個功能是一個 vertical slice（追蹤、聯絡、健康檢查），共用一個小小的 kernel，裡面是 Database、KeyValue 與 Outbound 三個介面：正式環境接 Cloudflare 的實作，測試接 SQLite 或預先寫好回應的假物件；D1 存事實，KV 只存能從 D1 重建的查詢表；每天的排程先把造訪彙總成月度統計，再刪掉超過 180 天的造訪細節與超過 365 天的訊息\n\n設計 token 集中在一個 TypeScript 檔；一個小型產生器從它寫出 CSS 變數，lint 規則擋住樣式表直接讀原始值",
+    "source": "76a869ad",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.notes": {
+    "text": "由上往下走過每一條：一個頁面、一次造訪、一則訊息、一次修改、每天的排程",
+    "source": "1e9df0b8",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.page": {
+    "text": "一個頁面，只 build 一次",
+    "source": "9c6baed0",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.visit": {
+    "text": "一次造訪",
+    "source": "f042d64c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.message": {
+    "text": "一則訊息",
+    "source": "08fcd51e",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.change": {
+    "text": "一次修改",
+    "source": "207f6b5c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.daily": {
+    "text": "每天",
+    "source": "c4e42b97",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.body": {
+    "text": "每一項決策都記下選了什麼、放棄了什麼，以及為什麼",
+    "source": "896851c5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.notes": {
+    "text": "挑兩項來講：CSP 與效能閘門最能看出限制怎麼發揮作用",
+    "source": "b3615064",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.chose": {
+    "text": "框架模式的 React Router，build 時預先渲染每一頁",
+    "source": "0c9f4574",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.gaveUp": {
+    "text": "Next.js",
+    "source": "30b7f848",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.why": {
+    "text": "網站以靜態檔案發布，伺服器渲染、ISR 與 Server Actions 都用不到；Server Actions 會跟 FastAPI 後端重疊，而在 Worker 上渲染，每個請求都要花掉免費方案的 CPU",
+    "source": "9e21d844",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.chose": {
+    "text": "用內聯 script 的 hash 組成嚴格的 Content-Security-Policy",
+    "source": "c8b1da88",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.gaveUp": {
+    "text": "Nonce",
+    "source": "a0902ff9",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.why": {
+    "text": "nonce 每次回應都要換，需要伺服器逐頁渲染；hash 適合靜態頁面：build 之後算一次，只放行框架寫出的那幾段 script，其他一律擋下",
+    "source": "5dba4fa0",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.chose": {
+    "text": "自寫的小型 token 產生器：單一 TypeScript 來源，產生的 CSS 進 git 並檢查是否過期",
+    "source": "952f87dc",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.gaveUp": {
+    "text": "Style Dictionary",
+    "source": "3d125a27",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.why": {
+    "text": "只需要兩種輸出：CSS 與 TypeScript，它對其他平台的轉換都用不到；token 名稱照 DTCG 的群組路徑命名，之後要換成 Style Dictionary 只需多輸出一個檔案",
+    "source": "473f2181",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.chose": {
+    "text": "每個 pull request 都跟正式環境在同一次執行中比較，比的是 CPU 時間的中位數",
+    "source": "119c9c1d",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.gaveUp": {
+    "text": "給 pull request 固定的預算，以及比較 p95",
+    "source": "566ba8a3",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.why": {
+    "text": "同一份程式在某一天量出來是另一天的兩倍慢，固定的預算會讓 pull request 因為 Cloudflare 慢的那幾天被擋下；在同一時間量兩個版本就能抵消這一點；比較 p95（約 150 個樣本中第 8 慢的那個）讓 5 個沒碰到受測路由的 pull request 有 2 個失敗；只有每個請求都變貴時，中位數才會動",
+    "source": "bab7df86",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.chose": {
+    "text": "所有事實都存在 D1，KV 只存能從 D1 重建的查詢表",
+    "source": "e35d089c",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.gaveUp": {
+    "text": "在 KV 裡計數",
+    "source": "45b2e3f5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.why": {
+    "text": "KV 同一個 key 每秒只能寫一次，計數器一下就會撞到；而能從 D1 重建的儲存，壞了也不會遺失任何東西",
+    "source": "890b2ecd",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.chose": {
+    "text": "造訪只存在記憶體裡，由 referrer 決定是否播放開場",
+    "source": "d3980b67",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.gaveUp": {
+    "text": "Cookie 與 local storage",
+    "source": "4f15ba48",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.why": {
+    "text": "隱私聲明承諾瀏覽器裡只保存訪客選的深淺色，而且有測試讀原始碼來確保程式守住這一點；一次造訪是頁面記憶體裡的一個隨機 id，從網站其他頁面過來的訪客已經看過開場，referrer 不用存任何東西就能分辨",
+    "source": "396449c0",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.body": {
+    "text": "Python 在 Workers 上的啟動：用 SDK 預設的 entry point，冷啟動的 /api/health 中位數要 20 ms CPU、p95 要 129 ms；在部署快照之前先 prime 整個 app、並略過每個請求的 lifespan 之後，降到 7.5 與 31 ms；路由改成 async 省掉 FastAPI 切到 threadpool 的成本，暖機 CPU 大約減半；凍結啟動時的 heap 之後，垃圾回收造成的 14 到 20 ms 尖峰也消失了\n\n量測本身：CPU 數字來自 Worker 的 tail，而請求來得太快時 tail 會漏收事件：不控制間隔時 80 筆只收到 14 筆，間隔半秒時收到 47 筆；bench 會控制請求間隔、在計數前先讓新版本暖機，而且任何一列少於 20 個樣本就不下判定\n\n雜訊：單次執行的 p95 會被幾個慢的 isolate 拉動，同一份程式的部署快照在一天之內要 2.0 到 7.1 秒不等；現在 main 上的預算要連續兩次超標才算數，而量不完的執行會明確回報，不會默默通過",
+    "source": "7833d463",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.notes": {
+    "text": "所有數字都在免費方案上量得，從台北連線，由新加坡的節點回應",
+    "source": "301f3275",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.body": {
+    "text": "API 的暖機請求 CPU 中位數 5 到 8 ms、p95 12 ms，SDK 預設時是 11 與 32 ms；冷啟動是 5 到 9 與 27 ms，原本是 12 與 87 ms（2026-11-30 量測）\n\n網站以八種語言上線，第九種已翻譯完成等待上線，在 Cloudflare 免費方案上零花費運作；每次修改都要通過格式、lint、型別檢查、測試與完整 build，動到 API 的修改還會部署到 staging，在合併前跟正式環境比較",
+    "source": "53a50b31",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.notes": {
+    "text": "先講 CPU 的數字：那是所有難題最後的結果",
+    "source": "23f13a6b",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.body": {
+    "text": "一個由 Cloudflare Access 與 GitHub 登入保護的後台 Worker，讓內容可以在瀏覽器裡編輯；一條發布流程，從 D1 匯出內容、驗證後重新 build 網站；第一次造訪與新訊息的通知；以及從同一份內容匯出 PDF 與 PowerPoint 版的 CV",
+    "source": "7c657c23",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.notes": {
+    "text": "這些是計畫中的項目，還沒做",
+    "source": "3002ea4d",
     "status": "machine"
   }
 }

@@ -13,10 +13,20 @@ const files = import.meta.glob<Record<string, Translation>>(
   { eager: true, import: "default" }
 )
 
-export function messagesFor(locale: Locale): Messages {
-  if (locale === SOURCE) return source
-  const file = files[`./messages/${locale}.json`] ?? {}
+/**
+ * A page's messages in `locale`. A case study's words (`case.<slug>.*`) go only to that case's page, so the home page
+ * and each case carry no other case's text; pass the case's slug, or nothing for a page that shows none
+ */
+export function messagesFor(locale: Locale, study?: string): Messages {
+  const file =
+    locale === SOURCE ? null : (files[`./messages/${locale}.json`] ?? {})
+  const own = study ? `case.${study}.` : null
   return Object.fromEntries(
-    Object.entries(source).map(([key, text]) => [key, file[key]?.text ?? text])
+    Object.entries(source)
+      .filter(
+        ([key]) =>
+          !key.startsWith("case.") || (own !== null && key.startsWith(own))
+      )
+      .map(([key, text]) => [key, file ? (file[key]?.text ?? text) : text])
   ) as Messages
 }
