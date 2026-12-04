@@ -587,6 +587,11 @@
     "source": "2a5bda5e",
     "status": "machine"
   },
+  "footer.howBuilt": {
+    "text": "このサイトの作り方",
+    "source": "ac5eca0c",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "このページは{language}でも読めます",
     "source": "2535a09a",
@@ -800,6 +805,298 @@
   "piece.art-gallery": {
     "text": "このギャラリーの原型",
     "source": "5d336b27",
+    "status": "machine"
+  },
+  "study.label": {
+    "text": "ケーススタディ",
+    "source": "2dcee86d",
+    "status": "machine"
+  },
+  "study.open": {
+    "text": "ケーススタディ：{title}",
+    "source": "699e706f",
+    "status": "machine"
+  },
+  "study.back": {
+    "text": "すべての作品",
+    "source": "a24cca09",
+    "status": "machine"
+  },
+  "study.visit": {
+    "text": "サイトを開く",
+    "source": "49193e74",
+    "status": "machine"
+  },
+  "study.source": {
+    "text": "ソース",
+    "source": "0e570ca6",
+    "status": "machine"
+  },
+  "study.stack": {
+    "text": "使用技術",
+    "source": "39e511f4",
+    "status": "machine"
+  },
+  "study.contents": { "text": "章", "source": "9831375b", "status": "machine" },
+  "study.diagram": {
+    "text": "全体の構成",
+    "source": "08d4696a",
+    "status": "machine"
+  },
+  "study.chose": {
+    "text": "選んだもの",
+    "source": "8d499d2c",
+    "status": "machine"
+  },
+  "study.gaveUp": {
+    "text": "見送ったもの",
+    "source": "1600b18a",
+    "status": "machine"
+  },
+  "study.why": { "text": "理由", "source": "d3ae14a5", "status": "machine" },
+  "study.metaTitle": {
+    "text": "{title}：{name} のケーススタディ",
+    "source": "8f38fae6",
+    "status": "machine"
+  },
+  "study.chapter.overview": {
+    "text": "概要",
+    "source": "d4b1ea57",
+    "status": "machine"
+  },
+  "study.chapter.problem": {
+    "text": "課題",
+    "source": "a1c5ae7b",
+    "status": "machine"
+  },
+  "study.chapter.constraints": {
+    "text": "制約",
+    "source": "2b59190c",
+    "status": "machine"
+  },
+  "study.chapter.architecture": {
+    "text": "アーキテクチャ",
+    "source": "cd74053c",
+    "status": "machine"
+  },
+  "study.chapter.decisions": {
+    "text": "設計判断",
+    "source": "cfa6a08a",
+    "status": "machine"
+  },
+  "study.chapter.hard-parts": {
+    "text": "難しかった点",
+    "source": "bdd78610",
+    "status": "machine"
+  },
+  "study.chapter.results": {
+    "text": "成果",
+    "source": "219c4a6c",
+    "status": "machine"
+  },
+  "study.chapter.next": {
+    "text": "今後",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "case.susx-meiou.lede": {
+    "text": "8 言語の CV サイト：静的ファイルとしてプリレンダリングし Cloudflare から配信、裏側は Python Workers 上の小さな FastAPI バックエンドです：Cloudflare の無料プランで動き、費用はかかりません",
+    "source": "a2840ff1",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.body": {
+    "text": "susx.meiou は Alan Su のポートフォリオ兼 CV です：採用担当者は最初の画面で職種、スキル、連絡手段を、採用責任者は公開中のすべての作品を一か所で、テックリードはこのようなページを読めます\n\nフロントエンドはフレームワークモードの React Router 8 で、ビルド時に言語ごとのページへプリレンダリングします：バックエンドの meiou-api は Cloudflare Python Workers 上の FastAPI で、Cookie を使わずに訪問を記録し、Cloudflare Turnstile が確認したお問い合わせフォームを受け取ります：両方とも GitHub Actions がデプロイし、API に触れるプルリクエストはマージ前に本番環境と性能を比較されます",
+    "source": "c6dfdfe0",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.notes": {
+    "text": "3 種類の読者と 3 つの層（最初の画面、作品、ケーススタディ）から始め、次に役割分担：静的なフロントエンドと小さな Python API、どちらも Cloudflare の無料プラン",
+    "source": "8730d5cf",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.body": {
+    "text": "採用担当者は数秒で判断し、テックリードはシステムがどう作られ、なぜそうしたのかを見たがります：1 つのページで両方には応えられず、訪問者に立場を尋ねれば、読みたい内容の前に手間がひとつ増えます\n\nそこでサイトは、それぞれ単独で成り立つ 3 つの層で情報を示します：10 秒で読める最初の画面、課題から技術、成果へと進む作品カード、そしてアーキテクチャ、設計判断、数値をまとめたケーススタディ：各層に独自のアドレスがあり、単独で共有できます",
+    "source": "2fdfa235",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.notes": {
+    "text": "読者に立場を選ばせる切り替えはありません：どの層もそれだけで完結し、独自のリンクを持ちます",
+    "source": "d9aa533e",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.body": {
+    "text": "費用ゼロ：無料枠を超えたら課金ではなくエラーで止まるサービスだけを使います：Workers、D1、KV：独自ドメインは年額費用がかかるため、サイトは workers.dev のままです\n\nCPU は 10 ミリ秒：無料プランの Worker はリクエストごとに 10 ms の CPU しかないため、レンダリングはすべてビルド時に移し、Python の起動は 1 ミリ秒単位で詰めました\n\nバナーのいらないプライバシー：Cookie も IP アドレスも使わず、ブラウザには訪問者が選んだテーマ以外何も残しません：Do Not Track と Global Privacy Control があれば記録しません",
+    "source": "2849ab22",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.notes": {
+    "text": "無料プランは注記ではなく設計の前提です：ドメイン、レンダリング方式、Python の起動をどこまで詰めるかを決めました",
+    "source": "01135f2d",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.body": {
+    "text": "ページはビルド時に一度だけレンダリングされます：言語ごとに 1 つの HTML ファイルを Workers の静的アセットとして配信し、ブラウザがそれをハイドレーションします：ハイドレーションに必要な 2 つのインラインスクリプトは SHA-256 ハッシュで許可され、ビルドの工程がそれを Content-Security-Policy に書き込みます\n\nAPI は独立した Worker です：各機能は縦割りのスライス（トラッキング、お問い合わせ、ヘルスチェック）で、Database、KeyValue、Outbound の 3 つのポートからなる小さなカーネルを共有します：本番では Cloudflare のアダプター、テストでは SQLite や応答を決めたフェイクにつなぎます：D1 が事実を持ち、KV は D1 から作り直せる参照だけを持ちます：毎日のスケジュールが訪問を月次集計にまとめ、180 日を過ぎた訪問の詳細と 365 日を過ぎたメッセージを削除します\n\nデザイントークンは 1 つの TypeScript ファイルにまとめ、小さなジェネレーターが CSS 変数を書き出します：lint のルールがスタイルシートから生の値を直接読むことを防ぎます",
+    "source": "76a869ad",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.notes": {
+    "text": "上から順にたどる：ページ、訪問、メッセージ、変更、毎日の処理",
+    "source": "1e9df0b8",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.page": {
+    "text": "ページ（ビルドは一度だけ）",
+    "source": "9c6baed0",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.visit": {
+    "text": "訪問",
+    "source": "f042d64c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.message": {
+    "text": "メッセージ",
+    "source": "08fcd51e",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.change": {
+    "text": "変更",
+    "source": "207f6b5c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.daily": {
+    "text": "毎日",
+    "source": "c4e42b97",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.body": {
+    "text": "それぞれの判断について、選んだもの、見送ったもの、その理由を記録しています",
+    "source": "896851c5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.notes": {
+    "text": "2 つ選んで話す：CSP と性能ゲートは、制約がどう効いたかをよく示します",
+    "source": "b3615064",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.chose": {
+    "text": "フレームワークモードの React Router で、すべてのページをビルド時にプリレンダリング",
+    "source": "0c9f4574",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.gaveUp": {
+    "text": "Next.js",
+    "source": "30b7f848",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.why": {
+    "text": "サイトは静的ファイルとして公開するため、サーバーレンダリング、ISR、Server Actions は使いません：Server Actions は FastAPI バックエンドと重なり、Worker でのレンダリングはリクエストのたびに無料プランの CPU を消費します",
+    "source": "9e21d844",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.chose": {
+    "text": "インラインスクリプトのハッシュで組んだ厳格な Content-Security-Policy",
+    "source": "c8b1da88",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.gaveUp": {
+    "text": "Nonce",
+    "source": "a0902ff9",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.why": {
+    "text": "Nonce はレスポンスごとに変える必要があり、ページを毎回レンダリングするサーバーが要ります：ハッシュは静的ページに向いています：ビルド後に一度計算すれば、フレームワークが書いたスクリプトだけを通し、それ以外はすべて止めます",
+    "source": "5dba4fa0",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.chose": {
+    "text": "小さな自作のトークンジェネレーター：TypeScript の単一ソースから CSS を生成してコミットし、ずれを検査",
+    "source": "952f87dc",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.gaveUp": {
+    "text": "Style Dictionary",
+    "source": "3d125a27",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.why": {
+    "text": "必要な出力は CSS と TypeScript の 2 つだけで、他のプラットフォーム向けの変換は使いません：トークン名は DTCG のグループパスに沿っているので、後で Style Dictionary に移るときはファイルを 1 つ多く書き出すだけです",
+    "source": "473f2181",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.chose": {
+    "text": "各プルリクエストを同じ実行の中で本番環境と比べ、CPU 時間の中央値で判定",
+    "source": "119c9c1d",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.gaveUp": {
+    "text": "プルリクエストへの固定予算と、p95 での比較",
+    "source": "566ba8a3",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.why": {
+    "text": "同じコードが日によって 2 倍遅く測れたため、固定予算では Cloudflare の遅い日にプルリクエストが止まりました：同じ瞬間に両方のバージョンを測ればその影響は相殺されます：p95（約 150 サンプル中 8 番目に遅い値）での比較は、計測対象のルートに触れていない 5 件のプルリクエストのうち 2 件を落としました：中央値は、すべてのリクエストが重くなったときにだけ動きます",
+    "source": "bab7df86",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.chose": {
+    "text": "すべての事実は D1 に、KV には D1 から作り直せる参照だけ",
+    "source": "e35d089c",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.gaveUp": {
+    "text": "KV でのカウンター",
+    "source": "45b2e3f5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.why": {
+    "text": "KV は同じキーへの書き込みが 1 秒に 1 回までで、カウンターはすぐにそれを超えます：D1 から作り直せるストアなら、壊れても何も失いません",
+    "source": "890b2ecd",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.chose": {
+    "text": "訪問はメモリにだけ持ち、オープニングを流すかどうかはリファラーで判断",
+    "source": "d3980b67",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.gaveUp": {
+    "text": "Cookie とローカルストレージ",
+    "source": "4f15ba48",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.why": {
+    "text": "プライバシー通知は、ブラウザに残すのは訪問者のテーマだけだと約束しており、テストがソースを読んでコードにそれを守らせています：訪問はページのメモリ上のランダムな ID で、サイトの別のページから来た訪問者はすでにオープニングを見ています：リファラーなら何も保存せずにそれがわかります",
+    "source": "396449c0",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.body": {
+    "text": "Workers 上での Python の起動：SDK 既定のエントリーポイントでは、コールドの /api/health が中央値 20 ms、p95 129 ms の CPU を使っていました：デプロイのスナップショット前にアプリをプライムし、リクエストごとの lifespan を省くと 7.5 ms と 31 ms に：ルートを async にして FastAPI のスレッドプールへの切り替えをなくすとウォーム時の CPU はほぼ半分になり、起動時のヒープを凍結するとガベージコレクタによる 14〜20 ms のスパイクが消えました\n\n計測そのもの：CPU の数値は Worker の tail から取りますが、リクエストが速く届くと tail はイベントを取りこぼします：間隔なしでは 80 件中 14 件、0.5 秒間隔では 80 件中 47 件：ベンチはリクエストの間隔を空け、新しいバージョンを数える前に温め、1 行のサンプルが 20 未満なら判定しません\n\nノイズ：1 回の実行の p95 は数個の遅い isolate で動き、同じコードのデプロイスナップショットは 1 日のうちに 2.0〜7.1 秒の幅がありました：いまは main の予算は 2 回続けて超えたときだけ数え、最後まで測れなかった実行は黙って通さずにそう報告します",
+    "source": "7833d463",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.notes": {
+    "text": "数値はすべて無料プランで、台北から計測し、シンガポールのノードが応答したものです",
+    "source": "301f3275",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.body": {
+    "text": "API へのウォームなリクエストは CPU の中央値 5〜8 ms、p95 12 ms（SDK の既定では 11 ms と 32 ms）：コールドは 5〜9 ms と 27 ms（もとは 12 ms と 87 ms）でした（2026-11-30 計測）\n\nサイトは 8 言語で公開中で、9 つ目は翻訳済みで公開待ちです：Cloudflare の無料プランで費用ゼロで動いています：すべての変更はフォーマット、lint、型チェック、テスト、フルビルドを通り、API への変更はさらに staging にデプロイされ、マージ前に本番環境と比較されます",
+    "source": "53a50b31",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.notes": {
+    "text": "CPU の数値から話す：難しかった点の行き着いた先です",
+    "source": "23f13a6b",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.body": {
+    "text": "Cloudflare Access と GitHub ログインで守る管理用 Worker（ブラウザでコンテンツを編集できるように）、D1 から書き出して検証しサイトを再ビルドする公開パイプライン、初回訪問と新着メッセージの通知、そして同じコンテンツから PDF と PowerPoint の CV を書き出すこと",
+    "source": "7c657c23",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.notes": {
+    "text": "これらは計画中で、まだ作っていません",
+    "source": "3002ea4d",
     "status": "machine"
   }
 }

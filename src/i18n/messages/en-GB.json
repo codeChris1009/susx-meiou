@@ -583,6 +583,11 @@
     "source": "2a5bda5e",
     "status": "machine"
   },
+  "footer.howBuilt": {
+    "text": "How this site is built",
+    "source": "ac5eca0c",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "This page is also in {language}",
     "source": "2535a09a",
@@ -796,6 +801,298 @@
   "piece.art-gallery": {
     "text": "The prototype of this gallery",
     "source": "5d336b27",
+    "status": "machine"
+  },
+  "study.label": {
+    "text": "Case study",
+    "source": "2dcee86d",
+    "status": "machine"
+  },
+  "study.open": {
+    "text": "Case study: {title}",
+    "source": "699e706f",
+    "status": "machine"
+  },
+  "study.back": {
+    "text": "All works",
+    "source": "a24cca09",
+    "status": "machine"
+  },
+  "study.visit": {
+    "text": "Visit the site",
+    "source": "49193e74",
+    "status": "machine"
+  },
+  "study.source": {
+    "text": "Source",
+    "source": "0e570ca6",
+    "status": "machine"
+  },
+  "study.stack": {
+    "text": "Built with",
+    "source": "39e511f4",
+    "status": "machine"
+  },
+  "study.contents": {
+    "text": "Chapters",
+    "source": "9831375b",
+    "status": "machine"
+  },
+  "study.diagram": {
+    "text": "How it fits together",
+    "source": "08d4696a",
+    "status": "machine"
+  },
+  "study.chose": { "text": "Chose", "source": "8d499d2c", "status": "machine" },
+  "study.gaveUp": {
+    "text": "Gave up",
+    "source": "1600b18a",
+    "status": "machine"
+  },
+  "study.why": { "text": "Why", "source": "d3ae14a5", "status": "machine" },
+  "study.metaTitle": {
+    "text": "{title}, a case study by {name}",
+    "source": "8f38fae6",
+    "status": "machine"
+  },
+  "study.chapter.overview": {
+    "text": "Overview",
+    "source": "d4b1ea57",
+    "status": "machine"
+  },
+  "study.chapter.problem": {
+    "text": "Problem",
+    "source": "a1c5ae7b",
+    "status": "machine"
+  },
+  "study.chapter.constraints": {
+    "text": "Constraints",
+    "source": "2b59190c",
+    "status": "machine"
+  },
+  "study.chapter.architecture": {
+    "text": "Architecture",
+    "source": "cd74053c",
+    "status": "machine"
+  },
+  "study.chapter.decisions": {
+    "text": "Decisions",
+    "source": "cfa6a08a",
+    "status": "machine"
+  },
+  "study.chapter.hard-parts": {
+    "text": "Hard parts",
+    "source": "bdd78610",
+    "status": "machine"
+  },
+  "study.chapter.results": {
+    "text": "Results",
+    "source": "219c4a6c",
+    "status": "machine"
+  },
+  "study.chapter.next": {
+    "text": "Next",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "case.susx-meiou.lede": {
+    "text": "A CV site in eight languages, prerendered and served as static files from Cloudflare, with a small FastAPI back end on Python Workers. It runs on Cloudflare's free plan and costs nothing.",
+    "source": "a2840ff1",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.body": {
+    "text": "susx.meiou is Alan Su's portfolio and CV. A recruiter gets the role, the skills and a way to get in touch on the first screen; a hiring manager gets every live project in one place; a tech lead gets pages like this one.\n\nThe front end is React Router 8 in framework mode, prerendered at build into one page per language. The back end, meiou-api, is FastAPI on Cloudflare Python Workers: it records visits without cookies and receives the contact form, which Cloudflare Turnstile checks. GitHub Actions deploys both, and every pull request that touches the API is measured against production before it merges.",
+    "source": "c6dfdfe0",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.notes": {
+    "text": "Open with the three readers and the three layers: the first screen, the works, the case pages. Then the split: a static front end and a small Python API, both on Cloudflare's free plan.",
+    "source": "8730d5cf",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.body": {
+    "text": "A recruiter decides in seconds; a tech lead wants to see how a system was built and why. One page cannot serve both, and asking visitors which one they are puts a step in front of everything they came to read.\n\nSo the site discloses in three layers that each stand on their own: a first screen read in ten seconds, project cards that go from problem to technology to result, and case pages with the architecture, the decisions and the numbers. Each layer has its own address and can be shared by itself.",
+    "source": "2fdfa235",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.notes": {
+    "text": "There is no switch that asks readers who they are: every layer is complete on its own and has its own link.",
+    "source": "d9aa533e",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.body": {
+    "text": "Zero spend. The site uses only services that stop with an error at the free plan's limits instead of billing for more: Workers, D1 and KV. A custom domain costs a yearly fee, so the site stays on workers.dev.\n\nTen milliseconds of CPU. A Worker on the free plan has 10 ms of CPU per request, which moves all rendering to build time and makes every millisecond of Python's start-up count.\n\nPrivacy without a banner. No cookies, no IP addresses, and nothing kept in the browser but the theme the visitor picks. Do Not Track and Global Privacy Control turn tracking off.",
+    "source": "2849ab22",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.notes": {
+    "text": "The free plan is a design input, not a footnote: it decided the domain, the rendering model and how far the Python start-up had to be tuned.",
+    "source": "01135f2d",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.body": {
+    "text": "Pages are rendered once, at build: one HTML file per language, served as static assets from Workers, which the browser then hydrates. The two inline scripts hydration needs are allowed by their SHA-256 hashes, which a build step writes into the Content-Security-Policy.\n\nThe API is a Worker of its own. Each feature is a vertical slice (tracking, contact, health) over a small kernel of ports, Database, KeyValue and Outbound, with Cloudflare adapters in production and SQLite or scripted fakes in tests. D1 holds the facts; KV holds only lookups that can be rebuilt from D1. A daily cron rolls visits up into monthly totals, then deletes visit details after 180 days and messages after 365.\n\nThe design tokens live in one TypeScript file. A small generator writes the CSS variables from it, and lint rules stop stylesheets from reading raw values.",
+    "source": "76a869ad",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.notes": {
+    "text": "Walk the lanes from top to bottom: a page, a visit, a message, a change, the daily job.",
+    "source": "1e9df0b8",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.page": {
+    "text": "A page, built once",
+    "source": "9c6baed0",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.visit": {
+    "text": "A visit",
+    "source": "f042d64c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.message": {
+    "text": "A message",
+    "source": "08fcd51e",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.change": {
+    "text": "A change",
+    "source": "207f6b5c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.daily": {
+    "text": "Every day",
+    "source": "c4e42b97",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.body": {
+    "text": "Each decision records what was chosen, what was given up, and why.",
+    "source": "896851c5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.notes": {
+    "text": "Pick two to talk through: the CSP and the performance gate show the constraints at work.",
+    "source": "b3615064",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.chose": {
+    "text": "React Router in framework mode, prerendering every page at build",
+    "source": "0c9f4574",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.gaveUp": {
+    "text": "Next.js",
+    "source": "30b7f848",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.why": {
+    "text": "The site is published as static files, so server rendering, ISR and Server Actions would go unused. Server Actions would overlap the FastAPI back end, and rendering on a Worker would spend the free plan's CPU on every request.",
+    "source": "9e21d844",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.chose": {
+    "text": "A strict Content-Security-Policy built from the hashes of the inline scripts",
+    "source": "c8b1da88",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.gaveUp": {
+    "text": "Nonces",
+    "source": "a0902ff9",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.why": {
+    "text": "A nonce has to change with every response, which needs a server rendering each page. Hashes suit static pages: computed once after the build, they let in exactly the scripts the framework wrote and nothing else.",
+    "source": "5dba4fa0",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.chose": {
+    "text": "A small token generator: one TypeScript source, with the generated CSS committed and checked for drift",
+    "source": "952f87dc",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.gaveUp": {
+    "text": "Style Dictionary",
+    "source": "3d125a27",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.why": {
+    "text": "Only two outputs are needed, CSS and TypeScript, so its transforms for other platforms would go unused. The token names follow DTCG group paths, so moving to Style Dictionary later means writing out one more file.",
+    "source": "473f2181",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.chose": {
+    "text": "Gating each pull request against production, measured in the same run, on the median CPU time",
+    "source": "119c9c1d",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.gaveUp": {
+    "text": "A fixed budget for pull requests, and comparing p95",
+    "source": "566ba8a3",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.why": {
+    "text": "The same code measured twice as slow on one day as on another, so a fixed budget blocked pull requests for Cloudflare's slow days; measuring both versions in the same moments cancels that out. Comparing p95, the eighth slowest of about 150 samples, failed two of five pull requests that never touched the measured routes. The median moves only when every request costs more.",
+    "source": "bab7df86",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.chose": {
+    "text": "D1 for every fact, and KV only for lookups that can be rebuilt from D1",
+    "source": "e35d089c",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.gaveUp": {
+    "text": "Counters in KV",
+    "source": "45b2e3f5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.why": {
+    "text": "KV takes one write per second to a key, which a counter breaks at once, and a store that can be rebuilt from D1 can fail without losing anything.",
+    "source": "890b2ecd",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.chose": {
+    "text": "Holding a visit in memory, and letting the referrer decide whether the intro plays",
+    "source": "d3980b67",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.gaveUp": {
+    "text": "Cookies and local storage",
+    "source": "4f15ba48",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.why": {
+    "text": "The privacy notice promises that the browser keeps nothing but the visitor's theme, and a test reads the source to hold the code to it. A visit is a random id in the page's memory, and a visitor arriving from another page of the site has seen the intro already, which the referrer tells without storing anything.",
+    "source": "396449c0",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.body": {
+    "text": "Python's start-up on Workers. With the SDK's default entry point, a cold /api/health took 20 ms of CPU at the median and 129 ms at p95. Priming the app before the deploy snapshot and skipping the per-request lifespan brought that to 7.5 and 31 ms. Making the routes async removed FastAPI's threadpool hop and roughly halved warm CPU, and freezing the start-up heap ended the garbage collector's spikes of 14 to 20 ms.\n\nMeasuring at all. The CPU numbers come from a Worker tail, which drops events when requests arrive quickly: 14 of 80 arrived unpaced, 47 of 80 at half a second apart. The bench paces its requests, warms each new version up before it counts, and refuses to judge a run with fewer than 20 samples in a row.\n\nNoise. A single run's p95 moves with a few slow isolates, and the deploy snapshot took from 2.0 to 7.1 seconds to build for the same code within one day. A budget on main now counts only when it breaks twice in a row, and a run that cannot finish says so instead of passing quietly.",
+    "source": "7833d463",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.notes": {
+    "text": "All numbers are from the free plan, measured from Taipei and served from Singapore.",
+    "source": "301f3275",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.body": {
+    "text": "Warm requests to the API used 5 to 8 ms of CPU at the median and 12 ms at p95, down from 11 and 32 ms with the SDK's defaults; cold ones 5 to 9 and 27 ms, down from 12 and 87 ms (measured on 2026-11-30).\n\nThe site is live in eight languages, with a ninth translated and waiting, on Cloudflare's free plan at no cost. Every change goes through formatting, lint, type checks, tests and a full build, and changes to the API are also deployed to staging and measured against production before they merge.",
+    "source": "53a50b31",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.notes": {
+    "text": "Lead with the CPU numbers: they are where the hard parts ended up.",
+    "source": "23f13a6b",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.body": {
+    "text": "An admin Worker behind Cloudflare Access and GitHub sign-in, so the content can be edited in a browser; a publish pipeline that exports it from D1, validates it and rebuilds the site; notifications for a first visit and for a new message; and the CV exported as PDF and PowerPoint from the same content.",
+    "source": "7c657c23",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.notes": {
+    "text": "These are planned, not built.",
+    "source": "3002ea4d",
     "status": "machine"
   }
 }

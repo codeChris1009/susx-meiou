@@ -8,12 +8,14 @@ import { useI18n } from "@/i18n/i18n"
 import { Hero } from "@/features/hero/hero"
 import { ProjectCollection } from "@/features/projects/project-collection"
 import { useScrollEffects } from "@/hooks/use-scroll-effects"
+import { useScrollToAddress } from "@/hooks/use-scroll-to-address"
 import { pad } from "@/lib/format"
 import { SECTION } from "@/sections"
 import { useMemo } from "react"
 
 export function App() {
   useScrollEffects(SECTION.hero)
+  useScrollToAddress("home")
   const { t, maybe } = useI18n()
   // Descriptions and captions in the page's language; a project the sync has only just found keeps its own
   const works = useMemo(

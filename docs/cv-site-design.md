@@ -176,6 +176,7 @@
 - 固定順序：Overview → Problem → Constraints → Architecture → Decisions → Hard parts → Results → Next；數字鍵依這個順序跳章
 - Decisions 每項寫「選了什麼、放棄了什麼、為什麼」
 - 每章分頁面內容與講者備註
+- 2026-12-04 實作（第 4 段 PR 1）：結構在 `src/features/cases/`（`case.ts` 型別與章節順序、`cases.ts` 案例清單），文字在訊息檔的 `case.<slug>.*`，沿用 `pnpm i18n` 翻成各語言；網址 `/work/<slug>/`（其他語言在 `/<tag>/work/<slug>/`），每個語言 × 案例預先渲染；每頁只帶自己案例的文字，首頁不帶任何案例文字；架構圖是幾條「線」，每條是一串專有名詞（不翻譯）加上一句翻譯過的說明；案例頁不播開場；內容由 Claude 讀 repo 撰寫、使用者不審查（使用者選擇，2026-12-04），所以每句都要能追溯到程式碼、git 紀錄或文件，沒有依據的數字不寫；私人 repo 的案例不放原始碼連結，`cases.test.ts` 檢查
 
 ## 13 設計 token
 

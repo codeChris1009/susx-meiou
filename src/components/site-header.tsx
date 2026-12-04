@@ -6,7 +6,7 @@ import { LanguageMenu } from "@/components/language-menu"
 import { useTheme } from "@/components/theme-provider"
 import { useActiveSection } from "@/hooks/use-active-section"
 import { useI18n } from "@/i18n/i18n"
-import { NAV, SECTION, href } from "@/sections"
+import { NAV, SECTION, useSectionHref } from "@/sections"
 import { site } from "@/site"
 
 const iconButton = actionVariants({
@@ -50,6 +50,7 @@ const NAV_IDS = NAV.map((item) => item.id)
 export function SiteHeader() {
   const active = useActiveSection(NAV_IDS)
   const { t, labels } = useI18n()
+  const href = useSectionHref()
   return (
     <header className="site-header sticky top-0 z-(--z-header)">
       <div className="intro-veil container-wide flex h-full items-center justify-between">

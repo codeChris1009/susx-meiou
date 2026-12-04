@@ -26,7 +26,7 @@ const close = (event: MouseEvent<HTMLAnchorElement>) =>
  * language's page, kept at the section the reader is on.
  */
 export function LanguageMenu({ section }: { section?: string | null }) {
-  const { t, locale } = useI18n()
+  const { t, locale, home, pathIn } = useI18n()
   return (
     <div className="language-switch">
       <button
@@ -50,7 +50,7 @@ export function LanguageMenu({ section }: { section?: string | null }) {
           {LIVE.map((l) => (
             <li key={l.tag}>
               <a
-                href={pageIn(l.tag, section)}
+                href={home ? pageIn(l.tag, section) : pathIn(l.tag)}
                 hrefLang={l.tag}
                 lang={l.tag}
                 aria-current={l.tag === locale ? "page" : undefined}

@@ -16,6 +16,7 @@
 @import "./features/hero/hero.css";
 @import "./features/cv/cv.css";
 @import "./features/contact/contact.css";
+@import "./features/cases/case.css";
 @import "./features/projects/projects.css";
 @import "./components/spark-ring/spark-ring.css";
 @import "./features/gallery/gallery.css";

@@ -1,16 +1,18 @@
-import { type ReactNode, useEffect } from "react"
+import { type ReactNode, useEffect, useMemo } from "react"
 import { Links, Meta, Outlet, Scripts, useRouteLoaderData } from "react-router"
 
 import "./index.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { pageReady, startIntro } from "@/features/intro/intro"
 import { startVisit } from "@/features/tracking/beacon"
+import { casePath } from "@/features/cases/case"
 import { I18nProvider, useI18n } from "@/i18n/i18n"
-import { SOURCE, htmlLang } from "@/i18n/locales"
+import { SOURCE, htmlLang, pathOf, type Locale } from "@/i18n/locales"
 import source from "@/i18n/messages/en-US.json"
 import { resolve, semantic } from "@/theme/tokens"
 
-import type { loader } from "./routes/home"
+import type { loader as caseLoader } from "./routes/case"
+import type { loader as homeLoader } from "./routes/home"
 
 /**
  * The document every page shares. No <ScrollRestoration />: it renders an inline script, which the
@@ -19,8 +21,15 @@ import type { loader } from "./routes/home"
  */
 export function Layout({ children }: { children: ReactNode }) {
   // The page's language comes from its route; a page that failed to load falls back to the source language
-  const page = useRouteLoaderData<typeof loader>("routes/home")
+  const study = useRouteLoaderData<typeof caseLoader>("routes/case")
+  const home = useRouteLoaderData<typeof homeLoader>("routes/home")
+  const page = study ?? home
   const locale = page?.locale ?? SOURCE
+  const slug = study?.slug
+  const pathIn = useMemo(
+    () => (slug ? (tag: Locale) => casePath(tag, slug) : pathOf),
+    [slug]
+  )
   return (
     // Hydration ignores the classes theme-init.js adds here before React runs
     <html lang={htmlLang(locale)} suppressHydrationWarning>
@@ -46,7 +55,12 @@ export function Layout({ children }: { children: ReactNode }) {
         <script src="/theme-init.js" />
       </head>
       <body>
-        <I18nProvider locale={locale} messages={page?.messages ?? source}>
+        <I18nProvider
+          locale={locale}
+          messages={page?.messages ?? source}
+          pathIn={pathIn}
+          home={!study}
+        >
           <Intro />
           <div id="root">{children}</div>
         </I18nProvider>

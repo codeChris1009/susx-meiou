@@ -6,7 +6,7 @@ import script from "../../../public/theme-init.js?raw"
 const ORIGIN = "https://susx-meiou.susx.workers.dev"
 
 /** Runs the script against a stub document and reports whether it raised the loader (<html data-intro>) */
-function raisesFor(referrer: string): boolean {
+function raisesFor(referrer: string, pathname = "/"): boolean {
   const html = { classList: new Set<string>(), dataset: {} }
   const run = new Function(
     "document",
@@ -17,7 +17,7 @@ function raisesFor(referrer: string): boolean {
   ) as (...args: unknown[]) => void
   run(
     { documentElement: html, referrer },
-    { origin: ORIGIN },
+    { origin: ORIGIN, pathname },
     { getItem: () => null },
     () => ({ matches: false })
   )
@@ -33,6 +33,13 @@ describe("the entry loader", () => {
   it("stays down for a visitor coming from another page of this site", () => {
     expect(raisesFor(`${ORIGIN}/`)).toBe(false)
     expect(raisesFor(`${ORIGIN}/fr/#works`)).toBe(false)
+  })
+
+  it("stays down on a case study, opened from a shared link to be read", () => {
+    expect(raisesFor("", "/work/susx-meiou/")).toBe(false)
+    expect(raisesFor("https://www.linkedin.com/", "/zh-TW/work/fovea/")).toBe(
+      false
+    )
   })
 
   it("rises for a host that only begins with this site's name", () => {

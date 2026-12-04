@@ -635,6 +635,11 @@
     "source": "2a5bda5e",
     "status": "machine"
   },
+  "footer.howBuilt": {
+    "text": "Comment ce site est fait",
+    "source": "ac5eca0c",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "Cette page existe aussi en {language}",
     "source": "2535a09a",
@@ -848,6 +853,306 @@
   "piece.art-gallery": {
     "text": "Le prototype de cette galerie",
     "source": "5d336b27",
+    "status": "machine"
+  },
+  "study.label": {
+    "text": "Étude de cas",
+    "source": "2dcee86d",
+    "status": "machine"
+  },
+  "study.open": {
+    "text": "Étude de cas : {title}",
+    "source": "699e706f",
+    "status": "machine"
+  },
+  "study.back": {
+    "text": "Tous les projets",
+    "source": "a24cca09",
+    "status": "machine"
+  },
+  "study.visit": {
+    "text": "Ouvrir le site",
+    "source": "49193e74",
+    "status": "machine"
+  },
+  "study.source": {
+    "text": "Source",
+    "source": "0e570ca6",
+    "status": "machine"
+  },
+  "study.stack": {
+    "text": "Réalisé avec",
+    "source": "39e511f4",
+    "status": "machine"
+  },
+  "study.contents": {
+    "text": "Chapitres",
+    "source": "9831375b",
+    "status": "machine"
+  },
+  "study.diagram": {
+    "text": "Comment l'ensemble s'articule",
+    "source": "08d4696a",
+    "status": "machine"
+  },
+  "study.chose": {
+    "text": "Choisi",
+    "source": "8d499d2c",
+    "status": "machine"
+  },
+  "study.gaveUp": {
+    "text": "Écarté",
+    "source": "1600b18a",
+    "status": "machine"
+  },
+  "study.why": {
+    "text": "Pourquoi",
+    "source": "d3ae14a5",
+    "status": "machine"
+  },
+  "study.metaTitle": {
+    "text": "{title}, une étude de cas de {name}",
+    "source": "8f38fae6",
+    "status": "machine"
+  },
+  "study.chapter.overview": {
+    "text": "Vue d'ensemble",
+    "source": "d4b1ea57",
+    "status": "machine"
+  },
+  "study.chapter.problem": {
+    "text": "Problème",
+    "source": "a1c5ae7b",
+    "status": "machine"
+  },
+  "study.chapter.constraints": {
+    "text": "Contraintes",
+    "source": "2b59190c",
+    "status": "machine"
+  },
+  "study.chapter.architecture": {
+    "text": "Architecture",
+    "source": "cd74053c",
+    "status": "machine"
+  },
+  "study.chapter.decisions": {
+    "text": "Décisions",
+    "source": "cfa6a08a",
+    "status": "machine"
+  },
+  "study.chapter.hard-parts": {
+    "text": "Points difficiles",
+    "source": "bdd78610",
+    "status": "machine"
+  },
+  "study.chapter.results": {
+    "text": "Résultats",
+    "source": "219c4a6c",
+    "status": "machine"
+  },
+  "study.chapter.next": {
+    "text": "Suite",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "case.susx-meiou.lede": {
+    "text": "Un site CV en huit langues, prérendu et servi en fichiers statiques depuis Cloudflare, avec un petit back-end FastAPI sur Python Workers. Il tourne sur l'offre gratuite de Cloudflare et ne coûte rien.",
+    "source": "a2840ff1",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.body": {
+    "text": "susx.meiou est le portfolio et le CV d'Alan Su. Un recruteur trouve le poste, les compétences et un moyen de prendre contact dès le premier écran ; un responsable du recrutement trouve tous les projets en ligne au même endroit ; un tech lead trouve des pages comme celle-ci.\n\nLe front-end est React Router 8 en mode framework, prérendu au build en une page par langue. Le back-end, meiou-api, est FastAPI sur Cloudflare Python Workers : il enregistre les visites sans cookies et reçoit le formulaire de contact, vérifié par Cloudflare Turnstile. GitHub Actions déploie les deux, et chaque pull request qui touche l'API est mesurée face à la production avant d'être fusionnée.",
+    "source": "c6dfdfe0",
+    "status": "machine"
+  },
+  "case.susx-meiou.overview.notes": {
+    "text": "Commencer par les trois lecteurs et les trois niveaux : le premier écran, les projets, les études de cas. Puis la répartition : un front-end statique et une petite API Python, tous deux sur l'offre gratuite de Cloudflare.",
+    "source": "8730d5cf",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.body": {
+    "text": "Un recruteur décide en quelques secondes ; un tech lead veut voir comment un système a été construit et pourquoi. Une seule page ne peut pas servir les deux, et demander aux visiteurs qui ils sont ajoute une étape avant tout ce qu'ils sont venus lire.\n\nLe site se dévoile donc en trois niveaux qui tiennent chacun seuls : un premier écran lu en dix secondes, des cartes de projets qui vont du problème à la technique puis au résultat, et des études de cas avec l'architecture, les décisions et les chiffres. Chaque niveau a sa propre adresse et peut être partagé seul.",
+    "source": "2fdfa235",
+    "status": "machine"
+  },
+  "case.susx-meiou.problem.notes": {
+    "text": "Aucun sélecteur ne demande aux lecteurs qui ils sont : chaque niveau est complet en lui-même et a son propre lien.",
+    "source": "d9aa533e",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.body": {
+    "text": "Zéro dépense. Le site n'utilise que des services qui s'arrêtent sur une erreur aux limites de l'offre gratuite au lieu de facturer davantage : Workers, D1 et KV. Un domaine personnalisé coûte un abonnement annuel, le site reste donc sur workers.dev.\n\nDix millisecondes de CPU. Sur l'offre gratuite, un Worker dispose de 10 ms de CPU par requête, ce qui renvoie tout le rendu au moment du build et fait compter chaque milliseconde du démarrage de Python.\n\nLa confidentialité sans bannière. Pas de cookies, pas d'adresses IP, et rien de conservé dans le navigateur hormis le thème choisi par le visiteur. Do Not Track et Global Privacy Control désactivent le suivi.",
+    "source": "2849ab22",
+    "status": "machine"
+  },
+  "case.susx-meiou.constraints.notes": {
+    "text": "L'offre gratuite est une donnée de conception, pas une note de bas de page : elle a décidé du domaine, du mode de rendu et du réglage nécessaire au démarrage de Python.",
+    "source": "01135f2d",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.body": {
+    "text": "Les pages sont rendues une seule fois, au build : un fichier HTML par langue, servi comme ressource statique par Workers, que le navigateur hydrate ensuite. Les deux scripts en ligne dont l'hydratation a besoin sont autorisés par leurs empreintes SHA-256, qu'une étape du build écrit dans la Content-Security-Policy.\n\nL'API est un Worker à part. Chaque fonctionnalité est une tranche verticale (suivi, contact, santé) au-dessus d'un petit noyau de ports, Database, KeyValue et Outbound, avec des adaptateurs Cloudflare en production et des substituts SQLite ou scriptés dans les tests. D1 contient les faits ; KV ne contient que des tables de correspondance reconstructibles depuis D1. Une tâche quotidienne regroupe les visites en totaux mensuels, puis supprime le détail des visites après 180 jours et les messages après 365.\n\nLes design tokens tiennent dans un seul fichier TypeScript. Un petit générateur en écrit les variables CSS, et des règles de lint empêchent les feuilles de style de lire les valeurs brutes.",
+    "source": "76a869ad",
+    "status": "machine"
+  },
+  "case.susx-meiou.architecture.notes": {
+    "text": "Parcourir les lignes de haut en bas : une page, une visite, un message, une modification, la tâche quotidienne.",
+    "source": "1e9df0b8",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.page": {
+    "text": "Une page, construite une fois",
+    "source": "9c6baed0",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.visit": {
+    "text": "Une visite",
+    "source": "f042d64c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.message": {
+    "text": "Un message",
+    "source": "08fcd51e",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.change": {
+    "text": "Une modification",
+    "source": "207f6b5c",
+    "status": "machine"
+  },
+  "case.susx-meiou.lane.daily": {
+    "text": "Chaque jour",
+    "source": "c4e42b97",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.body": {
+    "text": "Chaque décision indique ce qui a été choisi, ce qui a été écarté, et pourquoi.",
+    "source": "896851c5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.notes": {
+    "text": "En choisir deux à développer : la CSP et la barrière de performance montrent les contraintes à l'œuvre.",
+    "source": "b3615064",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.chose": {
+    "text": "React Router en mode framework, avec chaque page prérendue au build",
+    "source": "0c9f4574",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.gaveUp": {
+    "text": "Next.js",
+    "source": "30b7f848",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.1.why": {
+    "text": "Le site est publié en fichiers statiques : le rendu serveur, l'ISR et les Server Actions resteraient inutilisés. Les Server Actions feraient double emploi avec le back-end FastAPI, et un rendu sur un Worker dépenserait le CPU de l'offre gratuite à chaque requête.",
+    "source": "9e21d844",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.chose": {
+    "text": "Une Content-Security-Policy stricte construite à partir des empreintes des scripts en ligne",
+    "source": "c8b1da88",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.gaveUp": {
+    "text": "Les nonces",
+    "source": "a0902ff9",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.2.why": {
+    "text": "Un nonce doit changer à chaque réponse, ce qui exige un serveur qui rend chaque page. Les empreintes conviennent aux pages statiques : calculées une fois après le build, elles laissent passer exactement les scripts écrits par le framework, et rien d'autre.",
+    "source": "5dba4fa0",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.chose": {
+    "text": "Un petit générateur de tokens : une seule source TypeScript, le CSS généré versionné et vérifié contre toute dérive",
+    "source": "952f87dc",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.gaveUp": {
+    "text": "Style Dictionary",
+    "source": "3d125a27",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.3.why": {
+    "text": "Seules deux sorties sont nécessaires, CSS et TypeScript : ses transformations pour d'autres plateformes resteraient inutilisées. Les noms des tokens suivent les chemins de groupe DTCG, si bien que passer plus tard à Style Dictionary revient à écrire un fichier de plus.",
+    "source": "473f2181",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.chose": {
+    "text": "Comparer chaque pull request à la production, mesurées dans la même exécution, sur le temps CPU médian",
+    "source": "119c9c1d",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.gaveUp": {
+    "text": "Un budget fixe pour les pull requests, et la comparaison du p95",
+    "source": "566ba8a3",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.4.why": {
+    "text": "Le même code s'est mesuré deux fois plus lent un jour que l'autre : un budget fixe bloquait les pull requests les jours où Cloudflare était lent ; mesurer les deux versions aux mêmes instants annule cet effet. Comparer le p95, le huitième plus lent d'environ 150 échantillons, a fait échouer deux pull requests sur cinq qui ne touchaient pas les routes mesurées. La médiane ne bouge que lorsque chaque requête coûte plus.",
+    "source": "bab7df86",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.chose": {
+    "text": "D1 pour tous les faits, et KV seulement pour des tables reconstructibles depuis D1",
+    "source": "e35d089c",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.gaveUp": {
+    "text": "Des compteurs dans KV",
+    "source": "45b2e3f5",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.5.why": {
+    "text": "KV accepte une écriture par seconde sur une même clé, limite qu'un compteur dépasse aussitôt, et un stockage reconstructible depuis D1 peut tomber en panne sans rien perdre.",
+    "source": "890b2ecd",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.chose": {
+    "text": "Garder la visite en mémoire, et laisser le référent décider si l'intro se joue",
+    "source": "d3980b67",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.gaveUp": {
+    "text": "Les cookies et le stockage local",
+    "source": "4f15ba48",
+    "status": "machine"
+  },
+  "case.susx-meiou.decisions.6.why": {
+    "text": "La politique de confidentialité promet que le navigateur ne garde rien d'autre que le thème du visiteur, et un test lit le code source pour l'y tenir. Une visite est un identifiant aléatoire dans la mémoire de la page, et un visiteur venu d'une autre page du site a déjà vu l'intro, ce que le référent indique sans rien stocker.",
+    "source": "396449c0",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.body": {
+    "text": "Le démarrage de Python sur Workers. Avec le point d'entrée par défaut du SDK, un /api/health à froid prenait 20 ms de CPU en médiane et 129 ms au p95. Préparer l'application avant l'instantané de déploiement et sauter le lifespan à chaque requête a ramené ces chiffres à 7,5 et 31 ms. Passer les routes en async a supprimé le détour de FastAPI par un pool de threads et a réduit de moitié environ le CPU à chaud, et figer le tas au démarrage a mis fin aux pics de 14 à 20 ms du ramasse-miettes.\n\nMesurer, tout simplement. Les chiffres de CPU viennent d'un tail de Worker, qui perd des événements quand les requêtes arrivent vite : 14 sur 80 arrivaient sans espacement, 47 sur 80 à une demi-seconde d'intervalle. Le banc espace ses requêtes, fait chauffer chaque nouvelle version avant de compter, et refuse de juger une exécution qui compte moins de 20 échantillons sur une ligne.\n\nLe bruit. Le p95 d'une seule exécution bouge avec quelques isolates lents, et l'instantané de déploiement a mis de 2,0 à 7,1 secondes à se construire pour le même code dans la même journée. Un budget sur main ne compte plus que s'il est dépassé deux fois de suite, et une exécution qui ne peut pas aller au bout le signale au lieu de passer en silence.",
+    "source": "7833d463",
+    "status": "machine"
+  },
+  "case.susx-meiou.hard-parts.notes": {
+    "text": "Tous les chiffres viennent de l'offre gratuite, mesurés depuis Taipei et servis depuis Singapour.",
+    "source": "301f3275",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.body": {
+    "text": "Les requêtes à chaud vers l'API utilisaient 5 à 8 ms de CPU en médiane et 12 ms au p95, contre 11 et 32 ms avec les réglages par défaut du SDK ; à froid, 5 à 9 et 27 ms, contre 12 et 87 ms (mesuré le 2026-11-30).\n\nLe site est en ligne en huit langues, une neuvième étant traduite et en attente, sur l'offre gratuite de Cloudflare et sans aucun coût. Chaque modification passe par le formatage, le lint, la vérification des types, les tests et un build complet, et les modifications de l'API sont en plus déployées en staging et mesurées face à la production avant d'être fusionnées.",
+    "source": "53a50b31",
+    "status": "machine"
+  },
+  "case.susx-meiou.results.notes": {
+    "text": "Commencer par les chiffres de CPU : c'est là qu'ont abouti les points difficiles.",
+    "source": "23f13a6b",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.body": {
+    "text": "Un Worker d'administration protégé par Cloudflare Access et une connexion GitHub, pour modifier le contenu dans un navigateur ; une chaîne de publication qui l'exporte de D1, le valide et reconstruit le site ; des notifications pour une première visite et pour un nouveau message ; et le CV exporté en PDF et en PowerPoint à partir du même contenu.",
+    "source": "7c657c23",
+    "status": "machine"
+  },
+  "case.susx-meiou.next.notes": {
+    "text": "Tout ceci est prévu, pas encore construit.",
+    "source": "3002ea4d",
     "status": "machine"
   }
 }
