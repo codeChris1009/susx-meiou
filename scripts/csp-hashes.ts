@@ -82,14 +82,17 @@ export interface Page {
  * The headers file with a rule of its own for each page, allowing only that page's inline scripts, so the policy of
  * one page does not grow with the number of pages. Each rule detaches the policy `/*` sets and sets its own: two
  * policies on one response would both apply, and Cloudflare joins a header two rules set. The policy `/*` keeps
- * allows the scripts of the HTML served at any address (`shared`). Throws past Cloudflare's limit on rules
+ * allows the scripts of the HTML served at any address (`shared`), and the root page's too: on the root path Cloudflare
+ * leaves the policy of `/*` in place beside the page's own (seen on the live site 2026-12-04, not in `wrangler dev`),
+ * and the root page's scripts must pass both. Throws past Cloudflare's limit on rules
  */
 export function withPageRules(
   headers: string,
   shared: readonly string[],
   pages: readonly Page[]
 ): string {
-  const base = withScriptHashes(headers, shared)
+  const root = pages.find((page) => page.path === "/")?.hashes ?? []
+  const base = withScriptHashes(headers, [...shared, ...root])
   const policy = headers.split("\n").find((line) => POLICY_LINE.test(line))!
   const indent = /^\s*/.exec(policy)![0]
   const rules = [...pages]
@@ -111,4 +114,17 @@ export function withPageRules(
       `_headers would have ${count} rules, over Cloudflare's ${RULE_LIMIT}`
     )
   return [base.trimEnd(), ...rules].join("\n\n") + "\n"
+}
+
+/**
+ * The inline scripts of a page that some policy on its response would block, as their hashes. A response may carry
+ * several policies (fetch joins repeated headers with a comma); a script runs only if every one allows it
+ */
+export function blockedScripts(html: string, policies: string): string[] {
+  const allowed = policies
+    .split(",")
+    .map((policy) => /script-src ([^;]*)/.exec(policy)?.[1] ?? "")
+  return inlineScripts(html)
+    .map(scriptHash)
+    .filter((hash) => allowed.some((sources) => !sources.includes(hash)))
 }

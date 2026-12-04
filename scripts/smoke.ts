@@ -1,7 +1,8 @@
 /**
- * After a deploy: the live page answers, is this build (not a cached old one), and its assets load: the script and
- * stylesheet it links, plus what the script loads later (the lazy gallery chunks and the gallery frames), which a
- * broken deploy would otherwise hide until someone scrolls down.
+ * After a deploy: the live page answers, is this build (not a cached old one), every policy on it lets its inline
+ * scripts run (else it never hydrates), and its assets load: the script and stylesheet it links, plus what the script
+ * loads later (the lazy gallery chunks and the gallery frames), which a broken deploy would otherwise hide until
+ * someone scrolls down.
  * Edge locations pick up a new version unevenly (seen: over 30 s for the page and its assets to agree), so it
  * retries for about two minutes before failing.
  * Every body it does not read is cancelled: Node's fetch keeps an unread body's connection open, and those kept the
@@ -10,6 +11,8 @@
  *   pnpm smoke   # checks package.json "homepage" against the local build/client/
  */
 import { readFile } from "node:fs/promises"
+
+import { blockedScripts } from "./csp-hashes.ts"
 
 const { homepage } = JSON.parse(
   await readFile(new URL("../package.json", import.meta.url), "utf8")
@@ -36,6 +39,13 @@ async function check(): Promise<string | null> {
   }
   const html = await page.text()
   if (!html.includes(entry!)) return `live page does not reference ${entry} yet`
+  // Every policy on the response must allow the page's inline scripts, or the page never hydrates
+  const blocked = blockedScripts(
+    html,
+    page.headers.get("content-security-policy") ?? ""
+  )
+  if (blocked.length)
+    return `the Content-Security-Policy blocks the page's inline scripts ${blocked.join(" ")}`
   const linked = [
     ...html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g),
   ].map((m) => m[1]!)
