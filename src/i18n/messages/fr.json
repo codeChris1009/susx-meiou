@@ -1354,5 +1354,195 @@
     "text": "Livrer une modification",
     "source": "b777bc3e",
     "status": "machine"
+  },
+  "case.yi-64.lede": {
+    "text": "Une archive interactive du Yi Jing en 3D : les huit trigrammes et les soixante-quatre hexagrammes, relus après l'humanité par les machines qui lui ont survécu. Un site statique sur GitHub Pages, avec un seul Worker Cloudflare pour la seule partie qui exige un serveur : tirer un hexagramme et le faire lire par un modèle.",
+    "source": "f38ce4b3",
+    "status": "machine"
+  },
+  "case.yi-64.overview.body": {
+    "text": "YI·64 imagine le Yi Jing retrouvé sans commentaire après la disparition des humains, et relu par des machines à travers la géométrie binaire du yin et du yang. Une porte d'entrée ouvre sur l'atlas des trigrammes, les huit trigrammes dans leurs positions du Ciel antérieur ; sur un arbre radial de 127 nœuds, du Faîte suprême à deux, quatre, huit puis aux 64 hexagrammes ; et sur une chambre pour chaque hexagramme, avec sa pile de traits et ses facettes.\n\nDeux fonctions ajoutées ensuite appellent un modèle. Divine tire un hexagramme aux dés ou aux pièces et le lit au regard d'une question. Observe lit n'importe quel texte comme une suite d'hexagrammes, un pour chacune de ses périodes. Le site est en Next.js 16 exporté en fichiers statiques, React 19 avec le React Compiler, et Three.js via React Three Fiber ; le Worker est en TypeScript sur Cloudflare avec Workers AI.",
+    "source": "fa12811a",
+    "status": "machine"
+  },
+  "case.yi-64.overview.notes": {
+    "text": "Commencer par le principe, puis le partage : tout ce que le lecteur parcourt est statique ; seuls le tirage et la lecture tournent sur un serveur.",
+    "source": "67ffac1a",
+    "status": "machine"
+  },
+  "case.yi-64.problem.body": {
+    "text": "L'archive est le contenu : soixante-quatre hexagrammes et leurs relations, fixes, et tout peut être construit à l'avance. La divination est l'exception. Un tirage ne doit pas pouvoir être choisi par le navigateur, une lecture demande un modèle, et un modèle coûte à chaque appel. Le travail a consisté à garder l'archive statique et à placer la seule partie dynamique derrière un petit serveur prudent.",
+    "source": "d32ce7e0",
+    "status": "machine"
+  },
+  "case.yi-64.problem.notes": {
+    "text": "La question de ce cas : où se trouve la frontière de confiance, et combien peu doit vivre derrière elle.",
+    "source": "25ef8da7",
+    "status": "machine"
+  },
+  "case.yi-64.constraints.body": {
+    "text": "Le site est hébergé sur GitHub Pages, qui ne sert que des fichiers statiques. Le modèle tourne sur l'allocation gratuite de Workers AI, 10 000 Neurons par jour, que le développement local partage, faute de Workers AI en local. Les limites de débit de Cloudflare se comptent par site et sont à cohérence éventuelle. Un build GitHub Pages ne peut pas atteindre Cloudflare : le site et le Worker se déploient séparément.",
+    "source": "e338b84d",
+    "status": "machine"
+  },
+  "case.yi-64.constraints.notes": {
+    "text": "L'allocation gratuite de Neurons a fixé le choix du modèle ; les limites par site ont fixé à quoi servent les limites.",
+    "source": "003e3165",
+    "status": "machine"
+  },
+  "case.yi-64.architecture.body": {
+    "text": "Au build, Next.js exporte chaque page de l'archive en fichiers statiques, que GitHub Pages sert. L'adresse du Worker est inscrite dans le site au moment du build.\n\nLe Worker répond sur trois routes. POST /cast lance les dés ou les pièces côté serveur, scelle le résultat dans un jeton signé valable cinq minutes et répond aussitôt, sans appeler de modèle. POST /divine prend ce jeton et une question de 200 caractères au plus, descelle le tirage et demande une lecture au modèle. POST /observe lit un texte de la même façon. Les données des hexagrammes ne sont pas copiées pour le Worker : il importe le même noyau TypeScript pur que le site, et le bundle pèse environ 50 Ko.",
+    "source": "bb5513f6",
+    "status": "machine"
+  },
+  "case.yi-64.architecture.notes": {
+    "text": "Montrer le jeton : c'est la seule chose qui passe du tirage à la lecture.",
+    "source": "a08686c7",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.body": {
+    "text": "Chaque décision ci-dessous indique ce qui a été choisi, ce qui a été abandonné, et pourquoi.",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.notes": {
+    "text": "Les décisions deux et trois consistent à ne pas faire confiance à l'entrée : celle du navigateur, puis celle du modèle.",
+    "source": "be38bfe6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.chose": {
+    "text": "Un export statique sur GitHub Pages, avec un seul Worker pour la seule partie qui tourne sur un serveur",
+    "source": "0aa33115",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.gaveUp": {
+    "text": "Le rendu serveur et les routes d'API de Next.js",
+    "source": "15404454",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.why": {
+    "text": "L'archive ne change jamais d'une requête à l'autre. Seuls le tirage et la lecture exigent un secret et un modèle, donc seuls eux tournent sur un serveur.",
+    "source": "fc7bfed9",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.chose": {
+    "text": "Le serveur effectue le tirage et le scelle dans un jeton signé HMAC ; le navigateur n'envoie jamais d'hexagramme",
+    "source": "c3415122",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.gaveUp": {
+    "text": "Le tirage dans le navigateur, et un JWT",
+    "source": "9c42a3b6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.why": {
+    "text": "Le navigateur ne peut rendre qu'un jeton émis par le Worker, dans les cinq minutes : il n'y a rien à falsifier. Un seul émetteur, un seul destinataire et un seul algorithme : un en-tête JOSE n'apporterait rien. Tout échec renvoie la même erreur, pour ne pas indiquer à un attaquant quelle vérification a échoué.",
+    "source": "89f6fc98",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.chose": {
+    "text": "Le modèle ne renvoie qu'un numéro de l'ordre du roi Wen ; tous les autres faits viennent des tables du projet",
+    "source": "ce95f7f9",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.gaveUp": {
+    "text": "Laisser le modèle nommer les hexagrammes et corriger ses erreurs",
+    "source": "c1a8aac4",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.why": {
+    "text": "Interrogé par le nom, un modèle peut associer un mauvais numéro à un hexagramme, et la page se contredirait. Un numéro se vérifie. Un numéro hors limites, répété ou au-delà du nombre demandé est écarté, pas corrigé.",
+    "source": "8c620362",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.chose": {
+    "text": "gpt-oss sur Workers AI comme modèle par défaut, choisi en mesurant quatre modèles sur le vrai prompt",
+    "source": "91d2b16b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.gaveUp": {
+    "text": "Gemma, qui écrivait la meilleure prose des quatre",
+    "source": "8ee4eeb6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.why": {
+    "text": "Mesuré le 2026-09-13 : gpt-oss prenait 4,4 s et 41 Neurons par lecture, Gemma 11,9 s et 43, les deux autres plus de 240 Neurons. Les modèles sont listés dans le code avec leurs mesures : un déploiement ne peut pas pointer le Worker vers un modèle que personne n'a mesuré.",
+    "source": "05612f33",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.chose": {
+    "text": "Des limites distinctes : 20 tirages par minute et par appelant, et 5 appels au modèle, partagés entre lectures et observations",
+    "source": "fe56856b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.gaveUp": {
+    "text": "Un seul budget pour les deux routes, et traiter les limites comme le contrôle des coûts",
+    "source": "ceb3d1ba",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.why": {
+    "text": "Un tirage ne coûte rien, donc relancer est permis ; une lecture ou une observation appelle un modèle, et une limite commune empêche de dépenser deux fois. Les limites se comptent par site Cloudflare : elles freinent un client abusif, rien de plus. Ce qui plafonne le coût, c'est l'allocation gratuite et, pour Gemini, une limite de dépense sur l'AI Gateway.",
+    "source": "9f1a454a",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.chose": {
+    "text": "Deux workflows de déploiement : le site vers GitHub Pages, et le Worker seulement quand son code ou le noyau partagé change",
+    "source": "28e58de0",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.gaveUp": {
+    "text": "Un seul pipeline pour les deux",
+    "source": "270a6b9b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.why": {
+    "text": "Un build Pages ne peut pas atteindre Cloudflare, et un déploiement du Worker n'a aucune raison de reconstruire le site. Les deux lancent d'abord toute la suite de tests, donc un Worker cassé n'atteint jamais la périphérie.",
+    "source": "aef5d036",
+    "status": "machine"
+  },
+  "case.yi-64.hard-parts.body": {
+    "text": "La configuration qui échoue en silence. Sans la liaison Workers AI, le Worker se déploie puis répond 503 à chaque lecture. Renommer le Worker ou couper workers.dev casse le site en ligne plutôt que le Worker, car le site a été construit avec l'adresse à l'intérieur. Une origine autorisée écrite comme l'URL de la page au lieu de l'hôte seul fait échouer chaque appel en 403, sans rien dans la console que CORS. Chacun de ces cas est noté à côté du réglage concerné, et le déploiement échoue franchement quand le jeton d'API manque au lieu de s'en passer.\n\nLes formes. Les trigrammes et les hexagrammes sont générés à partir de leurs traits, le trait yang plein et en relief, le trait yin pincé et rompu : 64 figures découlent d'une seule règle plutôt que de 64 dessins. Deux thèmes, un vide sombre et une planche pâle, partagent un même système de couleurs et le même shader WebGL.",
+    "source": "140a1357",
+    "status": "machine"
+  },
+  "case.yi-64.hard-parts.notes": {
+    "text": "Les notes de configuration sont l'essentiel : chacune est une panne qui ne se verrait sinon qu'en production.",
+    "source": "df8c5a2c",
+    "status": "machine"
+  },
+  "case.yi-64.results.body": {
+    "text": "YI·64 est en ligne sur GitHub Pages, la divination et l'observation étant servies par le Worker. Son historique compte 18 commits du 2026-09-08 au 2026-09-18, chaque fonction passant par conception, implémentation et revue, avec plans, spécifications et documentation conservés dans le dépôt. À son dernier commit, 734 tests répartis dans 66 fichiers passent, ceux du Worker compris. Le tout tient dans les offres gratuites.",
+    "source": "89ffc828",
+    "status": "machine"
+  },
+  "case.yi-64.results.notes": {
+    "text": "Les chiffres des tests viennent de l'exécution de la suite au dernier commit, le 2026-12-04.",
+    "source": "44c5f590",
+    "status": "machine"
+  },
+  "case.yi-64.lane.page": {
+    "text": "Parcourir l'archive",
+    "source": "e9d87202",
+    "status": "machine"
+  },
+  "case.yi-64.lane.cast": {
+    "text": "Tirer un hexagramme",
+    "source": "d252a964",
+    "status": "machine"
+  },
+  "case.yi-64.lane.read": {
+    "text": "Lire un tirage",
+    "source": "1a9cf0a0",
+    "status": "machine"
+  },
+  "case.yi-64.lane.observe": {
+    "text": "Lire un texte",
+    "source": "ab029a44",
+    "status": "machine"
+  },
+  "case.yi-64.lane.ship": {
+    "text": "Livrer une modification",
+    "source": "b777bc3e",
+    "status": "machine"
   }
 }

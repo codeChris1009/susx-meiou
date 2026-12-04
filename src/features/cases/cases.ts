@@ -102,6 +102,63 @@ export const CASES: readonly CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "yi-64",
+    title: "YI·64",
+    repos: ["yi-64"],
+    url: "https://codechris1009.github.io/yi-64/",
+    sourceUrl: null,
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "GSAP",
+      "Tailwind CSS v4",
+      "Cloudflare Workers",
+      "Workers AI",
+      "Vitest",
+      "GitHub Actions",
+      "GitHub Pages",
+    ],
+    chapters: [
+      "overview",
+      "problem",
+      "constraints",
+      "architecture",
+      "decisions",
+      "hard-parts",
+      "results",
+    ],
+    decisions: 6,
+    architecture: [
+      {
+        id: "page",
+        nodes: ["Next.js static export", "GitHub Pages", "Three.js"],
+      },
+      { id: "cast", nodes: ["POST /cast", "Web Crypto", "HMAC token"] },
+      { id: "read", nodes: ["HMAC token", "POST /divine", "Workers AI"] },
+      {
+        id: "observe",
+        nodes: [
+          "POST /observe",
+          "Workers AI",
+          "King Wen number",
+          "Hexagram tables",
+        ],
+      },
+      {
+        id: "ship",
+        nodes: [
+          "GitHub Actions",
+          "Vitest",
+          "GitHub Pages",
+          "Cloudflare Workers",
+        ],
+      },
+    ],
+  },
 ]
 
 /** The case a repository's card opens, if it has one */

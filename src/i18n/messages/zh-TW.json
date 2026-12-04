@@ -1294,5 +1294,195 @@
     "text": "上線一個變更",
     "source": "b777bc3e",
     "status": "machine"
+  },
+  "case.yi-64.lede": {
+    "text": "一個 3D 互動的易經檔案庫：八卦與六十四卦，由人類滅絕後倖存的機械重新讀解；網站是 GitHub Pages 上的靜態頁，只有唯一需要伺服器的部分，起卦與交給模型解讀，放在一個 Cloudflare Worker 上",
+    "source": "f38ce4b3",
+    "status": "machine"
+  },
+  "case.yi-64.overview.body": {
+    "text": "YI·64 的設定是：人類消失後，《易經》在沒有任何註解的情況下被發現，機械依循陰陽二進制的幾何重新讀它；門戶通往八卦環景，八卦依先天方位排列；一棵 127 個節點的徑向樹，從太極、兩儀、四象、八卦一路分到六十四卦；以及每一卦各自的章室，有爻象堆疊與刻面\n\n後來加的兩個功能會呼叫模型：測卦用骰子或擲幣起卦，再對著一個問題解讀；觀文把任何一段文字讀成一串卦，每個時期一卦；網站是匯出成靜態檔案的 Next.js 16，React 19 啟用 React Compiler，3D 用 Three.js 搭配 React Three Fiber；Worker 是 Cloudflare 上的 TypeScript，用 Workers AI",
+    "source": "fa12811a",
+    "status": "machine"
+  },
+  "case.yi-64.overview.notes": {
+    "text": "先講設定，再講切分：讀者瀏覽的一切都是靜態的；只有起卦與解讀在伺服器上執行",
+    "source": "67ffac1a",
+    "status": "machine"
+  },
+  "case.yi-64.problem.body": {
+    "text": "檔案庫本身就是內容：六十四卦與它們之間的關係，固定不變，全部可以事先建置；占卜是例外：起出的卦不能由瀏覽器決定，解讀需要模型，而模型每呼叫一次都要花錢；要做的是讓檔案庫維持靜態，把唯一動態的部分放在一個小而謹慎的伺服器後面",
+    "source": "d32ce7e0",
+    "status": "machine"
+  },
+  "case.yi-64.problem.notes": {
+    "text": "這個案例的問題是信任邊界放在哪裡，以及邊界後面需要放的東西能有多少",
+    "source": "25ef8da7",
+    "status": "machine"
+  },
+  "case.yi-64.constraints.body": {
+    "text": "網站放在 GitHub Pages，只能提供靜態檔案；模型跑在 Workers AI 每天 10,000 Neurons 的免費額度上，本機開發也共用這份額度，因為沒有本機版的 Workers AI；Cloudflare 的限流按地點計算，而且是最終一致；GitHub Pages 的建置連不到 Cloudflare，所以網站和 Worker 分開部署",
+    "source": "e338b84d",
+    "status": "machine"
+  },
+  "case.yi-64.constraints.notes": {
+    "text": "免費的 Neurons 額度決定了模型的選擇；按地點計算的限流決定了限流的用途",
+    "source": "003e3165",
+    "status": "machine"
+  },
+  "case.yi-64.architecture.body": {
+    "text": "Next.js 在建置時把檔案庫的每一頁匯出成靜態檔案，由 GitHub Pages 提供；Worker 的網址在網站建置時寫進網站裡\n\nWorker 有三條路由：POST /cast 在伺服器上擲骰或擲幣，把結果封進一個有簽章、五分鐘有效的 token，立刻回傳，不呼叫模型；POST /divine 收下這個 token 和一個最多 200 字的問題，解封出卦，再請模型解讀；POST /observe 用同樣的方式讀一段文字；卦的資料沒有為 Worker 另外複製一份：它直接 import 網站用的同一個純 TypeScript 核心，bundle 約 50 KB",
+    "source": "bb5513f6",
+    "status": "machine"
+  },
+  "case.yi-64.architecture.notes": {
+    "text": "指出 token：從起卦到解讀，只有它跨過去",
+    "source": "a08686c7",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.body": {
+    "text": "下面每個決策都記下選了什麼、放棄了什麼，以及原因",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.notes": {
+    "text": "第二和第三個決策都是不信任輸入：先是瀏覽器的，再來是模型的",
+    "source": "be38bfe6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.chose": {
+    "text": "GitHub Pages 上的靜態匯出，只有唯一需要伺服器的部分放在一個 Worker",
+    "source": "0aa33115",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.gaveUp": {
+    "text": "Next.js 的伺服器渲染與 API routes",
+    "source": "15404454",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.why": {
+    "text": "檔案庫在每次請求之間都不會變；只有起卦與解讀需要密鑰和模型，所以只有它們在伺服器上執行",
+    "source": "fc7bfed9",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.chose": {
+    "text": "由伺服器起卦，並封進 HMAC 簽章的 token；瀏覽器從不送出卦",
+    "source": "c3415122",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.gaveUp": {
+    "text": "在瀏覽器裡起卦，以及 JWT",
+    "source": "9c42a3b6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.why": {
+    "text": "瀏覽器只能交回 Worker 自己簽出、五分鐘內的 token，沒有東西可以偽造；只有一個簽發者、一個對象、一種演算法，JOSE header 不會多帶來什麼；所有失敗都回同一個錯誤，回應不會告訴攻擊者是哪一項檢查沒過",
+    "source": "89f6fc98",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.chose": {
+    "text": "模型只回傳文王卦序的數字；其他事實一律取自專案自己的表",
+    "source": "ce95f7f9",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.gaveUp": {
+    "text": "讓模型寫出卦名，再修正它寫錯的地方",
+    "source": "c1a8aac4",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.why": {
+    "text": "請模型用名稱回答卦，它可能配上錯的卦序，頁面就會自相矛盾；數字可以檢查；超出範圍、重複，或多於要求數量的數字一律丟掉，不修補",
+    "source": "8c620362",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.chose": {
+    "text": "預設模型是 Workers AI 上的 gpt-oss，用真實的 prompt 實測四個模型後選出",
+    "source": "91d2b16b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.gaveUp": {
+    "text": "Gemma，四個裡文筆最好的",
+    "source": "8ee4eeb6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.why": {
+    "text": "2026-09-13 實測：gpt-oss 每次解讀 4.4 秒、41 Neurons，Gemma 11.9 秒、43，另外兩個都超過 240 Neurons；模型連同實測數據寫在程式裡，所以部署時不能把 Worker 指向沒人量過的模型",
+    "source": "05612f33",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.chose": {
+    "text": "分開限流：每個來源每分鐘 20 次起卦，以及 5 次模型呼叫，由解讀與觀文共用",
+    "source": "fe56856b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.gaveUp": {
+    "text": "兩條路由共用一份額度，以及把限流當作成本控制",
+    "source": "ceb3d1ba",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.why": {
+    "text": "起卦不花錢，所以允許重擲；解讀或觀文會呼叫模型，共用一份額度才不會讓人花兩次；限流按 Cloudflare 地點計算，只能拖慢單一濫用的來源；真正封住成本的是免費額度，以及 Gemini 那條路在 AI Gateway 上設的花費上限",
+    "source": "9f1a454a",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.chose": {
+    "text": "兩個部署 workflow：網站部署到 GitHub Pages；Worker 只在它的程式或共用核心改動時部署",
+    "source": "28e58de0",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.gaveUp": {
+    "text": "一條 pipeline 部署兩者",
+    "source": "270a6b9b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.why": {
+    "text": "GitHub Pages 的建置連不到 Cloudflare，Worker 部署也沒有理由重新建置網站；兩者都先跑完整的測試，壞掉的 Worker 到不了邊緣節點",
+    "source": "aef5d036",
+    "status": "machine"
+  },
+  "case.yi-64.hard-parts.body": {
+    "text": "不會出聲的設定錯誤：少了 Workers AI 的 binding，Worker 照樣部署成功，然後每次解讀都回 503；把 Worker 改名或關掉 workers.dev，壞的是線上網站而不是 Worker，因為網站建置時把網址寫進去了；允許的來源寫成頁面網址而不是單純的主機名，每次呼叫都回 403，console 裡除了 CORS 什麼都沒有；每一項都寫在它相關的設定旁邊，而且缺少 API token 時部署會明確失敗，不會默默跳過\n\n形體：八卦與六十四卦的形狀由爻生成，陽爻實體隆起，陰爻收腰斷裂，所以 64 個形體出自一條規則，不是 64 張圖；深色的虛空與淺色的紙面兩套主題，共用一套色彩系統和同一個 WebGL shader",
+    "source": "140a1357",
+    "status": "machine"
+  },
+  "case.yi-64.hard-parts.notes": {
+    "text": "重點是那些設定註解：每一條都是原本只會在正式環境才現形的故障",
+    "source": "df8c5a2c",
+    "status": "machine"
+  },
+  "case.yi-64.results.body": {
+    "text": "YI·64 已在 GitHub Pages 上線，測卦與觀文由 Worker 提供；從 2026-09-08 到 2026-09-18 共 18 個 commit，每個功能都走過設計、實作、審查三個階段，計畫、規格與說明文件都留在 repo 裡；在最後一個 commit，66 個檔案的 734 項測試全數通過，Worker 的測試也在其中；全部在免費方案內運作",
+    "source": "89ffc828",
+    "status": "machine"
+  },
+  "case.yi-64.results.notes": {
+    "text": "測試數字來自 2026-12-04 在最後一個 commit 上實際執行的結果",
+    "source": "44c5f590",
+    "status": "machine"
+  },
+  "case.yi-64.lane.page": {
+    "text": "瀏覽檔案庫",
+    "source": "e9d87202",
+    "status": "machine"
+  },
+  "case.yi-64.lane.cast": {
+    "text": "起一卦",
+    "source": "d252a964",
+    "status": "machine"
+  },
+  "case.yi-64.lane.read": {
+    "text": "解讀一卦",
+    "source": "1a9cf0a0",
+    "status": "machine"
+  },
+  "case.yi-64.lane.observe": {
+    "text": "讀一段文字",
+    "source": "ab029a44",
+    "status": "machine"
+  },
+  "case.yi-64.lane.ship": {
+    "text": "上線一個變更",
+    "source": "b777bc3e",
+    "status": "machine"
   }
 }
