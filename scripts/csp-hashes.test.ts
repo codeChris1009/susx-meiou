@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import {
   LINE_LIMIT,
   RULE_LIMIT,
+  blockedScripts,
   inlineScripts,
   pagePath,
   scriptHash,
@@ -84,7 +85,7 @@ describe("pagePath", () => {
 describe("withPageRules", () => {
   const headers = `# comment\n/*\n${POLICY}\n  X-Frame-Options: DENY\n`
 
-  it("gives each page a rule that replaces the policy with one allowing only its own scripts", () => {
+  it("gives each page a rule that replaces the policy with one allowing only its own scripts, and lets the root page's scripts pass the policy Cloudflare keeps beside it", () => {
     expect(
       withPageRules(
         headers,
@@ -96,7 +97,7 @@ describe("withPageRules", () => {
       )
     ).toBe(`# comment
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-404'; style-src 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-404' 'sha256-a' 'sha256-b'; style-src 'self'
   X-Frame-Options: DENY
 
 /
@@ -118,5 +119,29 @@ describe("withPageRules", () => {
     expect(() => withPageRules(headers, [], pages)).toThrow(
       /101 rules, over Cloudflare's 100/
     )
+  })
+})
+
+describe("blockedScripts", () => {
+  const html = "<script>a</script><script>b</script>"
+  const a = scriptHash("a")
+  const b = scriptHash("b")
+
+  it("is none when every policy allows every inline script", () => {
+    expect(
+      blockedScripts(
+        html,
+        `script-src 'self' ${a} ${b}, default-src 'self'; script-src ${b} ${a}`
+      )
+    ).toEqual([])
+  })
+
+  it("names a script one of several policies blocks", () => {
+    expect(
+      blockedScripts(
+        html,
+        `script-src 'self' ${a} ${b}, script-src 'self' ${a} 'sha256-other'`
+      )
+    ).toEqual([b])
   })
 })

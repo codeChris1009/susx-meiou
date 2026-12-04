@@ -56,7 +56,7 @@
 - 不用 Next.js：網站是靜態發布，SSR、ISR、Server Actions 都用不到；Server Actions 會跟 FastAPI 重疊；SSR 在 Workers 免費方案吃 10 ms CPU 預算
 - 2026-12-02 查證並實作（React Router 8.5.3）：`react-router.config.ts` 設 `ssr: false` 加 `prerender` 路徑清單，輸出到 `build/client`；第 3 段第 2 個 PR 先預先渲染 `/`，案例頁與語言路徑在各自的 PR 加進清單
 - 框架模式用內聯 script 接手頁面，跟 CSP 的 `script-src 'self'` 衝突；採 hash 型 strict CSP（web.dev 對靜態頁面的建議）：build 後算出每段內聯 script 的 sha256 寫進 `_headers`，其他內聯 script 照樣被擋；Next.js 的靜態輸出也有同樣問題，而且它的 nonce 做法需要每次請求動態產生頁面
-- `_headers` 每行上限 2,000 字元，全部 hash 併在一條 CSP 時，第二個案例就會超過；2026-12-04 起（第 4 段 PR 2）每個預先渲染的頁面一條規則：先 `! Content-Security-Policy` 移除 `/*` 的那條（Cloudflare 對同名標頭會用逗號合併，兩條 CSP 會同時生效），再寫只允許該頁 hash 的 CSP；`/*` 留給任何網址都可能出現的 HTML（404 頁、SPA fallback）；Cloudflare 上限 100 條規則，超過時 build 失敗；本機 `wrangler dev` 驗證每頁只有一條 CSP
+- `_headers` 每行上限 2,000 字元，全部 hash 併在一條 CSP 時，第二個案例就會超過；2026-12-04 起（第 4 段 PR 2）每個預先渲染的頁面一條規則：先 `! Content-Security-Policy` 移除 `/*` 的那條（Cloudflare 對同名標頭會用逗號合併，兩條 CSP 會同時生效），再寫只允許該頁 hash 的 CSP；`/*` 留給任何網址都可能出現的 HTML（404 頁、SPA fallback）；Cloudflare 上限 100 條規則，超過時 build 失敗；本機 `wrangler dev` 驗證每頁只有一條 CSP；上線後發現根路徑 `/` 例外：Cloudflare 在 `/` 上沒有移除 `/*` 的 CSP（`wrangler dev` 沒有這個差異），首頁同時帶兩條、內聯 script 被擋、無法 hydrate；修法是 `/*` 的 CSP 也放首頁的 hash，並讓部署後的 smoke test 檢查回應上的每一條 CSP 都放行頁面的每段內聯 script，失敗就自動回滾
 - 預先渲染會把 `style` prop 寫成 HTML 屬性，被 `style-src 'self'` 擋下；動態樣式從 JS 用 CSSOM 設定
 
 ## 7 後端
