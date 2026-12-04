@@ -46,6 +46,9 @@
   - pptxgenjs 不能嵌入字型，所以投影片字型要選有合理替代字型的
   - 投影片的文字一律來自資料欄位，不寫死在 JSX
 - **CV PDF**：跟網站讀同一份資料；另有日式履歷書模板
+  - 2026-12-05 實作：`/cv/`（每種語言一頁）是可列印的 CV，只放 L1 公開欄位：定位、年資與地點、網站與 GitHub、經歷、技能、精選作品（四個案例與其 lede）、學歷、軍中背景、工作授權；CI 在 `pnpm check` 之後裝 Chromium，`scripts/cv-pdf.ts` 從本機埠提供 `build/client`、印成 A4 寫進 `build/client/cv/Alan-Su-CV-<語言>.pdf`，跟網站一起部署；首屏加 Download CV（下載時送 `download` 事件，`target` 是語言）
+  - 全站的紙紋（`body::after` 的 SVG 雜訊）列印時會變成鋪滿每頁的點陣圖：兩頁 CV 4.2 MB、投影片 7–25 MB；列印時拿掉之後 CV 是 87 KB（zh-TW 512 KB）；CV 印成白底，不印頁面的米色背景
+  - 日式履歷書要 L3 資料（照片、出生日期、地址），不在 repo 裡，仍未做
 
 ## 5 個人資料分級
 

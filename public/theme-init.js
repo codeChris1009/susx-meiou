@@ -2,12 +2,12 @@
 // same storage key and rules as src/components/theme-provider.tsx
 document.documentElement.classList.add("js")
 // Raises the entry loader (src/features/intro). A no-JS visit never sees it, and neither does a visitor coming from
-// another page of this site (a language switch, say), who has passed it already, nor one opening a case study or the
-// slides, who came to read or present them. The referrer tells, not storage: the privacy notice promises the browser
+// another page of this site (a language switch, say), who has passed it already, nor one opening a case study, the
+// slides or the CV, who came to read or present them. The referrer tells, not storage: the privacy notice promises the browser
 // keeps nothing but the theme
 if (
   !document.referrer.startsWith(`${location.origin}/`) &&
-  !/\/(work|present)\//.test(location.pathname)
+  !/\/(work|present|cv)\//.test(location.pathname)
 )
   document.documentElement.dataset.intro = ""
 try {

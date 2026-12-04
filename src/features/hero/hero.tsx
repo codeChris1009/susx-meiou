@@ -1,4 +1,4 @@
-import { ArrowDown } from "lucide-react"
+import { ArrowDown, FileDown } from "lucide-react"
 import { useEffect, useRef } from "react"
 
 import { Roll, actionVariants } from "@/components/action"
@@ -6,6 +6,8 @@ import { GithubMark } from "@/components/github-mark"
 import { featured, platforms, practice, year } from "@/content"
 import { ContactAction } from "@/features/contact/contact-dialog"
 import { HeroCv } from "@/features/cv/hero-cv"
+import { cvPdf } from "@/features/cv/path"
+import { track } from "@/features/tracking/beacon"
 import { useMagnetic } from "@/hooks/use-magnetic"
 import { useI18n } from "@/i18n/i18n"
 import { pad } from "@/lib/format"
@@ -75,7 +77,7 @@ export function Hero() {
   const { section, light } = useRakingLight()
   const explore = useMagnetic<HTMLAnchorElement>()
   const github = useMagnetic<HTMLAnchorElement>()
-  const { t, labels } = useI18n()
+  const { t, labels, locale } = useI18n()
   const role = t("hero.role")
   return (
     <section
@@ -164,6 +166,18 @@ export function Hero() {
                 <ArrowDown className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/action:translate-y-0.5" />
               </a>
               <ContactAction />
+              <a
+                href={cvPdf(locale)}
+                download
+                onClick={() => track("download", { target: locale })}
+                className={actionVariants({ tone: "outline" })}
+              >
+                <FileDown
+                  aria-hidden
+                  className="size-3.5 transition-transform duration-500 ease-(--ease-settle) group-hover/action:translate-y-0.5"
+                />
+                <Roll>{t("cv.download")}</Roll>
+              </a>
               <a
                 ref={github}
                 href={site.github}

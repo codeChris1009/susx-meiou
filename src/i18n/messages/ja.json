@@ -191,6 +191,22 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "cv.download": {
+    "text": "履歴書をダウンロード",
+    "source": "1a2d45a2",
+    "status": "machine"
+  },
+  "cv.skills": { "text": "スキル", "source": "66d0f523", "status": "machine" },
+  "cv.selected": {
+    "text": "主な作品",
+    "source": "c6e9da06",
+    "status": "machine"
+  },
+  "cv.metaTitle": {
+    "text": "{name}：履歴書",
+    "source": "3abe9866",
+    "status": "machine"
+  },
   "contact.open": {
     "text": "お問い合わせ",
     "source": "2b5c3d26",

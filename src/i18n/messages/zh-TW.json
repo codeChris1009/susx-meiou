@@ -199,6 +199,22 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "cv.download": {
+    "text": "Download CV",
+    "source": "1a2d45a2",
+    "status": "machine"
+  },
+  "cv.skills": { "text": "Skills", "source": "66d0f523", "status": "machine" },
+  "cv.selected": {
+    "text": "Selected work",
+    "source": "c6e9da06",
+    "status": "machine"
+  },
+  "cv.metaTitle": {
+    "text": "{name}：履歷",
+    "source": "3abe9866",
+    "status": "machine"
+  },
   "contact.open": {
     "text": "Contact",
     "source": "2b5c3d26",

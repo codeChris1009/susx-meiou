@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { pageReady, startIntro } from "@/features/intro/intro"
 import { startVisit } from "@/features/tracking/beacon"
 import { casePath } from "@/features/cases/case"
+import { cvPath } from "@/features/cv/path"
 import { presentPath } from "@/features/present/path"
 import { I18nProvider, useI18n } from "@/i18n/i18n"
 import { SOURCE, htmlLang, pathOf, type Locale } from "@/i18n/locales"
@@ -13,6 +14,7 @@ import source from "@/i18n/messages/en-US.json"
 import { resolve, semantic } from "@/theme/tokens"
 
 import type { loader as caseLoader } from "./routes/case"
+import type { loader as cvLoader } from "./routes/cv"
 import type { loader as homeLoader } from "./routes/home"
 import type { loader as presentLoader } from "./routes/present"
 
@@ -26,18 +28,22 @@ export function Layout({ children }: { children: ReactNode }) {
   const study = useRouteLoaderData<typeof caseLoader>("routes/case")
   const home = useRouteLoaderData<typeof homeLoader>("routes/home")
   const talk = useRouteLoaderData<typeof presentLoader>("routes/present")
-  const page = study ?? talk ?? home
+  const cv = useRouteLoaderData<typeof cvLoader>("routes/cv")
+  const page = study ?? talk ?? cv ?? home
   const locale = page?.locale ?? SOURCE
   const slug = study?.slug
   const presenting = talk !== undefined
+  const reading = cv !== undefined
   const pathIn = useMemo(
     () =>
       slug
         ? (tag: Locale) => casePath(tag, slug)
         : presenting
           ? presentPath
-          : pathOf,
-    [slug, presenting]
+          : reading
+            ? cvPath
+            : pathOf,
+    [slug, presenting, reading]
   )
   return (
     // Hydration ignores the classes theme-init.js adds here before React runs
@@ -68,7 +74,7 @@ export function Layout({ children }: { children: ReactNode }) {
           locale={locale}
           messages={page?.messages ?? source}
           pathIn={pathIn}
-          home={!study && !presenting}
+          home={!study && !presenting && !reading}
         >
           <Intro />
           <div id="root">{children}</div>

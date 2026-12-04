@@ -215,6 +215,26 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "cv.download": {
+    "text": "Lebenslauf herunterladen",
+    "source": "1a2d45a2",
+    "status": "machine"
+  },
+  "cv.skills": {
+    "text": "Fähigkeiten",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "cv.selected": {
+    "text": "Ausgewählte Projekte",
+    "source": "c6e9da06",
+    "status": "machine"
+  },
+  "cv.metaTitle": {
+    "text": "{name}, Lebenslauf",
+    "source": "3abe9866",
+    "status": "machine"
+  },
   "contact.open": {
     "text": "Kontakt",
     "source": "2b5c3d26",
