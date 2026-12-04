@@ -18,6 +18,7 @@
 @import "./features/contact/contact.css";
 @import "./features/cases/case.css";
 @import "./features/present/present.css";
+@import "./features/cv/cv-doc.css";
 @import "./features/projects/projects.css";
 @import "./components/spark-ring/spark-ring.css";
 @import "./features/gallery/gallery.css";
@@ -564,6 +565,12 @@ body::after {
   pointer-events: none;
   opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 1.6 -0.4%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");
+}
+/* Paper is grain enough: printed, the noise becomes a raster over every page (4 MB on a two-page CV) */
+@media print {
+  body::after {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

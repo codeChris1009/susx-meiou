@@ -211,6 +211,26 @@
     "source": "68edaba8",
     "status": "machine"
   },
+  "cv.download": {
+    "text": "Télécharger le CV",
+    "source": "1a2d45a2",
+    "status": "machine"
+  },
+  "cv.skills": {
+    "text": "Compétences",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "cv.selected": {
+    "text": "Projets choisis",
+    "source": "c6e9da06",
+    "status": "machine"
+  },
+  "cv.metaTitle": {
+    "text": "{name}, CV",
+    "source": "3abe9866",
+    "status": "machine"
+  },
   "contact.open": {
     "text": "Contact",
     "source": "2b5c3d26",

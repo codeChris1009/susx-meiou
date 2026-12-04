@@ -1,0 +1,112 @@
+/*
+ * The printable CV (cv-page.tsx): one column of facts, set like a letter. On screen it sits on the page with a bar to
+ * go back or download; printed (scripts/cv-pdf.ts prints it at build), it fills A4 with the bar left out.
+ */
+.cv-doc-page {
+  min-height: 100svh;
+  padding: 2rem 1.25rem 5rem;
+}
+.cv-doc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 46rem;
+  margin: 0 auto 2.5rem;
+}
+.cv-doc {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.cv-doc-head {
+  display: grid;
+  gap: 0.375rem;
+}
+.cv-doc-head h1 {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.cv-doc-role {
+  font-size: 1.0625rem;
+}
+.cv-doc-facts {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.cv-doc-section {
+  display: grid;
+  gap: 0.625rem;
+  padding-top: 1rem;
+  border-top: var(--hairline) solid var(--border);
+}
+.cv-doc-section h2 {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--metal-mid);
+}
+.cv-doc-timeline,
+.cv-doc-work {
+  display: grid;
+  gap: 0.5rem;
+}
+.cv-doc-timeline li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+.cv-doc-timeline li > :first-child {
+  color: var(--muted-foreground);
+}
+.cv-doc-skills {
+  display: grid;
+  gap: 0.5rem;
+}
+.cv-doc-skills > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+.cv-doc-skills dt {
+  font-weight: 600;
+}
+.cv-doc-work p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: baseline;
+}
+.cv-doc-work p:first-child span {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+@page cv {
+  size: A4;
+  margin: 14mm 16mm;
+}
+@media print {
+  .cv-doc-page {
+    page: cv;
+    min-height: 0;
+    padding: 0;
+  }
+  .cv-doc-bar {
+    display: none;
+  }
+  .cv-doc {
+    max-width: none;
+    gap: 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .cv-doc-section {
+    break-inside: avoid;
+  }
+}

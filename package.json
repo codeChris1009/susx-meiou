@@ -20,6 +20,7 @@
     "check:api": "cd api && uv run --frozen ruff format --check . && uv run --frozen ruff check . && uv run --frozen mypy src tests bench tools && uv run --frozen pytest -q",
     "sync": "node --env-file-if-exists=.env.local scripts/sync.ts",
     "shots": "node scripts/shots.ts",
+    "cv:pdf": "node scripts/cv-pdf.ts",
     "fonts:hello": "node scripts/hello-fonts.ts && prettier --write src/features/hero/hello-fonts.css",
     "deploy": "wrangler deploy",
     "smoke": "node scripts/smoke.ts"

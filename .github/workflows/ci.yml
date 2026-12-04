@@ -30,6 +30,12 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm check
+      # The PDF the hero's Download CV links to, printed from the build that just passed (scripts/cv-pdf.ts); on pull
+      # requests too, so a change that breaks the print shows before main
+      - name: Print the CV
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm cv:pdf
       # Deploy ships these exact bytes: the build that passed the checks, not a second build made later
       - name: Keep the tested build
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
