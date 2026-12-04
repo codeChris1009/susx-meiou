@@ -2,13 +2,14 @@ import { ArrowUpRight } from "lucide-react"
 import { useRef, useState, type PointerEvent } from "react"
 
 import { stackOf, yearOf, type Entry, type Group } from "./collection"
+import { CaseLink } from "./case-link"
 import { GroupLabel } from "./group-label"
 import { pad } from "@/lib/format"
 
 /**
  * LIST: the index. Names set large, one to a line, like the contents page of a monograph; hovering one dims the rest
  * and lifts its screenshot into a plate that trails the pointer. The plate is decoration (fine pointers only): the
- * name, note and link are all in the row itself.
+ * name, note and link are all in the row itself. A project with a case study has its link beside the row, at the end.
  */
 export function ProjectIndex({ groups }: { groups: readonly Group[] }) {
   const plate = useRef<HTMLDivElement>(null)
@@ -58,6 +59,7 @@ export function ProjectIndex({ groups }: { groups: readonly Group[] }) {
                     className="index-arrow size-5 transition-transform duration-500 ease-(--ease-settle) group-hover/row:translate-x-1 group-hover/row:-translate-y-1 group-hover/row:rotate-12"
                   />
                 </a>
+                <CaseLink project={p} className="index-case" />
               </li>
             ))}
           </ol>
