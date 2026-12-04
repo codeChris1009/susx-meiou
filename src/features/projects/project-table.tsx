@@ -1,7 +1,10 @@
 import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
+import { Link } from "react-router"
 
 import { GithubMark } from "@/components/github-mark"
+import { casePath } from "@/features/cases/case"
+import { caseOf } from "@/features/cases/cases"
 import { type MessageKey, useI18n } from "@/i18n/i18n"
 import { cn } from "@/lib/utils"
 
@@ -102,6 +105,23 @@ function ProjectCell({ project: p }: { project: Entry }) {
   )
 }
 
+/** The row's case study, when it has one */
+function CaseLink({ project }: { project: Entry }) {
+  const { t, labels, locale } = useI18n()
+  const study = caseOf(project.repo)
+  if (!study) return null
+  return (
+    <Link
+      to={casePath(locale, study.slug)}
+      lang={labels}
+      aria-label={t("study.open", { title: project.title })}
+      className="pressable relative z-10 mr-1 inline-flex h-8 items-center rounded-lg px-2 text-xs tracking-18 text-muted-foreground uppercase hover:bg-accent hover:text-foreground"
+    >
+      {t("study.label")}
+    </Link>
+  )
+}
+
 const ARIA_SORT = { asc: "ascending", desc: "descending" } as const
 
 interface ProjectTableProps {
@@ -188,7 +208,8 @@ export function ProjectTable({
                   {col.cell(p)}
                 </td>
               ))}
-              <td className="text-right">
+              <td className="text-right whitespace-nowrap">
+                <CaseLink project={p} />
                 {p.sourceUrl ? (
                   <a
                     href={p.sourceUrl}

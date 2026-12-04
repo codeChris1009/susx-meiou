@@ -1098,5 +1098,205 @@
     "text": "これらは計画中で、まだ作っていません",
     "source": "3002ea4d",
     "status": "machine"
+  },
+  "case.fovea.lede": {
+    "text": "企業が自ら書いた長文書、株主への手紙や目論見書を中国語で読むためのサイト：コンテンツは git 上の JSON として管理し、Cloudflare D1 に公開して静的ページにビルドする；各企業は手に取ってめくれる雑誌として棚に並ぶ",
+    "source": "917f09e8",
+    "status": "machine"
+  },
+  "case.fovea.overview.body": {
+    "text": "Fovea という名前は網膜の中心窩、目の中で最もはっきり見える一点から来ている；最初の企業は Anthropic で、創業者の株主への手紙の段落ごとの翻訳、その手紙の要約、目論見書のページごとのノートから始まった；現在は十二社が棚に並び、そのうち十一社にはそれぞれ九〜十本の短い記事からなる特集がある\n\nリポジトリは pnpm の monorepo：サイトと API が共有する Zod スキーマがすべての文書を検証し、TypeScript の Worker が D1 上の小さな読み取り API を提供しつつサイトをホストする；サイトは Astro 7 と React 19 の island、Python 3.13 のパイプラインがフォントのサブセットと大きなファイルを扱い、ブラウザテストは Playwright で動く",
+    "source": "d4ecfd3e",
+    "status": "machine"
+  },
+  "case.fovea.overview.notes": {
+    "text": "まず読者から：ニュースの言い換えではなく企業自身の言葉を読みたい人；次に構造：コンテンツは git に、D1 は公開版、静的ページはそこからビルドされる",
+    "source": "54468c8f",
+    "status": "machine"
+  },
+  "case.fovea.problem.body": {
+    "text": "企業の長文書は、たいてい他人の要約を通して読まれる；Fovea は原文を損なわずに中国語で示す：段落番号と脚注は原文どおり、用語の横には英語を残し、要約の各ポイントは元の段落にリンクし、目論見書のノートはページ番号に沿う；読者は ⌘K で文書をまたいで検索し、ブックマークを付け、前回読んだ場所に戻れる",
+    "source": "739ed05b",
+    "status": "machine"
+  },
+  "case.fovea.problem.notes": {
+    "text": "要点は追跡できること：要約のどの主張も、ある段落かあるページに戻れる",
+    "source": "b15f7a55",
+    "status": "machine"
+  },
+  "case.fovea.constraints.body": {
+    "text": "すべてカード登録なしの無料プランで動く；無料プランの Worker はリクエストごとに 10 ms の CPU しかなく、目論見書のページを描画するには到底足りない；D1 の SQL 文は 1 つ 100 KB までなので、長い文書は分割して保存する；Cloudflare R2 は有効にするのに支払い方法が要る；GitHub Free の private リポジトリは environments を使えず、Actions は月におよそ 2,000 分の Linux",
+    "source": "31553bd2",
+    "status": "machine"
+  },
+  "case.fovea.constraints.notes": {
+    "text": "それぞれの制約が次のスライドの決定を一つずつ形づくった：ビルド時のページ生成、文書の分割、GitHub release に置くファイル",
+    "source": "044b631c",
+    "status": "machine"
+  },
+  "case.fovea.architecture.body": {
+    "text": "執筆とレビューは content/ で行う：企業ごと、文書ごとに一つの JSON をバージョン管理する；pnpm content が共有スキーマで検証し、変わった部分だけを D1 に書き込む；D1 が公開された唯一のソースになる；ビルド時、サイトは Worker の API 経由で D1 を読み、Astro が企業と文書ごとに静的ページを一つずつ書き出す\n\n同じ Worker が /api/* を提供し、ビルド済みのサイトもホストする；静的ページへのリクエストは Worker のコードを実行しないので、無料で回数の制限もなく、1 日 10 万件の Worker リクエストにも数えられない",
+    "source": "b81a097d",
+    "status": "machine"
+  },
+  "case.fovea.architecture.notes": {
+    "text": "左から右へ各レーンをたどる：公開、ビルド、閲覧は別々のステップ；Cloudflare 上でコードを実行するのは API だけ",
+    "source": "65dbb765",
+    "status": "machine"
+  },
+  "case.fovea.decisions.body": {
+    "text": "以下の各決定に、何を選び、何を諦め、なぜそうしたかを記す",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.fovea.decisions.notes": {
+    "text": "ページめくりの決定にはじっくり触れたい：既製のライブラリと引き換えに、テキストが本物のまま残る",
+    "source": "43a82c71",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.chose": {
+    "text": "ビルド時に API からページを生成し、静的ファイルとして配信",
+    "source": "9aeb1a93",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.gaveUp": {
+    "text": "リクエスト時のレンダリングと、デプロイなしで新しいコンテンツが出ること",
+    "source": "de19bbce",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.why": {
+    "text": "無料プランのリクエストごと 10 ms の CPU は、目論見書のページの描画に必要な時間をはるかに下回る；静的ページは配信にも費用がかからない",
+    "source": "591a850c",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.chose": {
+    "text": "コンテンツは git 上の JSON とし、一つのコマンドで D1 に公開",
+    "source": "392c7a16",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.gaveUp": {
+    "text": "データベースや CMS での直接編集",
+    "source": "5027f909",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.why": {
+    "text": "すべての変更に履歴とレビューが残る；同じ Zod スキーマが公開時とサイトのビルド時にそれぞれ検証し、書き込むのは変わった部分だけ",
+    "source": "31519d58",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.chose": {
+    "text": "めくれている一枚だけを WebGL で描き、静止しているページはすべて DOM のまま",
+    "source": "e50d4e64",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.gaveUp": {
+    "text": "StPageFlip、または本全体を three.js で",
+    "source": "e7873678",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.why": {
+    "text": "StPageFlip は平らな紙を直線で折るだけで、2022 年以降更新されていない；本全体を three.js にするとすべての文字がテクスチャになり、見出しをクリックも選択もできず、スクリーンリーダーにも読めない",
+    "source": "6b2e1679",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.chose": {
+    "text": "大きなファイルは GitHub release の添付として SHA-256 の名前で置き、一覧を git に記録",
+    "source": "f8d05898",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.gaveUp": {
+    "text": "Cloudflare R2",
+    "source": "9f2f1eda",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.why": {
+    "text": "R2 は有効にするのに支払い方法が要る；release の添付は無料で、リポジトリと同じく非公開のまま；あとで R2 に移るときも、変えるのは転送関数一つで一覧はそのまま",
+    "source": "58834d38",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.chose": {
+    "text": "デプロイのたびに本番へ smoke test を走らせ、失敗したら前のバージョンに戻す",
+    "source": "5a4fcb4c",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.gaveUp": {
+    "text": "データベースもコードと一緒にロールバックすること",
+    "source": "e04b01fc",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.why": {
+    "text": "ページは事前にビルドされているので、前のバージョンの Worker はビルド時のコンテンツをそのまま表示する；デプロイとロールバックは一つの concurrency group を共有し、本番に出る変更は常に一つ",
+    "source": "d40d4b38",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.chose": {
+    "text": "リファクタリングは、ピクセル単位のビジュアル回帰と、変更前ビルドとの computed style の要素ごとの比較で確かめる",
+    "source": "4d527c84",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.gaveUp": {
+    "text": "スタイルやマークアップの変更を単体テストだけに任せること",
+    "source": "e3240b6d",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.why": {
+    "text": "大きなスタイルシートを Tailwind CSS v4 に移し、リーダーのスクリプトをモジュールに分けても、画面は何一つ変わってはならない；それを示せるのは要素ごとの比較だけ",
+    "source": "dd1790cc",
+    "status": "machine"
+  },
+  "case.fovea.hard-parts.body": {
+    "text": "ページめくり：めくれる一枚はメッシュで、頂点シェーダーが各行を背から外へ曲げる；小口が背より先に、天が地より先に動くので、紙は斜めに巻き上がる；ページが静止している間に modern-screenshot がめくられるページをテクスチャとして取り込み、めくり終えると DOM に戻す；WebGL がない場合や複数ページを一度にめくる場合は、CSS 3D の細片による巻き上げに切り替わる；ホイール、トラックパッド、ドラッグがそのままめくりを動かし、三割を超えて離せばめくり切る\n\n雑誌：一冊ずつが表紙、裏表紙、背、小口を持つ CSS 3D の箱；Chromium が 3D の雑誌を backdrop-filter の層の上に合成してしまうため、背後の部屋は不透明な色にした；影は 3D 空間の外に置き、回転する表紙を横切らないようにした\n\n表紙：各社のブランドカラーから OKLCH で混ぜた二色で刷る；明るいページには濃いセット、暗いページには淡いセットを使う；テストで表紙の文字がどの色調に対しても 7:1 以上のコントラストを保つことを確かめる",
+    "source": "2aec288a",
+    "status": "machine"
+  },
+  "case.fovea.hard-parts.notes": {
+    "text": "できればページめくりを実演する；フォールバックの経路も WebGL と同じくらい重要",
+    "source": "602dba73",
+    "status": "machine"
+  },
+  "case.fovea.results.body": {
+    "text": "Fovea は公開中で、棚には十二社と Anthropic の三つの文書がある；履歴は 2026-11-24 から 2026-11-26 までの三日間で 50 コミット；CI でもローカルでも同じように走る一つのチェックが、コンテンツ、型、テスト、lint、スタイル規則を約 6 秒で確かめる；二つのブラウザテストが 134 項目のインターフェース検査と、75 項目のナビゲーション、ブックマーク、⌘K の検査を行い、ビジュアル回帰は 54 枚の基準スクリーンショットを比べる；失敗したデプロイは自動でロールバックされる；費用は一切かかっていない",
+    "source": "51386592",
+    "status": "machine"
+  },
+  "case.fovea.results.notes": {
+    "text": "数字はすべて 2026-11-26 時点のリポジトリの README と履歴から",
+    "source": "eff8b8f6",
+    "status": "machine"
+  },
+  "case.fovea.next.body": {
+    "text": "リーダーのインタラクティブな部分を一つずつ React の island に移している；最初はキーボード一覧で、初めて開いたときにだけ React を読み込む；リポジトリに書かれた計画では、次に SEC EDGAR や台湾の公開資訊観測站といった公式ソースからの収集、抽出した数字を引用はしても生成はしない記事の下書き、企業を比較するための D1 の検索可能なテーブルへの展開へと進む",
+    "source": "356ea462",
+    "status": "machine"
+  },
+  "case.fovea.next.notes": {
+    "text": "これらはリポジトリの設計メモにある計画で、まだ作られていない",
+    "source": "3d3a20e4",
+    "status": "machine"
+  },
+  "case.fovea.lane.publish": {
+    "text": "コンテンツの公開",
+    "source": "35b61005",
+    "status": "machine"
+  },
+  "case.fovea.lane.build": {
+    "text": "ページのビルド",
+    "source": "e232c919",
+    "status": "machine"
+  },
+  "case.fovea.lane.read": {
+    "text": "ページを読む",
+    "source": "f7276865",
+    "status": "machine"
+  },
+  "case.fovea.lane.turn": {
+    "text": "ページをめくる",
+    "source": "cec05a93",
+    "status": "machine"
+  },
+  "case.fovea.lane.ship": {
+    "text": "変更を本番へ",
+    "source": "b777bc3e",
+    "status": "machine"
   }
 }
