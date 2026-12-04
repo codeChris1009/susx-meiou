@@ -1772,8 +1772,8 @@
     "status": "machine"
   },
   "present.keys": {
-    "text": "Pijltjes of spatie om te bladeren · 1–9 springt naar een onderdeel · F voor volledig scherm · Esc om te verlaten",
-    "source": "9b31739c",
+    "text": "Pijltjes of spatie om te bladeren · 1–9 springt naar een onderdeel · F voor volledig scherm · P voor de presentatorweergave · Esc om te verlaten",
+    "source": "098627e1",
     "status": "machine"
   },
   "present.decision": {
@@ -1789,6 +1789,52 @@
   "present.cases": {
     "text": "Casestudy's",
     "source": "6b1df2ba",
+    "status": "machine"
+  },
+  "present.speaker": {
+    "text": "Presentatorweergave",
+    "source": "996b89c2",
+    "status": "machine"
+  },
+  "present.now": { "text": "Nu", "source": "fe18013d", "status": "machine" },
+  "present.upNext": {
+    "text": "Hierna",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "present.notes": {
+    "text": "Notities",
+    "source": "8a7525b1",
+    "status": "machine"
+  },
+  "present.noNotes": {
+    "text": "Geen notities bij deze dia",
+    "source": "6b153be6",
+    "status": "machine"
+  },
+  "present.end": {
+    "text": "Einde van de dia's",
+    "source": "ce89597d",
+    "status": "machine"
+  },
+  "present.elapsed": {
+    "text": "Verstreken tijd",
+    "source": "5550d8a8",
+    "status": "machine"
+  },
+  "present.pause": {
+    "text": "Timer pauzeren",
+    "source": "4b5c0412",
+    "status": "machine"
+  },
+  "present.resume": {
+    "text": "Timer hervatten",
+    "source": "55104200",
+    "status": "machine"
+  },
+  "present.reset": {
+    "text": "Timer op nul zetten",
+    "source": "1cdc09a0",
     "status": "machine"
   }
 }

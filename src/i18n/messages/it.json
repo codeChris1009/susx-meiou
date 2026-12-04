@@ -1768,8 +1768,8 @@
     "status": "machine"
   },
   "present.keys": {
-    "text": "Frecce o Spazio per scorrere · 1–9 per andare a una sezione · F per lo schermo intero · Esc per uscire",
-    "source": "9b31739c",
+    "text": "Frecce o Spazio per scorrere · 1–9 per andare a una sezione · F per lo schermo intero · P per la vista relatore · Esc per uscire",
+    "source": "098627e1",
     "status": "machine"
   },
   "present.decision": {
@@ -1785,6 +1785,52 @@
   "present.cases": {
     "text": "Casi di studio",
     "source": "6b1df2ba",
+    "status": "machine"
+  },
+  "present.speaker": {
+    "text": "Vista relatore",
+    "source": "996b89c2",
+    "status": "machine"
+  },
+  "present.now": { "text": "Ora", "source": "fe18013d", "status": "machine" },
+  "present.upNext": {
+    "text": "Prossima",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "present.notes": {
+    "text": "Note",
+    "source": "8a7525b1",
+    "status": "machine"
+  },
+  "present.noNotes": {
+    "text": "Nessuna nota per questa slide",
+    "source": "6b153be6",
+    "status": "machine"
+  },
+  "present.end": {
+    "text": "Fine delle slide",
+    "source": "ce89597d",
+    "status": "machine"
+  },
+  "present.elapsed": {
+    "text": "Tempo trascorso",
+    "source": "5550d8a8",
+    "status": "machine"
+  },
+  "present.pause": {
+    "text": "Metti in pausa il timer",
+    "source": "4b5c0412",
+    "status": "machine"
+  },
+  "present.resume": {
+    "text": "Riprendi il timer",
+    "source": "55104200",
+    "status": "machine"
+  },
+  "present.reset": {
+    "text": "Azzera il timer",
+    "source": "1cdc09a0",
     "status": "machine"
   }
 }

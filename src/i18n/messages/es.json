@@ -1772,8 +1772,8 @@
     "status": "machine"
   },
   "present.keys": {
-    "text": "Flechas o Espacio para avanzar · 1–9 para ir a una sección · F para pantalla completa · Esc para salir",
-    "source": "9b31739c",
+    "text": "Flechas o Espacio para avanzar · 1–9 para ir a una sección · F para pantalla completa · P para la vista del presentador · Esc para salir",
+    "source": "098627e1",
     "status": "machine"
   },
   "present.decision": {
@@ -1789,6 +1789,52 @@
   "present.cases": {
     "text": "Casos de estudio",
     "source": "6b1df2ba",
+    "status": "machine"
+  },
+  "present.speaker": {
+    "text": "Vista del presentador",
+    "source": "996b89c2",
+    "status": "machine"
+  },
+  "present.now": { "text": "Ahora", "source": "fe18013d", "status": "machine" },
+  "present.upNext": {
+    "text": "Siguiente",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "present.notes": {
+    "text": "Notas",
+    "source": "8a7525b1",
+    "status": "machine"
+  },
+  "present.noNotes": {
+    "text": "Esta diapositiva no tiene notas",
+    "source": "6b153be6",
+    "status": "machine"
+  },
+  "present.end": {
+    "text": "Fin de las diapositivas",
+    "source": "ce89597d",
+    "status": "machine"
+  },
+  "present.elapsed": {
+    "text": "Tiempo transcurrido",
+    "source": "5550d8a8",
+    "status": "machine"
+  },
+  "present.pause": {
+    "text": "Pausar el temporizador",
+    "source": "4b5c0412",
+    "status": "machine"
+  },
+  "present.resume": {
+    "text": "Reanudar el temporizador",
+    "source": "55104200",
+    "status": "machine"
+  },
+  "present.reset": {
+    "text": "Reiniciar el temporizador",
+    "source": "1cdc09a0",
     "status": "machine"
   }
 }

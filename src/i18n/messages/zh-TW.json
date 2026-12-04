@@ -1712,8 +1712,8 @@
     "status": "machine"
   },
   "present.keys": {
-    "text": "方向鍵或空白鍵翻頁 · 1–9 跳到章節 · F 全螢幕 · Esc 離開",
-    "source": "9b31739c",
+    "text": "方向鍵或空白鍵翻頁 · 1–9 跳到章節 · F 全螢幕 · P 講者視窗 · Esc 離開",
+    "source": "098627e1",
     "status": "machine"
   },
   "present.decision": {
@@ -1726,5 +1726,55 @@
     "source": "66d0f523",
     "status": "machine"
   },
-  "present.cases": { "text": "案例", "source": "6b1df2ba", "status": "machine" }
+  "present.cases": {
+    "text": "案例",
+    "source": "6b1df2ba",
+    "status": "machine"
+  },
+  "present.speaker": {
+    "text": "講者視窗",
+    "source": "996b89c2",
+    "status": "machine"
+  },
+  "present.now": { "text": "目前", "source": "fe18013d", "status": "machine" },
+  "present.upNext": {
+    "text": "下一張",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "present.notes": {
+    "text": "備註",
+    "source": "8a7525b1",
+    "status": "machine"
+  },
+  "present.noNotes": {
+    "text": "這張沒有備註",
+    "source": "6b153be6",
+    "status": "machine"
+  },
+  "present.end": {
+    "text": "投影片結束",
+    "source": "ce89597d",
+    "status": "machine"
+  },
+  "present.elapsed": {
+    "text": "已經過時間",
+    "source": "5550d8a8",
+    "status": "machine"
+  },
+  "present.pause": {
+    "text": "暫停計時",
+    "source": "4b5c0412",
+    "status": "machine"
+  },
+  "present.resume": {
+    "text": "繼續計時",
+    "source": "55104200",
+    "status": "machine"
+  },
+  "present.reset": {
+    "text": "計時歸零",
+    "source": "1cdc09a0",
+    "status": "machine"
+  }
 }
