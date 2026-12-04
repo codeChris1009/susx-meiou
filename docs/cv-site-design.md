@@ -213,6 +213,7 @@
 - 聯絡表單移到第 3 段，跟首屏的 Contact 與 Turnstile 一起做
 - 聯絡訊息保存 365 天，每天的排程刪除超過的（使用者選擇，2026-12-03）；隱私聲明新增「如果你寫信給 Alan」一節，寫出送出的欄位、保存天數，以及打開表單才載入 Cloudflare Turnstile；`notice.test.ts` 比對聲明與 API 的保存天數
 - CSP 為 Turnstile 開 `script-src` 與 `frame-src` 的 `https://challenges.cloudflare.com`（Cloudflare 文件列的兩項）；本機用正式 `_headers` 跑過，沒有違規
+- 2026-12-04 起案例頁與報告模式也送事件，儀表板「看了哪些案例」「是否進入報告模式」才有資料：打開案例頁送 `view`、離開送 `leave` 加停留時間，`target` 是 `case/<slug>`（作品是作品 id，兩者分得開）；投影片開始時觀眾視窗送一次 `present`，`target` 是案例 slug 或 `overview`，講者視窗不送；隱私聲明「一次造訪記錄什麼」同步改寫，更新日期改為 2026-12-04
 - 法規判斷不是法律意見 [不確定]
 - 儀表板：
   - 每個追蹤連結：第一次開啟時間、次數、組織、看了哪些案例與停留時間、下載 CV 與語言、是否進入報告模式、是否送出聯絡表單

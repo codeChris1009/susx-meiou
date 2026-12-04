@@ -5,9 +5,10 @@ import {
   NotebookText,
   X,
 } from "lucide-react"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import { useSearchParams } from "react-router"
 
+import { track } from "@/features/tracking/beacon"
 import { useHydrated } from "@/hooks/use-hydrated"
 import { useI18n } from "@/i18n/i18n"
 
@@ -46,6 +47,8 @@ function openSpeaker(at: number) {
 
 interface DeckProps {
   label: string
+  /** What the `present` beacon names: the case's slug, or `overview` */
+  target: string
   slides: readonly DeckSlide[]
   onExit: () => void
 }
@@ -64,8 +67,12 @@ export function Deck(props: DeckProps) {
   const hydrated = useHydrated()
   const [params] = useSearchParams()
   const start = hydrated ? slideFrom(params.get("p"), props.slides.length) : 0
-  if (hydrated && params.get(SPEAKER.key) === SPEAKER.value)
-    return <SpeakerView start={start} {...props} />
+  const speaker = params.get(SPEAKER.key) === SPEAKER.value
+  // The audience's window counts a start; the speaker's is the same talk
+  useEffect(() => {
+    if (hydrated && !speaker) track("present", { target: props.target })
+  }, [hydrated, speaker, props.target])
+  if (hydrated && speaker) return <SpeakerView start={start} {...props} />
   return (
     <AudienceView
       key={hydrated ? "live" : "prerendered"}

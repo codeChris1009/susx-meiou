@@ -634,8 +634,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "When the page loads, and when you open or close a work, the page sends a short note to this site's API: what happened, which page or work, how long a work stayed open, and your browser's language.",
-    "source": "fb9aee94",
+    "text": "When the page loads, when you open or close a work or a case study, and when you start the slides, the page sends a short note to this site's API: what happened, which page, work or slides, how long a work or case study stayed open, and your browser's language.",
+    "source": "b2f2b886",
     "status": "machine"
   },
   "privacy.records.p2": {

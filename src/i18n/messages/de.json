@@ -694,8 +694,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "Wenn die Seite lädt und wenn du ein Projekt öffnest oder schließt, schickt die Seite eine kurze Notiz an die API dieser Website: was passiert ist, welche Seite oder welches Projekt, wie lange ein Projekt offen war und die Sprache deines Browsers.",
-    "source": "fb9aee94",
+    "text": "Wenn die Seite lädt, wenn du ein Projekt oder eine Fallstudie öffnest oder schließt und wenn du die Folien startest, schickt die Seite eine kurze Notiz an die API dieser Website: was passiert ist, welche Seite, welches Projekt oder welche Folien, wie lange ein Projekt oder eine Fallstudie offen war und die Sprache deines Browsers.",
+    "source": "b2f2b886",
     "status": "machine"
   },
   "privacy.records.p2": {

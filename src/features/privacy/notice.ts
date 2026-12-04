@@ -13,7 +13,7 @@ export const MESSAGE_RETENTION_DAYS = 365
 /** Days a contact message is kept; RETENTION in api/src/meiou/features/contact/service.py, which a test reads */
 
 /** When the notice last changed, as YYYY-MM-DD; shown in the page's language */
-export const UPDATED = "2026-12-03"
+export const UPDATED = "2026-12-04"
 
 export interface NoticeSection {
   heading: MessageKey
