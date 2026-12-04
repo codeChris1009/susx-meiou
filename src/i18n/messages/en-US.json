@@ -132,6 +132,7 @@
   "footer.machine": "Machine-translated from English.",
   "footer.original": "Read the original",
   "footer.howBuilt": "How this site is built",
+  "footer.slides": "Slides",
   "language.hint": "This page is also in {language}",
   "language.dismiss": "Dismiss",
   "privacy.title": "Privacy",
@@ -350,5 +351,16 @@
   "case.pokemon.lane.edge": "Gym leaders, moved to Cloudflare",
   "case.pokemon.lane.contracts": "Rivals, one contract for Python and TypeScript",
   "case.pokemon.lane.world": "The 3D world",
-  "case.pokemon.lane.ship": "Ash, checked before it ships"
+  "case.pokemon.lane.ship": "Ash, checked before it ships",
+  "present.open": "Present",
+  "present.title": "{name}, in slides",
+  "present.slide": "Slide {n} of {total}",
+  "present.previous": "Previous slide",
+  "present.next": "Next slide",
+  "present.fullscreen": "Full screen",
+  "present.exit": "Leave the slides",
+  "present.keys": "Arrows or Space to move · 1–9 to jump to a section · F for full screen · Esc to leave",
+  "present.decision": "Decision {n} of {total}",
+  "present.skills": "Skills",
+  "present.cases": "Case studies"
 }

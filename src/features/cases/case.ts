@@ -57,6 +57,9 @@ export interface CaseStudy {
   architecture: readonly Lane[]
 }
 
+/** A message's paragraphs: blank lines in the text separate them. The page sets each as a paragraph, a deck as a slide */
+export const paragraphs = (text: string) => text.split(/\n{2,}/)
+
 /** Where a case lives in a language: under the language's page, `/zh-TW/work/<slug>/` */
 export const casePath = (tag: Locale, slug: string) =>
   tag === SOURCE ? `/work/${slug}/` : `${pathOf(tag)}work/${slug}/`

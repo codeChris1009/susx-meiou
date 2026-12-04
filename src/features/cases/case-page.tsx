@@ -10,16 +10,14 @@ import { useScrollToAddress } from "@/hooks/use-scroll-to-address"
 import { type MessageKey, useI18n } from "@/i18n/i18n"
 import { pathOf } from "@/i18n/locales"
 import { pad } from "@/lib/format"
+import { PresentCase } from "@/features/present/case-deck"
 import { SECTION } from "@/sections"
 
-import type { CaseStudy, Chapter } from "./case"
+import { type CaseStudy, type Chapter, paragraphs } from "./case"
 import { caseBySlug } from "./cases"
 
 /** The page's top, which the header's scroll rule measures from */
 const TOP = "case-top"
-
-/** A message's paragraphs: blank lines in the text separate them */
-const paragraphs = (text: string) => text.split(/\n{2,}/)
 
 function Diagram({ study }: { study: CaseStudy }) {
   const { t } = useI18n()
@@ -111,7 +109,8 @@ function ChapterSection({
 /**
  * A case study (docs/cv-site-design.md §12): what it is and where it lives, then its chapters in their fixed order,
  * with the architecture drawn as lanes of the components a request passes through, and each decision as what was
- * chosen, what was given up and why. The speaker notes stay out of the page: Present mode shows them.
+ * chosen, what was given up and why. Present opens the same chapters as slides (src/features/present); the speaker
+ * notes stay out of the page.
  */
 export function CasePage({ slug }: { slug: string }) {
   const study = caseBySlug(slug)!
@@ -170,6 +169,7 @@ export function CasePage({ slug }: { slug: string }) {
                   <Roll>{t("study.source")}</Roll>
                 </a>
               )}
+              <PresentCase study={study} />
             </div>
             <div className="case-stack">
               <p

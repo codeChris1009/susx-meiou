@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { pageReady, startIntro } from "@/features/intro/intro"
 import { startVisit } from "@/features/tracking/beacon"
 import { casePath } from "@/features/cases/case"
+import { presentPath } from "@/features/present/path"
 import { I18nProvider, useI18n } from "@/i18n/i18n"
 import { SOURCE, htmlLang, pathOf, type Locale } from "@/i18n/locales"
 import source from "@/i18n/messages/en-US.json"
@@ -13,6 +14,7 @@ import { resolve, semantic } from "@/theme/tokens"
 
 import type { loader as caseLoader } from "./routes/case"
 import type { loader as homeLoader } from "./routes/home"
+import type { loader as presentLoader } from "./routes/present"
 
 /**
  * The document every page shares. No <ScrollRestoration />: it renders an inline script, which the
@@ -23,12 +25,19 @@ export function Layout({ children }: { children: ReactNode }) {
   // The page's language comes from its route; a page that failed to load falls back to the source language
   const study = useRouteLoaderData<typeof caseLoader>("routes/case")
   const home = useRouteLoaderData<typeof homeLoader>("routes/home")
-  const page = study ?? home
+  const talk = useRouteLoaderData<typeof presentLoader>("routes/present")
+  const page = study ?? talk ?? home
   const locale = page?.locale ?? SOURCE
   const slug = study?.slug
+  const presenting = talk !== undefined
   const pathIn = useMemo(
-    () => (slug ? (tag: Locale) => casePath(tag, slug) : pathOf),
-    [slug]
+    () =>
+      slug
+        ? (tag: Locale) => casePath(tag, slug)
+        : presenting
+          ? presentPath
+          : pathOf,
+    [slug, presenting]
   )
   return (
     // Hydration ignores the classes theme-init.js adds here before React runs
@@ -59,7 +68,7 @@ export function Layout({ children }: { children: ReactNode }) {
           locale={locale}
           messages={page?.messages ?? source}
           pathIn={pathIn}
-          home={!study}
+          home={!study && !presenting}
         >
           <Intro />
           <div id="root">{children}</div>

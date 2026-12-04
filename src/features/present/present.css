@@ -1,0 +1,363 @@
+/*
+ * Present mode (deck.tsx). Every slide is laid out on a 1920×1080 canvas, the size docs/cv-site-design.md §3 and the
+ * PDF export print at, and scaled to the window without JavaScript: the frame is the largest 16:9 box that fits, a
+ * size container, and --u is one canvas pixel of it (100cqw / 1920). A custom property is substituted where it is
+ * used, so every element inside resolves --u against the frame.
+ */
+.deck {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+}
+.deck-page {
+  min-height: 100dvh;
+}
+.deck-stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  padding: 1rem 1rem 0;
+}
+.deck-frame {
+  position: relative;
+  container-type: inline-size;
+  width: min(100vw - 2rem, (100dvh - 5rem) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 var(--hairline)
+    color-mix(in oklch, var(--foreground) 12%, transparent);
+}
+.deck:fullscreen .deck-stage {
+  padding: 0;
+}
+.deck:fullscreen .deck-frame {
+  width: min(100vw, 100dvh * 16 / 9);
+  border-radius: 0;
+  box-shadow: none;
+}
+.deck:fullscreen .deck-bar {
+  display: none;
+}
+
+.deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 4rem;
+  padding: 0 1rem;
+}
+.deck-keys {
+  overflow: hidden;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (pointer: coarse) {
+  .deck-keys {
+    visibility: hidden;
+  }
+}
+.deck-controls {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+.deck-count {
+  min-width: 4.5rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+.deck-button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-lg);
+  color: var(--foreground);
+}
+.deck-button:hover {
+  background: var(--muted);
+}
+.deck-button:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* The case page's deck: a modal dialog over the whole window, its page held still behind it */
+.deck-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+html:has(.deck-dialog[open]) {
+  overflow: hidden;
+}
+
+/* The canvas */
+.slide {
+  --u: calc(100cqw / 1920);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(96 * var(--u)) calc(128 * var(--u)) calc(144 * var(--u));
+  font-size: calc(36 * var(--u));
+  line-height: 1.5;
+}
+.slide-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(48 * var(--u));
+}
+.slide-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: calc(24 * var(--u));
+  font-size: calc(26 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--metal-mid);
+}
+.slide-part {
+  color: var(--muted-foreground);
+}
+.slide-context {
+  font-size: calc(26 * var(--u));
+  color: var(--muted-foreground);
+}
+.slide-foot {
+  position: absolute;
+  right: calc(128 * var(--u));
+  bottom: calc(64 * var(--u));
+  left: calc(128 * var(--u));
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(22 * var(--u));
+  color: var(--muted-foreground);
+}
+
+/* A chapter's text, centred in the space below its head */
+.slide-text {
+  margin: auto 0;
+  max-width: calc(1560 * var(--u));
+  font-size: calc(38 * var(--u));
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: color-mix(in oklch, var(--foreground) 88%, transparent);
+}
+.slide-text[data-short] {
+  max-width: calc(1400 * var(--u));
+  font-size: calc(60 * var(--u));
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: var(--foreground);
+}
+
+/* A cover: the case's or the talk's name, what it is, and its facts */
+.slide-cover {
+  display: grid;
+  gap: calc(40 * var(--u));
+  align-content: center;
+  height: 100%;
+}
+.slide-title {
+  font-size: calc(140 * var(--u));
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.slide-lede {
+  max-width: calc(1400 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.slide-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(16 * var(--u));
+}
+.slide-stack li {
+  padding: calc(6 * var(--u)) calc(20 * var(--u));
+  border-radius: calc(12 * var(--u));
+  box-shadow: inset 0 0 0 var(--hairline)
+    color-mix(in oklch, var(--foreground) 18%, transparent);
+  font-size: calc(24 * var(--u));
+  color: var(--muted-foreground);
+}
+.slide-url,
+.slide-facts {
+  font-size: calc(30 * var(--u));
+  color: var(--metal-mid);
+}
+
+/* The architecture: one lane per row, its label, then its components joined by a hairline */
+.slide-diagram {
+  display: grid;
+  gap: calc(40 * var(--u));
+  margin: auto 0;
+}
+.slide-lane {
+  display: grid;
+  grid-template-columns: calc(340 * var(--u)) minmax(0, 1fr);
+  gap: calc(40 * var(--u));
+  align-items: center;
+}
+.slide-lane > p {
+  font-size: calc(26 * var(--u));
+  color: var(--muted-foreground);
+}
+.slide-lane ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(20 * var(--u)) calc(56 * var(--u));
+}
+.slide-lane li {
+  position: relative;
+  padding: calc(12 * var(--u)) calc(24 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: var(--muted);
+  font-size: calc(28 * var(--u));
+  font-weight: 500;
+}
+.slide-lane li + li::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  bottom: 50%;
+  width: calc(56 * var(--u));
+  height: var(--hairline);
+  background: var(--metal-mid);
+}
+
+/* A decision: what was chosen, set large, then what it cost and why */
+.slide-decision {
+  display: grid;
+  gap: calc(40 * var(--u));
+  align-content: center;
+  flex: 1;
+  max-width: calc(1560 * var(--u));
+}
+.slide-chose {
+  font-size: calc(54 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.slide-decision dl {
+  display: grid;
+  grid-template-columns: calc(200 * var(--u)) minmax(0, 1fr);
+  gap: calc(24 * var(--u)) calc(40 * var(--u));
+  font-size: calc(32 * var(--u));
+  line-height: 1.55;
+  color: color-mix(in oklch, var(--foreground) 80%, transparent);
+}
+.slide-decision dt {
+  padding-top: 0.35em;
+  font-size: calc(22 * var(--u));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--metal-mid);
+}
+
+/* The overview talk */
+.slide-timeline {
+  display: grid;
+  gap: calc(36 * var(--u));
+  margin: auto 0;
+}
+.slide-timeline li {
+  display: grid;
+  grid-template-columns: calc(240 * var(--u)) minmax(0, 1fr);
+  gap: calc(40 * var(--u));
+  max-width: calc(1560 * var(--u));
+}
+.slide-timeline li > :first-child {
+  color: var(--metal-mid);
+}
+.slide-groups {
+  display: grid;
+  gap: calc(56 * var(--u));
+  margin: auto 0;
+}
+.slide-groups > div {
+  display: grid;
+  gap: calc(20 * var(--u));
+}
+.slide-groups .slide-timeline {
+  margin: 0;
+}
+.slide-note {
+  max-width: calc(1560 * var(--u));
+}
+.slide-skills {
+  display: grid;
+  gap: calc(36 * var(--u));
+  margin: auto 0;
+}
+.slide-skills > div {
+  display: grid;
+  grid-template-columns: calc(320 * var(--u)) minmax(0, 1fr);
+  gap: calc(40 * var(--u));
+  max-width: calc(1560 * var(--u));
+}
+.slide-skills dt {
+  font-size: calc(44 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.slide-skills dd {
+  font-size: calc(32 * var(--u));
+  color: color-mix(in oklch, var(--foreground) 80%, transparent);
+}
+.slide-cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(32 * var(--u));
+  margin: auto 0;
+}
+.slide-cases a {
+  display: grid;
+  gap: calc(16 * var(--u));
+  height: 100%;
+  padding: calc(32 * var(--u)) calc(40 * var(--u));
+  border-radius: calc(20 * var(--u));
+  box-shadow: inset 0 0 0 var(--hairline)
+    color-mix(in oklch, var(--foreground) 14%, transparent);
+  transition: background 200ms var(--ease-out-expo);
+}
+.slide-cases a:hover,
+.slide-cases a:focus-visible {
+  background: var(--muted);
+}
+.slide-case-title {
+  font-size: calc(40 * var(--u));
+  font-weight: 600;
+}
+.slide-case-lede {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: calc(24 * var(--u));
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}

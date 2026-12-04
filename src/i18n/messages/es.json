@@ -640,6 +640,11 @@
     "source": "ac5eca0c",
     "status": "machine"
   },
+  "footer.slides": {
+    "text": "Diapositivas",
+    "source": "a0ffe381",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "Esta página también está en {language}",
     "source": "2535a09a",
@@ -1729,6 +1734,61 @@
   "case.pokemon.lane.ship": {
     "text": "Ash, comprobado antes de publicar",
     "source": "c9ad9a52",
+    "status": "machine"
+  },
+  "present.open": {
+    "text": "Presentar",
+    "source": "43f9b89c",
+    "status": "machine"
+  },
+  "present.title": {
+    "text": "{name} en diapositivas",
+    "source": "ede5ec95",
+    "status": "machine"
+  },
+  "present.slide": {
+    "text": "Diapositiva {n} de {total}",
+    "source": "83f99ed2",
+    "status": "machine"
+  },
+  "present.previous": {
+    "text": "Diapositiva anterior",
+    "source": "bfb54922",
+    "status": "machine"
+  },
+  "present.next": {
+    "text": "Diapositiva siguiente",
+    "source": "cdc93d1c",
+    "status": "machine"
+  },
+  "present.fullscreen": {
+    "text": "Pantalla completa",
+    "source": "674fe2ac",
+    "status": "machine"
+  },
+  "present.exit": {
+    "text": "Salir de las diapositivas",
+    "source": "cbabada1",
+    "status": "machine"
+  },
+  "present.keys": {
+    "text": "Flechas o Espacio para avanzar · 1–9 para ir a una sección · F para pantalla completa · Esc para salir",
+    "source": "9b31739c",
+    "status": "machine"
+  },
+  "present.decision": {
+    "text": "Decisión {n} de {total}",
+    "source": "c6010695",
+    "status": "machine"
+  },
+  "present.skills": {
+    "text": "Habilidades",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "present.cases": {
+    "text": "Casos de estudio",
+    "source": "6b1df2ba",
     "status": "machine"
   }
 }
