@@ -1,8 +1,11 @@
 import json
+import socket
+import threading
 
 import httpx2 as httpx
 import pytest
 from bench.bench import (
+    CONNECT_RETRIES,
     FORGET,
     MIN_SAMPLES,
     ROUTES,
@@ -11,6 +14,7 @@ from bench.bench import (
     Report,
     Sample,
     Startup,
+    client,
     close_tail,
     compare,
     forget,
@@ -269,10 +273,35 @@ def test_slots_warm_up_on_both_connections_then_interleave() -> None:
 
 @pytest.mark.parametrize(("status", "raises"), [(200, False), (404, False), (403, True)])
 def test_closing_a_tail_already_gone_is_fine(status: int, raises: bool) -> None:
-    client = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(status, json={})))
+    cloudflare = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(status, json={})))
 
     if raises:
         with pytest.raises(httpx.HTTPStatusError):
-            close_tail(client, "https://api/tails", "t1")
+            close_tail(cloudflare, "https://api/tails", "t1")
     else:
-        close_tail(client, "https://api/tails", "t1")
+        close_tail(cloudflare, "https://api/tails", "t1")
+
+
+def test_a_connection_that_never_opens_is_tried_again() -> None:
+    """A TLS handshake that never answers, as one did on main on 2026-12-03, is tried CONNECT_RETRIES more times"""
+    server = socket.create_server(("127.0.0.1", 0))
+    held: list[socket.socket] = []
+
+    def accept() -> None:
+        while True:
+            try:
+                held.append(server.accept()[0])
+            except OSError:
+                return
+
+    threading.Thread(target=accept, daemon=True).start()
+    port = server.getsockname()[1]
+    try:
+        with client({}, timeout=0.2) as silent, pytest.raises(httpx.ConnectTimeout):
+            silent.get(f"https://127.0.0.1:{port}/api/health")
+    finally:
+        server.close()
+        for connection in held:
+            connection.close()
+
+    assert len(held) == 1 + CONNECT_RETRIES
