@@ -114,7 +114,7 @@ function AudienceView({
   onExit,
   start,
 }: DeckProps & { start: number }) {
-  const { t, labels } = useI18n()
+  const { t } = useI18n()
   const root = useRef<HTMLDivElement>(null)
   const total = slides.length
   const { at, current, go } = useSlide(total, start)
@@ -141,9 +141,7 @@ function AudienceView({
         </div>
       </div>
       <div className="deck-bar">
-        <p lang={labels} className="deck-keys">
-          {t("present.keys")}
-        </p>
+        <p className="deck-keys">{t("present.keys")}</p>
         <div className="deck-controls">
           <button
             type="button"
