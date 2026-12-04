@@ -3,6 +3,8 @@
 # 'self' throughout with no 'unsafe-inline'. One exception: the contact form loads Cloudflare Turnstile, a script and
 # an iframe from challenges.cloudflare.com, when it is first opened. Outbound links open in new tabs and need no
 # permission here.
+# At build, scripts/csp.ts gives each prerendered page a rule of its own that replaces this policy with one allowing
+# that page's inline scripts by hash; the policy here stays for HTML served at any address, such as the 404 page.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://meiou-api.susx.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff

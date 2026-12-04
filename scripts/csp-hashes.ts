@@ -10,6 +10,11 @@ import { createHash } from "node:crypto"
 /** Cloudflare's limit on one line of _headers, header name and value included */
 export const LINE_LIMIT = 2000
 
+/** Cloudflare's limit on the number of rules in _headers */
+export const RULE_LIMIT = 100
+
+const POLICY_LINE = /^\s*Content-Security-Policy:/i
+
 const INLINE_SCRIPT = /<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi
 
 /** The text of every <script> in the page that has no src, exactly as the browser hashes it */
@@ -23,30 +28,87 @@ export function scriptHash(text: string): string {
 }
 
 /**
- * The headers file with the hashes added to the script-src of its policy: once each, sorted, so a build that changes
- * no script changes no byte. Throws when there is no policy or no script-src to extend, or when the line outgrows
- * Cloudflare's limit (then each page needs a rule of its own)
+ * The address a prerendered page answers at, from its file in the build: `zh-TW/work/fovea/index.html` is
+ * `/zh-TW/work/fovea/`. Other HTML (the 404 page, the SPA fallback) is served at any address, so it has none
+ */
+export function pagePath(file: string): string | null {
+  const parts = file.split(/[\\/]/).filter((part) => part && part !== ".")
+  if (parts.at(-1) !== "index.html") return null
+  return `/${parts
+    .slice(0, -1)
+    .map((part) => `${part}/`)
+    .join("")}`
+}
+
+/** A policy line with the hashes added to its script-src: once each, sorted, so a build that changes no script changes no byte */
+function extended(line: string, hashes: readonly string[]): string {
+  if (!/script-src [^;]*/.test(line))
+    throw new Error("the Content-Security-Policy has no script-src to extend")
+  const sources = [...new Set(hashes)].sort()
+  const result = line.replace(/script-src ([^;]*)/, (_, allowed: string) =>
+    ["script-src", allowed.trim(), ...sources].join(" ")
+  )
+  if (result.length > LINE_LIMIT)
+    throw new Error(
+      `the Content-Security-Policy line is ${result.length} characters, over Cloudflare's ${LINE_LIMIT}`
+    )
+  return result
+}
+
+/**
+ * The headers file with the hashes added to the script-src of its policy. Throws when there is no policy or no
+ * script-src to extend, or when the line outgrows Cloudflare's limit
  */
 export function withScriptHashes(
   headers: string,
   hashes: readonly string[]
 ): string {
-  const sources = [...new Set(hashes)].sort()
   let policies = 0
   const lines = headers.split("\n").map((line) => {
-    if (!/^\s*Content-Security-Policy:/i.test(line)) return line
+    if (!POLICY_LINE.test(line)) return line
     policies += 1
-    if (!/script-src [^;]*/.test(line))
-      throw new Error("the Content-Security-Policy has no script-src to extend")
-    const extended = line.replace(/script-src ([^;]*)/, (_, allowed: string) =>
-      ["script-src", allowed.trim(), ...sources].join(" ")
-    )
-    if (extended.length > LINE_LIMIT)
-      throw new Error(
-        `the Content-Security-Policy line is ${extended.length} characters, over Cloudflare's ${LINE_LIMIT}: give each page a rule of its own`
-      )
-    return extended
+    return extended(line, hashes)
   })
   if (policies === 0) throw new Error("_headers has no Content-Security-Policy")
   return lines.join("\n")
+}
+
+export interface Page {
+  path: string
+  hashes: readonly string[]
+}
+
+/**
+ * The headers file with a rule of its own for each page, allowing only that page's inline scripts, so the policy of
+ * one page does not grow with the number of pages. Each rule detaches the policy `/*` sets and sets its own: two
+ * policies on one response would both apply, and Cloudflare joins a header two rules set. The policy `/*` keeps
+ * allows the scripts of the HTML served at any address (`shared`). Throws past Cloudflare's limit on rules
+ */
+export function withPageRules(
+  headers: string,
+  shared: readonly string[],
+  pages: readonly Page[]
+): string {
+  const base = withScriptHashes(headers, shared)
+  const policy = headers.split("\n").find((line) => POLICY_LINE.test(line))!
+  const indent = /^\s*/.exec(policy)![0]
+  const rules = [...pages]
+    .sort((a, b) => a.path.localeCompare(b.path))
+    .map((page) =>
+      [
+        page.path,
+        `${indent}! Content-Security-Policy`,
+        extended(policy, page.hashes),
+      ].join("\n")
+    )
+  const count =
+    headers
+      .split("\n")
+      .filter((line) => /^\S/.test(line) && !line.startsWith("#")).length +
+    rules.length
+  if (count > RULE_LIMIT)
+    throw new Error(
+      `_headers would have ${count} rules, over Cloudflare's ${RULE_LIMIT}`
+    )
+  return [base.trimEnd(), ...rules].join("\n\n") + "\n"
 }

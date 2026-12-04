@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest"
 
 import {
   LINE_LIMIT,
+  RULE_LIMIT,
   inlineScripts,
+  pagePath,
   scriptHash,
+  withPageRules,
   withScriptHashes,
 } from "./csp-hashes.ts"
 
@@ -61,6 +64,59 @@ describe("withScriptHashes", () => {
     expect(many.join(" ").length).toBeGreaterThan(LINE_LIMIT)
     expect(() => withScriptHashes(`/*\n${POLICY}\n`, many)).toThrow(
       /over Cloudflare's 2000/
+    )
+  })
+})
+
+describe("pagePath", () => {
+  it("is the address a prerendered page answers at", () => {
+    expect(pagePath("index.html")).toBe("/")
+    expect(pagePath("zh-TW/index.html")).toBe("/zh-TW/")
+    expect(pagePath("zh-TW/work/fovea/index.html")).toBe("/zh-TW/work/fovea/")
+  })
+
+  it("is none for HTML served at any address", () => {
+    expect(pagePath("404.html")).toBeNull()
+    expect(pagePath("__spa-fallback.html")).toBeNull()
+  })
+})
+
+describe("withPageRules", () => {
+  const headers = `# comment\n/*\n${POLICY}\n  X-Frame-Options: DENY\n`
+
+  it("gives each page a rule that replaces the policy with one allowing only its own scripts", () => {
+    expect(
+      withPageRules(
+        headers,
+        ["'sha256-404'"],
+        [
+          { path: "/zh-TW/", hashes: ["'sha256-z'"] },
+          { path: "/", hashes: ["'sha256-b'", "'sha256-a'"] },
+        ]
+      )
+    ).toBe(`# comment
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-404'; style-src 'self'
+  X-Frame-Options: DENY
+
+/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-a' 'sha256-b'; style-src 'self'
+
+/zh-TW/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-z'; style-src 'self'
+`)
+  })
+
+  it("refuses more rules than Cloudflare allows", () => {
+    const pages = Array.from({ length: RULE_LIMIT }, (_, i) => ({
+      path: `/${i}/`,
+      hashes: [],
+    }))
+
+    expect(() => withPageRules(headers, [], pages)).toThrow(
+      /101 rules, over Cloudflare's 100/
     )
   })
 })

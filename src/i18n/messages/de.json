@@ -1158,5 +1158,205 @@
     "text": "Das ist geplant, noch nicht gebaut.",
     "source": "3002ea4d",
     "status": "machine"
+  },
+  "case.fovea.lede": {
+    "text": "Eine Website, um auf Chinesisch zu lesen, was Unternehmen über sich selbst schreiben: Aktionärsbriefe und Börsenprospekte. Die Inhalte liegen als JSON in git, werden in Cloudflare D1 veröffentlicht und zu statischen Seiten gebaut; jedes Unternehmen steht als Magazin im Regal, das man in die Hand nehmen und durchblättern kann.",
+    "source": "917f09e8",
+    "status": "machine"
+  },
+  "case.fovea.overview.body": {
+    "text": "Fovea ist nach der Fovea der Netzhaut benannt, dem Punkt, an dem das Auge am schärfsten sieht. Es begann mit einem Unternehmen, Anthropic: einer absatzweisen Übersetzung des Briefs der Gründer, einer Zusammenfassung dieses Briefs und seitenweisen Notizen zum Prospekt. Heute stehen zwölf Unternehmen im Regal, elf davon mit einem Dossier aus neun oder zehn kurzen Artikeln.\n\nDas Repository ist ein pnpm-Monorepo. Ein Zod-Schema, das Website und API teilen, prüft jedes Dokument; ein TypeScript-Worker stellt eine kleine Lese-API auf D1 bereit und hostet die Website; die Website ist Astro 7 mit React-19-Inseln; eine Python-3.13-Pipeline erstellt Schrift-Subsets und verwaltet große Dateien; Playwright führt die Browsertests aus.",
+    "source": "d4ecfd3e",
+    "status": "machine"
+  },
+  "case.fovea.overview.notes": {
+    "text": "Mit dem Leser beginnen: jemand, der die Worte des Unternehmens selbst will, keine Nacherzählung aus den Nachrichten. Dann die Form: Inhalte in git, D1 als veröffentlichte Kopie, daraus gebaute statische Seiten.",
+    "source": "54468c8f",
+    "status": "machine"
+  },
+  "case.fovea.problem.body": {
+    "text": "Lange Unternehmensdokumente werden über die Zusammenfassungen anderer gelesen. Fovea gibt das Original auf Chinesisch wieder, ohne das Original zu verlieren: Absatznummern und Fußnoten folgen der Quelle, Fachbegriffe behalten ihr Englisch daneben, jeder Punkt einer Zusammenfassung verlinkt auf den Absatz, aus dem er stammt, und die Prospektnotizen folgen den Seitenzahlen. Leser können mit ⌘K dokumentübergreifend suchen, Lesezeichen setzen und dort weiterlesen, wo sie aufgehört haben.",
+    "source": "739ed05b",
+    "status": "machine"
+  },
+  "case.fovea.problem.notes": {
+    "text": "Es geht um Nachvollziehbarkeit: Jede Aussage einer Zusammenfassung führt zurück zu einem Absatz oder einer Seite.",
+    "source": "b15f7a55",
+    "status": "machine"
+  },
+  "case.fovea.constraints.body": {
+    "text": "Alles läuft auf kostenlosen Tarifen, ohne hinterlegte Karte. Ein Worker im kostenlosen Tarif hat 10 ms CPU pro Anfrage, weit weniger, als das Rendern einer Prospektseite braucht. Eine einzelne SQL-Anweisung in D1 ist auf 100 KB begrenzt, daher werden lange Dokumente in Teilen gespeichert. Cloudflare R2 lässt sich nur mit hinterlegter Zahlungsmethode aktivieren. Ein privates Repository auf GitHub Free kann keine Environments nutzen und erhält etwa 2.000 Linux-Minuten Actions im Monat.",
+    "source": "31553bd2",
+    "status": "machine"
+  },
+  "case.fovea.constraints.notes": {
+    "text": "Jede Grenze hat eine Entscheidung auf den folgenden Folien geprägt: Seiten beim Build, geteilte Dokumente, Dateien in einem GitHub-Release.",
+    "source": "044b631c",
+    "status": "machine"
+  },
+  "case.fovea.architecture.body": {
+    "text": "Schreiben und Prüfen passieren in content/: eine JSON-Datei pro Unternehmen und pro Dokument, unter Versionskontrolle. pnpm content prüft sie gegen das gemeinsame Schema und schreibt nur Geändertes nach D1, die einzige veröffentlichte Quelle. Beim Build liest die Website D1 über die API des Workers, und Astro schreibt eine statische Seite pro Unternehmen und Dokument.\n\nDerselbe Worker bedient /api/* und hostet die gebaute Website. Anfragen nach statischen Seiten führen nie Worker-Code aus, sind also kostenlos, unbegrenzt und zählen nicht zu den 100.000 Worker-Anfragen pro Tag.",
+    "source": "b81a097d",
+    "status": "machine"
+  },
+  "case.fovea.architecture.notes": {
+    "text": "Die Bahnen von links nach rechts durchgehen. Veröffentlichen, Bauen und Lesen sind getrennte Schritte; nur die API führt Code bei Cloudflare aus.",
+    "source": "65dbb765",
+    "status": "machine"
+  },
+  "case.fovea.decisions.body": {
+    "text": "Jede Entscheidung unten hält fest, was gewählt wurde, worauf verzichtet wurde und warum.",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.fovea.decisions.notes": {
+    "text": "Bei der Entscheidung zum Umblättern lohnt es sich zu verweilen: Sie tauscht eine fertige Bibliothek gegen Text, der echt bleibt.",
+    "source": "43a82c71",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.chose": {
+    "text": "Seiten beim Build aus der API erzeugt und als statische Dateien ausgeliefert",
+    "source": "9aeb1a93",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.gaveUp": {
+    "text": "Rendern bei jeder Anfrage und neue Inhalte ohne Deployment",
+    "source": "de19bbce",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.why": {
+    "text": "Die 10 ms CPU pro Anfrage im kostenlosen Tarif liegen weit unter dem, was das Rendern einer Prospektseite braucht. Statische Seiten kosten zudem nichts in der Auslieferung.",
+    "source": "591a850c",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.chose": {
+    "text": "Inhalte als JSON in git, mit einem einzigen Befehl nach D1 veröffentlicht",
+    "source": "392c7a16",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.gaveUp": {
+    "text": "Direktes Bearbeiten in der Datenbank oder einem CMS",
+    "source": "5027f909",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.why": {
+    "text": "Jede Änderung hat eine Historie und ein Review. Dasselbe Zod-Schema prüft die Inhalte beim Veröffentlichen und noch einmal beim Build der Website, und geschrieben werden nur die geänderten Teile.",
+    "source": "31519d58",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.chose": {
+    "text": "Nur das Blatt, das sich gerade wendet, wird in WebGL gezeichnet; jede ruhende Seite bleibt DOM",
+    "source": "e50d4e64",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.gaveUp": {
+    "text": "StPageFlip oder das ganze Buch in three.js",
+    "source": "e7873678",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.why": {
+    "text": "StPageFlip faltet ein flaches Blatt entlang einer Geraden und wird seit 2022 nicht mehr aktualisiert. Ein ganzes Buch in three.js würde allen Text als Texturen zeichnen, sodass Titel weder anklickbar noch auswählbar noch für Screenreader lesbar wären.",
+    "source": "6b2e1679",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.chose": {
+    "text": "Große Dateien als Anhänge eines GitHub-Releases, nach ihrem SHA-256 benannt und in einem Manifest in git aufgeführt",
+    "source": "f8d05898",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.gaveUp": {
+    "text": "Cloudflare R2",
+    "source": "9f2f1eda",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.why": {
+    "text": "R2 lässt sich nur mit Zahlungsmethode aktivieren; Release-Anhänge sind kostenlos und bleiben mit dem Repository privat. Ein späterer Wechsel zu R2 ändert eine Übertragungsfunktion, nicht das Manifest.",
+    "source": "58834d38",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.chose": {
+    "text": "Jedes Deployment live per Smoke-Test geprüft und bei einem Fehlschlag auf die vorige Version zurückgesetzt",
+    "source": "5a4fcb4c",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.gaveUp": {
+    "text": "Die Datenbank zusammen mit dem Code zurückzusetzen",
+    "source": "e04b01fc",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.why": {
+    "text": "Die Seiten sind vorab gebaut, daher zeigt die vorige Worker-Version weiterhin die Inhalte, mit denen sie gebaut wurde. Deployment und Rollback teilen sich eine Concurrency Group, sodass immer nur eine Änderung live geht.",
+    "source": "d40d4b38",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.chose": {
+    "text": "Refactorings an pixelgenauer visueller Regression und einem Vergleich der berechneten Styles mit dem vorigen Build gemessen",
+    "source": "4d527c84",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.gaveUp": {
+    "text": "Bei Style- und Markup-Änderungen allein auf Unit-Tests zu vertrauen",
+    "source": "e3240b6d",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.why": {
+    "text": "Ein großes Stylesheet auf Tailwind CSS v4 umzustellen und das Leser-Skript in Module aufzuteilen, durfte am Bildschirm nichts ändern, und nur ein Vergleich jedes Elements kann das zeigen.",
+    "source": "dd1790cc",
+    "status": "machine"
+  },
+  "case.fovea.hard-parts.body": {
+    "text": "Das Umblättern. Das Blatt ist ein Mesh, dessen Vertex-Shader jede Zeile vom Rücken nach außen biegt, mit dem Außenrand vor dem Rücken und dem Kopf vor dem Fuß, sodass sich das Papier diagonal aufrollt. Während eine Seite ruht, erfasst modern-screenshot die Seiten, die gleich umgeblättert werden, als Texturen; nach dem Umblättern werden sie wieder DOM. Ohne WebGL oder wenn mehrere Seiten auf einmal umschlagen, übernimmt ein Aufrollen in CSS-3D-Streifen. Mausrad, Trackpad und Ziehen steuern das Umblättern direkt, und Loslassen jenseits von 30 % vollendet es.\n\nDie Magazine. Jedes ist eine CSS-3D-Box mit Vorder- und Rückseite, Rücken und Schnitt. Chromium hat das 3D-Magazin über eine Ebene mit backdrop-filter komponiert, daher hat der Raum dahinter jetzt eine deckende Farbe, und Schatten liegen außerhalb des 3D-Raums, wo sie keinen sich drehenden Umschlag durchschneiden können.\n\nDie Umschläge. Jeder ist in zwei Farben gedruckt, in OKLCH aus der Markenfarbe gemischt, mit einem dunklen Satz für die helle Seite und einem blassen für die dunkle. Tests sichern dem Umschlagtext auf jedem Farbton einen Kontrast von mindestens 7:1.",
+    "source": "2aec288a",
+    "status": "machine"
+  },
+  "case.fovea.hard-parts.notes": {
+    "text": "Wenn möglich, live umblättern. Der Ausweichweg zählt so viel wie der mit WebGL.",
+    "source": "602dba73",
+    "status": "machine"
+  },
+  "case.fovea.results.body": {
+    "text": "Fovea ist online, mit zwölf Unternehmen im Regal und den drei Dokumenten von Anthropic. Die Historie umfasst 50 Commits in drei Tagen, vom 2026-11-24 bis 2026-11-26. Eine einzige Prüfung, in CI und lokal gleich ausgeführt, deckt Inhalte, Typen, Tests, Lint und Style-Regeln in etwa 6 Sekunden ab. Zwei Browsersuiten führen 134 Prüfungen der Oberfläche und 75 der Navigation, der Lesezeichen und von ⌘K aus, und die visuelle Regression vergleicht 54 Referenz-Screenshots. Ein fehlgeschlagenes Deployment setzt sich selbst zurück. Das Ganze läuft, ohne etwas zu kosten.",
+    "source": "51386592",
+    "status": "machine"
+  },
+  "case.fovea.results.notes": {
+    "text": "Alle Zahlen stammen aus der README und der Historie des Repositorys, Stand 2026-11-26.",
+    "source": "eff8b8f6",
+    "status": "machine"
+  },
+  "case.fovea.next.body": {
+    "text": "Die interaktiven Teile des Lesers wandern nach und nach in React-Inseln; die Tastenübersicht ist die erste, und React lädt erst, wenn sie zum ersten Mal geöffnet wird. Der im Repository festgehaltene Plan geht weiter mit dem Sammeln aus offiziellen Quellen wie SEC EDGAR und dem taiwanischen MOPS, Artikelentwürfen, die extrahierte Zahlen zitieren, aber nie erzeugen dürfen, und dem Ausbau von D1 zu abfragbaren Tabellen, um Unternehmen zu vergleichen.",
+    "source": "356ea462",
+    "status": "machine"
+  },
+  "case.fovea.next.notes": {
+    "text": "Das sind Pläne aus den Entwurfsnotizen des Repositorys, noch nicht gebaut.",
+    "source": "3d3a20e4",
+    "status": "machine"
+  },
+  "case.fovea.lane.publish": {
+    "text": "Inhalte veröffentlichen",
+    "source": "35b61005",
+    "status": "machine"
+  },
+  "case.fovea.lane.build": {
+    "text": "Seiten bauen",
+    "source": "e232c919",
+    "status": "machine"
+  },
+  "case.fovea.lane.read": {
+    "text": "Eine Seite lesen",
+    "source": "f7276865",
+    "status": "machine"
+  },
+  "case.fovea.lane.turn": {
+    "text": "Eine Seite umblättern",
+    "source": "cec05a93",
+    "status": "machine"
+  },
+  "case.fovea.lane.ship": {
+    "text": "Eine Änderung ausliefern",
+    "source": "b777bc3e",
+    "status": "machine"
   }
 }

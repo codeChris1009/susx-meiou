@@ -1,6 +1,9 @@
 import { ArrowUpRight } from "lucide-react"
+import { Link } from "react-router"
 
 import { GithubMark } from "@/components/github-mark"
+import { casePath } from "@/features/cases/case"
+import { caseOf } from "@/features/cases/cases"
 import { useReveal } from "@/hooks/use-reveal"
 import { useI18n } from "@/i18n/i18n"
 import { cn } from "@/lib/utils"
@@ -27,8 +30,8 @@ interface ProjectCardProps {
 }
 
 /**
- * The whole card opens the site through a stretched title link (`after:inset-0`), so the source link can sit inside
- * it as a sibling: an <a> inside an <a> is invalid HTML and screen readers announce it badly.
+ * The whole card opens the site through a stretched title link (`after:inset-0`), so the case study and source links
+ * can sit inside it as siblings: an <a> inside an <a> is invalid HTML and screen readers announce it badly.
  *
  * Hover: the card lifts, a metal hairline lights its top edge, the screenshot slowly zooms while a band of light
  * sweeps across it, the title underline draws in and the arrow leaves its corner. Press: the card sinks back.
@@ -40,7 +43,8 @@ export function ProjectCard({
   eager = false,
 }: ProjectCardProps) {
   const reveal = useReveal<HTMLElement>(delayMs)
-  const { t, labels } = useI18n()
+  const { t, labels, locale } = useI18n()
+  const study = caseOf(project.repo)
   const feature = variant === "feature"
   const compact = variant === "compact"
 
@@ -165,6 +169,16 @@ export function ProjectCard({
               {displayUrl(project.url)}
             </span>
           </span>
+          {study && (
+            <Link
+              to={casePath(locale, study.slug)}
+              lang={labels}
+              aria-label={t("study.open", { title: project.title })}
+              className="pressable relative z-10 rounded-lg px-2 py-0.5 tracking-18 text-foreground uppercase ring-1 ring-metal/50 hover:bg-metal hover:text-background hover:ring-transparent"
+            >
+              {t("study.label")}
+            </Link>
+          )}
           {!compact && (
             <span className="ml-auto flex items-center gap-1.5">
               {[HOST_LABEL[project.host], project.language]

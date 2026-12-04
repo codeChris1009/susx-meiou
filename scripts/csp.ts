@@ -1,28 +1,41 @@
 /**
- * After `react-router build`: writes build/client/_headers from public/_headers, with the hash of every inline script
- * in the prerendered pages added to the Content-Security-Policy (scripts/csp-hashes.ts). Reading public/, not the
- * copy in build/, keeps a second run from adding the hashes twice.
+ * After `react-router build`: writes build/client/_headers from public/_headers, with a Content-Security-Policy rule
+ * for each prerendered page that allows the hash of each of its inline scripts (scripts/csp-hashes.ts). Reading
+ * public/, not the copy in build/, keeps a second run from adding the rules twice.
  *
  *   node scripts/csp.ts   # the last step of `pnpm build:site`
  */
 import { readdir, readFile, writeFile } from "node:fs/promises"
 
-import { inlineScripts, scriptHash, withScriptHashes } from "./csp-hashes.ts"
+import {
+  type Page,
+  inlineScripts,
+  pagePath,
+  scriptHash,
+  withPageRules,
+} from "./csp-hashes.ts"
 
 const client = new URL("../build/client/", import.meta.url)
-const pages = (await readdir(client, { recursive: true })).filter((file) =>
+const files = (await readdir(client, { recursive: true })).filter((file) =>
   file.endsWith(".html")
 )
-const hashes: string[] = []
-for (const page of pages) {
-  const html = await readFile(new URL(page, client), "utf8")
-  hashes.push(...inlineScripts(html).map(scriptHash))
+const pages: Page[] = []
+const shared: string[] = []
+for (const file of files) {
+  const html = await readFile(new URL(file, client), "utf8")
+  const hashes = inlineScripts(html).map(scriptHash)
+  const path = pagePath(file)
+  if (path) pages.push({ path, hashes })
+  else shared.push(...hashes)
 }
 const source = await readFile(
   new URL("../public/_headers", import.meta.url),
   "utf8"
 )
-await writeFile(new URL("_headers", client), withScriptHashes(source, hashes))
+await writeFile(
+  new URL("_headers", client),
+  withPageRules(source, shared, pages)
+)
 console.log(
-  `csp: ${new Set(hashes).size} inline script hashes from ${pages.length} pages`
+  `csp: a rule for each of ${pages.length} pages, and ${new Set(shared).size} hashes for ${files.length - pages.length} pages served at any address`
 )

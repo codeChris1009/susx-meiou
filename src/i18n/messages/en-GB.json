@@ -1094,5 +1094,205 @@
     "text": "These are planned, not built.",
     "source": "3002ea4d",
     "status": "machine"
+  },
+  "case.fovea.lede": {
+    "text": "A site for reading what companies write about themselves, shareholder letters and prospectuses, in Chinese. Content lives as JSON in git, is published to Cloudflare D1, and is built into static pages, with each company shelved as a magazine you can pick up and turn.",
+    "source": "917f09e8",
+    "status": "machine"
+  },
+  "case.fovea.overview.body": {
+    "text": "Fovea is named after the fovea of the retina, the point where the eye sees most sharply. It began with one company, Anthropic: a paragraph-by-paragraph translation of the founders' letter, a brief of that letter, and page-by-page notes on the prospectus. It now shelves twelve companies, eleven of them with a dossier of nine or ten short stories.\n\nThe repository is a pnpm monorepo. A Zod schema shared by the site and the API checks every document; a TypeScript Worker serves a small read API over D1 and hosts the site; the site is Astro 7 with React 19 islands; a Python 3.13 pipeline subsets fonts and keeps large files; Playwright runs the browser tests.",
+    "source": "d4ecfd3e",
+    "status": "machine"
+  },
+  "case.fovea.overview.notes": {
+    "text": "Open with the reader: someone who wants the company's own words, not a news retelling. Then the shape: content in git, D1 as the published copy, static pages built from it.",
+    "source": "54468c8f",
+    "status": "machine"
+  },
+  "case.fovea.problem.body": {
+    "text": "Long company documents are read through other people's summaries. Fovea gives the original in Chinese without losing the original: paragraph numbers and footnotes follow the source, terms keep their English beside them, a summary point links back to the paragraph it came from, and prospectus notes follow its page numbers. A reader can search across documents with ⌘K, keep bookmarks, and come back to where they stopped.",
+    "source": "739ed05b",
+    "status": "machine"
+  },
+  "case.fovea.problem.notes": {
+    "text": "The point is traceability: every claim in a summary leads back to a paragraph or a page.",
+    "source": "b15f7a55",
+    "status": "machine"
+  },
+  "case.fovea.constraints.body": {
+    "text": "Everything runs on free plans with no card on file. A Worker on the free plan gets 10 ms of CPU per request, far less than rendering a prospectus page takes. One D1 SQL statement is capped at 100 KB, so long documents are stored in parts. Cloudflare R2 needs a payment method to turn on. A private repository on GitHub Free cannot use environments and gets about 2,000 Linux minutes of Actions a month.",
+    "source": "31553bd2",
+    "status": "machine"
+  },
+  "case.fovea.constraints.notes": {
+    "text": "Each limit shaped one decision on the next slides: build-time pages, split documents, files kept in a GitHub release.",
+    "source": "044b631c",
+    "status": "machine"
+  },
+  "case.fovea.architecture.body": {
+    "text": "Writing and review happen in content/: one JSON file per company and per document, under version control. pnpm content validates them against the shared schema and writes only what changed into D1, which is the single published source. At build, the site reads D1 through the Worker's API and Astro writes one static page per company and document.\n\nThe same Worker serves /api/* and hosts the built site. Requests for static pages never run Worker code, so they are free, unlimited, and not counted against the 100,000 Worker requests a day.",
+    "source": "b81a097d",
+    "status": "machine"
+  },
+  "case.fovea.architecture.notes": {
+    "text": "Walk the lanes left to right. Publishing, building and reading are separate steps; only the API runs code on Cloudflare.",
+    "source": "65dbb765",
+    "status": "machine"
+  },
+  "case.fovea.decisions.body": {
+    "text": "Each decision below records what was chosen, what was given up, and why.",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.fovea.decisions.notes": {
+    "text": "The page-turn decision is the one to linger on: it trades a ready-made library for text that stays real.",
+    "source": "43a82c71",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.chose": {
+    "text": "Pages generated at build from the API, served as static files",
+    "source": "9aeb1a93",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.gaveUp": {
+    "text": "Rendering on request, and new content showing without a deploy",
+    "source": "de19bbce",
+    "status": "machine"
+  },
+  "case.fovea.decisions.1.why": {
+    "text": "The free plan's 10 ms of CPU per request is far below what a prospectus page takes to render. Static pages also cost nothing to serve.",
+    "source": "591a850c",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.chose": {
+    "text": "Content as JSON in git, published to D1 through one command",
+    "source": "392c7a16",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.gaveUp": {
+    "text": "Editing straight in the database or a CMS",
+    "source": "5027f909",
+    "status": "machine"
+  },
+  "case.fovea.decisions.2.why": {
+    "text": "Every change has history and review. One Zod schema checks content when it is published and again when the site is built, and only the changed parts are written.",
+    "source": "31519d58",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.chose": {
+    "text": "Only the turning leaf drawn in WebGL; every resting page stays DOM",
+    "source": "e50d4e64",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.gaveUp": {
+    "text": "StPageFlip, or the whole book in three.js",
+    "source": "e7873678",
+    "status": "machine"
+  },
+  "case.fovea.decisions.3.why": {
+    "text": "StPageFlip folds a flat sheet along a straight line and has not been updated since 2022. A whole three.js book would draw all text as textures, so titles could not be clicked, selected or read by a screen reader.",
+    "source": "6b2e1679",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.chose": {
+    "text": "Large files kept as GitHub release assets, named by SHA-256 and listed in a manifest in git",
+    "source": "f8d05898",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.gaveUp": {
+    "text": "Cloudflare R2",
+    "source": "9f2f1eda",
+    "status": "machine"
+  },
+  "case.fovea.decisions.4.why": {
+    "text": "R2 needs a payment method to turn on; release assets are free and stay private with the repository. Moving to R2 later means changing one transfer function, not the manifest.",
+    "source": "58834d38",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.chose": {
+    "text": "Every deploy smoke-tested live, and rolled back to the previous version when the test fails",
+    "source": "5a4fcb4c",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.gaveUp": {
+    "text": "Rolling the database back with the code",
+    "source": "e04b01fc",
+    "status": "machine"
+  },
+  "case.fovea.decisions.5.why": {
+    "text": "The pages are built ahead, so the previous Worker version still shows the content it was built with. Deploy and rollback share one concurrency group, so only one change goes live at a time.",
+    "source": "d40d4b38",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.chose": {
+    "text": "Refactors held to pixel-level visual regression and a computed-style diff against the build before",
+    "source": "4d527c84",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.gaveUp": {
+    "text": "Trusting unit tests alone for style and markup changes",
+    "source": "e3240b6d",
+    "status": "machine"
+  },
+  "case.fovea.decisions.6.why": {
+    "text": "Moving a large stylesheet to Tailwind CSS v4 and splitting the reader script into modules should change nothing on screen, and only a comparison of every element can show that it did not.",
+    "source": "dd1790cc",
+    "status": "machine"
+  },
+  "case.fovea.hard-parts.body": {
+    "text": "The page turn. The leaf is a mesh whose vertex shader bends each row from the spine outwards, with the outer edge ahead of the spine and the top ahead of the bottom, so the paper curls along a diagonal. While a page rests, modern-screenshot captures the pages about to turn as textures; after the turn they are swapped back for DOM. Without WebGL, or when several pages turn at once, a CSS 3D strip curl takes over. Wheel, trackpad and drag move the turn directly, and letting go past 30% completes it.\n\nThe magazines. Each is a CSS 3D box with cover, back, spine and page edges. Chromium composited the 3D magazine above a backdrop-filter layer, so the room behind is now an opaque colour, and shadows sit outside the 3D space, where they cannot cut across a turning cover.\n\nThe covers. Each is printed in two inks mixed in OKLCH from the company's brand colour, with a deep set for the light page and a pale set for the dark page. Tests hold the cover type at 7:1 contrast or more against every tone.",
+    "source": "2aec288a",
+    "status": "machine"
+  },
+  "case.fovea.hard-parts.notes": {
+    "text": "Show a page turn live if possible. The fallback path matters as much as the WebGL one.",
+    "source": "602dba73",
+    "status": "machine"
+  },
+  "case.fovea.results.body": {
+    "text": "Fovea is live with twelve companies on the shelf and Anthropic's three documents. Its history runs to 50 commits over three days, from 2026-11-24 to 2026-11-26. One check, run the same way in CI and locally, covers content, types, tests, lint and style rules in about 6 seconds. Two browser suites run 134 interface checks and 75 navigation, bookmark and ⌘K checks, and the visual regression compares 54 baseline screenshots. A failed deploy rolls itself back. It all runs without spending anything.",
+    "source": "51386592",
+    "status": "machine"
+  },
+  "case.fovea.results.notes": {
+    "text": "All counts are from the repository's README and history as of 2026-11-26.",
+    "source": "eff8b8f6",
+    "status": "machine"
+  },
+  "case.fovea.next.body": {
+    "text": "The reader's interactive parts are moving to React islands one at a time; the keyboard map is the first, and React loads only when it is first opened. The plan written in the repository goes on to collecting from official sources such as SEC EDGAR and Taiwan's MOPS, drafting stories that may cite extracted figures but never generate them, and expanding D1 into queryable tables for comparing companies.",
+    "source": "356ea462",
+    "status": "machine"
+  },
+  "case.fovea.next.notes": {
+    "text": "These are plans in the repository's design notes, not built yet.",
+    "source": "3d3a20e4",
+    "status": "machine"
+  },
+  "case.fovea.lane.publish": {
+    "text": "Publish content",
+    "source": "35b61005",
+    "status": "machine"
+  },
+  "case.fovea.lane.build": {
+    "text": "Build the pages",
+    "source": "e232c919",
+    "status": "machine"
+  },
+  "case.fovea.lane.read": {
+    "text": "Read a page",
+    "source": "f7276865",
+    "status": "machine"
+  },
+  "case.fovea.lane.turn": {
+    "text": "Turn a page",
+    "source": "cec05a93",
+    "status": "machine"
+  },
+  "case.fovea.lane.ship": {
+    "text": "Ship a change",
+    "source": "b777bc3e",
+    "status": "machine"
   }
 }

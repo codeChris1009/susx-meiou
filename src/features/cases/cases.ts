@@ -55,6 +55,53 @@ export const CASES: readonly CaseStudy[] = [
       { id: "daily", nodes: ["Cron Trigger", "monthly_totals", "D1"] },
     ],
   },
+  {
+    slug: "fovea",
+    title: "Fovea",
+    repos: ["fovea"],
+    url: "https://fovea.susx.workers.dev/",
+    sourceUrl: null,
+    stack: [
+      "Astro 7",
+      "React 19",
+      "TypeScript 7",
+      "Tailwind CSS v4",
+      "Zod",
+      "WebGL",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Python 3.13",
+      "Playwright",
+      "GitHub Actions",
+    ],
+    chapters: [
+      "overview",
+      "problem",
+      "constraints",
+      "architecture",
+      "decisions",
+      "hard-parts",
+      "results",
+      "next",
+    ],
+    decisions: 6,
+    architecture: [
+      { id: "publish", nodes: ["content/*.json", "Zod", "pnpm content", "D1"] },
+      { id: "build", nodes: ["D1", "Worker API", "Astro", "Static pages"] },
+      {
+        id: "read",
+        nodes: ["Workers static assets", "Astro", "React islands"],
+      },
+      {
+        id: "turn",
+        nodes: ["DOM page", "modern-screenshot", "WebGL", "CSS 3D fallback"],
+      },
+      {
+        id: "ship",
+        nodes: ["GitHub Actions", "D1", "Worker", "Smoke test", "Rollback"],
+      },
+    ],
+  },
 ]
 
 /** The case a repository's card opens, if it has one */

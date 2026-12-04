@@ -56,7 +56,7 @@
 - 不用 Next.js：網站是靜態發布，SSR、ISR、Server Actions 都用不到；Server Actions 會跟 FastAPI 重疊；SSR 在 Workers 免費方案吃 10 ms CPU 預算
 - 2026-12-02 查證並實作（React Router 8.5.3）：`react-router.config.ts` 設 `ssr: false` 加 `prerender` 路徑清單，輸出到 `build/client`；第 3 段第 2 個 PR 先預先渲染 `/`，案例頁與語言路徑在各自的 PR 加進清單
 - 框架模式用內聯 script 接手頁面，跟 CSP 的 `script-src 'self'` 衝突；採 hash 型 strict CSP（web.dev 對靜態頁面的建議）：build 後算出每段內聯 script 的 sha256 寫進 `_headers`，其他內聯 script 照樣被擋；Next.js 的靜態輸出也有同樣問題，而且它的 nonce 做法需要每次請求動態產生頁面
-- `_headers` 每行上限 2,000 字元：hash 目前併在同一條 CSP；頁面多到超過時，build 會失敗並提示改成每頁一條規則（Cloudflare 上限 100 條規則，同名標頭會用逗號合併，要先用 `! Content-Security-Policy` 移除）
+- `_headers` 每行上限 2,000 字元，全部 hash 併在一條 CSP 時，第二個案例就會超過；2026-12-04 起（第 4 段 PR 2）每個預先渲染的頁面一條規則：先 `! Content-Security-Policy` 移除 `/*` 的那條（Cloudflare 對同名標頭會用逗號合併，兩條 CSP 會同時生效），再寫只允許該頁 hash 的 CSP；`/*` 留給任何網址都可能出現的 HTML（404 頁、SPA fallback）；Cloudflare 上限 100 條規則，超過時 build 失敗；本機 `wrangler dev` 驗證每頁只有一條 CSP
 - 預先渲染會把 `style` prop 寫成 HTML 屬性，被 `style-src 'self'` 擋下；動態樣式從 JS 用 CSSOM 設定
 
 ## 7 後端
@@ -177,6 +177,7 @@
 - Decisions 每項寫「選了什麼、放棄了什麼、為什麼」
 - 每章分頁面內容與講者備註
 - 2026-12-04 實作（第 4 段 PR 1）：結構在 `src/features/cases/`（`case.ts` 型別與章節順序、`cases.ts` 案例清單），文字在訊息檔的 `case.<slug>.*`，沿用 `pnpm i18n` 翻成各語言；網址 `/work/<slug>/`（其他語言在 `/<tag>/work/<slug>/`），每個語言 × 案例預先渲染；每頁只帶自己案例的文字，首頁不帶任何案例文字；架構圖是幾條「線」，每條是一串專有名詞（不翻譯）加上一句翻譯過的說明；案例頁不播開場；內容由 Claude 讀 repo 撰寫、使用者不審查（使用者選擇，2026-12-04），所以每句都要能追溯到程式碼、git 紀錄或文件，沒有依據的數字不寫；私人 repo 的案例不放原始碼連結，`cases.test.ts` 檢查
+- 2026-12-04（第 4 段 PR 2）：Fovea 案例；作品卡片與表格列有案例的，多一個「Case study」連結（站內連結，與原始碼連結一樣是 stretched link 的兄弟元素）；清單檢視整列是一個連結，不能再巢狀連結，暫不加；站內換頁回到頁首改成立即跳轉，不等字型、不走 `scroll-behavior: smooth`
 
 ## 13 設計 token
 
