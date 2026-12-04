@@ -1484,5 +1484,195 @@
     "text": "Ship a change",
     "source": "b777bc3e",
     "status": "machine"
+  },
+  "case.pokemon.lede": {
+    "text": "Five research archives about the Pokémon anime, built one after another in three weeks: villain organisations, heroines, gym leaders, rivals and Ash himself. Each site took what the last one taught, from a static Next.js 14 site on GitHub Pages to a monorepo with shared Python and TypeScript contracts on Cloudflare.",
+    "source": "20ff37fc",
+    "status": "machine"
+  },
+  "case.pokemon.overview.body": {
+    "text": "Each site presents a research archive written in a fixed set of ten dimensions, as a 3D stage rather than a list of pages. The first two, on the villain organisations and the heroines, are Next.js 14 and React 18 exported to GitHub Pages, with a FastAPI data API on Cloudflare Python Workers. The gym leaders site moved to Next.js 16, React 19 and Cloudflare Workers static assets, with a Hono API. The rivals site became a monorepo: a Python pipeline, Pydantic contracts shared with the API, generated TypeScript types, and a persistent WebGPU world. The Ash site split into a frontend and a backend, the backend holding the contracts, the pipeline and a read-only API.",
+    "source": "5681bf9a",
+    "status": "machine"
+  },
+  "case.pokemon.overview.notes": {
+    "text": "Present it as one series: five sites, three weeks, and an architecture that grew between them.",
+    "source": "749061ac",
+    "status": "machine"
+  },
+  "case.pokemon.problem.body": {
+    "text": "The research comes first: long Chinese archives with citations, written to a shared schema of ten dimensions. The sites had to present them without changing them, carry a large 3D scene without making the text hard to reach, and stay correct when the same data is read by a Python API and a TypeScript front end.",
+    "source": "b6a6b13c",
+    "status": "machine"
+  },
+  "case.pokemon.problem.notes": {
+    "text": "Three pressures: faithful content, a heavy scene, and two languages reading one dataset.",
+    "source": "2d1667b8",
+    "status": "machine"
+  },
+  "case.pokemon.constraints.body": {
+    "text": "GitHub Pages serves static files only. Workers static assets takes files of up to 25 MiB and up to 20,000 files. WebGPU is not in every browser. TypeScript stays at 6.0, because the 7.x native compiler does not yet provide the JavaScript API Next.js uses to type-check, and Python moved to 3.14 once 3.13 entered security-only support on 2026-10-01.",
+    "source": "e865b60c",
+    "status": "machine"
+  },
+  "case.pokemon.constraints.notes": {
+    "text": "Each version choice is written down in the repositories with its reason.",
+    "source": "98df3c7a",
+    "status": "machine"
+  },
+  "case.pokemon.architecture.body": {
+    "text": "The lanes follow the series in order. The first sites export static pages to GitHub Pages. The gym leaders site serves its pages as Workers static assets beside an API. The rivals site puts the shape of the data in one place, Pydantic contracts that the pipeline and the API share and that generate the front end's TypeScript types. A persistent 3D world runs on three.js with WebGPU and falls back to WebGL2. The Ash site's CI checks every change before it ships.",
+    "source": "35a6249e",
+    "status": "machine"
+  },
+  "case.pokemon.architecture.notes": {
+    "text": "Read the lanes top to bottom as time: each one is where the next site started.",
+    "source": "5620d701",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.body": {
+    "text": "Each decision below records what was chosen, what was given up, and why.",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.notes": {
+    "text": "The contracts and the architecture test are what let a 489-commit site stay in order.",
+    "source": "7abcf979",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.chose": {
+    "text": "The research moved in unchanged, verified by SHA-256, and only presented by the site",
+    "source": "bbd115e0",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.gaveUp": {
+    "text": "Editing the archive into the site's own format",
+    "source": "27e480d2",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.why": {
+    "text": "The archive is the record, with its citations. A hash shows it was not changed on the way in, and the site can be rebuilt without touching it.",
+    "source": "e9ff0584",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.chose": {
+    "text": "Pydantic v2 contracts shared by the pipeline and the API, with the TypeScript types generated from them",
+    "source": "d4e31729",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.gaveUp": {
+    "text": "Types written by hand on each side",
+    "source": "7ce25e25",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.why": {
+    "text": "Python and TypeScript read the same data, so its shape is defined once. The Ash site's CI also checks that the exported JSON matches the TypeScript archive.",
+    "source": "3f5700c2",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.chose": {
+    "text": "Vertical slices, with their boundaries enforced by a test",
+    "source": "6c5c68d0",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.gaveUp": {
+    "text": "Boundaries kept by convention and review",
+    "source": "6c60bf61",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.why": {
+    "text": "The rivals site's architecture test checks that slices import each other only through their public index, form no cycles, keep third-party engines inside the slice that owns them, and that client components never bundle the full archive.",
+    "source": "0b5b9062",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.chose": {
+    "text": "three.js WebGPURenderer with TSL, falling back to WebGL2 automatically",
+    "source": "07a750b5",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.gaveUp": {
+    "text": "WebGL alone, or WebGPU alone",
+    "source": "d4f4803a",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.why": {
+    "text": "Compute particles and node materials run on WebGPU where the browser has it; a browser without it still gets the scene.",
+    "source": "28ecf128",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.chose": {
+    "text": "Active LTS where a project has one, the latest stable release otherwise, each choice written down with its reason",
+    "source": "77355cb8",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.gaveUp": {
+    "text": "Beta, release candidate and canary builds",
+    "source": "ad35e7d5",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.why": {
+    "text": "Only Node.js and Next.js have an LTS policy. Recording why a version is held, as with TypeScript 6.0, tells the next site when it can move.",
+    "source": "8cac9c59",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.chose": {
+    "text": "Code ported from other projects listed with its licence and changes, and third-party rights kept apart from the project's own licence",
+    "source": "9b4de9fe",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.gaveUp": {
+    "text": "One licence over everything in the repository",
+    "source": "98f972ed",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.why": {
+    "text": "The sites adapt MIT code and show material whose rights belong to others. A notice that names the source, the licence and what was changed keeps both clear.",
+    "source": "c7aedcc7",
+    "status": "machine"
+  },
+  "case.pokemon.hard-parts.body": {
+    "text": "The stage. The villain organisations site is a single viewport that never scrolls vertically: a 3D card at the centre, argument and charts either side, chapter marks above and below. Every size and anchor comes from one set of design tokens, and components may not contain bare numbers.\n\nThe world. The rivals site keeps one WebGPU scene alive across pages, with a quality governor and a power-saving scheduler, and moves between pages through transitions rather than reloading it.\n\nThe limits. The Ash site's CI scans for secrets, audits production dependencies, exports the site, and fails when any asset would exceed what Workers static assets accepts.",
+    "source": "1014ea3b",
+    "status": "machine"
+  },
+  "case.pokemon.hard-parts.notes": {
+    "text": "The stage rule, no bare numbers in components, is what kept a one-screen layout from drifting.",
+    "source": "393303bb",
+    "status": "machine"
+  },
+  "case.pokemon.results.body": {
+    "text": "All five sites are live: two on GitHub Pages and three on Cloudflare Workers, each with its own data API. Together they ran to 578 commits from 2026-09-22 to 2026-10-13, 489 of them on the rivals site in eight days. Everything runs on free plans.",
+    "source": "1c668f99",
+    "status": "machine"
+  },
+  "case.pokemon.results.notes": {
+    "text": "Commit counts and dates are from each repository's history.",
+    "source": "16583c81",
+    "status": "machine"
+  },
+  "case.pokemon.lane.pages": {
+    "text": "The first sites, on GitHub Pages",
+    "source": "88d99c9e",
+    "status": "machine"
+  },
+  "case.pokemon.lane.edge": {
+    "text": "Gym leaders, moved to Cloudflare",
+    "source": "0af1b89c",
+    "status": "machine"
+  },
+  "case.pokemon.lane.contracts": {
+    "text": "Rivals, one contract for Python and TypeScript",
+    "source": "be3f1f00",
+    "status": "machine"
+  },
+  "case.pokemon.lane.world": {
+    "text": "The 3D world",
+    "source": "dba6a1dc",
+    "status": "machine"
+  },
+  "case.pokemon.lane.ship": {
+    "text": "Ash, checked before it ships",
+    "source": "c9ad9a52",
+    "status": "machine"
   }
 }

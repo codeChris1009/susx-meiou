@@ -1484,5 +1484,195 @@
     "text": "上線一個變更",
     "source": "b777bc3e",
     "status": "machine"
+  },
+  "case.pokemon.lede": {
+    "text": "五個關於寶可夢動畫的考據檔案庫，三週內接連做成：反派組織、女主角、道館館主、宿敵，以及小智本人；每個網站都帶著上一個學到的東西，從 GitHub Pages 上的 Next.js 14 靜態站，一路走到在 Cloudflare 上、Python 與 TypeScript 共用契約的 monorepo",
+    "source": "20ff37fc",
+    "status": "machine"
+  },
+  "case.pokemon.overview.body": {
+    "text": "每個網站呈現一份以固定十大維度寫成的考據檔案庫，形式是 3D 舞台而不是一串頁面；前兩個，反派組織與女主角，是 Next.js 14 與 React 18 匯出到 GitHub Pages，資料 API 是 Cloudflare Python Workers 上的 FastAPI；道館館主網站改用 Next.js 16、React 19 與 Cloudflare Workers 靜態資產，API 用 Hono；宿敵網站變成 monorepo：Python pipeline、與 API 共用的 Pydantic 契約、產生出來的 TypeScript 型別，以及常駐的 WebGPU 世界；小智網站拆成前端與後端，後端放契約、pipeline 與唯讀 API",
+    "source": "5681bf9a",
+    "status": "machine"
+  },
+  "case.pokemon.overview.notes": {
+    "text": "當成一個系列來講：五個網站、三週，架構在它們之間長大",
+    "source": "749061ac",
+    "status": "machine"
+  },
+  "case.pokemon.problem.body": {
+    "text": "考據是主體：長篇的中文檔案庫附引用來源，依共用的十大維度寫成；網站必須原封不動地呈現它們，撐起大型 3D 場景又不讓文字難以觸及，而且在同一份資料同時被 Python API 與 TypeScript 前端讀取時仍保持正確",
+    "source": "b6a6b13c",
+    "status": "machine"
+  },
+  "case.pokemon.problem.notes": {
+    "text": "三股壓力：忠於內容、沉重的場景，以及兩種語言讀同一份資料",
+    "source": "2d1667b8",
+    "status": "machine"
+  },
+  "case.pokemon.constraints.body": {
+    "text": "GitHub Pages 只能提供靜態檔案；Workers 靜態資產單檔上限 25 MiB、總數上限 20,000 個檔案；不是每個瀏覽器都有 WebGPU；TypeScript 停在 6.0，因為 7.x 的原生編譯器還沒提供 Next.js 型別檢查所需的 JavaScript API；Python 在 3.13 於 2026-10-01 進入僅安全修補期後改用 3.14",
+    "source": "e865b60c",
+    "status": "machine"
+  },
+  "case.pokemon.constraints.notes": {
+    "text": "每個版本選擇都連同原因寫在 repo 裡",
+    "source": "98df3c7a",
+    "status": "machine"
+  },
+  "case.pokemon.architecture.body": {
+    "text": "這幾條線依系列的順序排列：最早的網站把靜態頁匯出到 GitHub Pages；道館館主網站把頁面當作 Workers 靜態資產，旁邊配一個 API；宿敵網站把資料的形狀集中在一處：pipeline 與 API 共用的 Pydantic 契約，前端的 TypeScript 型別也由它產生；常駐的 3D 世界跑在 three.js 的 WebGPU 上，必要時退回 WebGL2；小智網站的 CI 在每個變更上線前檢查它",
+    "source": "35a6249e",
+    "status": "machine"
+  },
+  "case.pokemon.architecture.notes": {
+    "text": "由上往下當作時間來讀：每一條都是下一個網站的起點",
+    "source": "5620d701",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.body": {
+    "text": "下面每個決策都記下選了什麼、放棄了什麼，以及原因",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.notes": {
+    "text": "契約與架構測試，是讓一個 489 個 commit 的網站保持井然有序的關鍵",
+    "source": "7abcf979",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.chose": {
+    "text": "考據原封不動搬進來，以 SHA-256 驗證，網站只負責呈現",
+    "source": "bbd115e0",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.gaveUp": {
+    "text": "把檔案庫改寫成網站自己的格式",
+    "source": "27e480d2",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.why": {
+    "text": "檔案庫連同引用來源就是紀錄；雜湊值證明搬進來時沒有被改動，網站也能在不碰它的情況下重新建置",
+    "source": "e9ff0584",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.chose": {
+    "text": "pipeline 與 API 共用 Pydantic v2 契約，TypeScript 型別由它產生",
+    "source": "d4e31729",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.gaveUp": {
+    "text": "兩邊各自手寫型別",
+    "source": "7ce25e25",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.why": {
+    "text": "Python 與 TypeScript 讀的是同一份資料，所以它的形狀只定義一次；小智網站的 CI 還會檢查匯出的 JSON 與 TypeScript 檔案庫一致",
+    "source": "3f5700c2",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.chose": {
+    "text": "Vertical slice，邊界由一個測試來把關",
+    "source": "6c5c68d0",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.gaveUp": {
+    "text": "靠慣例與 review 維持邊界",
+    "source": "6c60bf61",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.why": {
+    "text": "宿敵網站的架構測試檢查：slice 之間只能經由公開的 index 互相引用、沒有循環依賴、第三方引擎只待在擁有它的 slice 裡，以及用戶端元件絕不打包整份檔案庫",
+    "source": "0b5b9062",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.chose": {
+    "text": "three.js 的 WebGPURenderer 搭配 TSL，自動退回 WebGL2",
+    "source": "07a750b5",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.gaveUp": {
+    "text": "只用 WebGL，或只用 WebGPU",
+    "source": "d4f4803a",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.why": {
+    "text": "瀏覽器支援時，compute 粒子與節點材質跑在 WebGPU 上；不支援的瀏覽器照樣看得到場景",
+    "source": "28ecf128",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.chose": {
+    "text": "有 Active LTS 的用 LTS，沒有的用最新穩定版，每個選擇都連同原因寫下來",
+    "source": "77355cb8",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.gaveUp": {
+    "text": "beta、release candidate 與 canary 版本",
+    "source": "ad35e7d5",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.why": {
+    "text": "只有 Node.js 與 Next.js 有 LTS 制度；寫下某個版本為什麼停住，例如 TypeScript 6.0，下一個網站就知道什麼時候可以升級",
+    "source": "8cac9c59",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.chose": {
+    "text": "從其他專案移植的程式碼逐項列出授權與修改，第三方權利與本專案的授權分開",
+    "source": "9b4de9fe",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.gaveUp": {
+    "text": "整個 repo 套用一份授權",
+    "source": "98f972ed",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.why": {
+    "text": "網站改寫了 MIT 授權的程式碼，也展示權利屬於他人的素材；一份寫明來源、授權與改了什麼的聲明，讓兩者都清楚",
+    "source": "c7aedcc7",
+    "status": "machine"
+  },
+  "case.pokemon.hard-parts.body": {
+    "text": "舞台：反派組織網站是單一視窗、永不垂直捲動：中央是 3D 卡片，兩側是論述與圖表，上下是章節刻度；每個尺寸與錨點都來自同一組設計 token，元件裡不得出現裸數字\n\n世界：宿敵網站讓同一個 WebGPU 場景跨頁常駐，配有品質調速與省電排程，換頁時用轉場而不是重新載入它\n\n上限：小智網站的 CI 會掃描 secret、稽核正式環境的依賴、匯出網站，只要有任何資產超過 Workers 靜態資產能接受的大小就失敗",
+    "source": "1014ea3b",
+    "status": "machine"
+  },
+  "case.pokemon.hard-parts.notes": {
+    "text": "舞台那條規則，元件裡不得有裸數字，是讓單一畫面的版面不走樣的原因",
+    "source": "393303bb",
+    "status": "machine"
+  },
+  "case.pokemon.results.body": {
+    "text": "五個網站都已上線：兩個在 GitHub Pages，三個在 Cloudflare Workers，各有自己的資料 API；從 2026-09-22 到 2026-10-13 合計 578 個 commit，其中 489 個是宿敵網站在八天內完成的；全部跑在免費方案上",
+    "source": "1c668f99",
+    "status": "machine"
+  },
+  "case.pokemon.results.notes": {
+    "text": "commit 數與日期取自各 repo 的歷史",
+    "source": "16583c81",
+    "status": "machine"
+  },
+  "case.pokemon.lane.pages": {
+    "text": "最早的網站，在 GitHub Pages",
+    "source": "88d99c9e",
+    "status": "machine"
+  },
+  "case.pokemon.lane.edge": {
+    "text": "道館館主，搬到 Cloudflare",
+    "source": "0af1b89c",
+    "status": "machine"
+  },
+  "case.pokemon.lane.contracts": {
+    "text": "宿敵，Python 與 TypeScript 共用一份契約",
+    "source": "be3f1f00",
+    "status": "machine"
+  },
+  "case.pokemon.lane.world": {
+    "text": "3D 世界",
+    "source": "dba6a1dc",
+    "status": "machine"
+  },
+  "case.pokemon.lane.ship": {
+    "text": "小智，上線前先檢查",
+    "source": "c9ad9a52",
+    "status": "machine"
   }
 }
