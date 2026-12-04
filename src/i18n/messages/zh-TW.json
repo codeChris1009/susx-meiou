@@ -589,7 +589,7 @@
     "status": "machine"
   },
   "footer.slides": {
-    "text": "投影片",
+    "text": "Slides",
     "source": "a0ffe381",
     "status": "machine"
   },
@@ -1680,7 +1680,11 @@
     "source": "c9ad9a52",
     "status": "machine"
   },
-  "present.open": { "text": "報告", "source": "43f9b89c", "status": "machine" },
+  "present.open": {
+    "text": "Present",
+    "source": "43f9b89c",
+    "status": "machine"
+  },
   "present.title": {
     "text": "{name}：投影片",
     "source": "ede5ec95",
@@ -1717,17 +1721,17 @@
     "status": "machine"
   },
   "present.decision": {
-    "text": "決定 {n}／{total}",
+    "text": "Decision {n} of {total}",
     "source": "c6010695",
     "status": "machine"
   },
   "present.skills": {
-    "text": "技能",
+    "text": "Skills",
     "source": "66d0f523",
     "status": "machine"
   },
   "present.cases": {
-    "text": "案例",
+    "text": "Case studies",
     "source": "6b1df2ba",
     "status": "machine"
   },
@@ -1736,14 +1740,14 @@
     "source": "996b89c2",
     "status": "machine"
   },
-  "present.now": { "text": "目前", "source": "fe18013d", "status": "machine" },
+  "present.now": { "text": "Now", "source": "fe18013d", "status": "machine" },
   "present.upNext": {
-    "text": "下一張",
+    "text": "Next",
     "source": "1ff57a29",
     "status": "machine"
   },
   "present.notes": {
-    "text": "備註",
+    "text": "Notes",
     "source": "8a7525b1",
     "status": "machine"
   },

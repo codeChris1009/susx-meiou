@@ -19,11 +19,12 @@ function Head({
   study: CaseStudy
   slide: Exclude<CaseSlide, { kind: "cover" }>
 }) {
-  const { t, labels } = useI18n()
+  const { t } = useI18n()
   const no = study.chapters.indexOf(slide.chapter) + 1
   return (
     <header className="slide-head">
-      <p lang={labels} className="slide-eyebrow">
+      {/* Chapter names are the page's own words in every language, not labels */}
+      <p className="slide-eyebrow">
         <span className="tabular-nums">{pad(no)}</span>
         {t(`study.chapter.${slide.chapter}` as MessageKey)}
         {slide.kind === "text" && slide.parts > 1 && (
