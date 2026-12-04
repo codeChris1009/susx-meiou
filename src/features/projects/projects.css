@@ -332,7 +332,6 @@
   padding-block: 1.35rem;
   border-bottom: var(--hairline) solid
     color-mix(in oklch, var(--foreground) 10%, transparent);
-  transition: opacity 500ms var(--ease-out-expo);
 }
 @media (min-width: 64rem) {
   .index-row {
@@ -356,8 +355,25 @@
 .index-row:focus-visible::after {
   transform: scaleX(1);
 }
-.index-list:has(.index-row:hover) .index-row:not(:hover) {
+.index-list:has(> li:hover) > li:not(:hover) {
   opacity: 0.35;
+}
+/*
+ * A case study link sits beside its row (a link cannot hold another), at the row's end; every row of a list that has
+ * one keeps the room, so the arrows stay in a column
+ */
+.index-list > li {
+  position: relative;
+  transition: opacity 500ms var(--ease-out-expo);
+}
+.index-list:has(.index-case) .index-row {
+  padding-right: 6.5rem;
+}
+.index-case {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
 }
 .index-no {
   font-size: 0.7rem;
