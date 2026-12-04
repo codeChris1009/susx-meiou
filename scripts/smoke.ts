@@ -2,7 +2,8 @@
  * After a deploy: the live page answers, is this build (not a cached old one), every policy on it lets its inline
  * scripts run (else it never hydrates), and its assets load: the script and stylesheet it links, plus what the script
  * loads later (the lazy gallery chunks and the gallery frames), which a broken deploy would otherwise hide until
- * someone scrolls down.
+ * someone scrolls down. Every other prerendered page is fetched too: it must be this build, and every policy on it
+ * must let its inline scripts run, since each page has its own rule.
  * Edge locations pick up a new version unevenly (seen: over 30 s for the page and its assets to agree), so it
  * retries for about two minutes before failing.
  * Every body it does not read is cancelled: Node's fetch keeps an unread body's connection open, and those kept the
@@ -10,9 +11,9 @@
  *
  *   pnpm smoke   # checks package.json "homepage" against the local build/client/
  */
-import { readFile } from "node:fs/promises"
+import { readdir, readFile } from "node:fs/promises"
 
-import { blockedScripts } from "./csp-hashes.ts"
+import { blockedScripts, pagePath } from "./csp-hashes.ts"
 
 const { homepage } = JSON.parse(
   await readFile(new URL("../package.json", import.meta.url), "utf8")
@@ -27,6 +28,14 @@ if (!entry)
   throw new Error(
     "build/client/index.html has no entry script; run the build first"
   )
+
+// Every prerendered page (each language's home, case studies and slides) carries its own CSP rule in _headers; a
+// rule Cloudflare applies differently from wrangler dev (as `/` once did) shows only on the live page
+const client = new URL("../build/client/", import.meta.url)
+const pages = (await readdir(client, { recursive: true }))
+  .map((file) => pagePath(file))
+  .filter((path): path is string => path !== null && path !== "/")
+  .sort()
 
 const ATTEMPTS = 12
 const WAIT_MS = 10_000
@@ -46,6 +55,21 @@ async function check(): Promise<string | null> {
   )
   if (blocked.length)
     return `the Content-Security-Policy blocks the page's inline scripts ${blocked.join(" ")}`
+  for (const path of pages) {
+    const res = await fetch(new URL(path, homepage), { cache: "no-store" })
+    if (!res.ok) {
+      await res.body?.cancel()
+      return `GET ${path} → ${res.status}`
+    }
+    const page = await res.text()
+    if (!page.includes(entry!)) return `${path} does not reference ${entry} yet`
+    const stopped = blockedScripts(
+      page,
+      res.headers.get("content-security-policy") ?? ""
+    )
+    if (stopped.length)
+      return `the Content-Security-Policy on ${path} blocks its inline scripts ${stopped.join(" ")}`
+  }
   const linked = [
     ...html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g),
   ].map((m) => m[1]!)
@@ -74,7 +98,9 @@ async function check(): Promise<string | null> {
 for (let attempt = 1; ; attempt++) {
   const problem = await check()
   if (!problem) {
-    console.log(`✓ ${homepage} serves ${entry} and every asset it loads`)
+    console.log(
+      `✓ ${homepage} serves ${entry} and every asset it loads, and ${pages.length} more pages whose policies let them hydrate`
+    )
     break
   }
   if (attempt === ATTEMPTS) {
