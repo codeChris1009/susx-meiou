@@ -1832,5 +1832,10 @@
     "text": "Azzera il timer",
     "source": "1cdc09a0",
     "status": "machine"
+  },
+  "present.print": {
+    "text": "Salva come PDF o stampa",
+    "source": "bf39f20e",
+    "status": "machine"
   }
 }

@@ -1776,5 +1776,10 @@
     "text": "計時歸零",
     "source": "1cdc09a0",
     "status": "machine"
+  },
+  "present.print": {
+    "text": "另存 PDF 或列印",
+    "source": "bf39f20e",
+    "status": "machine"
   }
 }

@@ -1836,5 +1836,10 @@
     "text": "Reiniciar el temporizador",
     "source": "1cdc09a0",
     "status": "machine"
+  },
+  "present.print": {
+    "text": "Guardar como PDF o imprimir",
+    "source": "bf39f20e",
+    "status": "machine"
   }
 }

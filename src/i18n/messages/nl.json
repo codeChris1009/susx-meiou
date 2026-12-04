@@ -1836,5 +1836,10 @@
     "text": "Timer op nul zetten",
     "source": "1cdc09a0",
     "status": "machine"
+  },
+  "present.print": {
+    "text": "Opslaan als pdf of afdrukken",
+    "source": "bf39f20e",
+    "status": "machine"
   }
 }
