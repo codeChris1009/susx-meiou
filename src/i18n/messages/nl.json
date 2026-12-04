@@ -1540,5 +1540,195 @@
     "text": "Een wijziging live zetten",
     "source": "b777bc3e",
     "status": "machine"
+  },
+  "case.pokemon.lede": {
+    "text": "Vijf onderzoeksarchieven over de Pokémon-anime, in drie weken na elkaar gebouwd: schurkenorganisaties, heldinnen, gymleiders, rivalen en Ash zelf. Elke site nam mee wat de vorige had geleerd, van een statische Next.js 14-site op GitHub Pages tot een monorepo met contracten die Python en TypeScript delen, op Cloudflare.",
+    "source": "20ff37fc",
+    "status": "machine"
+  },
+  "case.pokemon.overview.body": {
+    "text": "Elke site toont een onderzoeksarchief dat volgens tien vaste dimensies is geschreven, als 3D-podium in plaats van een rij pagina's. De eerste twee, over de schurkenorganisaties en de heldinnen, zijn Next.js 14 en React 18, geëxporteerd naar GitHub Pages, met een FastAPI-data-API op Cloudflare Python Workers. De gymleiderssite stapte over op Next.js 16, React 19 en Cloudflare Workers static assets, met een Hono-API. De rivalensite werd een monorepo: een Python-pipeline, Pydantic-contracten die met de API gedeeld worden, gegenereerde TypeScript-types en een blijvende WebGPU-wereld. De Ash-site splitste zich in een frontend en een backend, met in de backend de contracten, de pipeline en een alleen-lezen-API.",
+    "source": "5681bf9a",
+    "status": "machine"
+  },
+  "case.pokemon.overview.notes": {
+    "text": "Presenteer het als één reeks: vijf sites, drie weken, en een architectuur die van site tot site groeide.",
+    "source": "749061ac",
+    "status": "machine"
+  },
+  "case.pokemon.problem.body": {
+    "text": "Het onderzoek komt eerst: lange Chinese archieven met bronnen, geschreven volgens een gedeeld schema van tien dimensies. De sites moesten ze tonen zonder ze te veranderen, een grote 3D-scène dragen zonder de tekst moeilijk bereikbaar te maken, en correct blijven als dezelfde data gelezen wordt door een Python-API en een TypeScript-frontend.",
+    "source": "b6a6b13c",
+    "status": "machine"
+  },
+  "case.pokemon.problem.notes": {
+    "text": "Drie krachten: trouw aan de inhoud, een zware scène, en twee talen die dezelfde data lezen.",
+    "source": "2d1667b8",
+    "status": "machine"
+  },
+  "case.pokemon.constraints.body": {
+    "text": "GitHub Pages serveert alleen statische bestanden. Workers static assets accepteert bestanden tot 25 MiB en hooguit 20.000 bestanden. WebGPU zit niet in elke browser. TypeScript blijft op 6.0, omdat de native compiler van 7.x nog niet de JavaScript-API biedt die Next.js voor typecontrole gebruikt, en Python ging naar 3.14 toen 3.13 op 2026-10-01 alleen nog beveiligingsupdates kreeg.",
+    "source": "e865b60c",
+    "status": "machine"
+  },
+  "case.pokemon.constraints.notes": {
+    "text": "Elke versiekeuze staat met de reden in de repositories.",
+    "source": "98df3c7a",
+    "status": "machine"
+  },
+  "case.pokemon.architecture.body": {
+    "text": "De banen volgen de reeks op volgorde. De eerste sites exporteren statische pagina's naar GitHub Pages. De gymleiderssite serveert haar pagina's als Workers static assets naast een API. De rivalensite legt de vorm van de data op één plek vast, Pydantic-contracten die pipeline en API delen en waaruit de TypeScript-types van de frontend worden gegenereerd. Een blijvende 3D-wereld draait op three.js met WebGPU en valt terug op WebGL2. De CI van de Ash-site controleert elke wijziging voordat die live gaat.",
+    "source": "35a6249e",
+    "status": "machine"
+  },
+  "case.pokemon.architecture.notes": {
+    "text": "Lees de banen van boven naar beneden als tijd: elke baan is het vertrekpunt van de volgende site.",
+    "source": "5620d701",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.body": {
+    "text": "Elke beslissing hieronder legt vast wat er gekozen werd, wat er werd opgegeven en waarom.",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.notes": {
+    "text": "De contracten en de architectuurtest hielden een site van 489 commits op orde.",
+    "source": "7abcf979",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.chose": {
+    "text": "Het onderzoek ongewijzigd ingelezen, met SHA-256 gecontroleerd, en door de site alleen getoond",
+    "source": "bbd115e0",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.gaveUp": {
+    "text": "Het archief herschrijven naar het eigen formaat van de site",
+    "source": "27e480d2",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.why": {
+    "text": "Het archief met zijn bronnen is het verslag. Een hash laat zien dat het onderweg niet veranderd is, en de site kan opnieuw gebouwd worden zonder het aan te raken.",
+    "source": "e9ff0584",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.chose": {
+    "text": "Pydantic v2-contracten die pipeline en API delen, met de TypeScript-types daaruit gegenereerd",
+    "source": "d4e31729",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.gaveUp": {
+    "text": "Aan beide kanten handgeschreven types",
+    "source": "7ce25e25",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.why": {
+    "text": "Python en TypeScript lezen dezelfde data, dus de vorm wordt één keer gedefinieerd. De CI van de Ash-site controleert ook dat de geëxporteerde JSON overeenkomt met het TypeScript-archief.",
+    "source": "3f5700c2",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.chose": {
+    "text": "Vertical slices, met grenzen die een test bewaakt",
+    "source": "6c5c68d0",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.gaveUp": {
+    "text": "Grenzen die op afspraak en review leunen",
+    "source": "6c60bf61",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.why": {
+    "text": "De architectuurtest van de rivalensite controleert dat slices elkaar alleen via hun publieke index importeren, geen cyclus vormen, engines van derden binnen de slice houden die ze bezit, en dat clientcomponenten nooit het hele archief meebundelen.",
+    "source": "0b5b9062",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.chose": {
+    "text": "De WebGPURenderer van three.js met TSL, met automatische terugval op WebGL2",
+    "source": "07a750b5",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.gaveUp": {
+    "text": "Alleen WebGL, of alleen WebGPU",
+    "source": "d4f4803a",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.why": {
+    "text": "Compute-deeltjes en node-materialen draaien op WebGPU waar de browser het heeft; een browser zonder krijgt de scène toch te zien.",
+    "source": "28ecf128",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.chose": {
+    "text": "De actieve LTS waar een project die heeft, anders de nieuwste stabiele versie, elke keuze met reden vastgelegd",
+    "source": "77355cb8",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.gaveUp": {
+    "text": "Bèta-, release candidate- en canary-versies",
+    "source": "ad35e7d5",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.why": {
+    "text": "Alleen Node.js en Next.js hebben een LTS-beleid. Vastleggen waarom een versie wordt vastgehouden, zoals TypeScript 6.0, vertelt de volgende site wanneer die kan overstappen.",
+    "source": "8cac9c59",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.chose": {
+    "text": "Code uit andere projecten vermeld met licentie en wijzigingen, en rechten van derden gescheiden van de eigen licentie",
+    "source": "9b4de9fe",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.gaveUp": {
+    "text": "Eén licentie over de hele repository",
+    "source": "98f972ed",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.why": {
+    "text": "De sites passen MIT-code aan en tonen materiaal waarvan de rechten bij anderen liggen. Een vermelding met bron, licentie en wat er veranderd is, maakt beide duidelijk.",
+    "source": "c7aedcc7",
+    "status": "machine"
+  },
+  "case.pokemon.hard-parts.body": {
+    "text": "Het podium. De site over schurkenorganisaties is één venster dat nooit verticaal scrolt: een 3D-kaart in het midden, betoog en grafieken aan weerszijden, hoofdstukmarkeringen boven en onder. Elke maat en elk ankerpunt komt uit één set design tokens, en componenten mogen geen losse getallen bevatten.\n\nDe wereld. De rivalensite houdt één WebGPU-scène levend over pagina's heen, met een kwaliteitsregelaar en een energiebesparende planner, en gaat met overgangen van pagina naar pagina in plaats van haar opnieuw te laden.\n\nDe grenzen. De CI van de Ash-site zoekt naar secrets, controleert productieafhankelijkheden, exporteert de site en faalt als een bestand groter zou zijn dan Workers static assets accepteert.",
+    "source": "1014ea3b",
+    "status": "machine"
+  },
+  "case.pokemon.hard-parts.notes": {
+    "text": "De podiumregel, geen losse getallen in componenten, hield de lay-out op één scherm op zijn plek.",
+    "source": "393303bb",
+    "status": "machine"
+  },
+  "case.pokemon.results.body": {
+    "text": "Alle vijf de sites zijn live: twee op GitHub Pages en drie op Cloudflare Workers, elk met een eigen data-API. Samen telden ze 578 commits van 2026-09-22 tot 2026-10-13, waarvan 489 aan de rivalensite in acht dagen. Alles draait op gratis abonnementen.",
+    "source": "1c668f99",
+    "status": "machine"
+  },
+  "case.pokemon.results.notes": {
+    "text": "Aantallen commits en datums komen uit de geschiedenis van elke repository.",
+    "source": "16583c81",
+    "status": "machine"
+  },
+  "case.pokemon.lane.pages": {
+    "text": "De eerste sites, op GitHub Pages",
+    "source": "88d99c9e",
+    "status": "machine"
+  },
+  "case.pokemon.lane.edge": {
+    "text": "Gymleiders, verhuisd naar Cloudflare",
+    "source": "0af1b89c",
+    "status": "machine"
+  },
+  "case.pokemon.lane.contracts": {
+    "text": "Rivalen, één contract voor Python en TypeScript",
+    "source": "be3f1f00",
+    "status": "machine"
+  },
+  "case.pokemon.lane.world": {
+    "text": "De 3D-wereld",
+    "source": "dba6a1dc",
+    "status": "machine"
+  },
+  "case.pokemon.lane.ship": {
+    "text": "Ash, gecontroleerd voor livegang",
+    "source": "c9ad9a52",
+    "status": "machine"
   }
 }

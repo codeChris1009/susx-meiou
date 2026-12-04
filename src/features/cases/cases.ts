@@ -159,6 +159,74 @@ export const CASES: readonly CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "pokemon",
+    title: "Pokémon anime archives",
+    repos: [
+      "pokemon-anti-org",
+      "pokemon-girl-friends",
+      "pokemon-gym-leaders",
+      "pokemon-rivals",
+      "pokemon-ash",
+    ],
+    url: "https://pokemon-ash.susx.workers.dev/",
+    sourceUrl: null,
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "three.js",
+      "WebGPU",
+      "GSAP",
+      "Tailwind CSS v4",
+      "FastAPI",
+      "Pydantic v2",
+      "Hono",
+      "Cloudflare Workers",
+      "Python Workers",
+      "GitHub Actions",
+      "GitHub Pages",
+    ],
+    chapters: [
+      "overview",
+      "problem",
+      "constraints",
+      "architecture",
+      "decisions",
+      "hard-parts",
+      "results",
+    ],
+    decisions: 6,
+    architecture: [
+      {
+        id: "pages",
+        nodes: ["Next.js 14", "Static export", "GitHub Pages", "FastAPI"],
+      },
+      { id: "edge", nodes: ["Next.js 16", "Workers static assets", "Hono"] },
+      {
+        id: "contracts",
+        nodes: [
+          "Pydantic v2",
+          "Pipeline",
+          "TypeScript types",
+          "FastAPI on Python Workers",
+        ],
+      },
+      {
+        id: "world",
+        nodes: ["three.js WebGPURenderer", "TSL", "WebGL2 fallback"],
+      },
+      {
+        id: "ship",
+        nodes: [
+          "GitHub Actions",
+          "Secret scan",
+          "Asset limits",
+          "Cloudflare Workers",
+        ],
+      },
+    ],
+  },
 ]
 
 /** The case a repository's card opens, if it has one */

@@ -1488,5 +1488,195 @@
     "text": "変更を本番へ",
     "source": "b777bc3e",
     "status": "machine"
+  },
+  "case.pokemon.lede": {
+    "text": "ポケモンアニメを調べた五つのアーカイブを、三週間で次々に作った：悪の組織、ヒロイン、ジムリーダー、ライバル、そしてサトシ本人；どのサイトも前のサイトで学んだことを引き継ぎ、GitHub Pages 上の Next.js 14 の静的サイトから、Cloudflare 上で Python と TypeScript が契約を共有する monorepo へと進んだ",
+    "source": "20ff37fc",
+    "status": "machine"
+  },
+  "case.pokemon.overview.body": {
+    "text": "各サイトは、決まった十の観点で書かれた調査アーカイブを、ページの羅列ではなく 3D の舞台として見せる；最初の二つ、悪の組織とヒロインは Next.js 14 と React 18 を GitHub Pages に書き出し、データ API は Cloudflare Python Workers 上の FastAPI；ジムリーダーのサイトは Next.js 16、React 19、Cloudflare Workers の静的アセットに移り、API は Hono；ライバルのサイトは monorepo になった：Python のパイプライン、API と共有する Pydantic の契約、生成される TypeScript の型、常駐する WebGPU の世界；サトシのサイトはフロントエンドとバックエンドに分かれ、バックエンドに契約、パイプライン、読み取り専用の API を置いた",
+    "source": "5681bf9a",
+    "status": "machine"
+  },
+  "case.pokemon.overview.notes": {
+    "text": "一つのシリーズとして示す：五つのサイト、三週間、その間に育ったアーキテクチャ",
+    "source": "749061ac",
+    "status": "machine"
+  },
+  "case.pokemon.problem.body": {
+    "text": "主役は調査そのもの：出典つきの長い中国語のアーカイブで、共通の十の観点に沿って書かれている；サイトはそれを変えずに見せ、大きな 3D シーンを抱えながら文章を遠ざけず、同じデータを Python の API と TypeScript のフロントエンドが読んでも正しさを保つ必要があった",
+    "source": "b6a6b13c",
+    "status": "machine"
+  },
+  "case.pokemon.problem.notes": {
+    "text": "三つの圧力：内容への忠実さ、重いシーン、一つのデータを読む二つの言語",
+    "source": "2d1667b8",
+    "status": "machine"
+  },
+  "case.pokemon.constraints.body": {
+    "text": "GitHub Pages は静的ファイルしか配信しない；Workers の静的アセットは 1 ファイル 25 MiB、合計 20,000 ファイルまで；WebGPU はすべてのブラウザにあるわけではない；TypeScript は 6.0 に留めた；7.x のネイティブコンパイラはまだ Next.js の型検査に要る JavaScript API を提供していないため；Python は 3.13 が 2026-10-01 にセキュリティ修正のみの段階に入ったので 3.14 に移った",
+    "source": "e865b60c",
+    "status": "machine"
+  },
+  "case.pokemon.constraints.notes": {
+    "text": "バージョンの選択はどれも理由とともにリポジトリに書かれている",
+    "source": "98df3c7a",
+    "status": "machine"
+  },
+  "case.pokemon.architecture.body": {
+    "text": "レーンはシリーズの順に並ぶ：最初のサイトは静的ページを GitHub Pages に書き出す；ジムリーダーのサイトはページを Workers の静的アセットとして配信し、隣に API を置く；ライバルのサイトはデータの形を一か所に集める：パイプラインと API が共有し、フロントエンドの TypeScript の型も生成する Pydantic の契約；常駐する 3D の世界は three.js の WebGPU で動き、必要なら WebGL2 に切り替わる；サトシのサイトの CI は、変更が本番に出る前にそれを確かめる",
+    "source": "35a6249e",
+    "status": "machine"
+  },
+  "case.pokemon.architecture.notes": {
+    "text": "レーンを上から下へ時間として読む：どのレーンも次のサイトの出発点",
+    "source": "5620d701",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.body": {
+    "text": "以下の各決定に、何を選び、何を諦め、なぜそうしたかを記す",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.notes": {
+    "text": "489 コミットのサイトが秩序を保てたのは、契約とアーキテクチャのテストがあったから",
+    "source": "7abcf979",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.chose": {
+    "text": "調査は手を加えずに取り込み、SHA-256 で検証し、サイトは見せるだけにする",
+    "source": "bbd115e0",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.gaveUp": {
+    "text": "アーカイブをサイト独自の形式に書き換えること",
+    "source": "27e480d2",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.1.why": {
+    "text": "出典つきのアーカイブこそが記録；ハッシュは取り込みの途中で変わっていないことを示し、サイトはそれに触れずに作り直せる",
+    "source": "e9ff0584",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.chose": {
+    "text": "パイプラインと API が Pydantic v2 の契約を共有し、TypeScript の型はそこから生成する",
+    "source": "d4e31729",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.gaveUp": {
+    "text": "両側で手書きの型",
+    "source": "7ce25e25",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.2.why": {
+    "text": "Python と TypeScript が同じデータを読むので、形は一度だけ定義する；サトシのサイトの CI は、書き出した JSON が TypeScript のアーカイブと一致することも確かめる",
+    "source": "3f5700c2",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.chose": {
+    "text": "Vertical slice とし、その境界をテストで守る",
+    "source": "6c5c68d0",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.gaveUp": {
+    "text": "慣習とレビューで境界を保つこと",
+    "source": "6c60bf61",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.3.why": {
+    "text": "ライバルのサイトのアーキテクチャテストは、slice 同士が公開の index を通してしか参照しないこと、循環がないこと、サードパーティのエンジンが持ち主の slice の中に留まること、クライアントコンポーネントがアーカイブ全体を決してバンドルしないことを確かめる",
+    "source": "0b5b9062",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.chose": {
+    "text": "three.js の WebGPURenderer と TSL、自動で WebGL2 にフォールバック",
+    "source": "07a750b5",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.gaveUp": {
+    "text": "WebGL だけ、または WebGPU だけ",
+    "source": "d4f4803a",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.4.why": {
+    "text": "ブラウザが対応していれば compute パーティクルとノードマテリアルは WebGPU で動き、対応していないブラウザでもシーンは見られる",
+    "source": "28ecf128",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.chose": {
+    "text": "Active LTS があればそれを、なければ最新の安定版を使い、どれも理由とともに書き残す",
+    "source": "77355cb8",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.gaveUp": {
+    "text": "beta、release candidate、canary 版",
+    "source": "ad35e7d5",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.5.why": {
+    "text": "LTS の制度があるのは Node.js と Next.js だけ；TypeScript 6.0 のように、あるバージョンに留まる理由を書いておけば、次のサイトはいつ上げられるかがわかる",
+    "source": "8cac9c59",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.chose": {
+    "text": "他のプロジェクトから移植したコードはライセンスと変更点を列挙し、第三者の権利は本プロジェクトのライセンスと分ける",
+    "source": "9b4de9fe",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.gaveUp": {
+    "text": "リポジトリ全体に一つのライセンス",
+    "source": "98f972ed",
+    "status": "machine"
+  },
+  "case.pokemon.decisions.6.why": {
+    "text": "サイトは MIT のコードを手直しして使い、権利が他者にある素材も見せる；出典、ライセンス、変更点を記した告知が両方をはっきりさせる",
+    "source": "c7aedcc7",
+    "status": "machine"
+  },
+  "case.pokemon.hard-parts.body": {
+    "text": "舞台：悪の組織のサイトは縦にスクロールしない一画面で、中央に 3D のカード、左右に論述とチャート、上下に章の目盛りがある；寸法とアンカーはすべて一組のデザイントークンから来ていて、コンポーネントに裸の数値を書いてはならない\n\n世界：ライバルのサイトは一つの WebGPU シーンをページをまたいで生かし続け、品質の調整と省電力のスケジューラーを備え、ページ間は読み込み直さずトランジションで移る\n\n上限：サトシのサイトの CI はシークレットを走査し、本番の依存関係を監査し、サイトを書き出し、Workers の静的アセットの上限を超えるアセットが一つでもあれば失敗する",
+    "source": "1014ea3b",
+    "status": "machine"
+  },
+  "case.pokemon.hard-parts.notes": {
+    "text": "コンポーネントに裸の数値を書かないという舞台の規則が、一画面のレイアウトを崩さなかった理由",
+    "source": "393303bb",
+    "status": "machine"
+  },
+  "case.pokemon.results.body": {
+    "text": "五つのサイトはすべて公開中：二つは GitHub Pages、三つは Cloudflare Workers で、それぞれ自前のデータ API を持つ；2026-09-22 から 2026-10-13 までで合計 578 コミット、うち 489 はライバルのサイトの八日間；すべて無料プランで動いている",
+    "source": "1c668f99",
+    "status": "machine"
+  },
+  "case.pokemon.results.notes": {
+    "text": "コミット数と日付は各リポジトリの履歴から",
+    "source": "16583c81",
+    "status": "machine"
+  },
+  "case.pokemon.lane.pages": {
+    "text": "最初のサイト、GitHub Pages 上",
+    "source": "88d99c9e",
+    "status": "machine"
+  },
+  "case.pokemon.lane.edge": {
+    "text": "ジムリーダー、Cloudflare へ移行",
+    "source": "0af1b89c",
+    "status": "machine"
+  },
+  "case.pokemon.lane.contracts": {
+    "text": "ライバル、Python と TypeScript で一つの契約",
+    "source": "be3f1f00",
+    "status": "machine"
+  },
+  "case.pokemon.lane.world": {
+    "text": "3D の世界",
+    "source": "dba6a1dc",
+    "status": "machine"
+  },
+  "case.pokemon.lane.ship": {
+    "text": "サトシ、本番前に確認",
+    "source": "c9ad9a52",
+    "status": "machine"
   }
 }
