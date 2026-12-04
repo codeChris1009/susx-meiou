@@ -104,6 +104,12 @@ each message was one invocation as JSON, the same object `wrangler tail --format
 TAIL_BUFFER = 8192
 """Messages the WebSocket keeps unread. A run makes about 650 invocations, so all of it fits and nothing has to read
 while requests are sent; were it full, the socket would stop reading and the tail would drop events"""
+CONNECT_RETRIES = 2
+"""
+Times a request's connection is tried again when it cannot be opened. A run opens about 400 fresh connections, and one
+TLS handshake that timed out once ended a whole run on main (2026-12-03). A connection that never opened carried no
+request, so trying it again sends nothing twice
+"""
 SETTLE_S = 8
 """Wait after the last request before reading: events arrive a few seconds after their request"""
 
@@ -207,6 +213,11 @@ def slots(cold: int, warm: int) -> list[tuple[str, bool]]:
     return warmup + [(kind, kind == "warm") for kind in interleave(cold, warm)]
 
 
+def client(headers: dict[str, str], timeout: float = 30) -> httpx.Client:
+    """A client to the Workers under test, which opens its connection again when the first try fails"""
+    return httpx.Client(headers=headers, timeout=timeout, transport=httpx.HTTPTransport(retries=CONNECT_RETRIES))
+
+
 def fire(targets: Sequence[Target], run: str, cold: int, warm_count: int, visits: dict[str, list[str]]) -> list[Sample]:
     """Per route: `cold` requests on fresh connections, interleaved with `warm_count` on one kept-alive connection per
     Worker. With two Workers each request goes to both, which of them first alternating, so both see the same moments"""
@@ -217,7 +228,7 @@ def fire(targets: Sequence[Target], run: str, cold: int, warm_count: int, visits
     def one(target: Target, route: str, kind: str, kept: httpx.Client | None) -> None:
         start = time.perf_counter()
         if kept is None:
-            with httpx.Client(headers=headers, timeout=30) as fresh:
+            with client(headers) as fresh:
                 response = send(fresh, target.url, route, kind, visits[target.worker])
         else:
             response = send(kept, target.url, route, kind, visits[target.worker])
@@ -226,7 +237,7 @@ def fire(targets: Sequence[Target], run: str, cold: int, warm_count: int, visits
             samples.append(Sample(target.worker, route, kind, response.status_code, client_ms))
 
     with ExitStack() as stack:
-        kept = {target.worker: stack.enter_context(httpx.Client(headers=headers, timeout=30)) for target in targets}
+        kept = {target.worker: stack.enter_context(client(headers)) for target in targets}
         turn = 0
         for route in ROUTES:
             for kind, keep in slots(cold, warm_count):

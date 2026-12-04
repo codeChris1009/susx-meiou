@@ -143,11 +143,13 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: >-
-          uv run --frozen python -m bench.bench --worker meiou-api --database meiou
-          --url https://meiou-api.susx.workers.dev --cold 60 --warm 120
-          --startup-ms "${{ steps.worker.outputs.startup }}"
-          --previous-startup-ms "${{ steps.previous.outputs.startup }}" --markdown report.md
+        # Without the first run's report, a crash here leaves none, and is told apart from a broken budget below
+        run: |
+          rm -f report.md
+          uv run --frozen python -m bench.bench --worker meiou-api --database meiou \
+            --url https://meiou-api.susx.workers.dev --cold 60 --warm 120 \
+            --startup-ms "${{ steps.worker.outputs.startup }}" \
+            --previous-startup-ms "${{ steps.previous.outputs.startup }}" --markdown report.md
       - name: Open an issue when the budget is broken
         if: steps.again.outcome == 'failure' && hashFiles('api/report.md') != ''
         env:
@@ -155,6 +157,15 @@ jobs:
         run: >-
           gh issue create --repo "$GITHUB_REPOSITORY" --title "API over its performance budget after ${GITHUB_SHA::7}"
           --body-file api/report.md
+      # A run that crashes (a timeout, a tail that drops) writes no report; twice means nobody checked this deploy
+      - name: Open an issue when the budget could not be measured
+        if: steps.again.outcome == 'failure' && hashFiles('api/report.md') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "API budget not measured after ${GITHUB_SHA::7}"
+          --body "Both measurements of production stopped before they finished, so this deploy's budget was not checked:
+          $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
   watch:
     name: Weekly check of production
@@ -187,9 +198,10 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: >-
-          uv run --frozen python -m bench.bench --worker meiou-api --database meiou
-          --url https://meiou-api.susx.workers.dev --cold 40 --warm 80 --markdown report.md
+        run: |
+          rm -f report.md
+          uv run --frozen python -m bench.bench --worker meiou-api --database meiou \
+            --url https://meiou-api.susx.workers.dev --cold 40 --warm 80 --markdown report.md
       - name: Open an issue when the budget is broken
         if: failure() && steps.again.outcome == 'failure' && hashFiles('api/report.md') != ''
         env:
@@ -197,3 +209,11 @@ jobs:
         run: >-
           gh issue create --repo "$GITHUB_REPOSITORY" --title "API over its performance budget ($(date -u +%F))"
           --body-file api/report.md
+      - name: Open an issue when the budget could not be measured
+        if: failure() && steps.again.outcome == 'failure' && hashFiles('api/report.md') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "API budget not measured ($(date -u +%F))"
+          --body "Both measurements of production stopped before they finished, so this week's budget was not checked:
+          $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

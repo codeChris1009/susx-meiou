@@ -94,6 +94,10 @@ Each lesson below was measured, on the Free plan, from Taipei (served from SIN):
   opened one, for a startup time of 7.1 s and 4.9 s and a warm p95 of 16 ms, while the same code measured 2.0 s and
   11 ms in between. A broken CPU budget is measured once more at once; a startup time counts only when the previous
   deploy on main was over it too, read from that run's log
+- **A measurement that cannot finish says so**: the first deploy under that rule had both runs end on one TLS
+  handshake that timed out, out of about 400 fresh connections, and nothing reported it. The bench now tries a
+  connection that did not open twice more (no request was sent on it), and when both runs on main or weekly still stop
+  short, an issue says the budget was not measured
 - **The bench deletes the visits its beacons open**, in production as on staging, so tracking never counts it
 - **The bench opens the tail through Cloudflare's API and reads its WebSocket**, rather than running `wrangler tail`:
   in CI, wrangler's tail recorded not one beacon in a six-minute run. The API's tail still drops some events, but
