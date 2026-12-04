@@ -1,6 +1,7 @@
 import { CasePage } from "@/features/cases/case-page"
 import { casePath } from "@/features/cases/case"
 import { caseBySlug } from "@/features/cases/cases"
+import { reloadOnPathOnly } from "@/features/present/path"
 import { messagesFor } from "@/i18n/messages"
 import { LIVE, SOURCE, isLiveLocale } from "@/i18n/locales"
 import { site } from "@/site"
@@ -18,6 +19,8 @@ export function loader({ params }: Route.LoaderArgs) {
     throw new Response("Not Found", { status: 404 })
   return { locale, slug: study.slug, messages: messagesFor(locale, study.slug) }
 }
+
+export const shouldRevalidate = reloadOnPathOnly
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   if (!loaderData) return []

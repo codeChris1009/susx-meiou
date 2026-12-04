@@ -588,6 +588,11 @@
     "source": "ac5eca0c",
     "status": "machine"
   },
+  "footer.slides": {
+    "text": "投影片",
+    "source": "a0ffe381",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "這個頁面也有{language}版",
     "source": "2535a09a",
@@ -1674,5 +1679,52 @@
     "text": "小智，上線前先檢查",
     "source": "c9ad9a52",
     "status": "machine"
-  }
+  },
+  "present.open": { "text": "報告", "source": "43f9b89c", "status": "machine" },
+  "present.title": {
+    "text": "{name}：投影片",
+    "source": "ede5ec95",
+    "status": "machine"
+  },
+  "present.slide": {
+    "text": "第 {n} 張，共 {total} 張",
+    "source": "83f99ed2",
+    "status": "machine"
+  },
+  "present.previous": {
+    "text": "上一張",
+    "source": "bfb54922",
+    "status": "machine"
+  },
+  "present.next": {
+    "text": "下一張",
+    "source": "cdc93d1c",
+    "status": "machine"
+  },
+  "present.fullscreen": {
+    "text": "全螢幕",
+    "source": "674fe2ac",
+    "status": "machine"
+  },
+  "present.exit": {
+    "text": "離開投影片",
+    "source": "cbabada1",
+    "status": "machine"
+  },
+  "present.keys": {
+    "text": "方向鍵或空白鍵翻頁 · 1–9 跳到章節 · F 全螢幕 · Esc 離開",
+    "source": "9b31739c",
+    "status": "machine"
+  },
+  "present.decision": {
+    "text": "決定 {n}／{total}",
+    "source": "c6010695",
+    "status": "machine"
+  },
+  "present.skills": {
+    "text": "技能",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "present.cases": { "text": "案例", "source": "6b1df2ba", "status": "machine" }
 }

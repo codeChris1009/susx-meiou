@@ -636,6 +636,11 @@
     "source": "ac5eca0c",
     "status": "machine"
   },
+  "footer.slides": {
+    "text": "Slide",
+    "source": "a0ffe381",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "Questa pagina è disponibile anche in {language}",
     "source": "2535a09a",
@@ -1725,6 +1730,61 @@
   "case.pokemon.lane.ship": {
     "text": "Ash, controllato prima del rilascio",
     "source": "c9ad9a52",
+    "status": "machine"
+  },
+  "present.open": {
+    "text": "Presenta",
+    "source": "43f9b89c",
+    "status": "machine"
+  },
+  "present.title": {
+    "text": "{name} in slide",
+    "source": "ede5ec95",
+    "status": "machine"
+  },
+  "present.slide": {
+    "text": "Slide {n} di {total}",
+    "source": "83f99ed2",
+    "status": "machine"
+  },
+  "present.previous": {
+    "text": "Slide precedente",
+    "source": "bfb54922",
+    "status": "machine"
+  },
+  "present.next": {
+    "text": "Slide successiva",
+    "source": "cdc93d1c",
+    "status": "machine"
+  },
+  "present.fullscreen": {
+    "text": "Schermo intero",
+    "source": "674fe2ac",
+    "status": "machine"
+  },
+  "present.exit": {
+    "text": "Esci dalle slide",
+    "source": "cbabada1",
+    "status": "machine"
+  },
+  "present.keys": {
+    "text": "Frecce o Spazio per scorrere · 1–9 per andare a una sezione · F per lo schermo intero · Esc per uscire",
+    "source": "9b31739c",
+    "status": "machine"
+  },
+  "present.decision": {
+    "text": "Decisione {n} di {total}",
+    "source": "c6010695",
+    "status": "machine"
+  },
+  "present.skills": {
+    "text": "Competenze",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "present.cases": {
+    "text": "Casi di studio",
+    "source": "6b1df2ba",
     "status": "machine"
   }
 }

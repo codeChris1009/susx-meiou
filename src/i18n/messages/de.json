@@ -648,6 +648,11 @@
     "source": "ac5eca0c",
     "status": "machine"
   },
+  "footer.slides": {
+    "text": "Folien",
+    "source": "a0ffe381",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "Diese Seite gibt es auch auf {language}",
     "source": "2535a09a",
@@ -1737,6 +1742,61 @@
   "case.pokemon.lane.ship": {
     "text": "Ash, vor dem Livegang geprüft",
     "source": "c9ad9a52",
+    "status": "machine"
+  },
+  "present.open": {
+    "text": "Präsentieren",
+    "source": "43f9b89c",
+    "status": "machine"
+  },
+  "present.title": {
+    "text": "{name} in Folien",
+    "source": "ede5ec95",
+    "status": "machine"
+  },
+  "present.slide": {
+    "text": "Folie {n} von {total}",
+    "source": "83f99ed2",
+    "status": "machine"
+  },
+  "present.previous": {
+    "text": "Vorherige Folie",
+    "source": "bfb54922",
+    "status": "machine"
+  },
+  "present.next": {
+    "text": "Nächste Folie",
+    "source": "cdc93d1c",
+    "status": "machine"
+  },
+  "present.fullscreen": {
+    "text": "Vollbild",
+    "source": "674fe2ac",
+    "status": "machine"
+  },
+  "present.exit": {
+    "text": "Folien verlassen",
+    "source": "cbabada1",
+    "status": "machine"
+  },
+  "present.keys": {
+    "text": "Pfeiltasten oder Leertaste zum Blättern · 1–9 springt zu einem Abschnitt · F für Vollbild · Esc zum Verlassen",
+    "source": "9b31739c",
+    "status": "machine"
+  },
+  "present.decision": {
+    "text": "Entscheidung {n} von {total}",
+    "source": "c6010695",
+    "status": "machine"
+  },
+  "present.skills": {
+    "text": "Fähigkeiten",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "present.cases": {
+    "text": "Fallstudien",
+    "source": "6b1df2ba",
     "status": "machine"
   }
 }

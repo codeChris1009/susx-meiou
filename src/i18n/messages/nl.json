@@ -640,6 +640,11 @@
     "source": "ac5eca0c",
     "status": "machine"
   },
+  "footer.slides": {
+    "text": "Dia's",
+    "source": "a0ffe381",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "Deze pagina is ook beschikbaar in het {language}",
     "source": "2535a09a",
@@ -1729,6 +1734,61 @@
   "case.pokemon.lane.ship": {
     "text": "Ash, gecontroleerd voor livegang",
     "source": "c9ad9a52",
+    "status": "machine"
+  },
+  "present.open": {
+    "text": "Presenteren",
+    "source": "43f9b89c",
+    "status": "machine"
+  },
+  "present.title": {
+    "text": "{name} in dia's",
+    "source": "ede5ec95",
+    "status": "machine"
+  },
+  "present.slide": {
+    "text": "Dia {n} van {total}",
+    "source": "83f99ed2",
+    "status": "machine"
+  },
+  "present.previous": {
+    "text": "Vorige dia",
+    "source": "bfb54922",
+    "status": "machine"
+  },
+  "present.next": {
+    "text": "Volgende dia",
+    "source": "cdc93d1c",
+    "status": "machine"
+  },
+  "present.fullscreen": {
+    "text": "Volledig scherm",
+    "source": "674fe2ac",
+    "status": "machine"
+  },
+  "present.exit": {
+    "text": "Dia's verlaten",
+    "source": "cbabada1",
+    "status": "machine"
+  },
+  "present.keys": {
+    "text": "Pijltjes of spatie om te bladeren · 1–9 springt naar een onderdeel · F voor volledig scherm · Esc om te verlaten",
+    "source": "9b31739c",
+    "status": "machine"
+  },
+  "present.decision": {
+    "text": "Besluit {n} van {total}",
+    "source": "c6010695",
+    "status": "machine"
+  },
+  "present.skills": {
+    "text": "Vaardigheden",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "present.cases": {
+    "text": "Casestudy's",
+    "source": "6b1df2ba",
     "status": "machine"
   }
 }

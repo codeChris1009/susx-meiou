@@ -640,6 +640,11 @@
     "source": "ac5eca0c",
     "status": "machine"
   },
+  "footer.slides": {
+    "text": "Diapositives",
+    "source": "a0ffe381",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "Cette page existe aussi en {language}",
     "source": "2535a09a",
@@ -1733,6 +1738,61 @@
   "case.pokemon.lane.ship": {
     "text": "Sacha, vérifié avant la mise en ligne",
     "source": "c9ad9a52",
+    "status": "machine"
+  },
+  "present.open": {
+    "text": "Présenter",
+    "source": "43f9b89c",
+    "status": "machine"
+  },
+  "present.title": {
+    "text": "{name} en diapositives",
+    "source": "ede5ec95",
+    "status": "machine"
+  },
+  "present.slide": {
+    "text": "Diapositive {n} sur {total}",
+    "source": "83f99ed2",
+    "status": "machine"
+  },
+  "present.previous": {
+    "text": "Diapositive précédente",
+    "source": "bfb54922",
+    "status": "machine"
+  },
+  "present.next": {
+    "text": "Diapositive suivante",
+    "source": "cdc93d1c",
+    "status": "machine"
+  },
+  "present.fullscreen": {
+    "text": "Plein écran",
+    "source": "674fe2ac",
+    "status": "machine"
+  },
+  "present.exit": {
+    "text": "Quitter les diapositives",
+    "source": "cbabada1",
+    "status": "machine"
+  },
+  "present.keys": {
+    "text": "Flèches ou Espace pour avancer · 1–9 pour aller à une section · F pour le plein écran · Échap pour quitter",
+    "source": "9b31739c",
+    "status": "machine"
+  },
+  "present.decision": {
+    "text": "Décision {n} sur {total}",
+    "source": "c6010695",
+    "status": "machine"
+  },
+  "present.skills": {
+    "text": "Compétences",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "present.cases": {
+    "text": "Études de cas",
+    "source": "6b1df2ba",
     "status": "machine"
   }
 }

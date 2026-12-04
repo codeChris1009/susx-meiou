@@ -7,6 +7,7 @@ import { GithubMark } from "@/components/github-mark"
 import { syncedOn, year } from "@/content"
 import { casePath } from "@/features/cases/case"
 import { SITE_CASE } from "@/features/cases/cases"
+import { presentPath } from "@/features/present/path"
 import {
   PrivacyPanel,
   PrivacySummary,
@@ -98,6 +99,9 @@ export function SiteFooter() {
                 <Roll>{t(item.label)}</Roll>
               </a>
             ))}
+            <Link to={presentPath(locale)} lang={labels} className={quiet}>
+              <Roll>{t("footer.slides")}</Roll>
+            </Link>
           </Column>
           <Column title={t("footer.elsewhere")}>
             <a

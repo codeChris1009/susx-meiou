@@ -592,6 +592,11 @@
     "source": "ac5eca0c",
     "status": "machine"
   },
+  "footer.slides": {
+    "text": "スライド",
+    "source": "a0ffe381",
+    "status": "machine"
+  },
   "language.hint": {
     "text": "このページは{language}でも読めます",
     "source": "2535a09a",
@@ -1677,6 +1682,57 @@
   "case.pokemon.lane.ship": {
     "text": "サトシ、本番前に確認",
     "source": "c9ad9a52",
+    "status": "machine"
+  },
+  "present.open": { "text": "発表", "source": "43f9b89c", "status": "machine" },
+  "present.title": {
+    "text": "{name}：スライド",
+    "source": "ede5ec95",
+    "status": "machine"
+  },
+  "present.slide": {
+    "text": "{total} 枚中 {n} 枚目",
+    "source": "83f99ed2",
+    "status": "machine"
+  },
+  "present.previous": {
+    "text": "前のスライド",
+    "source": "bfb54922",
+    "status": "machine"
+  },
+  "present.next": {
+    "text": "次のスライド",
+    "source": "cdc93d1c",
+    "status": "machine"
+  },
+  "present.fullscreen": {
+    "text": "全画面",
+    "source": "674fe2ac",
+    "status": "machine"
+  },
+  "present.exit": {
+    "text": "スライドを閉じる",
+    "source": "cbabada1",
+    "status": "machine"
+  },
+  "present.keys": {
+    "text": "矢印キーかスペースで移動 · 1–9 で章へ移動 · F で全画面 · Esc で閉じる",
+    "source": "9b31739c",
+    "status": "machine"
+  },
+  "present.decision": {
+    "text": "決定 {n}／{total}",
+    "source": "c6010695",
+    "status": "machine"
+  },
+  "present.skills": {
+    "text": "スキル",
+    "source": "66d0f523",
+    "status": "machine"
+  },
+  "present.cases": {
+    "text": "ケーススタディ",
+    "source": "6b1df2ba",
     "status": "machine"
   }
 }
