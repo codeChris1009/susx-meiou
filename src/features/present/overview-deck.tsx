@@ -58,7 +58,8 @@ function Timeline({ entries }: { entries: readonly Entry[] }) {
 
 /**
  * The talk that opens an interview (docs/cv-site-design.md §3): who Alan is, the work so far, the skills and where each
- * was used, then the case studies, each a link into its own slides. Every word is one the home page already carries.
+ * was used, then the case studies, each a link into its own slides. Every word is one the home page already carries,
+ * and it has no speaker notes: nothing in the source says what to say over it.
  */
 export function OverviewDeck() {
   const { t, labels, locale } = useI18n()
@@ -68,6 +69,7 @@ export function OverviewDeck() {
       {
         id: "cover",
         section: null,
+        notes: null,
         content: (
           <div className="slide-cover">
             <h1 className="slide-title display-cjk">{site.name}</h1>
@@ -85,6 +87,7 @@ export function OverviewDeck() {
       {
         id: "experience",
         section: "experience",
+        notes: null,
         content: (
           <>
             <Head section="experience" />
@@ -95,6 +98,7 @@ export function OverviewDeck() {
       {
         id: "background",
         section: "experience",
+        notes: null,
         content: (
           <>
             <Head section="experience" />
@@ -127,6 +131,7 @@ export function OverviewDeck() {
       {
         id: "skills",
         section: "skills",
+        notes: null,
         content: (
           <>
             <Head section="skills" />
@@ -146,6 +151,7 @@ export function OverviewDeck() {
       {
         id: "cases",
         section: "cases",
+        notes: null,
         content: (
           <>
             <Head section="cases" />

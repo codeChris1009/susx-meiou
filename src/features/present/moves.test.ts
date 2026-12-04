@@ -77,9 +77,10 @@ describe("moveFor", () => {
     expect(moveFor(press("0"), 0, 8, starts)).toBeNull()
   })
 
-  it("leaves, and goes full screen", () => {
+  it("leaves, goes full screen, and opens the speaker view", () => {
     expect(moveFor(press("Escape"), 0, 8, starts)).toEqual({ kind: "exit" })
     expect(moveFor(press("f"), 0, 8, starts)).toEqual({ kind: "fullscreen" })
+    expect(moveFor(press("p"), 0, 8, starts)).toEqual({ kind: "speaker" })
   })
 
   it("leaves keys held with Ctrl, Alt or Meta to the browser", () => {

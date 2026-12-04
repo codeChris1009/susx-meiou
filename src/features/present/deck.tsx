@@ -1,33 +1,27 @@
-import { ChevronLeft, ChevronRight, Maximize, X } from "lucide-react"
 import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react"
+  ChevronLeft,
+  ChevronRight,
+  Maximize,
+  NotebookText,
+  X,
+} from "lucide-react"
+import { useRef } from "react"
 import { useSearchParams } from "react-router"
 
 import { useHydrated } from "@/hooks/use-hydrated"
 import { useI18n } from "@/i18n/i18n"
-import { pad } from "@/lib/format"
-import { site } from "@/site"
 
-import { type Press, moveFor, sectionStarts, slideFrom } from "./moves"
+import {
+  Canvas,
+  type DeckSlide,
+  SPEAKER,
+  useDeckKeys,
+  useSlide,
+} from "./deck-parts"
+import { type Move, slideFrom } from "./moves"
+import { SpeakerView } from "./speaker-view"
 
-export interface DeckSlide {
-  id: string
-  /** The numbered section it belongs to, which number keys jump to; null for a cover */
-  section: string | null
-  content: ReactNode
-}
-
-/** Whether a key belongs to what has focus: Space and Enter press a focused button or follow a link */
-const focusOwns = (event: KeyboardEvent) =>
-  (event.key === " " || event.key === "Enter") &&
-  event.target instanceof HTMLElement &&
-  event.target.closest("button, a") !== null
+export type { DeckSlide } from "./deck-parts"
 
 function toggleFullscreen(target: HTMLElement | null) {
   const leave = document.fullscreenElement !== null
@@ -36,6 +30,18 @@ function toggleFullscreen(target: HTMLElement | null) {
     : target?.requestFullscreen({ navigationUI: "hide" })
   // Refused (an embedding frame without permission, say): the deck stays in the window and works the same
   void done?.catch(() => undefined)
+}
+
+/** Opens this deck's speaker view in a window of its own, on the slide this one shows */
+function openSpeaker(at: number) {
+  const url = new URL(location.href)
+  url.searchParams.set("p", String(at + 1))
+  url.searchParams.set(SPEAKER.key, SPEAKER.value)
+  window.open(
+    url,
+    `speaker ${location.pathname}`,
+    "popup,width=1280,height=800"
+  )
 }
 
 interface DeckProps {
@@ -48,7 +54,8 @@ interface DeckProps {
  * A deck of slides on a fixed 16:9 canvas that scales to the window (docs/cv-site-design.md §3). The address keeps
  * the slide as `?p=N`, so a reload or a shared link opens the same one; moving replaces the entry rather than adding
  * one, so Back leaves the deck instead of stepping through it. Keys: arrows, Space and Page Up/Down move, Home and End
- * go to the ends, number keys jump to a section, F toggles full screen, Esc leaves.
+ * go to the ends, number keys jump to a section, F toggles full screen, P opens the speaker view, Esc leaves. With
+ * `?view=speaker` the same deck is the speaker view, kept in step over a BroadcastChannel (deck-parts.tsx).
  *
  * The prerendered HTML shows the first slide, so hydration matches it; once hydrated the deck mounts again on the slide
  * the address names.
@@ -56,66 +63,33 @@ interface DeckProps {
 export function Deck(props: DeckProps) {
   const hydrated = useHydrated()
   const [params] = useSearchParams()
+  const start = hydrated ? slideFrom(params.get("p"), props.slides.length) : 0
+  if (hydrated && params.get(SPEAKER.key) === SPEAKER.value)
+    return <SpeakerView start={start} {...props} />
   return (
-    <DeckView
+    <AudienceView
       key={hydrated ? "live" : "prerendered"}
-      start={hydrated ? slideFrom(params.get("p"), props.slides.length) : 0}
+      start={start}
       {...props}
     />
   )
 }
 
-/**
- * The slide lives in state and a ref, not only in the address: the address catches up a render later, and a second
- * key pressed before then must move on from where the first one went
- */
-function DeckView({
+function AudienceView({
   label,
   slides,
   onExit,
   start,
 }: DeckProps & { start: number }) {
   const { t, labels } = useI18n()
-  const [, setParams] = useSearchParams()
   const root = useRef<HTMLDivElement>(null)
   const total = slides.length
-  const [at, setAt] = useState(start)
-  const current = useRef(start)
-  const starts = useMemo(
-    () => sectionStarts(slides.map((s) => s.section)),
-    [slides]
-  )
-
-  const go = useCallback(
-    (to: number) => {
-      const next = Math.min(Math.max(to, 0), total - 1)
-      current.current = next
-      setAt(next)
-      setParams(
-        (prev) => {
-          const params = new URLSearchParams(prev)
-          params.set("p", String(next + 1))
-          return params
-        },
-        { replace: true, preventScrollReset: true }
-      )
-    },
-    [setParams, total]
-  )
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || focusOwns(event)) return
-      const move = moveFor(event as Press, current.current, total, starts)
-      if (!move) return
-      event.preventDefault()
-      if (move.kind === "go") go(move.to)
-      else if (move.kind === "exit") onExit()
-      else toggleFullscreen(root.current)
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [total, starts, onExit, go])
+  const { at, current, go } = useSlide(total, start)
+  useDeckKeys(slides, current, go, (move: Exclude<Move, { kind: "go" }>) => {
+    if (move.kind === "exit") onExit()
+    else if (move.kind === "fullscreen") toggleFullscreen(root.current)
+    else openSpeaker(current.current)
+  })
 
   const slide = slides[at]!
   const count = t("present.slide", { n: at + 1, total })
@@ -124,15 +98,13 @@ function DeckView({
     <div ref={root} className="deck" aria-label={label} role="region">
       <div className="deck-stage">
         <div className="deck-frame">
-          <section key={slide.id} className="slide" aria-label={count}>
-            {slide.content}
-            <p aria-hidden className="slide-foot">
-              <span>{site.name}</span>
-              <span className="tabular-nums">
-                {pad(at + 1)} / {pad(total)}
-              </span>
-            </p>
-          </section>
+          <Canvas
+            key={slide.id}
+            slide={slide}
+            at={at}
+            total={total}
+            label={count}
+          />
         </div>
       </div>
       <div className="deck-bar">
@@ -160,6 +132,14 @@ function DeckView({
             onClick={() => go(current.current + 1)}
           >
             <ChevronRight aria-hidden className="size-4" />
+          </button>
+          <button
+            type="button"
+            className="deck-button pressable"
+            aria-label={t("present.speaker")}
+            onClick={() => openSpeaker(current.current)}
+          >
+            <NotebookText aria-hidden className="size-4" />
           </button>
           <button
             type="button"

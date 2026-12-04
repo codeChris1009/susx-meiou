@@ -5,7 +5,10 @@
 
 /** What a key asks of the deck */
 export type Move =
-  { kind: "go"; to: number } | { kind: "exit" } | { kind: "fullscreen" }
+  | { kind: "go"; to: number }
+  | { kind: "exit" }
+  | { kind: "fullscreen" }
+  | { kind: "speaker" }
 
 /** The key as a keydown event reports it */
 export interface Press {
@@ -71,6 +74,9 @@ export function moveFor(
     case "f":
     case "F":
       return { kind: "fullscreen" }
+    case "p":
+    case "P":
+      return { kind: "speaker" }
   }
   if (/^[1-9]$/.test(press.key)) {
     const start = starts[Number(press.key) - 1]

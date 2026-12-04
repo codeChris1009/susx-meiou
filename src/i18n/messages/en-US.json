@@ -359,8 +359,18 @@
   "present.next": "Next slide",
   "present.fullscreen": "Full screen",
   "present.exit": "Leave the slides",
-  "present.keys": "Arrows or Space to move · 1–9 to jump to a section · F for full screen · Esc to leave",
+  "present.keys": "Arrows or Space to move · 1–9 to jump to a section · F for full screen · P for the speaker view · Esc to leave",
   "present.decision": "Decision {n} of {total}",
   "present.skills": "Skills",
-  "present.cases": "Case studies"
+  "present.cases": "Case studies",
+  "present.speaker": "Speaker view",
+  "present.now": "Now",
+  "present.upNext": "Next",
+  "present.notes": "Notes",
+  "present.noNotes": "No notes for this slide",
+  "present.end": "End of the slides",
+  "present.elapsed": "Time elapsed",
+  "present.pause": "Pause the timer",
+  "present.resume": "Resume the timer",
+  "present.reset": "Reset the timer"
 }

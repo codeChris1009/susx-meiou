@@ -24,17 +24,19 @@
 .deck-frame {
   position: relative;
   container-type: inline-size;
-  width: min(100vw - 2rem, (100dvh - 5rem) * 16 / 9);
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: inset 0 0 0 var(--hairline)
     color-mix(in oklch, var(--foreground) 12%, transparent);
 }
+.deck-stage > .deck-frame {
+  width: min(100vw - 2rem, (100dvh - 5rem) * 16 / 9);
+}
 .deck:fullscreen .deck-stage {
   padding: 0;
 }
-.deck:fullscreen .deck-frame {
+.deck:fullscreen .deck-stage > .deck-frame {
   width: min(100vw, 100dvh * 16 / 9);
   border-radius: 0;
   box-shadow: none;
@@ -105,6 +107,86 @@
 }
 html:has(.deck-dialog[open]) {
   overflow: hidden;
+}
+
+/*
+ * The speaker view (speaker-view.tsx): a bar with the talk, the stopwatch and the controls, then the slide the audience
+ * sees beside the next one and the notes. The frames take their column's width; the canvas scales to them as it does
+ * to the window.
+ */
+.speaker {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+}
+.speaker-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 4rem;
+  padding: 0 1.25rem;
+  border-bottom: var(--hairline) solid var(--border);
+}
+.speaker-title {
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.speaker-clock {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.speaker-clock > span {
+  margin-right: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.speaker-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  min-height: 0;
+  padding: 1.5rem 1.25rem;
+}
+.speaker-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 0;
+}
+.speaker-label {
+  margin-bottom: 0.625rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--metal-mid);
+}
+.speaker-end {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.speaker-notes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.speaker-notes p {
+  font-size: 1.375rem;
+  line-height: 1.6;
+}
+.speaker-notes p[data-empty] {
+  font-size: 1rem;
+  color: var(--muted-foreground);
 }
 
 /* The canvas */

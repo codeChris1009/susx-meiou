@@ -1776,8 +1776,8 @@
     "status": "machine"
   },
   "present.keys": {
-    "text": "Flèches ou Espace pour avancer · 1–9 pour aller à une section · F pour le plein écran · Échap pour quitter",
-    "source": "9b31739c",
+    "text": "Flèches ou Espace pour avancer · 1–9 pour aller à une section · F pour le plein écran · P pour la vue présentateur · Échap pour quitter",
+    "source": "098627e1",
     "status": "machine"
   },
   "present.decision": {
@@ -1793,6 +1793,56 @@
   "present.cases": {
     "text": "Études de cas",
     "source": "6b1df2ba",
+    "status": "machine"
+  },
+  "present.speaker": {
+    "text": "Vue présentateur",
+    "source": "996b89c2",
+    "status": "machine"
+  },
+  "present.now": {
+    "text": "Maintenant",
+    "source": "fe18013d",
+    "status": "machine"
+  },
+  "present.upNext": {
+    "text": "Ensuite",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "present.notes": {
+    "text": "Notes",
+    "source": "8a7525b1",
+    "status": "machine"
+  },
+  "present.noNotes": {
+    "text": "Aucune note pour cette diapositive",
+    "source": "6b153be6",
+    "status": "machine"
+  },
+  "present.end": {
+    "text": "Fin des diapositives",
+    "source": "ce89597d",
+    "status": "machine"
+  },
+  "present.elapsed": {
+    "text": "Temps écoulé",
+    "source": "5550d8a8",
+    "status": "machine"
+  },
+  "present.pause": {
+    "text": "Mettre le minuteur en pause",
+    "source": "4b5c0412",
+    "status": "machine"
+  },
+  "present.resume": {
+    "text": "Reprendre le minuteur",
+    "source": "55104200",
+    "status": "machine"
+  },
+  "present.reset": {
+    "text": "Remettre le minuteur à zéro",
+    "source": "1cdc09a0",
     "status": "machine"
   }
 }

@@ -10,6 +10,7 @@ import { displayUrl, pad } from "@/lib/format"
 
 import { type CaseSlide, caseSlides } from "./case-slides"
 import { Deck, type DeckSlide } from "./deck"
+import { SPEAKER } from "./deck-parts"
 
 function Head({
   study,
@@ -128,6 +129,10 @@ function CaseDialog({
       id: `${slide.kind}-${i}`,
       section: slide.chapter,
       content: <SlideBody study={study} slide={slide} />,
+      // A chapter's notes go with each of its slides; the cover has none
+      notes:
+        slide.chapter &&
+        t(`case.${study.slug}.${slide.chapter}.notes` as MessageKey),
     }))
   }, [study, t])
   const label = `${t("present.open")}: ${study.title}`
@@ -165,6 +170,7 @@ export function PresentCase({ study }: { study: CaseStudy }) {
       (prev) => {
         const next = new URLSearchParams(prev)
         next.delete("p")
+        next.delete(SPEAKER.key)
         return next
       },
       { replace: true, preventScrollReset: true }

@@ -1716,8 +1716,8 @@
     "status": "machine"
   },
   "present.keys": {
-    "text": "Arrows or Space to move · 1–9 to jump to a section · F for full screen · Esc to leave",
-    "source": "9b31739c",
+    "text": "Arrows or Space to move · 1–9 to jump to a section · F for full screen · P for the speaker view · Esc to leave",
+    "source": "098627e1",
     "status": "machine"
   },
   "present.decision": {
@@ -1733,6 +1733,52 @@
   "present.cases": {
     "text": "Case studies",
     "source": "6b1df2ba",
+    "status": "machine"
+  },
+  "present.speaker": {
+    "text": "Speaker view",
+    "source": "996b89c2",
+    "status": "machine"
+  },
+  "present.now": { "text": "Now", "source": "fe18013d", "status": "machine" },
+  "present.upNext": {
+    "text": "Next",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "present.notes": {
+    "text": "Notes",
+    "source": "8a7525b1",
+    "status": "machine"
+  },
+  "present.noNotes": {
+    "text": "No notes for this slide",
+    "source": "6b153be6",
+    "status": "machine"
+  },
+  "present.end": {
+    "text": "End of the slides",
+    "source": "ce89597d",
+    "status": "machine"
+  },
+  "present.elapsed": {
+    "text": "Time elapsed",
+    "source": "5550d8a8",
+    "status": "machine"
+  },
+  "present.pause": {
+    "text": "Pause the timer",
+    "source": "4b5c0412",
+    "status": "machine"
+  },
+  "present.resume": {
+    "text": "Resume the timer",
+    "source": "55104200",
+    "status": "machine"
+  },
+  "present.reset": {
+    "text": "Reset the timer",
+    "source": "1cdc09a0",
     "status": "machine"
   }
 }

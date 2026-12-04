@@ -1716,8 +1716,8 @@
     "status": "machine"
   },
   "present.keys": {
-    "text": "矢印キーかスペースで移動 · 1–9 で章へ移動 · F で全画面 · Esc で閉じる",
-    "source": "9b31739c",
+    "text": "矢印キーかスペースで移動 · 1–9 で章へ移動 · F で全画面 · P で発表者ビュー · Esc で閉じる",
+    "source": "098627e1",
     "status": "machine"
   },
   "present.decision": {
@@ -1733,6 +1733,48 @@
   "present.cases": {
     "text": "ケーススタディ",
     "source": "6b1df2ba",
+    "status": "machine"
+  },
+  "present.speaker": {
+    "text": "発表者ビュー",
+    "source": "996b89c2",
+    "status": "machine"
+  },
+  "present.now": { "text": "現在", "source": "fe18013d", "status": "machine" },
+  "present.upNext": { "text": "次", "source": "1ff57a29", "status": "machine" },
+  "present.notes": {
+    "text": "メモ",
+    "source": "8a7525b1",
+    "status": "machine"
+  },
+  "present.noNotes": {
+    "text": "このスライドにメモはありません",
+    "source": "6b153be6",
+    "status": "machine"
+  },
+  "present.end": {
+    "text": "スライドの終わり",
+    "source": "ce89597d",
+    "status": "machine"
+  },
+  "present.elapsed": {
+    "text": "経過時間",
+    "source": "5550d8a8",
+    "status": "machine"
+  },
+  "present.pause": {
+    "text": "タイマーを一時停止",
+    "source": "4b5c0412",
+    "status": "machine"
+  },
+  "present.resume": {
+    "text": "タイマーを再開",
+    "source": "55104200",
+    "status": "machine"
+  },
+  "present.reset": {
+    "text": "タイマーをリセット",
+    "source": "1cdc09a0",
     "status": "machine"
   }
 }

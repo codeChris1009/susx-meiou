@@ -1780,8 +1780,8 @@
     "status": "machine"
   },
   "present.keys": {
-    "text": "Pfeiltasten oder Leertaste zum Blättern · 1–9 springt zu einem Abschnitt · F für Vollbild · Esc zum Verlassen",
-    "source": "9b31739c",
+    "text": "Pfeiltasten oder Leertaste zum Blättern · 1–9 springt zu einem Abschnitt · F für Vollbild · P für die Referentenansicht · Esc zum Verlassen",
+    "source": "098627e1",
     "status": "machine"
   },
   "present.decision": {
@@ -1797,6 +1797,52 @@
   "present.cases": {
     "text": "Fallstudien",
     "source": "6b1df2ba",
+    "status": "machine"
+  },
+  "present.speaker": {
+    "text": "Referentenansicht",
+    "source": "996b89c2",
+    "status": "machine"
+  },
+  "present.now": { "text": "Jetzt", "source": "fe18013d", "status": "machine" },
+  "present.upNext": {
+    "text": "Als Nächstes",
+    "source": "1ff57a29",
+    "status": "machine"
+  },
+  "present.notes": {
+    "text": "Notizen",
+    "source": "8a7525b1",
+    "status": "machine"
+  },
+  "present.noNotes": {
+    "text": "Keine Notizen zu dieser Folie",
+    "source": "6b153be6",
+    "status": "machine"
+  },
+  "present.end": {
+    "text": "Ende der Folien",
+    "source": "ce89597d",
+    "status": "machine"
+  },
+  "present.elapsed": {
+    "text": "Verstrichene Zeit",
+    "source": "5550d8a8",
+    "status": "machine"
+  },
+  "present.pause": {
+    "text": "Timer anhalten",
+    "source": "4b5c0412",
+    "status": "machine"
+  },
+  "present.resume": {
+    "text": "Timer fortsetzen",
+    "source": "55104200",
+    "status": "machine"
+  },
+  "present.reset": {
+    "text": "Timer zurücksetzen",
+    "source": "1cdc09a0",
     "status": "machine"
   }
 }
