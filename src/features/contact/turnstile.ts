@@ -38,6 +38,7 @@ export interface WidgetOptions {
 export interface Turnstile {
   render: (container: HTMLElement, options: WidgetOptions) => string
   reset: (widget: string) => void
+  remove: (widget: string) => void
 }
 
 let loading: Promise<Turnstile> | undefined

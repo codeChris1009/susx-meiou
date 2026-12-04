@@ -8,7 +8,13 @@ import { MESSAGE_RETENTION_DAYS } from "@/features/privacy/notice"
 import { site } from "@/site"
 
 import { type Draft, type Outcome, send } from "./contact"
-import { ACTION, type Turnstile, loadTurnstile, siteKey } from "./turnstile"
+import {
+  ACTION,
+  type Turnstile,
+  type WidgetOptions,
+  loadTurnstile,
+  siteKey,
+} from "./turnstile"
 
 /**
  * - `editing`: the form, nothing to report
@@ -42,6 +48,10 @@ function notice(phase: Phase): MessageKey | null {
 const field = (data: FormData, name: keyof Draft) =>
   String(data.get(name) ?? "").trim()
 
+/** The theme the page shows now, which the widget is drawn to match */
+const pageTheme = (): WidgetOptions["theme"] =>
+  document.documentElement.classList.contains("dark") ? "dark" : "light"
+
 /**
  * The hero's Contact action and the form it opens (docs/cv-site-design.md §7): a native modal dialog, prerendered
  * closed. Turnstile loads and renders the first time it opens; each token is good once, so the widget is reset after
@@ -52,7 +62,11 @@ export function ContactAction() {
   const magnetic = useMagnetic<HTMLButtonElement>()
   const dialog = useRef<HTMLDialogElement>(null)
   const slot = useRef<HTMLDivElement>(null)
-  const widget = useRef<{ turnstile: Turnstile; id: string } | null>(null)
+  const widget = useRef<{
+    turnstile: Turnstile
+    id: string
+    theme: WidgetOptions["theme"]
+  } | null>(null)
   const token = useRef<string | null>(null)
   const [phase, setPhase] = useState<Phase>("editing")
   const [sentTo, setSentTo] = useState("")
@@ -62,12 +76,11 @@ export function ContactAction() {
     loadTurnstile().then(
       (turnstile) => {
         if (widget.current || !slot.current) return
+        const theme = pageTheme()
         const id = turnstile.render(slot.current, {
           sitekey: siteKey(location.origin),
           action: ACTION,
-          theme: document.documentElement.classList.contains("dark")
-            ? "dark"
-            : "light",
+          theme,
           size: "flexible",
           callback: (issued) => {
             token.current = issued
@@ -77,7 +90,7 @@ export function ContactAction() {
             token.current = null
           },
         })
-        widget.current = { turnstile, id }
+        widget.current = { turnstile, id, theme }
       },
       () => setPhase("unavailable")
     )
@@ -85,6 +98,14 @@ export function ContactAction() {
 
   const open = () => {
     dialog.current?.showModal()
+    // The theme can change only while the form is closed (the page is inert behind it): a widget drawn in the other
+    // one is drawn again, and its token, if any, goes with it
+    const drawn = widget.current
+    if (drawn && drawn.theme !== pageTheme()) {
+      drawn.turnstile.remove(drawn.id)
+      widget.current = null
+      token.current = null
+    }
     mountWidget()
   }
 
