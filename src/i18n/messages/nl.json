@@ -1350,5 +1350,195 @@
     "text": "Een wijziging live zetten",
     "source": "b777bc3e",
     "status": "machine"
+  },
+  "case.yi-64.lede": {
+    "text": "Een interactief archief van de I Tjing in 3D: de acht trigrammen en vierenzestig hexagrammen, na de mensheid opnieuw gelezen door de machines die haar overleefden. Een statische site op GitHub Pages, met één Cloudflare Worker voor het enige deel dat een server nodig heeft: een hexagram werpen en het door een model laten lezen.",
+    "source": "f38ce4b3",
+    "status": "machine"
+  },
+  "case.yi-64.overview.body": {
+    "text": "YI·64 verbeeldt hoe de I Tjing zonder commentaar wordt gevonden als de mensen verdwenen zijn, en door machines opnieuw wordt gelezen via de binaire meetkunde van yin en yang. Een toegangspoort leidt naar de atlas van de trigrammen, de acht in hun posities van de Vroegere Hemel; naar een radiale boom van 127 knopen, van het Opperste Uiterste via twee, vier en acht tot de 64 hexagrammen; en naar een kamer voor elk hexagram, met zijn stapel lijnen en zijn facetten.\n\nTwee later toegevoegde functies roepen een model aan. Divine werpt een hexagram met dobbelstenen of munten en leest het bij een vraag. Observe leest elke tekst als een reeks hexagrammen, één voor elk van zijn perioden. De site is Next.js 16, geëxporteerd naar statische bestanden, React 19 met de React Compiler, en Three.js via React Three Fiber; de Worker is TypeScript op Cloudflare met Workers AI.",
+    "source": "fa12811a",
+    "status": "machine"
+  },
+  "case.yi-64.overview.notes": {
+    "text": "Begin bij het uitgangspunt, dan de verdeling: alles wat de lezer bekijkt is statisch; alleen werpen en lezen draaien op een server.",
+    "source": "67ffac1a",
+    "status": "machine"
+  },
+  "case.yi-64.problem.body": {
+    "text": "Het archief is de inhoud: vierenzestig hexagrammen en hun verbanden, vast, en alles kan vooraf worden gebouwd. Waarzeggen is de uitzondering. Een worp mag de browser niet kunnen kiezen, een lezing heeft een model nodig, en een model kost bij elke aanroep geld. Het werk was het archief statisch houden en het enige dynamische deel achter een kleine, zorgvuldige server zetten.",
+    "source": "d32ce7e0",
+    "status": "machine"
+  },
+  "case.yi-64.problem.notes": {
+    "text": "De vraag in deze case is waar de vertrouwensgrens ligt, en hoe weinig erachter hoeft te staan.",
+    "source": "25ef8da7",
+    "status": "machine"
+  },
+  "case.yi-64.constraints.body": {
+    "text": "De site staat op GitHub Pages, dat alleen statische bestanden serveert. Het model draait op de gratis toelage van Workers AI, 10.000 Neurons per dag, die lokale ontwikkeling deelt omdat er geen lokale Workers AI bestaat. De rate limits van Cloudflare tellen per locatie en zijn eventually consistent. Een GitHub Pages-build kan Cloudflare niet bereiken, dus site en Worker worden apart uitgerold.",
+    "source": "e338b84d",
+    "status": "machine"
+  },
+  "case.yi-64.constraints.notes": {
+    "text": "De gratis Neurons bepaalden het model; de limieten per locatie bepaalden waar de limieten voor dienen.",
+    "source": "003e3165",
+    "status": "machine"
+  },
+  "case.yi-64.architecture.body": {
+    "text": "Next.js exporteert bij de build elke pagina van het archief naar statische bestanden, die GitHub Pages serveert. Het adres van de Worker wordt bij de build in de site geschreven.\n\nDe Worker beantwoordt drie routes. POST /cast werpt de dobbelstenen of munten op de server, verzegelt het resultaat in een ondertekend token dat vijf minuten geldig is en antwoordt meteen, zonder model. POST /divine neemt dat token en een vraag van hooguit 200 tekens, ontzegelt de worp en vraagt het model om een lezing. POST /observe leest een tekst op dezelfde manier. De hexagramgegevens worden niet voor de Worker gekopieerd: die importeert dezelfde pure TypeScript-kern als de site, en de bundle is ongeveer 50 KB.",
+    "source": "bb5513f6",
+    "status": "machine"
+  },
+  "case.yi-64.architecture.notes": {
+    "text": "Wijs het token aan: dat is het enige dat van worp naar lezing gaat.",
+    "source": "a08686c7",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.body": {
+    "text": "Elke beslissing hieronder legt vast wat er gekozen werd, wat er werd opgegeven en waarom.",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.notes": {
+    "text": "Beslissing twee en drie gaan over invoer niet vertrouwen: eerst die van de browser, dan die van het model.",
+    "source": "be38bfe6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.chose": {
+    "text": "Een statische export op GitHub Pages, met één Worker voor het enige deel dat op een server draait",
+    "source": "0aa33115",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.gaveUp": {
+    "text": "Server rendering en API-routes van Next.js",
+    "source": "15404454",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.why": {
+    "text": "Het archief verandert nooit tussen verzoeken. Alleen werpen en lezen hebben een geheim en een model nodig, dus alleen die draaien op een server.",
+    "source": "fc7bfed9",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.chose": {
+    "text": "De server werpt en verzegelt de worp in een HMAC-ondertekend token; de browser stuurt nooit een hexagram",
+    "source": "c3415122",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.gaveUp": {
+    "text": "Werpen in de browser, en een JWT",
+    "source": "9c42a3b6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.why": {
+    "text": "De browser kan alleen een token teruggeven dat de Worker binnen vijf minuten zelf uitgaf, dus er valt niets te vervalsen. Er is één uitgever, één ontvanger en één algoritme, dus een JOSE-header voegt niets toe. Elke fout geeft dezelfde melding, zodat een aanvaller niet leert welke controle faalde.",
+    "source": "89f6fc98",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.chose": {
+    "text": "Het model geeft alleen een nummer uit de volgorde van koning Wen; alle andere feiten komen uit de eigen tabellen van het project",
+    "source": "ce95f7f9",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.gaveUp": {
+    "text": "Het model hexagrammen laten benoemen en zijn fouten herstellen",
+    "source": "c1a8aac4",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.why": {
+    "text": "Gevraagd naar een hexagram bij naam kan een model er het verkeerde nummer bij zetten, en dan spreekt de pagina zichzelf tegen. Een nummer is te controleren. Een nummer buiten bereik, herhaald of boven het gevraagde aantal wordt weggelaten, niet hersteld.",
+    "source": "8c620362",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.chose": {
+    "text": "gpt-oss op Workers AI als standaardmodel, gekozen door vier modellen op de echte prompt te meten",
+    "source": "91d2b16b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.gaveUp": {
+    "text": "Gemma, dat van de vier het mooiste proza schreef",
+    "source": "8ee4eeb6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.why": {
+    "text": "Gemeten op 2026-09-13: gpt-oss deed 4,4 s en 41 Neurons per lezing, Gemma 11,9 s en 43, de andere twee meer dan 240 Neurons. De modellen staan met hun metingen in de code, dus een deploy kan de Worker niet op een ongemeten model zetten.",
+    "source": "05612f33",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.chose": {
+    "text": "Aparte limieten: 20 worpen per minuut per aanroeper, en 5 modelaanroepen die lezingen en observaties delen",
+    "source": "fe56856b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.gaveUp": {
+    "text": "Eén budget voor beide routes, en de limieten als kostenbeheersing zien",
+    "source": "ceb3d1ba",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.why": {
+    "text": "Een worp kost niets, dus opnieuw werpen mag; een lezing of observatie roept een model aan, en één gedeelde limiet voorkomt dat iemand twee keer uitgeeft. De limieten tellen per Cloudflare-locatie, dus ze remmen één misbruikende client af en meer niet. Wat de kosten begrenst, zijn de gratis toelage en, voor Gemini, een uitgavenlimiet op de AI Gateway.",
+    "source": "9f1a454a",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.chose": {
+    "text": "Twee deploy-workflows: de site naar GitHub Pages, en de Worker alleen als zijn code of de gedeelde kern verandert",
+    "source": "28e58de0",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.gaveUp": {
+    "text": "Eén pipeline voor beide",
+    "source": "270a6b9b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.why": {
+    "text": "Een Pages-build kan Cloudflare niet bereiken, en een Worker-deploy heeft geen reden de site opnieuw te bouwen. Beide draaien eerst de volledige testsuite, dus een kapotte Worker bereikt nooit de edge.",
+    "source": "aef5d036",
+    "status": "machine"
+  },
+  "case.yi-64.hard-parts.body": {
+    "text": "Configuratie die stil faalt. Zonder de Workers AI-binding rolt de Worker gewoon uit en beantwoordt daarna elke lezing met 503. De Worker hernoemen of workers.dev uitzetten breekt de live site in plaats van de Worker, omdat de site met het adres erin gebouwd is. Een toegestane origin geschreven als de pagina-URL in plaats van alleen de host laat elke aanroep falen met een 403, met niets in de console dan CORS. Elk geval staat beschreven naast de instelling waar het om gaat, en de deploy faalt duidelijk als het API-token ontbreekt, in plaats van de stap over te slaan.\n\nDe vormen. Trigrammen en hexagrammen worden uit hun lijnen gegenereerd, een yanglijn vol en verheven, een yinlijn ingesnoerd en gebroken, zodat 64 figuren uit één regel volgen in plaats van uit 64 tekeningen. Twee thema's, een donkere leegte en een bleke plaat, delen één kleursysteem en dezelfde WebGL-shader.",
+    "source": "140a1357",
+    "status": "machine"
+  },
+  "case.yi-64.hard-parts.notes": {
+    "text": "De configuratienotities zijn de kern: elk is een storing die anders pas in productie zou opduiken.",
+    "source": "df8c5a2c",
+    "status": "machine"
+  },
+  "case.yi-64.results.body": {
+    "text": "YI·64 staat live op GitHub Pages, met waarzeggen en observeren via de Worker. De geschiedenis telt 18 commits van 2026-09-08 tot 2026-09-18; elke functie ging door ontwerp, implementatie en review, met de plannen, specificaties en documentatie in de repository. Bij de laatste commit slagen 734 tests in 66 bestanden, die van de Worker inbegrepen. Het geheel draait binnen de gratis abonnementen.",
+    "source": "89ffc828",
+    "status": "machine"
+  },
+  "case.yi-64.results.notes": {
+    "text": "De testaantallen komen uit het draaien van de suite op de laatste commit op 2026-12-04.",
+    "source": "44c5f590",
+    "status": "machine"
+  },
+  "case.yi-64.lane.page": {
+    "text": "Het archief bekijken",
+    "source": "e9d87202",
+    "status": "machine"
+  },
+  "case.yi-64.lane.cast": {
+    "text": "Een hexagram werpen",
+    "source": "d252a964",
+    "status": "machine"
+  },
+  "case.yi-64.lane.read": {
+    "text": "Een worp lezen",
+    "source": "1a9cf0a0",
+    "status": "machine"
+  },
+  "case.yi-64.lane.observe": {
+    "text": "Een tekst lezen",
+    "source": "ab029a44",
+    "status": "machine"
+  },
+  "case.yi-64.lane.ship": {
+    "text": "Een wijziging live zetten",
+    "source": "b777bc3e",
+    "status": "machine"
   }
 }

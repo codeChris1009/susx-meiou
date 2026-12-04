@@ -1298,5 +1298,195 @@
     "text": "変更を本番へ",
     "source": "b777bc3e",
     "status": "machine"
+  },
+  "case.yi-64.lede": {
+    "text": "3D で巡る易経のインタラクティブなアーカイブ：八卦と六十四卦を、人類のあとに残った機械が読み直す；サイトは GitHub Pages 上の静的ページで、サーバーが要る唯一の部分、卦を立ててモデルに読ませる処理だけを一つの Cloudflare Worker に置く",
+    "source": "f38ce4b3",
+    "status": "machine"
+  },
+  "case.yi-64.overview.body": {
+    "text": "YI·64 の設定は、人類が去ったあとに注釈のない易経が見つかり、機械が陰陽の二進法の幾何でそれを読み直すというもの；ゲートウェイの先には、先天八卦の方位に並ぶ八卦のアトラス、太極から両儀、四象、八卦を経て六十四卦に至る 127 ノードの放射状の樹、そして爻の積み重なりと各面を備えた卦ごとの部屋がある\n\n後から加えた二つの機能はモデルを呼ぶ：占卜はサイコロか硬貨で卦を立て、問いに照らして読む；観文は任意の文章を時期ごとに一卦ずつの卦の連なりとして読む；サイトは静的ファイルに書き出した Next.js 16、React Compiler を有効にした React 19、React Three Fiber 経由の Three.js；Worker は Cloudflare 上の TypeScript で Workers AI を使う",
+    "source": "fa12811a",
+    "status": "machine"
+  },
+  "case.yi-64.overview.notes": {
+    "text": "まず設定、次に分担：読者が見て回るものはすべて静的で、サーバーで動くのは卦を立てることと読むことだけ",
+    "source": "67ffac1a",
+    "status": "machine"
+  },
+  "case.yi-64.problem.body": {
+    "text": "アーカイブそのものが内容：六十四卦とその関係は固定されていて、すべて事前にビルドできる；占いは例外で、立てた卦をブラウザに決めさせてはならず、読みにはモデルが要り、モデルは呼ぶたびに費用がかかる；アーカイブを静的に保ち、唯一の動的な部分を小さく慎重なサーバーの奥に置くことが仕事だった",
+    "source": "d32ce7e0",
+    "status": "machine"
+  },
+  "case.yi-64.problem.notes": {
+    "text": "この事例の問いは、信頼の境界をどこに置き、その内側に置くものをどこまで減らせるか",
+    "source": "25ef8da7",
+    "status": "machine"
+  },
+  "case.yi-64.constraints.body": {
+    "text": "サイトは静的ファイルしか配信しない GitHub Pages にある；モデルは Workers AI の無料枠、1 日 10,000 Neurons で動き、ローカルの Workers AI がないためローカル開発も同じ枠を使う；Cloudflare のレート制限はロケーションごとに数えられ、結果整合である；GitHub Pages のビルドは Cloudflare に届かないため、サイトと Worker は別々にデプロイする",
+    "source": "e338b84d",
+    "status": "machine"
+  },
+  "case.yi-64.constraints.notes": {
+    "text": "無料の Neurons 枠がモデルを決め、ロケーションごとのレート制限が制限の役割を決めた",
+    "source": "003e3165",
+    "status": "machine"
+  },
+  "case.yi-64.architecture.body": {
+    "text": "Next.js がビルド時にアーカイブの全ページを静的ファイルに書き出し、GitHub Pages が配信する；Worker のアドレスはビルド時にサイトへ埋め込まれる\n\nWorker のルートは三つ：POST /cast はサーバー側でサイコロか硬貨を振り、結果を 5 分間有効な署名付きトークンに封じて、モデルを呼ばずにすぐ返す；POST /divine はそのトークンと 200 字までの問いを受け取り、卦を取り出してモデルに読ませる；POST /observe は同じ方法で文章を読む；卦のデータは Worker 用に複製せず、サイトと同じ純粋な TypeScript のカーネルを直接 import する；バンドルは約 50 KB",
+    "source": "bb5513f6",
+    "status": "machine"
+  },
+  "case.yi-64.architecture.notes": {
+    "text": "トークンを指し示す：卦を立ててから読むまでの間を渡るのはそれだけ",
+    "source": "a08686c7",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.body": {
+    "text": "以下の各決定に、何を選び、何を諦め、なぜそうしたかを記す",
+    "source": "1f5aaa78",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.notes": {
+    "text": "二つ目と三つ目はどちらも入力を信用しないという決定：まずブラウザの、次にモデルの",
+    "source": "be38bfe6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.chose": {
+    "text": "GitHub Pages への静的エクスポートと、サーバーで動く唯一の部分のための Worker 一つ",
+    "source": "0aa33115",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.gaveUp": {
+    "text": "Next.js のサーバーレンダリングと API routes",
+    "source": "15404454",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.1.why": {
+    "text": "アーカイブはリクエストごとに変わらない；秘密鍵とモデルが要るのは卦を立てることと読むことだけなので、サーバーで動くのもそれだけ",
+    "source": "fc7bfed9",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.chose": {
+    "text": "卦はサーバーが立てて HMAC 署名のトークンに封じ、ブラウザは卦を送らない",
+    "source": "c3415122",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.gaveUp": {
+    "text": "ブラウザでの卦の作成と JWT",
+    "source": "9c42a3b6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.2.why": {
+    "text": "ブラウザが返せるのは Worker 自身が 5 分以内に発行したトークンだけなので、偽造できるものがない；発行者も受け手もアルゴリズムも一つなので、JOSE ヘッダーは何も足さない；どの失敗にも同じエラーを返すので、どの検査で落ちたかを攻撃者に教えない",
+    "source": "89f6fc98",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.chose": {
+    "text": "モデルが返すのは文王の卦序の番号だけで、それ以外の事実はすべてプロジェクト自身の表から引く",
+    "source": "ce95f7f9",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.gaveUp": {
+    "text": "モデルに卦名を書かせ、誤りを直すこと",
+    "source": "c1a8aac4",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.3.why": {
+    "text": "卦を名前で答えさせると、モデルは誤った番号を添えることがあり、ページが自己矛盾する；番号なら検査できる；範囲外、重複、求めた数を超えるものは直さずに捨てる",
+    "source": "8c620362",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.chose": {
+    "text": "既定のモデルは Workers AI の gpt-oss；実際のプロンプトで四つを測って選んだ",
+    "source": "91d2b16b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.gaveUp": {
+    "text": "四つの中で最も文章の良かった Gemma",
+    "source": "8ee4eeb6",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.4.why": {
+    "text": "2026-09-13 の計測で、gpt-oss は一回の読みに 4.4 秒と 41 Neurons、Gemma は 11.9 秒と 43、残る二つは 240 Neurons を超えた；モデルは計測値とともにコードに列挙されているので、デプロイで誰も測っていないモデルを指すことはできない",
+    "source": "05612f33",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.chose": {
+    "text": "レート制限を分ける：呼び出し元ごとに毎分 20 回の卦の作成と、読みと観文が共有する 5 回のモデル呼び出し",
+    "source": "fe56856b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.gaveUp": {
+    "text": "二つのルートで一つの枠を共有すること、そして制限を費用の歯止めとみなすこと",
+    "source": "ceb3d1ba",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.5.why": {
+    "text": "卦を立てるのは無料なので振り直しは許す；読みや観文はモデルを呼ぶので、一つの枠を共有すれば二重に使われない；制限は Cloudflare のロケーションごとに数えられるため、一つの乱用元を遅らせる以上の働きはない；費用を抑えるのは無料枠と、Gemini については AI Gateway の支出上限",
+    "source": "9f1a454a",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.chose": {
+    "text": "デプロイのワークフローを二つに：サイトは GitHub Pages へ、Worker は自身のコードか共有カーネルが変わったときだけ",
+    "source": "28e58de0",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.gaveUp": {
+    "text": "両方を一本のパイプラインで",
+    "source": "270a6b9b",
+    "status": "machine"
+  },
+  "case.yi-64.decisions.6.why": {
+    "text": "GitHub Pages のビルドは Cloudflare に届かず、Worker のデプロイがサイトを作り直す理由もない；どちらも先に全テストを走らせるので、壊れた Worker がエッジに届くことはない",
+    "source": "aef5d036",
+    "status": "machine"
+  },
+  "case.yi-64.hard-parts.body": {
+    "text": "音を立てない設定ミス：Workers AI のバインディングがなくても Worker はデプロイでき、読みのたびに 503 を返す；Worker の名前を変えたり workers.dev を切ったりすると、壊れるのは Worker ではなく本番のサイトになる；サイトがそのアドレスを埋め込んでビルドされているから；許可するオリジンをホスト名でなくページの URL で書くと、すべての呼び出しが 403 になり、コンソールには CORS 以外何も出ない；それぞれ関係する設定の横に書き残し、API トークンがないときはデプロイを黙って飛ばさず、はっきり失敗させる\n\n形：八卦と六十四卦の形は爻から生成される；陽爻は実体で盛り上がり、陰爻はくびれて断たれる；64 の形は 64 枚の絵ではなく一つの規則から生まれる；暗い虚空と淡い紙面の二つのテーマは、一つの配色体系と同じ WebGL シェーダーを共有する",
+    "source": "140a1357",
+    "status": "machine"
+  },
+  "case.yi-64.hard-parts.notes": {
+    "text": "要は設定のメモ：一つひとつが、本来なら本番でしか表に出ない故障",
+    "source": "df8c5a2c",
+    "status": "machine"
+  },
+  "case.yi-64.results.body": {
+    "text": "YI·64 は GitHub Pages で公開中で、占卜と観文は Worker が担う；履歴は 2026-09-08 から 2026-09-18 までの 18 コミット；各機能は設計、実装、レビューを経ており、計画、仕様、文書はリポジトリに残っている；最後のコミットでは 66 ファイル 734 件のテストがすべて通り、Worker のテストもその中にある；すべて無料プランの範囲で動いている",
+    "source": "89ffc828",
+    "status": "machine"
+  },
+  "case.yi-64.results.notes": {
+    "text": "テストの数は 2026-12-04 に最後のコミットで実際に走らせた結果",
+    "source": "44c5f590",
+    "status": "machine"
+  },
+  "case.yi-64.lane.page": {
+    "text": "アーカイブを見る",
+    "source": "e9d87202",
+    "status": "machine"
+  },
+  "case.yi-64.lane.cast": {
+    "text": "卦を立てる",
+    "source": "d252a964",
+    "status": "machine"
+  },
+  "case.yi-64.lane.read": {
+    "text": "卦を読む",
+    "source": "1a9cf0a0",
+    "status": "machine"
+  },
+  "case.yi-64.lane.observe": {
+    "text": "文章を読む",
+    "source": "ab029a44",
+    "status": "machine"
+  },
+  "case.yi-64.lane.ship": {
+    "text": "変更を本番へ",
+    "source": "b777bc3e",
+    "status": "machine"
   }
 }
