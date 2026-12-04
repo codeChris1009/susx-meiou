@@ -686,8 +686,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "Au chargement de la page, et quand vous ouvrez ou fermez un projet, la page envoie une courte note à l’API du site : ce qui s’est passé, quelle page ou quel projet, combien de temps un projet est resté ouvert, et la langue de votre navigateur.",
-    "source": "fb9aee94",
+    "text": "Au chargement de la page, quand vous ouvrez ou fermez un projet ou une étude de cas, et quand vous lancez les diapositives, la page envoie une courte note à l’API du site : ce qui s’est passé, quelle page, quel projet ou quelles diapositives, combien de temps un projet ou une étude de cas est resté ouvert, et la langue de votre navigateur.",
+    "source": "b2f2b886",
     "status": "machine"
   },
   "privacy.records.p2": {

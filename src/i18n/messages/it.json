@@ -682,8 +682,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "Quando la pagina si carica, e quando apri o chiudi un progetto, la pagina invia una breve nota all’API del sito: cosa è successo, quale pagina o progetto, per quanto tempo un progetto è rimasto aperto e la lingua del tuo browser.",
-    "source": "fb9aee94",
+    "text": "Quando la pagina si carica, quando apri o chiudi un progetto o un caso di studio, e quando avvii le slide, la pagina invia una breve nota all’API del sito: cosa è successo, quale pagina, progetto o slide, per quanto tempo un progetto o un caso di studio è rimasto aperto e la lingua del tuo browser.",
+    "source": "b2f2b886",
     "status": "machine"
   },
   "privacy.records.p2": {

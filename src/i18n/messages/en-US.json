@@ -141,7 +141,7 @@
   "privacy.close": "Close the notice",
   "privacy.updated": "Last updated {date}",
   "privacy.records.heading": "What a visit records",
-  "privacy.records.p1": "When the page loads, and when you open or close a work, the page sends a short note to this site's API: what happened, which page or work, how long a work stayed open, and your browser's language.",
+  "privacy.records.p1": "When the page loads, when you open or close a work or a case study, and when you start the slides, the page sends a short note to this site's API: what happened, which page, work or slides, how long a work or case study stayed open, and your browser's language.",
   "privacy.records.p2": "Cloudflare, which serves the site, adds your country and the name of the organization that runs the network you are on: a company, a university or an internet provider. The API notes whether that name looks like a company's.",
   "privacy.records.p3": "If you came through a link Alan sent with an application, the note carries the link's code, so he can see that the application was read. The page takes the code off the address bar at once, so a link you pass on carries none.",
   "privacy.never.heading": "What it never records",

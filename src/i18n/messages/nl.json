@@ -686,8 +686,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "Wanneer de pagina laadt, en wanneer je een project opent of sluit, stuurt de pagina een korte notitie naar de API van deze site: wat er gebeurde, welke pagina of welk project, hoelang een project open bleef en de taal van je browser.",
-    "source": "fb9aee94",
+    "text": "Wanneer de pagina laadt, wanneer je een project of casestudy opent of sluit, en wanneer je de dia's start, stuurt de pagina een korte notitie naar de API van deze site: wat er gebeurde, welke pagina, welk project of welke dia's, hoelang een project of casestudy open bleef en de taal van je browser.",
+    "source": "b2f2b886",
     "status": "machine"
   },
   "privacy.records.p2": {

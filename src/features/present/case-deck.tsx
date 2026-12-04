@@ -147,7 +147,7 @@ function CaseDialog({
         onExit()
       }}
     >
-      <Deck label={label} slides={slides} onExit={onExit} />
+      <Deck label={label} target={study.slug} slides={slides} onExit={onExit} />
     </dialog>
   )
 }

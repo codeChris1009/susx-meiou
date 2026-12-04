@@ -1,10 +1,12 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
+import { useEffect } from "react"
 import { Link } from "react-router"
 
 import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import { trackView } from "@/features/tracking/beacon"
 import { useScrollEffects } from "@/hooks/use-scroll-effects"
 import { useScrollToAddress } from "@/hooks/use-scroll-to-address"
 import { type MessageKey, useI18n } from "@/i18n/i18n"
@@ -117,6 +119,7 @@ export function CasePage({ slug }: { slug: string }) {
   const { t, labels, locale } = useI18n()
   useScrollEffects(TOP)
   useScrollToAddress(slug)
+  useEffect(() => trackView(`case/${slug}`), [slug])
 
   return (
     <div className="flex min-h-svh flex-col">

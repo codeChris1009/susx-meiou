@@ -184,6 +184,7 @@ export function OverviewDeck() {
     <main className="deck-page">
       <Deck
         label={t("present.title", { name: site.name })}
+        target="overview"
         slides={slides}
         onExit={exit}
       />
