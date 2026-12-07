@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-26T12:28:30.150Z",
+  "syncedAt": "2026-12-07T09:51:09.868Z",
   "projects": [
     {
       "repo": "demo-3js-Gallery0",
@@ -35,6 +35,17 @@
       "online": true
     },
     {
+      "repo": "Pardonomics",
+      "url": "https://pardonomics.susx.workers.dev/",
+      "host": "cloudflare",
+      "sourceUrl": "https://github.com/codeChris1009/Pardonomics",
+      "language": "TypeScript",
+      "title": "Pardonomics 火雞經濟學",
+      "description": "白宮赦免火雞 x 感恩節後股市: 用可查證的公開資料, 把 Turquant 火雞量化、Turketrics 火雞計量、GobbleAlpha 咯咯超額報酬做成一套誠實的趣味指標",
+      "pushedAt": "2026-12-06T22:07:12Z",
+      "online": true
+    },
+    {
       "repo": "pokemon-anti-org",
       "url": "https://codechris1009.github.io/pokemon-anti-org/",
       "host": "github-pages",
@@ -53,7 +64,7 @@
       "language": "TypeScript",
       "title": "I CHOOSE YOU｜就決定是你了 — 小智 · 二十六年 · 八個地區",
       "description": "一個睡過頭的少年，花了二十六年走到世界第一。八頂帽子的皮卡丘、每一代的招牌招式與王牌、伽勒爾的路卡利歐——從真新鎮出發，一路打到世界之巔。",
-      "pushedAt": "2026-11-17T14:44:31Z",
+      "pushedAt": "2026-12-01T15:14:54Z",
       "online": true
     },
     {
@@ -86,7 +97,7 @@
       "language": "TypeScript",
       "title": "Pokémon Rivals — The Final Wall｜寶可夢傳奇宿敵",
       "description": "十五位傳奇宿敵與世界錦標賽八大師的第一人稱十大維度檔案，以 Boss 戰的壓迫感重新呈現：WebGPU 風暴世界、AI 生成的競技場與電影感遭遇換場。",
-      "pushedAt": "2026-11-09T10:41:51Z",
+      "pushedAt": "2026-11-30T10:43:55Z",
       "online": true
     },
     {
