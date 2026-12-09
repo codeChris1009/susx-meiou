@@ -1,0 +1,16 @@
+// meiou-admin: the API behind the portfolio's admin mode, a TypeScript Worker behind Cloudflare Access
+// (docs/cv-site-design.md §7). CI/CD's Deploy admin job ships it from main; setup in admin/README.md
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "meiou-admin",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-29",
+  // Access guards the workers.dev URL; preview URLs would be more doors for it to guard
+  "workers_dev": true,
+  "preview_urls": false,
+  // TEAM_DOMAIN, POLICY_AUD, ADMIN_EMAIL and DISCORD_WEBHOOK_URL are secrets: the repository is public, and
+  // `wrangler deploy` keeps secrets but replaces vars. Without all of them the Worker answers 503 to everything
+  "vars": {
+    "SITE_ORIGIN": "https://susx-meiou.susx.workers.dev",
+  },
+}
