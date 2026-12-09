@@ -6,6 +6,7 @@ import {
   explain,
   needsSignIn,
   networkLabel,
+  refusalText,
   share,
   when,
 } from "./format"
@@ -53,5 +54,16 @@ describe("the admin mode's formats", () => {
     expect(needsSignIn({ kind: "status", status: 401 })).toBe(true)
     expect(needsSignIn({ kind: "status", status: 503 })).toBe(false)
     expect(needsSignIn({ kind: "shape" })).toBe(false)
+    expect(needsSignIn({ kind: "refused", refusal: "empty" })).toBe(false)
+  })
+
+  it("says why a draft cannot be saved, and passes on a reason it does not know", () => {
+    expect(explain({ kind: "refused", refusal: "placeholders" })).toBe(
+      refusalText("placeholders")
+    )
+    expect(refusalText("length")).toBe("不能超過 4,000 字")
+    expect(refusalText("period")).toContain("U+3002")
+    expect(refusalText("toString")).toBe("meiou-admin 不收這個草稿（toString）")
+    expect(refusalText("tone")).toBe("meiou-admin 不收這個草稿（tone）")
   })
 })

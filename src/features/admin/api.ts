@@ -88,6 +88,18 @@ const isDashboard = record({
 const isSession = record({
   admin: (value): value is true => value === true,
 })
+const isDraft = record({
+  key: text,
+  locale: text,
+  text,
+  saved_at: text,
+  /** The text the site publishes for the key now; null once the key is gone from the site */
+  published: maybe(text),
+  /** Whether the published text changed after the draft began, which stops the publishing */
+  stale: (value): value is boolean => typeof value === "boolean",
+})
+/** Why meiou-admin turned a draft down (Refusal in admin/src/drafts.ts) */
+const isRefusal = record({ refusal: text })
 
 export type Link = Checked<typeof isLink>
 export type Visit = Checked<typeof isVisit>
@@ -95,15 +107,17 @@ export type Event = Checked<typeof isEvent>
 export type Message = Checked<typeof isMessage>
 export type NewLink = Checked<typeof isNewLink>
 export type Dashboard = Checked<typeof isDashboard>
+export type Draft = Checked<typeof isDraft>
 
 /**
  * Why a call came back empty-handed: no answer the page may read (offline, or Access turned the call away before the
- * Worker saw it, which is how an expired or missing sign-in looks from here), an answer with an error status, or a
- * body in a shape this page does not know
+ * Worker saw it, which is how an expired or missing sign-in looks from here), an answer with an error status, a draft
+ * the Worker turned down and why, or a body in a shape this page does not know
  */
 export type Failure =
   | { readonly kind: "network" }
   | { readonly kind: "status"; readonly status: number }
+  | { readonly kind: "refused"; readonly refusal: string }
   | { readonly kind: "shape" }
 
 export type Result<T> =
@@ -119,7 +133,7 @@ const MARKER = "x-meiou-admin"
 async function call<T>(
   path: string,
   check: Check<T>,
-  init: { method?: "GET" | "POST"; json?: unknown } = {}
+  init: { method?: "GET" | "POST" | "PUT"; json?: unknown } = {}
 ): Promise<Result<T>> {
   let response: Response
   try {
@@ -140,7 +154,17 @@ async function call<T>(
     return { ok: false, failure: { kind: "network" } }
   }
   if (!response.ok) {
-    return { ok: false, failure: { kind: "status", status: response.status } }
+    // Only a draft turned down answers 400 with a reason; any other 400 has an empty body
+    const reason: unknown =
+      response.status === 400
+        ? await response.json().catch(() => undefined)
+        : undefined
+    return {
+      ok: false,
+      failure: isRefusal(reason)
+        ? { kind: "refused", refusal: reason.refusal }
+        : { kind: "status", status: response.status },
+    }
   }
   const body: unknown = await response.json().catch(() => undefined)
   return check(body)
@@ -169,6 +193,19 @@ export const messages = (days: number) =>
 /** The dashboard's figures over the last `days` days (docs/cv-site-design.md §14) */
 export const dashboard = (days: number) =>
   call(`/api/dashboard?days=${days}`, isDashboard)
+
+/** Every draft of the site's text, the latest saved first, each with the text it would replace */
+export const drafts = () => call("/api/drafts", listOf(isDraft))
+
+/**
+ * Saves `text` as the draft of `key` in `locale`, and answers with every draft. The published text itself drops the
+ * draft, which is how a draft goes back to the original: the API has no other way to remove one
+ */
+export const saveDraft = (key: string, locale: string, text: string) =>
+  call("/api/drafts", listOf(isDraft), {
+    method: "PUT",
+    json: { key, locale, text },
+  })
 
 /**
  * Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back`. It takes the way

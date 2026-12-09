@@ -65,6 +65,33 @@ export function Trouble({ failure }: { failure: Failure }) {
   )
 }
 
+/** A button for a step that throws text away: the first press asks, the second does it, and leaving it lets go */
+export function Confirm({
+  label,
+  disabled,
+  onConfirm,
+}: {
+  label: string
+  disabled: boolean
+  onConfirm: () => void
+}) {
+  const [asking, setAsking] = useState(false)
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={() => {
+        setAsking(!asking)
+        if (asking) onConfirm()
+      }}
+      onBlur={() => setAsking(false)}
+      className="admin-small pressable"
+    >
+      {asking ? `${label}：再按一次確定` : label}
+    </button>
+  )
+}
+
 const COPY = { idle: "複製", copied: "已複製", failed: "沒複製到，請手動選取" }
 
 /** Copies `text` to the clipboard, and says whether it did */

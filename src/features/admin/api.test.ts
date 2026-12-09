@@ -5,8 +5,10 @@ import { site } from "@/site"
 import {
   createLink,
   dashboard,
+  drafts,
   links,
   messages,
+  saveDraft,
   session,
   signInUrl,
   trackingUrl,
@@ -135,6 +137,65 @@ describe("meiou-admin's API", () => {
     expect(await dashboard(30)).toEqual({
       ok: false,
       failure: { kind: "shape" },
+    })
+  })
+
+  it("reads the drafts, and saves one with PUT", async () => {
+    const draft = {
+      key: "hero.title",
+      locale: "zh-TW",
+      text: "做出能用的東西",
+      saved_at: "2026-12-09T12:04:00.000Z",
+      published: "做出好用的東西",
+      stale: false,
+    }
+    let fetch = answer(json([draft]))
+    expect(await drafts()).toEqual({ ok: true, data: [draft] })
+    expect(fetch.mock.calls[0]?.[0]).toBe(`${site.admin}/api/drafts`)
+
+    fetch = answer(json([]))
+    expect(await saveDraft("hero.title", "zh-TW", "做出好用的東西")).toEqual({
+      ok: true,
+      data: [],
+    })
+    expect(fetch).toHaveBeenCalledWith(`${site.admin}/api/drafts`, {
+      method: "PUT",
+      credentials: "include",
+      redirect: "error",
+      headers: { "x-meiou-admin": "1", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        key: "hero.title",
+        locale: "zh-TW",
+        text: "做出好用的東西",
+      }),
+    })
+
+    answer(json([{ ...draft, published: null, stale: true }]))
+    expect(await drafts()).toEqual({
+      ok: true,
+      data: [{ ...draft, published: null, stale: true }],
+    })
+    answer(json([{ ...draft, stale: "no" }]))
+    expect(await drafts()).toEqual({ ok: false, failure: { kind: "shape" } })
+  })
+
+  it("passes on why a draft was turned down", async () => {
+    answer(json({ refusal: "placeholders" }, 400))
+    expect(await saveDraft("hero.title", "en-US", "Hi")).toEqual({
+      ok: false,
+      failure: { kind: "refused", refusal: "placeholders" },
+    })
+
+    // A malformed call answers 400 with nothing to read, and another status keeps its body to itself
+    answer(new Response(null, { status: 400 }))
+    expect(await saveDraft("hero.title", "en-US", "Hi")).toEqual({
+      ok: false,
+      failure: { kind: "status", status: 400 },
+    })
+    answer(json({ refusal: "key" }, 403))
+    expect(await saveDraft("hero.title", "en-US", "Hi")).toEqual({
+      ok: false,
+      failure: { kind: "status", status: 403 },
     })
   })
 
