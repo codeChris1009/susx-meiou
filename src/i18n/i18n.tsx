@@ -1,14 +1,22 @@
 /** The page's language and its messages, for every component under the root layout */
-import { createContext, useContext, useMemo, type ReactNode } from "react"
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react"
 
 import type source from "./messages/en-US.json"
 import { labelLang, type Locale } from "./locales"
+import { applyOverrides, NO_OVERRIDES, overrides, subscribe } from "./overrides"
 
 export type MessageKey = keyof typeof source
 export type Messages = Readonly<Record<MessageKey, string>>
 
 interface I18n {
   locale: Locale
+  /** The page's published messages */
   messages: Messages
   /** This page in another language: the home page's address, or a case's under that language */
   pathIn: (tag: Locale) => string
@@ -16,7 +24,12 @@ interface I18n {
   home: boolean
 }
 
-const I18nContext = createContext<I18n | null>(null)
+interface Context extends I18n {
+  /** The messages as the page shows them: the published ones, with the admin mode's overrides (./overrides) */
+  shown: Messages
+}
+
+const I18nContext = createContext<Context | null>(null)
 
 export function I18nProvider({
   locale,
@@ -25,16 +38,32 @@ export function I18nProvider({
   home,
   children,
 }: I18n & { children: ReactNode }) {
+  const replaced = useSyncExternalStore(
+    subscribe,
+    overrides,
+    () => NO_OVERRIDES
+  )[locale]
+  const shown = useMemo(
+    () => applyOverrides(messages, replaced),
+    [messages, replaced]
+  )
   return (
     <I18nContext.Provider
       value={useMemo(
-        () => ({ locale, messages, pathIn, home }),
-        [locale, messages, pathIn, home]
+        () => ({ locale, messages, shown, pathIn, home }),
+        [locale, messages, shown, pathIn, home]
       )}
     >
       {children}
     </I18nContext.Provider>
   )
+}
+
+/** The page's messages, published and as shown, for the admin mode's editor */
+export function useMessages() {
+  const i18n = useContext(I18nContext)
+  if (!i18n) throw new Error("useMessages outside <I18nProvider>")
+  return { published: i18n.messages, shown: i18n.shown }
 }
 
 type Vars = Readonly<Record<string, string | number>>
@@ -47,12 +76,15 @@ const fill = (text: string, vars?: Vars) =>
       )
     : text
 
-/** The page's language and how to read its messages; the functions keep their identity while the language does */
+/**
+ * The page's language and how to read its messages as shown. The functions keep their identity while the language and
+ * the shown text do: for a visitor, for as long as the page is open
+ */
 export function useI18n() {
   const i18n = useContext(I18nContext)
   if (!i18n) throw new Error("useI18n outside <I18nProvider>")
   return useMemo(() => {
-    const { locale, messages, pathIn, home } = i18n
+    const { locale, shown: messages, pathIn, home } = i18n
     return {
       locale,
       pathIn,

@@ -2,6 +2,7 @@
  * The admin mode's words and formats. Its interface is Traditional Chinese only, outside the site's i18n
  * (docs/cv-site-design.md §7), and it shows times in the browser's own time zone.
  */
+import { type Flaw, TEXT_LENGTH } from "@/i18n/text"
 import { pad } from "@/lib/format"
 
 import type { Failure } from "./api"
@@ -82,6 +83,25 @@ const STATUSES = new Map([
   [503, "後台暫時不能用：設定不完整，或 D1 寫不進去"],
 ])
 
+/** The rules a draft's text must keep (src/i18n/text.ts), and the two things meiou-admin checks besides */
+const REFUSALS: Readonly<Record<Flaw | "locale" | "key", string>> = {
+  locale: "這個語言還沒上線，不能改",
+  key: "網站上沒有這個鍵，可能已經被移除",
+  empty: "文字不能是空的",
+  length: `不能超過 ${amount(TEXT_LENGTH)} 字`,
+  spaces: "開頭和結尾不能有空白",
+  control: "有看不見的控制字元或 bidi 字元",
+  period: "不能用全形句號（U+3002）",
+  newline: "原文只有一行，草稿不能換行",
+  placeholders: "大括號裡的 placeholder 要跟原文完全一樣",
+}
+
+/** Why a draft cannot be saved: what flawOf found, or the reason meiou-admin turned it down */
+export const refusalText = (code: string) =>
+  Object.hasOwn(REFUSALS, code)
+    ? REFUSALS[code as keyof typeof REFUSALS]
+    : `meiou-admin 不收這個草稿（${code}）`
+
 /** What went wrong, said so Alan knows what to do next */
 export function explain(failure: Failure): string {
   switch (failure.kind) {
@@ -89,6 +109,8 @@ export function explain(failure: Failure): string {
       return "連不到 meiou-admin：可能離線，或 Access 擋下了這次請求（還沒登入、登入過期，或瀏覽器沒有送出 Access 的 cookie）"
     case "shape":
       return "meiou-admin 回的資料格式不對：網站和 Worker 的版本可能不一致"
+    case "refused":
+      return refusalText(failure.refusal)
     case "status":
       return (
         STATUSES.get(failure.status) ?? `meiou-admin 回應 ${failure.status}`
