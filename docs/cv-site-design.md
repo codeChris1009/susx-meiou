@@ -143,7 +143,7 @@
   3. 每次登入發 Discord 通知，帳號被盜用時馬上知道
   4. 正式網站維持 hash 型嚴格 CSP，文字一律當純文字輸出，不用 `innerHTML`；`connect-src` 加上 `meiou-admin` 的網址
   5. CORS 只允許正式網站（帶 credentials），每個請求要帶自訂標頭並檢查 `Origin`，只收 JSON：`workers.dev` 在 Public Suffix List 上，Alan 名下的 Worker 都算同一個 site，不能只靠 SameSite
-  6. Access 把 preflight 交給 Worker（Bypass OPTIONS requests to origin），Worker 對 preflight 只回 CORS 標頭
+  6. Access 把 preflight 交給 Worker（Bypass OPTIONS requests to origin），Worker 對 preflight 只回 CORS 標頭；2026-12-09 設定時發現 Worker 目的地的 application 在後台沒有 CORS 與 cookie 設定，preflight 會停在 Access，改用 Access API 開 `options_preflight_bypass`（PUT 整個 application），實測 preflight 由 Worker 回 204、未登入的 GET 仍是 Access 的 302、其他 origin 的 preflight 由 Worker 回 403
   7. API 回應 `Cache-Control: no-store`，每次寫入記稽核紀錄；後台 Worker 關掉 preview URL
   8. 每個 PR 合併前跑 security review
 - 儀表板照第 14 節做，不把聯絡訊息跟造訪連在一起（訊息本身有公司欄位）；L2、L3 個資和私人 PDF 之後再做（2026-12-09 使用者選擇）
