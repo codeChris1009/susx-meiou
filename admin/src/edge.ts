@@ -37,8 +37,9 @@ const UTF8_SEQUENCE =
 /** Trimmed off the end of what comes before a garbled part */
 const SEPARATORS = /[ ,;:/-]+$/
 
-const STRICT = new TextDecoder("utf-8", { fatal: true })
-const LENIENT = new TextDecoder("utf-8")
+// ignoreBOM keeps a leading U+FEFF, as Python's utf-8 codec in meiou-api does
+const STRICT = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
+const LENIENT = new TextDecoder("utf-8", { ignoreBOM: true })
 
 /** The fields of a request's `cf` the Worker keeps, the organization's name made readable */
 export function edgeOf(cf: Edge | undefined): Edge {

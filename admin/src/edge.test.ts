@@ -25,6 +25,10 @@ describe("readable", () => {
     expect(readable(name)).toBe("Example Telecom Co., Ltd.")
   })
 
+  it("keeps a byte order mark, as meiou-api does", () => {
+    expect(readable(garbled("\ufeff中文"))).toBe("\ufeff中文")
+  })
+
   it("shows what was lost when nothing comes before it", () => {
     expect(readable(garbled("地址"))).toBe("地� �")
   })

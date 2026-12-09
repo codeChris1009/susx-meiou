@@ -37,6 +37,10 @@ def test_keeps_what_comes_before_a_part_that_lost_bytes() -> None:
     assert readable(name) == "Example Telecom Co., Ltd."
 
 
+def test_keeps_a_byte_order_mark_as_the_admin_worker_does() -> None:
+    assert readable(garbled("\ufeff中文")) == "\ufeff中文"
+
+
 def test_shows_what_was_lost_when_nothing_comes_before_it() -> None:
     assert readable(garbled("地址")) == "地� �"
 
