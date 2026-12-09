@@ -1,4 +1,4 @@
-"""Cloudflare's HTTP API for the scripts beside the Worker (bench, tools), never for the Worker itself.
+"""Cloudflare's HTTP API for the scripts beside the Worker (the bench), never for the Worker itself.
 
 Reads CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID from the environment, as api/.env.example lists: locally from
 api/.env (`uv run --env-file .env python -m ...`), in CI from the repository secrets.
