@@ -3,7 +3,7 @@
  * is a bound parameter, and the API reaches no table or statement beyond the ones below: it cannot run other SQL or
  * delete anything (docs/cv-site-design.md §7)
  */
-import type { Edge } from "./notify"
+import type { Edge } from "./edge"
 
 /** A value D1 binds to a `?` placeholder */
 export type Param = string | number | null
