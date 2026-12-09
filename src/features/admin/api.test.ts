@@ -4,6 +4,7 @@ import { site } from "@/site"
 
 import {
   createLink,
+  dashboard,
   links,
   messages,
   session,
@@ -99,6 +100,42 @@ describe("meiou-admin's API", () => {
     fetch = answer(json([message]))
     expect(await messages(90)).toEqual({ ok: true, data: [message] })
     expect(fetch.mock.calls[0]?.[0]).toBe(`${site.admin}/api/messages?days=90`)
+  })
+
+  it("reads the dashboard for a period", async () => {
+    const figures = {
+      visits: 12,
+      linked: 3,
+      downloads: 2,
+      messages: 1,
+      reach: { works: 6, cases: 4, cv: 2 },
+      networks: { company: 3, consumer: 8, unknown: 1 },
+      companies: [{ organization: "Example Corp", visits: 3 }],
+      languages: [
+        { locale: "zh-TW", visits: 11 },
+        { locale: null, visits: 1 },
+      ],
+      cases: [
+        { slug: "fovea", views: 4, median_ms: 95_000, presents: 1 },
+        { slug: "overview", views: 0, median_ms: null, presents: 1 },
+      ],
+    }
+    const fetch = answer(json(figures))
+    expect(await dashboard(90)).toEqual({ ok: true, data: figures })
+    expect(fetch.mock.calls[0]?.[0]).toBe(`${site.admin}/api/dashboard?days=90`)
+
+    answer(json({ ...figures, reach: { works: 6, cases: 4 } }))
+    expect(await dashboard(30)).toEqual({
+      ok: false,
+      failure: { kind: "shape" },
+    })
+    answer(
+      json({ ...figures, cases: [{ ...figures.cases[0], median_ms: "95" }] })
+    )
+    expect(await dashboard(30)).toEqual({
+      ok: false,
+      failure: { kind: "shape" },
+    })
   })
 
   it("says why a call came back empty-handed", async () => {

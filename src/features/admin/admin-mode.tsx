@@ -1,12 +1,19 @@
 import "./admin.css"
 
 import { useEffect, useState } from "react"
-import { Inbox, Link2, LogOut, type LucideIcon } from "lucide-react"
+import {
+  ChartNoAxesColumn,
+  Inbox,
+  Link2,
+  LogOut,
+  type LucideIcon,
+} from "lucide-react"
 
 import { actionVariants } from "@/components/action"
 
 import { SIGN_OUT, session, signInUrl } from "./api"
 import { forget, remember, returning, signedIn, withoutSwitch } from "./flag"
+import { DashboardPanel } from "./dashboard-panel"
 import { explain } from "./format"
 import { LinksPanel } from "./links-panel"
 import { MessagesPanel } from "./messages-panel"
@@ -72,7 +79,7 @@ function SignIn({ note }: { note: string | null }) {
   )
 }
 
-type PanelName = "links" | "messages"
+type PanelName = "dashboard" | "links" | "messages"
 
 function Toolbar() {
   const [open, setOpen] = useState<PanelName | null>(null)
@@ -81,6 +88,11 @@ function Toolbar() {
   return (
     <>
       <nav lang="zh-TW" aria-label="後台" className="admin-bar">
+        <Tool
+          label="儀表板"
+          icon={ChartNoAxesColumn}
+          onClick={() => setOpen("dashboard")}
+        />
         <Tool label="追蹤連結" icon={Link2} onClick={() => setOpen("links")} />
         <Tool
           label="聯絡訊息"
@@ -98,6 +110,9 @@ function Toolbar() {
           <LogOut aria-hidden className="size-4" />
         </a>
       </nav>
+      <Panel title="儀表板" open={open === "dashboard"} onClose={close}>
+        <DashboardPanel />
+      </Panel>
       <Panel title="追蹤連結" open={open === "links"} onClose={close}>
         <LinksPanel />
       </Panel>

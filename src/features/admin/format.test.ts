@@ -6,6 +6,7 @@ import {
   explain,
   needsSignIn,
   networkLabel,
+  share,
   when,
 } from "./format"
 
@@ -25,6 +26,15 @@ describe("the admin mode's formats", () => {
     expect(duration(45_000)).toBe("45 秒")
     expect(duration(125_000)).toBe("2 分 05 秒")
     expect(duration(3_720_000)).toBe("1 小時 02 分")
+  })
+
+  it("gives a share as a whole percentage that never rounds a few to none or all", () => {
+    expect(share(12, 25)).toBe("48%")
+    expect(share(1, 400)).toBe("<1%")
+    expect(share(399, 400)).toBe(">99%")
+    expect(share(0, 25)).toBe("0%")
+    expect(share(25, 25)).toBe("100%")
+    expect(share(0, 0)).toBe("0%")
   })
 
   it("names events and networks, and passes on what it does not know", () => {
