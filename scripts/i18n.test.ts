@@ -4,8 +4,9 @@ import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import { LOCALES, SOURCE, htmlLang } from "../src/i18n/locales.ts"
+import { placeholders } from "../src/i18n/text.ts"
 import type { Translation } from "../src/i18n/translation.ts"
-import { placeholders, sourceHash } from "./i18n-messages.ts"
+import { sourceHash } from "./i18n-messages.ts"
 
 const read = (tag: string): unknown =>
   JSON.parse(

@@ -11,10 +11,6 @@ export type Draft = Readonly<Record<string, Translation | string>>
 export const sourceHash = (text: string) =>
   createHash("sha256").update(text).digest("hex").slice(0, 8)
 
-/** `{name}` placeholders in a message, sorted, so a translation can be held to its source's */
-export const placeholders = (text: string) =>
-  [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
-
 /**
  * Stamps a translation file against its source: a bare string becomes a machine translation of the current source
  * text, a stamped entry is kept as it is, and keys the source no longer has are dropped. Keys follow the source's order.
