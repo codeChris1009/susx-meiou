@@ -17,7 +17,9 @@ import {
 } from "vitest"
 import { ASSERTION } from "./access"
 import type { Env } from "./config"
-import type { Edge, Post } from "./notify"
+import type { Edge } from "./edge"
+import type { Post } from "./notify"
+import { garbled } from "../test/garbled"
 import { sqlite } from "../test/sqlite"
 import { createWorker, LABEL_LENGTH, MARKER } from "./app"
 
@@ -404,6 +406,23 @@ describe("sign-ins", () => {
     const second = await call({ [ASSERTION]: await token({ iat: now() + 1 }) })
     expect((await send("/api/session", second)).status).toBe(200)
     expect(sent).toHaveLength(2)
+  })
+
+  it("names the network readably when Cloudflare passes its name on garbled", async () => {
+    const { send, sent, db } = harness()
+    const cf = {
+      asOrganization: `Example Telecom Co., Ltd., ${garbled("中文地址:台北市")}`,
+      country: "TW",
+    }
+    expect((await send("/api/session", await call(), cf)).status).toBe(200)
+    expect(sent.map(({ body }) => body)).toEqual([
+      expect.objectContaining({
+        content: "後台登入 · Example Telecom Co., Ltd. · TW",
+      }),
+    ])
+    expect(db.raw.prepare("SELECT organization FROM logins").all()).toEqual([
+      { organization: "Example Telecom Co., Ltd." },
+    ])
   })
 
   it("serves nothing past Access's check while D1 cannot record the sign-in", async () => {

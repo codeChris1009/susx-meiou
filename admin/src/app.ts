@@ -19,7 +19,8 @@
  */
 import { authenticate, type Keys, type Verdict } from "./access"
 import { configure, type Config, type Env } from "./config"
-import { announce, loginNotice, type Edge, type Post } from "./notify"
+import { edgeOf, type Edge } from "./edge"
+import { announce, loginNotice, type Post } from "./notify"
 import { createLink, firstSeen, links, messages, visits } from "./store"
 
 /** The header every API call carries */
@@ -72,7 +73,7 @@ export function createWorker({
   ): Promise<Verdict | "unrecorded"> {
     const verdict = await authenticate(request, config, keys)
     if (verdict.kind !== "admin") return verdict
-    const edge = request.cf ?? {}
+    const edge = edgeOf(request.cf)
     try {
       if (await firstSeen(config.db, verdict.token, edge, now())) {
         context.waitUntil(announce(post, config.webhook, loginNotice(edge)))

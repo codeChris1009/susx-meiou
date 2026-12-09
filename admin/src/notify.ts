@@ -4,12 +4,7 @@
  * summary, sent once after the response with no retry, values as plain text, no pings, no link previews, and the
  * webhook URL never logged
  */
-
-/** Where Cloudflare's edge places a request: the network's organization and the country */
-export interface Edge {
-  readonly asOrganization?: string
-  readonly country?: string
-}
+import type { Edge } from "./edge"
 
 /** How the Worker reaches Discord: `fetch`, or a stand-in in tests */
 export type Post = (url: string, init: RequestInit) => Promise<Response>
