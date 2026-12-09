@@ -11,8 +11,16 @@ src/
 ├── app.ts      # the routes, CORS, and the headers on every response
 ├── access.ts   # checks Access's token: signature, issuer, audience, expiry, and Alan's email
 ├── config.ts   # the settings, checked: while any is missing or malformed, every request gets 503
-└── notify.ts   # the Discord notice each login sends
+├── notify.ts   # the Discord notice each sign-in sends
+└── store.ts    # the D1 statements: sign-ins, tracking links and visits, contact messages
+test/
+└── sqlite.ts   # D1 for the tests: an in-memory SQLite with api/migrations applied
 ```
+
+It shares the D1 database `meiou` with meiou-api; the schema and its migrations live in api/migrations and the API
+workflow applies them. The first request with each Access token, on any path, records the sign-in in the `logins`
+table (the token's SHA-256, never the token) and sends the Discord notice; while D1 cannot record it, the Worker
+serves nothing past Access's check
 
 `pnpm check` at the repository root lints, type-checks and tests it; CI/CD's Deploy admin job deploys it from main.
 
