@@ -1,0 +1,11 @@
+{
+  /* The admin Worker's tests: they run in Vitest on Node and stand a real SQLite in for D1, so they get Node's types,
+     which the Worker's own code (tsconfig.admin.json) must not use */
+  "extends": "./tsconfig.admin.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.admin-test.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": ["admin"],
+  "exclude": []
+}

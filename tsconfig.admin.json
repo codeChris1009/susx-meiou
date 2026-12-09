@@ -21,5 +21,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["admin"]
+  "include": ["admin"],
+  /* Tests run in Node and read the schema with node:sqlite: tsconfig.admin-test.json checks them with Node's types */
+  "exclude": ["admin/**/*.test.ts", "admin/test"]
 }

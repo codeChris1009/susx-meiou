@@ -18,7 +18,8 @@ import {
 import { ASSERTION } from "./access"
 import type { Env } from "./config"
 import type { Edge, Post } from "./notify"
-import { createWorker, MARKER } from "./app"
+import { sqlite } from "../test/sqlite"
+import { createWorker, LABEL_LENGTH, MARKER } from "./app"
 
 const SITE = "https://site.example"
 const TEAM = "https://team.cloudflareaccess.com"
@@ -80,9 +81,16 @@ function logged(): string {
   return calls.flat().join("\n")
 }
 
+/** The moment the Worker takes for now */
+const NOW = new Date("2026-12-09T12:00:00.000Z")
+
+/** A Worker over a fresh database; `env` replaces the settings, and may take `DB` away */
 function harness(env: Env = ENV, post?: Post) {
   const sent: { url: string; body: unknown }[] = []
+  const db = sqlite()
+  const settings: Env = { DB: db, ...env }
   const worker = createWorker({
+    now: () => NOW,
     keys: () => createLocalJWKSet({ keys: [published] }),
     post:
       post ??
@@ -98,13 +106,13 @@ function harness(env: Env = ENV, post?: Post) {
       new Request(`https://admin.example${path}`, init),
       { cf }
     )
-    const response = await worker.fetch(request, env, {
+    const response = await worker.fetch(request, settings, {
       waitUntil: (promise) => pending.push(promise),
     })
     await Promise.all(pending)
     return response
   }
-  return { sent, send }
+  return { sent, send, db }
 }
 
 /** A header to set, or `null` to leave out */
@@ -131,13 +139,16 @@ function read(response: Response, names: string[]) {
 }
 
 describe("settings", () => {
-  it.each(Object.keys(ENV))("serves nothing without %s", async (name) => {
-    const { send } = harness({ ...ENV, [name]: undefined })
-    const response = await send("/api/session", await call())
-    expect(response.status).toBe(503)
-    expect(response.headers.get("Access-Control-Allow-Origin")).toBeNull()
-    expect(logged()).toContain(name)
-  })
+  it.each([...Object.keys(ENV), "DB"])(
+    "serves nothing without %s",
+    async (name) => {
+      const { send } = harness({ ...ENV, [name]: undefined })
+      const response = await send("/api/session", await call())
+      expect(response.status).toBe(503)
+      expect(response.headers.get("Access-Control-Allow-Origin")).toBeNull()
+      expect(logged()).toContain(name)
+    }
+  )
 
   it.each([
     ["SITE_ORIGIN", "site.example"],
@@ -284,7 +295,7 @@ describe("GET /api/session", () => {
       "Access-Control-Allow-Origin": SITE,
       "Access-Control-Allow-Credentials": "true",
       "Access-Control-Allow-Methods": "GET",
-      "Access-Control-Allow-Headers": MARKER,
+      "Access-Control-Allow-Headers": `${MARKER}, Content-Type`,
     })
     const other = await preflight("https://x.susx.workers.dev")
     expect(other.status).toBe(403)
@@ -294,6 +305,10 @@ describe("GET /api/session", () => {
   it.each([
     ["POST", "/api/session", 405],
     ["GET", "/api/drafts", 404],
+    ["DELETE", "/api/links", 405],
+    ["POST", "/api/messages", 405],
+    ["GET", "/api/links/ABCDEF", 404],
+    ["GET", "/api/links/abc", 404],
     ["GET", "/", 404],
     ["POST", "/login", 405],
   ])("answers %s %s with %i", async (method, path, status) => {
@@ -361,4 +376,240 @@ describe("GET /login", () => {
     expect(logged()).toContain("Discord could not be reached (TypeError)")
     expect(logged()).not.toContain("s3cr3t")
   })
+})
+
+describe("sign-ins", () => {
+  it("records each token once and tells Discord on its first request, whatever the path", async () => {
+    const { send, sent, db } = harness()
+    const first = await call()
+    const cf = { asOrganization: "HiNet", country: "TW" }
+    expect((await send("/api/links", first, cf)).status).toBe(200)
+    expect((await send("/api/session", first, cf)).status).toBe(200)
+    expect((await send("/login", first, cf)).status).toBe(303)
+    expect(sent.map(({ body }) => body)).toEqual([
+      expect.objectContaining({ content: "後台登入 · HiNet · TW" }),
+    ])
+    const rows = db.raw.prepare("SELECT * FROM logins").all()
+    expect(rows).toEqual([
+      {
+        token: expect.stringMatching(/^[\da-f]{64}$/),
+        at: NOW.toISOString(),
+        organization: "HiNet",
+        country: "TW",
+      },
+    ])
+    const raw = new Headers(first.headers).get(ASSERTION) ?? ""
+    expect(JSON.stringify(rows)).not.toContain(raw)
+
+    const second = await call({ [ASSERTION]: await token({ iat: now() + 1 }) })
+    expect((await send("/api/session", second)).status).toBe(200)
+    expect(sent).toHaveLength(2)
+  })
+
+  it("serves nothing past Access's check while D1 cannot record the sign-in", async () => {
+    const { send, sent, db } = harness()
+    db.raw.exec("DROP TABLE logins")
+    expect((await send("/api/session", await call())).status).toBe(503)
+    const login = await send("/login", {
+      headers: { [ASSERTION]: await token() },
+    })
+    expect(login.status).toBe(503)
+    expect(sent).toEqual([])
+    expect(logged()).toContain("the sign-in could not be recorded")
+  })
+
+  it("records nothing for a token that is not Alan's", async () => {
+    const { send, db } = harness()
+    const eve = await call({
+      [ASSERTION]: await token({ email: "eve@example.com" }),
+    })
+    expect((await send("/api/session", eve)).status).toBe(403)
+    expect(db.raw.prepare("SELECT * FROM logins").all()).toEqual([])
+  })
+})
+
+/** A JSON POST from the admin mode */
+async function post(
+  body: unknown,
+  type = "application/json"
+): Promise<RequestInit> {
+  const init = await call({ "Content-Type": type })
+  return { ...init, method: "POST", body: JSON.stringify(body) }
+}
+
+describe("links", () => {
+  it("makes a link and lists it, newest first", async () => {
+    const { send } = harness()
+    const made = await send(
+      "/api/links",
+      await post({ label: "  Acme · SWE  " })
+    )
+    expect(made.status).toBe(201)
+    const { code, url } = (await made.json()) as { code: string; url: string }
+    expect(code).toMatch(/^[a-hjkmnp-z2-9]{6}$/)
+    expect(url).toBe(`${SITE}/?r=${code}`)
+    await send("/api/links", await post({ label: "Beta" }))
+    const listed = await send("/api/links", await call())
+    expect(listed.status).toBe(200)
+    expect(await listed.json()).toEqual([
+      expect.objectContaining({ label: "Beta", visits: 0, companies: null }),
+      expect.objectContaining({
+        code,
+        label: "Acme · SWE",
+        first_opened_at: null,
+      }),
+    ])
+  })
+
+  it.each([
+    ["no label", {}, "application/json"],
+    ["an empty label", { label: "   " }, "application/json"],
+    [
+      "a label too long",
+      { label: "字".repeat(LABEL_LENGTH + 1) },
+      "application/json",
+    ],
+    ["a label that is not text", { label: 7 }, "application/json"],
+    ["a body that is not an object", ["Acme"], "application/json"],
+    ["a form", { label: "Acme" }, "text/plain"],
+  ])("refuses %s", async (_, body, type) => {
+    const { send, db } = harness()
+    expect((await send("/api/links", await post(body, type))).status).toBe(400)
+    expect(db.raw.prepare("SELECT * FROM links").all()).toEqual([])
+  })
+
+  it("takes a label of exactly the longest length", async () => {
+    const response = await harness().send(
+      "/api/links",
+      await post({ label: "字".repeat(LABEL_LENGTH) })
+    )
+    expect(response.status).toBe(201)
+  })
+
+  it("shows a link's visits in order, each with what the visitor did", async () => {
+    const { send, db } = harness()
+    db.raw.exec(`
+      INSERT INTO links (id, code, label) VALUES (1, 'k3f9x2', 'Acme'), (2, 'zzzzzz', 'Other');
+      INSERT INTO visits (id, link_id, started_at, organization, network, country, locale) VALUES
+        ('${"b".repeat(36)}', 1, '2026-12-08T10:00:00.000Z', 'Acme Corp', 'company', 'JP', 'ja'),
+        ('${"a".repeat(36)}', 1, '2026-12-08T09:00:00.000Z', NULL, 'consumer', 'TW', 'zh-TW'),
+        ('${"c".repeat(36)}', 2, '2026-12-08T08:00:00.000Z', NULL, 'unknown', NULL, NULL);
+      INSERT INTO events (visit_id, at, type, target, ms) VALUES
+        ('${"b".repeat(36)}', '2026-12-08T10:00:05.000Z', 'view', 'case/fovea', NULL),
+        ('${"b".repeat(36)}', '2026-12-08T10:00:01.000Z', 'open', NULL, NULL),
+        ('${"b".repeat(36)}', '2026-12-08T10:02:05.000Z', 'leave', 'case/fovea', 120000);
+    `)
+    const response = await send("/api/links/k3f9x2", await call())
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual([
+      {
+        started_at: "2026-12-08T09:00:00.000Z",
+        organization: null,
+        network: "consumer",
+        country: "TW",
+        locale: "zh-TW",
+        events: [],
+      },
+      {
+        started_at: "2026-12-08T10:00:00.000Z",
+        organization: "Acme Corp",
+        network: "company",
+        country: "JP",
+        locale: "ja",
+        events: [
+          {
+            at: "2026-12-08T10:00:01.000Z",
+            type: "open",
+            target: null,
+            ms: null,
+          },
+          {
+            at: "2026-12-08T10:00:05.000Z",
+            type: "view",
+            target: "case/fovea",
+            ms: null,
+          },
+          {
+            at: "2026-12-08T10:02:05.000Z",
+            type: "leave",
+            target: "case/fovea",
+            ms: 120000,
+          },
+        ],
+      },
+    ])
+    expect((await send("/api/links/abcdef", await call())).status).toBe(404)
+  })
+
+  it("answers the site's preflight for a new link", async () => {
+    const response = await harness().send("/api/links", {
+      method: "OPTIONS",
+      headers: {
+        Origin: SITE,
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": `${MARKER}, content-type`,
+      },
+    })
+    expect(response.status).toBe(204)
+    expect(read(response, ["Access-Control-Allow-Methods"])).toEqual({
+      "Access-Control-Allow-Methods": "GET, POST",
+    })
+  })
+
+  it("makes nothing for a call without the admin header", async () => {
+    const { send, db } = harness()
+    const init = await post({ label: "Acme" })
+    const headers = new Headers(init.headers)
+    headers.delete(MARKER)
+    expect((await send("/api/links", { ...init, headers })).status).toBe(403)
+    expect(db.raw.prepare("SELECT * FROM links").all()).toEqual([])
+  })
+})
+
+describe("GET /api/messages", () => {
+  function seeded() {
+    const h = harness()
+    h.db.raw.exec(`
+      INSERT INTO messages (id, received_at, name, email, company, body, locale) VALUES
+        (1, '2026-11-01T00:00:00.000Z', 'Old', 'old@example.com', NULL, 'Hi', 'en-US'),
+        (2, '2026-12-01T00:00:00.000Z', 'Mid', 'mid@example.com', 'Acme', 'Hello', 'ja'),
+        (3, '2026-12-09T11:00:00.000Z', 'New', 'new@example.com', NULL, 'Hey', NULL);
+    `)
+    return h
+  }
+
+  it("lists the last 30 days, newest first", async () => {
+    const response = await seeded().send("/api/messages", await call())
+    expect(response.status).toBe(200)
+    const body = (await response.json()) as { name: string }[]
+    expect(body.map(({ name }) => name)).toEqual(["New", "Mid"])
+    expect(body[1]).toEqual({
+      id: 2,
+      received_at: "2026-12-01T00:00:00.000Z",
+      name: "Mid",
+      email: "mid@example.com",
+      company: "Acme",
+      body: "Hello",
+      locale: "ja",
+    })
+  })
+
+  it("looks back as many days as asked", async () => {
+    const { send } = seeded()
+    const all = await send("/api/messages?days=365", await call())
+    expect(((await all.json()) as unknown[]).length).toBe(3)
+    const one = await send("/api/messages?days=1", await call())
+    expect(((await one.json()) as unknown[]).length).toBe(1)
+  })
+
+  it.each(["0", "366", "1.5", "-1", "", "30x", "0030"])(
+    "refuses days=%s",
+    async (days) => {
+      const response = await seeded().send(
+        `/api/messages?days=${days}`,
+        await call()
+      )
+      expect(response.status).toBe(400)
+    }
+  )
 })

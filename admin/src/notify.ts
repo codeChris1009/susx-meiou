@@ -1,7 +1,6 @@
 /**
- * The Discord notice `/login` sends, so a login Alan did not make shows at once (docs/cv-site-design.md §7). Only that
- * way in sends it: a token first used on another path sends none, which is safe while the API holds no data, and §7
- * says what changes before it does. The same rules as the API's notices (api/src/meiou/kernel/notify.py): a short
+ * The Discord notice each sign-in sends, on the first request with its token whatever the path, so a login Alan did
+ * not make shows at once (docs/cv-site-design.md §7). The same rules as the API's notices (api/src/meiou/kernel/notify.py): a short
  * summary, sent once after the response with no retry, values as plain text, no pings, no link previews, and the
  * webhook URL never logged
  */
