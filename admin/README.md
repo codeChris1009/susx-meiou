@@ -31,8 +31,15 @@ Once, after the first deploy from main. Until it is done the Worker answers 503 
    - Login methods: GitHub only
    - Session duration: 8 hours
    - Copy the Application Audience (AUD) tag of **this** application; each one has its own
-   - An application whose destination is a Worker has no CORS or cookie settings in the dashboard, so preflights stop
-     at Access; until the admin mode's first call from the portfolio ships, nothing sends one
+   - Preflights: an application whose destination is a Worker has no CORS or cookie settings in the dashboard, and
+     Access answers every OPTIONS request with 403, since browsers send no cookie with it. Turn on
+     `options_preflight_bypass` through the API instead, so the Worker answers preflights itself (it allows only the
+     portfolio's origin). With a token that has Account → Access: Apps and Policies → Edit, read the application with
+     `GET /accounts/<account>/access/apps`, then `PUT /accounts/<account>/access/apps/<id>` the same object without
+     `id`, `aud`, `created_at`, `updated_at` and `cors_headers`, and with `"options_preflight_bypass": true` (PUT
+     replaces the whole application). Delete the token afterwards. Check:
+     `curl -si -X OPTIONS -H 'Origin: https://susx-meiou.susx.workers.dev' -H 'Access-Control-Request-Method: GET' https://meiou-admin.susx.workers.dev/api/session`
+     answers 204 with `access-control-allow-origin`, and a GET without a session still gets Access's 302
 3. **Secrets.** Workers & Pages → meiou-admin → Settings → Variables and Secrets → Add, type **Secret** for each of
    the four (a plain-text variable is replaced by the next `wrangler deploy`):
 
