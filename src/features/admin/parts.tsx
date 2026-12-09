@@ -22,6 +22,34 @@ export function Outcome<T>({
   return children(result.data)
 }
 
+/** A choice of how many days back a panel looks */
+export function PeriodField({
+  periods,
+  days,
+  onChange,
+}: {
+  periods: readonly number[]
+  days: number
+  onChange: (days: number) => void
+}) {
+  return (
+    <label className="admin-field admin-period">
+      <span>期間</span>
+      <select
+        value={days}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="admin-input"
+      >
+        {periods.map((n) => (
+          <option key={n} value={n}>
+            最近 {n} 天
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
 /** What went wrong, with a way to sign in again when that could fix it */
 export function Trouble({ failure }: { failure: Failure }) {
   return (

@@ -7,6 +7,7 @@
  * - `GET /api/links`, `POST /api/links` (`{"label": "..."}`), `GET /api/links/<code>`: the tracking links, a new one,
  *   and the visits one brought
  * - `GET /api/messages?days=<1-365>`: contact messages from the last `days` days (default 30)
+ * - `GET /api/dashboard?days=<1-180>`: the dashboard's figures over the last `days` days (default 30)
  *
  * The first request with each Access token, on any path, records the sign-in in D1 and sends a Discord notice, so a
  * session Alan did not start shows at once even if it never opens `/login`. While D1 cannot record it, nothing past
@@ -21,7 +22,14 @@ import { authenticate, type Keys, type Verdict } from "./access"
 import { configure, type Config, type Env } from "./config"
 import { edgeOf, type Edge } from "./edge"
 import { announce, loginNotice, type Post } from "./notify"
-import { createLink, firstSeen, links, messages, visits } from "./store"
+import {
+  createLink,
+  dashboard,
+  firstSeen,
+  links,
+  messages,
+  visits,
+} from "./store"
 
 /** The header every API call carries */
 export const MARKER = "x-meiou-admin"
@@ -44,8 +52,17 @@ export interface Dependencies {
 /** The longest label a link takes, in characters */
 export const LABEL_LENGTH = 100
 
+/** How far back a `?days=` may reach, and what its absence means */
+interface Period {
+  readonly fallback: number
+  readonly most: number
+}
+
 /** How far back the messages panel may look: the retention job deletes messages after 365 days */
-const MESSAGE_DAYS = { fallback: 30, most: 365 }
+const MESSAGE_DAYS: Period = { fallback: 30, most: 365 }
+
+/** How far back the dashboard may look: meiou-api keeps a visit's details for 180 days, then only monthly totals */
+const DASHBOARD_DAYS: Period = { fallback: 30, most: 180 }
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -121,7 +138,11 @@ export function createWorker({
 
 /** The API routes: which methods each path takes */
 function route(pathname: string): readonly string[] | null {
-  if (pathname === "/api/session" || pathname === "/api/messages") {
+  if (
+    pathname === "/api/session" ||
+    pathname === "/api/messages" ||
+    pathname === "/api/dashboard"
+  ) {
     return ["GET"]
   }
   if (pathname === "/api/links") return ["GET", "POST"]
@@ -161,10 +182,14 @@ async function api(
     Response.json(body, { status, headers: { ...GUARDS, ...cors } })
   const { db } = config
   if (url.pathname === "/api/session") return json({ admin: true })
+  const days = url.searchParams.get("days")
   if (url.pathname === "/api/messages") {
-    const days = messageDays(url.searchParams.get("days"))
-    if (days === null) return reply(400, cors)
-    return json(await messages(db, new Date(now().getTime() - days * DAY_MS)))
+    const since = sinceOf(days, MESSAGE_DAYS, now())
+    return since ? json(await messages(db, since)) : reply(400, cors)
+  }
+  if (url.pathname === "/api/dashboard") {
+    const since = sinceOf(days, DASHBOARD_DAYS, now())
+    return since ? json(await dashboard(db, since)) : reply(400, cors)
   }
   if (url.pathname === "/api/links") {
     if (request.method === "GET") return json(await links(db))
@@ -179,12 +204,16 @@ async function api(
   return found === null ? reply(404, cors) : json(found)
 }
 
-/** `?days=`: absent for the default, else a whole number of days the messages are still kept for */
-function messageDays(value: string | null): number | null {
-  if (value === null) return MESSAGE_DAYS.fallback
-  if (!/^\d{1,3}$/.test(value)) return null
-  const days = Number(value)
-  return days >= 1 && days <= MESSAGE_DAYS.most ? days : null
+/**
+ * When the last `?days=` days began: absent for the period's default, else a whole number of days from 1 to its most;
+ * null for anything else
+ */
+function sinceOf(value: string | null, period: Period, now: Date): Date | null {
+  if (value !== null && !/^\d{1,3}$/.test(value)) return null
+  const days = value === null ? period.fallback : Number(value)
+  return days >= 1 && days <= period.most
+    ? new Date(now.getTime() - days * DAY_MS)
+    : null
 }
 
 /** The label of a new link: JSON `{"label": "..."}`, trimmed, 1 to `LABEL_LENGTH` characters; null for anything else */

@@ -4,7 +4,7 @@ import { MESSAGE_RETENTION_DAYS } from "@/features/privacy/notice"
 
 import { messages } from "./api"
 import { when } from "./format"
-import { Outcome } from "./parts"
+import { Outcome, PeriodField } from "./parts"
 import { useCall } from "./use-call"
 
 /** How far back the panel looks, in days; the last is everything the API still keeps */
@@ -18,20 +18,7 @@ export function MessagesPanel() {
 
   return (
     <>
-      <label className="admin-field admin-period">
-        <span>期間</span>
-        <select
-          value={days}
-          onChange={(e) => setDays(Number(e.target.value))}
-          className="admin-input"
-        >
-          {PERIODS.map((n) => (
-            <option key={n} value={n}>
-              最近 {n} 天
-            </option>
-          ))}
-        </select>
-      </label>
+      <PeriodField periods={PERIODS} days={days} onChange={setDays} />
       <Outcome result={result}>
         {(rows) =>
           rows.length === 0 ? (

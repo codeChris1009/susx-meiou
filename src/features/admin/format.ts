@@ -37,6 +37,24 @@ export function duration(ms: number): string {
   return `${Math.floor(minutes / 60)} 小時 ${pad(minutes % 60)} 分`
 }
 
+const AMOUNT = new Intl.NumberFormat("zh-TW")
+
+/** A count with its thousands grouped: "1,284" */
+export const amount = (n: number) => AMOUNT.format(n)
+
+/**
+ * `part` as a whole percentage of `whole`: "48%". A share that rounds to 0 or 100 but is neither reads "<1%" or
+ * ">99%", so a few visits never look like none or all of them
+ */
+export function share(part: number, whole: number): string {
+  if (part <= 0 || whole <= 0) return "0%"
+  if (part >= whole) return "100%"
+  const percent = Math.round((part / whole) * 100)
+  if (percent < 1) return "<1%"
+  if (percent > 99) return ">99%"
+  return `${percent}%`
+}
+
 /** The beacon's event types (features/tracking/beacon.ts) */
 const EVENTS = new Map([
   ["open", "開啟"],

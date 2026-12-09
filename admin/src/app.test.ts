@@ -632,3 +632,85 @@ describe("GET /api/messages", () => {
     }
   )
 })
+
+describe("GET /api/dashboard", () => {
+  /** Three visits: two days ago, 60 days ago and 200 days ago, past the 180 days a visit is kept in detail */
+  function seeded() {
+    const h = harness()
+    h.db.raw.exec(`
+      INSERT INTO visits (id, started_at, network, locale) VALUES
+        ('${"a".repeat(36)}', '2026-12-07T12:00:00.000Z', 'consumer', 'ja'),
+        ('${"b".repeat(36)}', '2026-10-10T12:00:00.000Z', 'consumer', 'ja'),
+        ('${"c".repeat(36)}', '2026-05-23T12:00:00.000Z', 'consumer', 'ja');
+      INSERT INTO events (visit_id, at, type, target, ms) VALUES
+        ('${"a".repeat(36)}', '2026-12-07T12:00:05.000Z', 'download', 'ja', NULL);
+    `)
+    return h
+  }
+
+  it("sums up the last 30 days for the site", async () => {
+    const response = await seeded().send("/api/dashboard", await call())
+    expect(response.status).toBe(200)
+    expect(read(response, ["Access-Control-Allow-Origin"])).toEqual({
+      "Access-Control-Allow-Origin": SITE,
+    })
+    expect(await response.json()).toEqual({
+      visits: 1,
+      linked: 0,
+      downloads: 1,
+      messages: 0,
+      reach: { works: 0, cases: 0, cv: 1 },
+      networks: { company: 0, consumer: 1, unknown: 0 },
+      companies: [],
+      languages: [{ locale: "ja", visits: 1 }],
+      cases: [],
+    })
+  })
+
+  it("looks back as many days as asked, up to the 180 visits are kept for", async () => {
+    const { send } = seeded()
+    const visits = async (days: number) =>
+      (
+        (await (
+          await send(`/api/dashboard?days=${days}`, await call())
+        ).json()) as { visits: number }
+      ).visits
+    expect(await visits(1)).toBe(0)
+    expect(await visits(90)).toBe(2)
+    expect(await visits(180)).toBe(2)
+  })
+
+  it.each(["0", "181", "365", "1.5", "-1", "", "30x", "0030"])(
+    "refuses days=%s",
+    async (days) => {
+      const response = await seeded().send(
+        `/api/dashboard?days=${days}`,
+        await call()
+      )
+      expect(response.status).toBe(400)
+    }
+  )
+
+  it("answers the site's preflight, for reading only", async () => {
+    const response = await harness().send("/api/dashboard", {
+      method: "OPTIONS",
+      headers: {
+        Origin: SITE,
+        "Access-Control-Request-Method": "GET",
+        "Access-Control-Request-Headers": MARKER,
+      },
+    })
+    expect(response.status).toBe(204)
+    expect(read(response, ["Access-Control-Allow-Methods"])).toEqual({
+      "Access-Control-Allow-Methods": "GET",
+    })
+  })
+
+  it("shows nothing to a call without the admin header", async () => {
+    const response = await seeded().send(
+      "/api/dashboard",
+      await call({ [MARKER]: null })
+    )
+    expect(response.status).toBe(403)
+  })
+})

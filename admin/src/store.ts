@@ -219,3 +219,162 @@ export async function messages(db: Database, since: Date): Promise<Message[]> {
     .all<Message>()
   return results
 }
+
+/**
+ * The dashboard (docs/cv-site-design.md §14) over the visits that started since a moment. `reach` counts the visits
+ * that opened a work in the gallery, opened a case page, and downloaded the CV: each a share of every visit, not the
+ * steps of a funnel, since the CV can be downloaded from the first screen and a case page opened straight from a link
+ */
+export interface Dashboard {
+  readonly visits: number
+  /** Visits a tracking link brought */
+  readonly linked: number
+  /** Times the CV was downloaded during these visits */
+  readonly downloads: number
+  /** Contact messages received in the same time; they are not tied to visits (§7) */
+  readonly messages: number
+  readonly reach: {
+    readonly works: number
+    readonly cases: number
+    readonly cv: number
+  }
+  readonly networks: {
+    readonly company: number
+    readonly consumer: number
+    readonly unknown: number
+  }
+  /** Visits from each company network, most first */
+  readonly companies: readonly Company[]
+  /** Visits by the browser's language, most first; `locale` is null when the page sent none */
+  readonly languages: readonly Language[]
+  /** Each case study's figures, the most viewed first */
+  readonly cases: readonly CaseFigures[]
+}
+
+export interface Company {
+  readonly organization: string
+  readonly visits: number
+}
+
+export interface Language {
+  readonly locale: string | null
+  readonly visits: number
+}
+
+export interface CaseFigures {
+  /** The case's slug, or `overview` for the overview deck, which only present mode shows */
+  readonly slug: string
+  /** Times its page was opened */
+  readonly views: number
+  /** The median time its page stayed open, in milliseconds; null until a visitor has left it */
+  readonly median_ms: number | null
+  /** Times present mode started on its deck */
+  readonly presents: number
+}
+
+/**
+ * Counts over the visits and their events, in one pass. A case page's events carry `case/<slug>` and a gallery work's
+ * its id (docs/cv-site-design.md §14), so the prefix tells them apart
+ */
+const TOTALS = `
+SELECT count(DISTINCT v.id) AS visits,
+       count(DISTINCT CASE WHEN v.link_id IS NOT NULL THEN v.id END) AS linked,
+       count(CASE WHEN e.type = 'download' THEN 1 END) AS downloads,
+       count(DISTINCT CASE WHEN e.type = 'view' AND substr(e.target, 1, 5) <> 'case/' THEN v.id END) AS works,
+       count(DISTINCT CASE WHEN e.type = 'view' AND substr(e.target, 1, 5) = 'case/' THEN v.id END) AS cases,
+       count(DISTINCT CASE WHEN e.type = 'download' THEN v.id END) AS cv,
+       count(DISTINCT CASE WHEN v.network = 'company' THEN v.id END) AS company,
+       count(DISTINCT CASE WHEN v.network = 'consumer' THEN v.id END) AS consumer,
+       count(DISTINCT CASE WHEN v.network = 'unknown' THEN v.id END) AS unknown
+FROM visits v LEFT JOIN events e ON e.visit_id = v.id
+WHERE v.started_at >= ?`
+
+interface Totals {
+  readonly visits: number
+  readonly linked: number
+  readonly downloads: number
+  readonly works: number
+  readonly cases: number
+  readonly cv: number
+  readonly company: number
+  readonly consumer: number
+  readonly unknown: number
+}
+
+const COMPANIES = `
+SELECT organization, count(*) AS visits FROM visits
+WHERE started_at >= ? AND network = 'company' AND organization IS NOT NULL
+GROUP BY organization ORDER BY visits DESC, organization`
+
+const LANGUAGES = `
+SELECT locale, count(*) AS visits FROM visits
+WHERE started_at >= ?
+GROUP BY locale ORDER BY visits DESC, locale IS NULL, locale`
+
+/**
+ * Views and presents per case, with the median stay: a page left open in a background tab for hours would drag a mean
+ * far from how long people read. A case page's `view` and `leave` carry `case/<slug>`, its deck's `present` the bare
+ * slug. The median is the middle stay, or the mean of the two middle ones when there are an even number
+ */
+const CASES = `
+WITH scoped AS (
+  SELECT e.type, e.ms, CASE WHEN e.type = 'present' THEN e.target ELSE substr(e.target, 6) END AS slug
+  FROM events e JOIN visits v ON v.id = e.visit_id
+  WHERE v.started_at >= ?
+    AND (e.type IN ('view', 'leave') AND substr(e.target, 1, 5) = 'case/'
+         OR e.type = 'present' AND e.target IS NOT NULL)
+),
+stays AS (
+  SELECT slug, ms,
+         row_number() OVER (PARTITION BY slug ORDER BY ms) AS rank,
+         count(*) OVER (PARTITION BY slug) AS total
+  FROM scoped WHERE type = 'leave' AND ms IS NOT NULL
+),
+medians AS (
+  SELECT slug, round(avg(ms)) AS median_ms FROM stays
+  WHERE rank IN ((total + 1) / 2, (total + 2) / 2)
+  GROUP BY slug
+),
+counts AS (
+  SELECT slug,
+         count(CASE WHEN type = 'view' THEN 1 END) AS views,
+         count(CASE WHEN type = 'present' THEN 1 END) AS presents
+  FROM scoped GROUP BY slug
+)
+SELECT c.slug, c.views, m.median_ms, c.presents
+FROM counts c LEFT JOIN medians m ON m.slug = c.slug
+ORDER BY c.views DESC, c.presents DESC, c.slug`
+
+const MESSAGE_COUNT =
+  "SELECT count(*) AS messages FROM messages WHERE received_at >= ?"
+
+/** The dashboard over the visits that started since `since`, and the messages received since then */
+export async function dashboard(db: Database, since: Date): Promise<Dashboard> {
+  const from = since.toISOString()
+  const rows = async <T>(sql: string) =>
+    (await db.prepare(sql).bind(from).all<T>()).results
+  const [[totals], companies, languages, cases, [received]] = await Promise.all(
+    [
+      rows<Totals>(TOTALS),
+      rows<Company>(COMPANIES),
+      rows<Language>(LANGUAGES),
+      rows<CaseFigures>(CASES),
+      rows<{ messages: number }>(MESSAGE_COUNT),
+    ]
+  )
+  return {
+    visits: totals.visits,
+    linked: totals.linked,
+    downloads: totals.downloads,
+    messages: received.messages,
+    reach: { works: totals.works, cases: totals.cases, cv: totals.cv },
+    networks: {
+      company: totals.company,
+      consumer: totals.consumer,
+      unknown: totals.unknown,
+    },
+    companies,
+    languages,
+    cases,
+  }
+}

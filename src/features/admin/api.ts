@@ -67,6 +67,24 @@ const isMessage = record({
   locale: maybe(text),
 })
 const isNewLink = record({ code: text, url: text })
+const isDashboard = record({
+  visits: count,
+  linked: count,
+  downloads: count,
+  messages: count,
+  reach: record({ works: count, cases: count, cv: count }),
+  networks: record({ company: count, consumer: count, unknown: count }),
+  companies: listOf(record({ organization: text, visits: count })),
+  languages: listOf(record({ locale: maybe(text), visits: count })),
+  cases: listOf(
+    record({
+      slug: text,
+      views: count,
+      median_ms: maybe(count),
+      presents: count,
+    })
+  ),
+})
 const isSession = record({
   admin: (value): value is true => value === true,
 })
@@ -76,6 +94,7 @@ export type Visit = Checked<typeof isVisit>
 export type Event = Checked<typeof isEvent>
 export type Message = Checked<typeof isMessage>
 export type NewLink = Checked<typeof isNewLink>
+export type Dashboard = Checked<typeof isDashboard>
 
 /**
  * Why a call came back empty-handed: no answer the page may read (offline, or Access turned the call away before the
@@ -146,6 +165,10 @@ export const visits = (code: string) =>
 /** Contact messages from the last `days` days, newest first */
 export const messages = (days: number) =>
   call(`/api/messages?days=${days}`, listOf(isMessage))
+
+/** The dashboard's figures over the last `days` days (docs/cv-site-design.md §14) */
+export const dashboard = (days: number) =>
+  call(`/api/dashboard?days=${days}`, isDashboard)
 
 /**
  * Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back`. It takes the way
