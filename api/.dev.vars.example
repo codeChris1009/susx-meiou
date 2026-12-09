@@ -2,3 +2,5 @@
 # Turnstile's published test secret key accepts any token; the origin is the site's dev server (pnpm dev --port 5179).
 SITE_ORIGIN=http://localhost:5179
 TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Optional: a Discord webhook of your own, to see the notices a local message or link open sends; unset sends none
+# DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/<id>/<key>

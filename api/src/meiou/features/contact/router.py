@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from meiou.features.contact import service, turnstile
 from meiou.features.contact.schemas import Message
 from meiou.kernel.bindings import DatabaseDep
+from meiou.kernel.notify import AnnounceDep
 from meiou.kernel.outbound import OutboundDep
 
 router = APIRouter(prefix="/contact", tags=["contact"])
@@ -57,7 +58,9 @@ SettingsDep = Annotated[Settings, Depends(settings)]
         "requestBody": {"required": True, "content": {"text/plain": {"schema": Message.model_json_schema()}}}
     },
 )
-async def contact(request: Request, db: DatabaseDep, outbound: OutboundDep, config: SettingsDep) -> Response:
+async def contact(
+    request: Request, db: DatabaseDep, outbound: OutboundDep, config: SettingsDep, announce: AnnounceDep
+) -> Response:
     if not config.secret or not config.origin:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "the contact form is not configured")
     # Every reply, refusals too, names the site, so its page can read why a message was not taken
@@ -77,5 +80,6 @@ async def contact(request: Request, db: DatabaseDep, outbound: OutboundDep, conf
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Turnstile could not be reached", cors) from error
     if not person:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Turnstile did not accept the token", cors)
-    await service.store(db, message, datetime.now(UTC))
+    number = await service.store(db, message, datetime.now(UTC))
+    announce(service.notice(number, message.locale))
     return Response(status_code=status.HTTP_204_NO_CONTENT, headers=cors)

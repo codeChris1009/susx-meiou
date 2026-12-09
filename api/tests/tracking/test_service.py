@@ -60,12 +60,39 @@ async def test_opening_a_link_starts_a_visit_and_marks_the_link_opened() -> None
 async def test_the_first_open_stays_the_first() -> None:
     db = SqliteDatabase()
     await link(db)
-    await service.record(db, Beacon(visit=VISIT, type="open", code="k3f9x2"), GOOGLE, NOW)
+    first = await service.record(db, Beacon(visit=VISIT, type="open", code="k3f9x2"), GOOGLE, NOW)
     other = "1b6f7a52-1c3e-4c1f-9a7e-2f4d8e6b1a90"
 
-    await service.record(db, Beacon(visit=other, type="open", code="k3f9x2"), GOOGLE, NOW + timedelta(days=1))
+    again = await service.record(db, Beacon(visit=other, type="open", code="k3f9x2"), GOOGLE, NOW + timedelta(days=1))
 
     assert await db.first("SELECT first_opened_at FROM links") == {"first_opened_at": "2026-12-01T09:30:00.000Z"}
+    assert first == service.FirstOpen(label="Google SWE")
+    assert again is None
+
+
+async def test_only_a_links_first_open_is_returned() -> None:
+    db = SqliteDatabase()
+    await link(db)
+    opened = Beacon(visit=VISIT, type="open", code="k3f9x2")
+
+    assert await service.record(db, Beacon(visit=VISIT, type="open"), UNKNOWN, NOW) is None
+    assert await service.record(db, opened, GOOGLE, NOW) is None, "the visit was already open"
+    assert await service.record(db, Beacon(visit=VISIT, type="view", target="fovea"), GOOGLE, NOW) is None
+
+
+def test_a_first_open_notice_names_the_link_and_the_network() -> None:
+    opened = service.FirstOpen(label="Google · SWE · 2026-12")
+
+    assert (
+        service.notice(opened, Edge(organization="Google LLC", country="US"), "en-US")
+        == "追蹤連結「Google · SWE · 2026-12」第一次被開啟 · Google LLC · US · en-US"
+    )
+    assert service.notice(opened, UNKNOWN, "[x](https://e.vil)") == (
+        "追蹤連結「Google · SWE · 2026-12」第一次被開啟 · 未知網路"
+    )
+    assert service.notice(service.FirstOpen(label="**Acme**"), Edge(organization="@everyone"), None) == (
+        "追蹤連結「\\*\\*Acme\\*\\*」第一次被開啟 · \\@everyone"
+    )
 
 
 async def test_an_open_repeated_for_the_same_visit_is_ignored() -> None:

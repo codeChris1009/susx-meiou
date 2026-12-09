@@ -1,6 +1,7 @@
 /**
- * The privacy notice (docs/cv-site-design.md §14): what the visit beacon (features/tracking) records, and what the
- * contact form (features/contact) keeps, said plainly in the footer. The words are messages (privacy.* in src/i18n/messages), so every language says the same; this file
+ * The privacy notice (docs/cv-site-design.md §14): what the visit beacon (features/tracking) records, what the
+ * contact form (features/contact) keeps, and what the API's Discord notices (api/src/meiou/kernel/notify.py) carry,
+ * said plainly in the footer. The words are messages (privacy.* in src/i18n/messages), so every language says the same; this file
  * holds their order and the facts they quote. notice.test.ts holds every language to the code it describes. Change it
  * in the same commit as any change to what the beacon or the form sends or how long the API keeps it.
  */
@@ -13,7 +14,7 @@ export const MESSAGE_RETENTION_DAYS = 365
 /** Days a contact message is kept; RETENTION in api/src/meiou/features/contact/service.py, which a test reads */
 
 /** When the notice last changed, as YYYY-MM-DD; shown in the page's language */
-export const UPDATED = "2026-12-04"
+export const UPDATED = "2026-12-09"
 
 export interface NoticeSection {
   heading: MessageKey
@@ -45,6 +46,9 @@ export const notice = {
       paragraphs: ["privacy.contact.p1", "privacy.contact.p2"],
     },
     { heading: "privacy.no.heading", paragraphs: ["privacy.no.p1"] },
-    { heading: "privacy.who.heading", paragraphs: ["privacy.who.p1"] },
+    {
+      heading: "privacy.who.heading",
+      paragraphs: ["privacy.who.p1", "privacy.who.p2"],
+    },
   ] satisfies readonly NoticeSection[],
 } as const satisfies Record<string, MessageKey | readonly NoticeSection[]>

@@ -776,6 +776,11 @@
     "source": "af6ce862",
     "status": "machine"
   },
+  "privacy.who.p2": {
+    "text": "Quando un link inviato da Alan viene aperto per la prima volta, una breve notifica su Discord, un servizio di chat, gli indica il nome del link, l’organizzazione della rete e il paese. Un messaggio dal modulo di contatto vi è segnalato solo con il suo numero e la sua lingua.",
+    "source": "52f3d664",
+    "status": "machine"
+  },
   "project.fovea": {
     "text": "Lunghi rapporti e dati di grandi aziende, sintetizzati in riassunti, punti chiave e argomenti a favore e contro.",
     "source": "dd571c9a",

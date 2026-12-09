@@ -83,6 +83,15 @@ class Fetch(Outbound):
         except JsException as error:  # unreachable, or a reply that is not JSON
             raise OSError(str(error)) from error
 
+    async def deliver_json(self, url: str, body: Mapping[str, object]) -> int:
+        try:
+            response = await fetch(
+                url, method=HTTPMethod.POST, headers={"content-type": "application/json"}, body=json.dumps(dict(body))
+            )
+        except JsException as error:  # unreachable
+            raise OSError(str(error)) from error
+        return int(response.status)
+
 
 def stores(env: Any) -> Stores:
     """The stores behind a Worker's bindings"""

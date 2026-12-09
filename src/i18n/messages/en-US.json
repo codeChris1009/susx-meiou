@@ -160,6 +160,7 @@
   "privacy.no.p1": "With Do Not Track or Global Privacy Control turned on in your browser, the page sends nothing, and the API discards anything that arrives with either signal.",
   "privacy.who.heading": "Who sees it",
   "privacy.who.p1": "Only Alan, to learn whether his applications are read and which works interest people. It is stored with Cloudflare, and it is never sold, shared or used for advertising.",
+  "privacy.who.p2": "When a link Alan sent is opened for the first time, a short note in Discord, a chat service, tells him the link's name, the network's organization and the country. A message from the contact form is announced there by its number and language only.",
   "project.fovea": "Long reports and figures from major companies, distilled into summaries, key points and both sides of the argument.",
   "project.yi-64": "A post-human archive of the I Ching. Eight trigrams, sixty-four hexagrams, rebuilt as machine lifeforms by the intelligences that outlived their authors.",
   "project.pokemon-ash": "A boy who overslept took twenty-six years to become the best in the world. Pikachu in eight caps, each generation's signature moves and aces, Galar's Lucario: from Pallet Town all the way to the top of the world.",

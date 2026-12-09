@@ -23,6 +23,18 @@ async def test_a_message_is_dated_by_the_server() -> None:
     ]
 
 
+async def test_each_message_gets_the_next_number() -> None:
+    db = SqliteDatabase()
+
+    assert [await service.store(db, MESSAGE, NOW) for _ in range(3)] == [1, 2, 3]
+
+
+def test_a_notice_says_which_message_and_in_what_language_but_not_what_it_says() -> None:
+    assert service.notice(12, "ja") == "新的聯絡訊息 #12 · ja"
+    assert service.notice(12, None) == "新的聯絡訊息 #12"
+    assert service.notice(12, "**bold**") == "新的聯絡訊息 #12"
+
+
 async def test_messages_past_the_retention_period_are_deleted() -> None:
     db = SqliteDatabase()
     await service.store(db, MESSAGE, NOW - service.RETENTION - timedelta(seconds=1))

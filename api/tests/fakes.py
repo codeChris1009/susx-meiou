@@ -81,14 +81,27 @@ class MemoryKeyValue(KeyValue):
 
 
 class ScriptedOutbound(Outbound):
-    """`Outbound` that answers every POST with one reply, or raises when given an `OSError`; records what was sent"""
+    """`Outbound` that answers every POST with one reply, or raises when given an `OSError`; records what was sent.
+    A delivery is answered with `status`, as a webhook answers"""
 
-    def __init__(self, reply: object) -> None:
+    def __init__(self, reply: object, status: int = 204) -> None:
         self.reply = reply
+        self.status = status
         self.sent: list[tuple[str, dict[str, str]]] = []
+        self.delivered: list[tuple[str, dict[str, object]]] = []
 
     async def post_json(self, url: str, body: Mapping[str, str]) -> object:
         self.sent.append((url, dict(body)))
         if isinstance(self.reply, OSError):
             raise self.reply
         return self.reply
+
+    async def deliver_json(self, url: str, body: Mapping[str, object]) -> int:
+        self.delivered.append((url, dict(body)))
+        if isinstance(self.reply, OSError):
+            raise self.reply
+        return self.status
+
+    def notices(self) -> list[object]:
+        """The text of each notice delivered so far"""
+        return [body["content"] for _, body in self.delivered]

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import contact from "../../../api/src/meiou/features/contact/service.py?raw"
 import service from "../../../api/src/meiou/features/tracking/service.py?raw"
+import notify from "../../../api/src/meiou/kernel/notify.py?raw"
 import beacon from "../tracking/beacon.ts?raw"
 
 import { MESSAGE_RETENTION_DAYS, RETENTION_DAYS } from "./notice"
@@ -47,6 +48,13 @@ describe("the privacy notice", () => {
       expect(text("privacy.no.p1"), tag).toContain("Do Not Track")
       expect(text("privacy.no.p1"), tag).toContain("Global Privacy Control")
     }
+  })
+
+  it("names the chat service the API sends its notices to", () => {
+    expect(notify).toContain('WEBHOOKS = "https://discord.com/api/webhooks/"')
+
+    for (const [tag, text] of texts)
+      expect(text("privacy.who.p2"), tag).toContain("Discord")
   })
 
   it("keeps nothing in the browser but the theme it names", () => {

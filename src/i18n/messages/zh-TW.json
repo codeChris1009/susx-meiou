@@ -724,6 +724,11 @@
     "source": "af6ce862",
     "status": "machine"
   },
+  "privacy.who.p2": {
+    "text": "Alan 寄出的連結第一次被開啟時，聊天服務 Discord 會傳一則簡短通知給他：連結的名稱、網路所屬的組織與國家；聯絡表單的訊息在那裡只會顯示編號與語言",
+    "source": "52f3d664",
+    "status": "machine"
+  },
   "project.fovea": {
     "text": "重要公司的長文本與數據，整理成摘要、重點與正反兩面",
     "source": "dd571c9a",
