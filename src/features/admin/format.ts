@@ -1,0 +1,84 @@
+/**
+ * The admin mode's words and formats. Its interface is Traditional Chinese only, outside the site's i18n
+ * (docs/cv-site-design.md §7), and it shows times in the browser's own time zone.
+ */
+import { pad } from "@/lib/format"
+
+import type { Failure } from "./api"
+
+/** "2026-12-09 20:15" in `timeZone`, the browser's when left out; the text as given when it is not a time */
+export function when(iso: string, timeZone?: string): string {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return iso
+  const parts = new Map(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(date)
+      .map(({ type, value }) => [type, value])
+  )
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.get(type) ?? ""
+  return `${part("year")}-${part("month")}-${part("day")} ${part("hour")}:${part("minute")}`
+}
+
+/** How long a page stayed open: "45 秒", "2 分 05 秒", "1 小時 02 分" */
+export function duration(ms: number): string {
+  const seconds = Math.round(ms / 1000)
+  if (seconds < 1) return "不到 1 秒"
+  if (seconds < 60) return `${seconds} 秒`
+  const minutes = Math.floor(seconds / 60)
+  if (minutes < 60) return `${minutes} 分 ${pad(seconds % 60)} 秒`
+  return `${Math.floor(minutes / 60)} 小時 ${pad(minutes % 60)} 分`
+}
+
+/** The beacon's event types (features/tracking/beacon.ts) */
+const EVENTS = new Map([
+  ["open", "開啟"],
+  ["view", "瀏覽"],
+  ["leave", "離開"],
+  ["download", "下載 CV"],
+  ["present", "報告模式"],
+])
+export const eventLabel = (type: string) => EVENTS.get(type) ?? type
+
+/** The API's network kinds (api/src/meiou/kernel/network.py) */
+const NETWORKS = new Map([
+  ["company", "公司網路"],
+  ["consumer", "一般網路"],
+  ["unknown", "不明網路"],
+])
+export const networkLabel = (network: string) =>
+  NETWORKS.get(network) ?? network
+
+const STATUSES = new Map([
+  [400, "送出的內容不符合格式"],
+  [401, "Access 的登入已失效，請重新登入"],
+  [403, "這個帳號沒有後台的權限"],
+  [404, "找不到這筆資料"],
+  [503, "後台暫時不能用：設定不完整，或 D1 寫不進去"],
+])
+
+/** What went wrong, said so Alan knows what to do next */
+export function explain(failure: Failure): string {
+  switch (failure.kind) {
+    case "network":
+      return "連不到 meiou-admin：可能離線，或 Access 擋下了這次請求（還沒登入、登入過期，或瀏覽器沒有送出 Access 的 cookie）"
+    case "shape":
+      return "meiou-admin 回的資料格式不對：網站和 Worker 的版本可能不一致"
+    case "status":
+      return (
+        STATUSES.get(failure.status) ?? `meiou-admin 回應 ${failure.status}`
+      )
+  }
+}
+
+/** Whether signing in again could fix it */
+export const needsSignIn = (failure: Failure) =>
+  failure.kind === "network" ||
+  (failure.kind === "status" && failure.status === 401)

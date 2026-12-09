@@ -731,6 +731,11 @@
     "source": "0bb44f79",
     "status": "machine"
   },
+  "privacy.never.p3": {
+    "text": "Solo il browser di Alan conserva un’altra cosa: quando accede per gestire il sito, quella scheda lo annota in sessionStorage, che il browser cancella alla chiusura della scheda. Il browser di un visitatore non lo riceve mai.",
+    "source": "a2d03568",
+    "status": "machine"
+  },
   "privacy.kept.heading": {
     "text": "Per quanto tempo",
     "source": "d63a99df",

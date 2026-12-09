@@ -155,7 +155,7 @@ interface VisitEventRow {
   readonly ms: number | null
 }
 
-/** Lowercase letters and digits without the ones read alike (i, l, o, 0, 1), as api/tools/links.py uses */
+/** Lowercase letters and digits without the ones read alike (i, l, o, 0, 1) */
 const ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"
 
 /** Six of them give about 887 million codes, within the 6 to 12 characters the links table and the beacon accept */

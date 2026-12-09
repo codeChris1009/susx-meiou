@@ -78,8 +78,13 @@ describe("the privacy notice", () => {
       "components/theme-provider.tsx",
       "public/theme-init.js",
     ])
-    expect(
-      uses(/\b(sessionStorage|indexedDB|document\.cookie|caches\.open)\b/)
-    ).toEqual([])
+    // and, in Alan's own tab alone, the admin mode's mark, set once meiou-admin confirms his session
+    expect(uses(/\bsessionStorage\b/)).toEqual(["admin/flag.ts"])
+    expect(uses(/\b(indexedDB|document\.cookie|caches\.open)\b/)).toEqual([])
+  })
+
+  it("names the one thing the admin mode keeps in Alan's tab", () => {
+    for (const [tag, text] of texts)
+      expect(text("privacy.never.p3"), tag).toContain("sessionStorage")
   })
 })

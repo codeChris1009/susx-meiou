@@ -151,6 +151,7 @@
   "privacy.never.heading": "What it never records",
   "privacy.never.p1": "No cookies. The only thing kept in your browser is the light or dark theme, if you choose one, and it never leaves your browser. A visit is a random number the page makes when it loads and forgets when you leave, so two visits cannot be linked to each other or to you.",
   "privacy.never.p2": "No IP address, no device fingerprint, and no third-party analytics or advertising.",
+  "privacy.never.p3": "One more thing is kept, and only in Alan's own browser: when he signs in to manage the site, that tab notes it in sessionStorage, which the browser clears when the tab closes. A visitor's browser never gets it.",
   "privacy.kept.heading": "How long it is kept",
   "privacy.kept.p1": "A visit's details are deleted after {days} days. Before that, they are added to monthly totals by network type, country and language, which hold no organization name and no time finer than the month, and are kept.",
   "privacy.contact.heading": "If you write to Alan",

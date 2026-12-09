@@ -1,0 +1,131 @@
+import "./admin.css"
+
+import { useEffect, useState } from "react"
+import { Inbox, Link2, LogOut, type LucideIcon } from "lucide-react"
+
+import { actionVariants } from "@/components/action"
+
+import { SIGN_OUT, session, signInUrl } from "./api"
+import { forget, remember, returning, signedIn, withoutSwitch } from "./flag"
+import { explain } from "./format"
+import { LinksPanel } from "./links-panel"
+import { MessagesPanel } from "./messages-panel"
+import { Panel } from "./panel"
+
+type Check =
+  | { readonly phase: "checking" }
+  | { readonly phase: "out"; readonly note: string | null }
+  | { readonly phase: "in" }
+
+/**
+ * The admin mode (docs/cv-site-design.md §7, 後台), in a chunk of its own that the root loads only when the address
+ * asks for it or this tab is signed in (flag.ts). It asks meiou-admin whether Alan's Access session holds, then shows
+ * a sign-in link, or the toolbar and its panels.
+ */
+export default function AdminMode() {
+  const [check, setCheck] = useState<Check>({ phase: "checking" })
+
+  useEffect(() => {
+    let live = true
+    void session().then((result) => {
+      if (!live) return
+      if (result.ok) {
+        remember()
+        // The switch has done its work; an address copied from here should not carry it to someone else
+        history.replaceState(history.state, "", withoutSwitch(location.href))
+        return setCheck({ phase: "in" })
+      }
+      // Not signed in is the usual reason, and says nothing; right after signing in, or after an earlier sign-in in
+      // this tab, it is worth a word
+      const note = returning(location.search)
+        ? `登入回來了，但還是確認不了身分：${explain(result.failure)}`
+        : signedIn()
+          ? "這個分頁的登入已過期"
+          : null
+      setCheck({ phase: "out", note })
+    })
+    return () => {
+      live = false
+    }
+  }, [])
+
+  if (check.phase === "checking") return null
+  if (check.phase === "out") return <SignIn note={check.note} />
+  return <Toolbar />
+}
+
+function SignIn({ note }: { note: string | null }) {
+  return (
+    <aside lang="zh-TW" aria-label="後台" className="admin-bar">
+      {note && (
+        <p role="status" className="admin-note">
+          {note}
+        </p>
+      )}
+      <a
+        href={signInUrl(location.href)}
+        className={actionVariants({ tone: "solid" })}
+      >
+        登入後台
+      </a>
+    </aside>
+  )
+}
+
+type PanelName = "links" | "messages"
+
+function Toolbar() {
+  const [open, setOpen] = useState<PanelName | null>(null)
+  const close = () => setOpen(null)
+
+  return (
+    <>
+      <nav lang="zh-TW" aria-label="後台" className="admin-bar">
+        <Tool label="追蹤連結" icon={Link2} onClick={() => setOpen("links")} />
+        <Tool
+          label="聯絡訊息"
+          icon={Inbox}
+          onClick={() => setOpen("messages")}
+        />
+        {/* Access ends the session at this address; the mark goes first, so this tab stops asking */}
+        <a
+          href={SIGN_OUT}
+          onClick={() => forget()}
+          aria-label="登出"
+          title="登出"
+          className="admin-icon pressable"
+        >
+          <LogOut aria-hidden className="size-4" />
+        </a>
+      </nav>
+      <Panel title="追蹤連結" open={open === "links"} onClose={close}>
+        <LinksPanel />
+      </Panel>
+      <Panel title="聯絡訊息" open={open === "messages"} onClose={close}>
+        <MessagesPanel />
+      </Panel>
+    </>
+  )
+}
+
+function Tool({
+  label,
+  icon: Icon,
+  onClick,
+}: {
+  label: string
+  icon: LucideIcon
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="admin-icon pressable"
+    >
+      <Icon aria-hidden className="size-4" />
+    </button>
+  )
+}

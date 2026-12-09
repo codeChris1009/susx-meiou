@@ -1,13 +1,22 @@
-import { type ReactNode, useEffect, useMemo } from "react"
-import { Links, Meta, Outlet, Scripts, useRouteLoaderData } from "react-router"
+import { lazy, type ReactNode, Suspense, useEffect, useMemo } from "react"
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  useLocation,
+  useRouteLoaderData,
+} from "react-router"
 
 import "./index.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { adminTab } from "@/features/admin/flag"
 import { pageReady, startIntro } from "@/features/intro/intro"
 import { startVisit } from "@/features/tracking/beacon"
 import { casePath } from "@/features/cases/case"
 import { cvPath } from "@/features/cv/path"
 import { presentPath } from "@/features/present/path"
+import { useHydrated } from "@/hooks/use-hydrated"
 import { I18nProvider, useI18n } from "@/i18n/i18n"
 import { SOURCE, htmlLang, pathOf, type Locale } from "@/i18n/locales"
 import source from "@/i18n/messages/en-US.json"
@@ -152,7 +161,23 @@ export default function Root() {
     // No transition-blocking <style> injection on theme change: the CSP (public/_headers) forbids inline styles
     <ThemeProvider disableTransitionOnChange={false}>
       <Outlet />
+      <AdminSwitch />
     </ThemeProvider>
+  )
+}
+
+/** The admin mode (features/admin), a chunk of its own that only a tab with `?admin` or Alan's mark downloads */
+const AdminMode = lazy(() => import("@/features/admin/admin-mode"))
+
+/** Opens the admin mode after hydration, when the address or the tab asks for it; the prerendered HTML never has it */
+function AdminSwitch() {
+  const hydrated = useHydrated()
+  const { search } = useLocation()
+  if (!hydrated || !adminTab(search)) return null
+  return (
+    <Suspense fallback={null}>
+      <AdminMode />
+    </Suspense>
   )
 }
 

@@ -735,6 +735,11 @@
     "source": "0bb44f79",
     "status": "machine"
   },
+  "privacy.never.p3": {
+    "text": "Une seule autre chose est conservée, et uniquement dans le navigateur d’Alan : quand il se connecte pour gérer le site, cet onglet le note dans sessionStorage, que le navigateur efface à la fermeture de l’onglet. Le navigateur d’un visiteur ne le reçoit jamais.",
+    "source": "a2d03568",
+    "status": "machine"
+  },
   "privacy.kept.heading": {
     "text": "Durée de conservation",
     "source": "d63a99df",

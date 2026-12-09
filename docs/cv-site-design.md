@@ -150,6 +150,7 @@
 - PR 順序：1 Discord 通知；2 後台 Worker、Access 驗證、登入；3 開關、圖示列、儀表板、追蹤連結、聯絡訊息（取代 `api/tools/links.py` 與 `messages.py`）；4 編輯模式與 D1 草稿；5 發布流程
 - 2026-12-09 實作（第 5 段 PR 2，`admin/`）：`GET /login?next=` 驗過 token 就發 Discord 登入通知，303 回到 `next`（只收正式網站的網址，其他一律回首頁加 `?admin`）；`GET /api/session` 回 `{"admin": true}`；`/api/` 只回應正式網站的 `Origin`、要帶 `x-meiou-admin: 1`，preflight 只放行 GET 與這個標頭；token 無效回 401，email 不是 Alan 的回 403，設定缺任何一項全部回 503；驗 token 用 jose（Cloudflare 文件的 Workers 範例也用它），只收 RS256，`exp`、`nbf`、`email` 必須存在；Access 的 cookie 設 SameSite Lax、HttpOnly（Strict 會讓 Access 的登入重新導向打轉）；入口模組只匯出 handler，因為 workerd 把每個 export 都當成 entrypoint；CI 另開 Deploy admin job，失敗不會觸發網站的回滾；security review 指出登入通知只在 `/login` 發，有效的 Access session 直接打其他路徑不會觸發，現在 API 只有 `/api/session`、沒有資料可拿，所以 PR 3 加 D1 綁定時，要在任何讀寫資料的路由上線前改成每個 token 第一次被用到就發（D1 記一筆，用 `RETURNING` 判斷是不是第一次，順便當登入稽核紀錄）
 - 2026-12-09 實作（第 5 段 PR 3a）：登入通知改成每個 Access token 第一次被用到就發，不論路徑：`logins` 表（migration 0004）存 token 的 SHA-256、時間、網路與國家，`INSERT … ON CONFLICT DO NOTHING RETURNING` 有回傳才發通知；D1 寫不進去時 Access 之後的一切都回 503（fail closed）；新增 `GET /api/links`、`POST /api/links`（JSON `{label}`，1 到 100 字，代碼用拒絕取樣避免偏差，撞號重抽三次）、`GET /api/links/<code>`（造訪依時間排序，各帶事件）、`GET /api/messages?days=`（1 到 365，預設 30）；preflight 依路徑回允許的方法，標頭放行 `x-meiou-admin` 與 `Content-Type`；測試用 node:sqlite 套真的 migration，跟 api/tests/fakes.py 同一個做法；儀表板的整體統計與前台留給 3b
+- 2026-12-09 實作（第 5 段 PR 3b，`src/features/admin/`，使用者選方案 A：儀表板拆到 3c）：`Root` 在 hydration 後看網址的 `?admin` 或這個分頁的標記，有才用 `React.lazy` 載入後台 chunk，預先渲染的 HTML 不變；後台先問 `/api/session`（帶 credentials 與 `x-meiou-admin`，`redirect: "error"`：Access 對沒登入的請求回 302 而且沒有 CORS 標頭，前台只會拿到網路錯誤，當成沒登入）；確認後在 sessionStorage 記標記並拿掉網址的 `?admin`，免得複製出去的網址帶著它；登入鈕走 `/login?next=<目前頁面的路徑加 ?admin=back>`（`/login` 只收網站上的路徑，完整網址會被送回首頁），登入回來還確認不了就把原因寫出來，不會讓人一直按登入；圖示列在右下角（追蹤連結、聯絡訊息、登出），面板是原生 `<dialog>`，API 回應先檢查形狀再用，文字一律當純文字輸出；有標記或 `?admin` 的分頁不送 beacon，Alan 自己看網站不算進統計；登出先清標記，再到 meiou-admin 的 `/cdn-cgi/access/logout` 結束 Access session；`connect-src` 加 meiou-admin；`api/tools/links.py` 與 `messages.py` 刪除（要用可從 git 歷史拿回）；admin API 只認正式網站的 Origin，本機只能看到登入鈕，已登入的畫面在本機用瀏覽器暫時替換 `fetch` 驗證，cookie 與 CORS 要上線後驗證
 
 ## 8 效能預算
 
@@ -251,6 +252,7 @@
 
 - 不設 cookie、不用 localStorage 辨識訪客、不存 IP；組織名稱在請求當下取得就存
 - 瀏覽器裡只保存訪客自己選的深淺色（`localStorage` 的 `theme`），不會送出；隱私聲明照實寫出這一項，`src/features/privacy/notice.test.ts` 檢查原始碼裡只有主題用到瀏覽器儲存，其他功能要用就先改聲明（2026-12-02）
+- 2026-12-09：後台模式在 Alan 登入後，於那個分頁的 sessionStorage 記一個標記（`src/features/admin/flag.ts`），關掉分頁就消失，訪客的瀏覽器不會有；隱私權聲明 9 種語言加 `privacy.never.p3`，`notice.test.ts` 只准這個模組用 sessionStorage，並檢查每種語言都提到它
 - 同一次造訪用追蹤連結 slug 加上只存在記憶體的頁面工作階段 ID 串起來
 - 有 `DNT` 或 `Sec-GPC` 就不記錄；造訪細節保留 180 天，每天的排程在刪除前先彙總進 `monthly_totals`（月份 × 網路類型 × 國家 × 語言，不含組織名稱與時間點），彙總與刪除是同一筆交易；彙總永久保留；頁尾放隱私權聲明；不放同意橫幅
 - 追蹤連結是隨機代碼（`?r=k3f9x2`，6 碼，不含易混淆字元），前端送出 `open` 之後把代碼從網址列拿掉

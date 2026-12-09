@@ -735,6 +735,11 @@
     "source": "0bb44f79",
     "status": "machine"
   },
+  "privacy.never.p3": {
+    "text": "Solo el navegador de Alan guarda algo más: cuando inicia sesión para administrar el sitio, esa pestaña lo anota en sessionStorage, que el navegador borra al cerrarla. El navegador de un visitante nunca lo recibe.",
+    "source": "a2d03568",
+    "status": "machine"
+  },
   "privacy.kept.heading": {
     "text": "Cuánto tiempo se guarda",
     "source": "d63a99df",

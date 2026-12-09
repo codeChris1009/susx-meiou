@@ -25,9 +25,7 @@ src/
 migrations/               # D1 schema; CI applies it before each deploy
 tests/                  # mirrors features/; fakes.py swaps D1 and KV for SQLite and a dict
 bench/bench.py          # the performance gate (against production) and the budget check (of production)
-tools/links.py          # tracking links from the terminal: new, list, show (D1 over the HTTP API)
-tools/messages.py       # contact messages from the terminal, newest first
-tools/cloudflare.py     # the Cloudflare HTTP API client the bench and the tools share
+tools/cloudflare.py     # the Cloudflare HTTP API client the bench uses (D1 over the HTTP API)
 ```
 
 Only `entry.py` and `kernel/cloudflare.py` touch the Workers runtime, so everything else runs and is

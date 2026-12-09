@@ -735,6 +735,11 @@
     "source": "0bb44f79",
     "status": "machine"
   },
+  "privacy.never.p3": {
+    "text": "Alleen Alans eigen browser bewaart nog iets: als hij inlogt om de site te beheren, onthoudt dat tabblad dit in sessionStorage, en de browser wist het zodra het tabblad sluit. De browser van een bezoeker krijgt het nooit.",
+    "source": "a2d03568",
+    "status": "machine"
+  },
   "privacy.kept.heading": {
     "text": "Hoelang het bewaard blijft",
     "source": "d63a99df",

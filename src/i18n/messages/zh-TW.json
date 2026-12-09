@@ -679,6 +679,11 @@
     "source": "0bb44f79",
     "status": "machine"
   },
+  "privacy.never.p3": {
+    "text": "只有 Alan 自己的瀏覽器會多記一項：他登入管理網站時，那個分頁會在 sessionStorage 記下這件事，分頁關掉瀏覽器就會清掉；訪客的瀏覽器不會有這一項",
+    "source": "a2d03568",
+    "status": "machine"
+  },
   "privacy.kept.heading": {
     "text": "保留多久",
     "source": "d63a99df",

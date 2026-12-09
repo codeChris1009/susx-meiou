@@ -743,6 +743,11 @@
     "source": "0bb44f79",
     "status": "machine"
   },
+  "privacy.never.p3": {
+    "text": "Nur in Alans eigenem Browser wird noch etwas gespeichert: Meldet er sich an, um die Website zu verwalten, merkt sich dieser Tab das in sessionStorage, bis der Tab geschlossen wird. Der Browser von Besuchern bekommt das nie.",
+    "source": "a2d03568",
+    "status": "machine"
+  },
   "privacy.kept.heading": {
     "text": "Wie lange es gespeichert bleibt",
     "source": "d63a99df",

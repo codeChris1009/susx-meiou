@@ -1,7 +1,7 @@
 /**
  * The privacy notice (docs/cv-site-design.md §14): what the visit beacon (features/tracking) records, what the
- * contact form (features/contact) keeps, and what the API's Discord notices (api/src/meiou/kernel/notify.py) carry,
- * said plainly in the footer. The words are messages (privacy.* in src/i18n/messages), so every language says the same; this file
+ * contact form (features/contact) keeps, what the API's Discord notices (api/src/meiou/kernel/notify.py) carry, and
+ * the one mark the admin mode (features/admin/flag.ts) keeps in Alan's own tab, said plainly in the footer. The words are messages (privacy.* in src/i18n/messages), so every language says the same; this file
  * holds their order and the facts they quote. notice.test.ts holds every language to the code it describes. Change it
  * in the same commit as any change to what the beacon or the form sends or how long the API keeps it.
  */
@@ -38,7 +38,7 @@ export const notice = {
     },
     {
       heading: "privacy.never.heading",
-      paragraphs: ["privacy.never.p1", "privacy.never.p2"],
+      paragraphs: ["privacy.never.p1", "privacy.never.p2", "privacy.never.p3"],
     },
     { heading: "privacy.kept.heading", paragraphs: ["privacy.kept.p1"] },
     {

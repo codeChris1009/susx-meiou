@@ -4,9 +4,11 @@
  * Nothing is stored on the device. A visit is a random id this page makes at load and holds in memory only; a tracking
  * link's code (`?r=k3f9x2`) is read once and taken off the address bar, so a link passed on to a colleague carries no
  * code. Do Not Track and Global Privacy Control silence the beacon entirely, and so does any address but the site's
- * own: a local preview or dev server runs the same build, and its visits are not visitors'. Beacons go with
+ * own: a local preview or dev server runs the same build, and its visits are not visitors'. So does Alan's own tab in
+ * the admin mode (features/admin/flag.ts), so his checking the site is not counted. Beacons go with
  * `navigator.sendBeacon` as text/plain, which needs no CORS preflight and survives the page closing.
  */
+import { adminTab } from "@/features/admin/flag"
 import { site } from "@/site"
 
 export type BeaconType = "open" | "view" | "leave" | "download" | "present"
@@ -51,7 +53,9 @@ const quiet =
   typeof location === "undefined" ||
   typeof navigator === "undefined" ||
   !onSite(location.origin) ||
-  optedOut(navigator)
+  optedOut(navigator) ||
+  // Alan's own tab: the admin mode's pages count for nothing
+  adminTab(location.search)
 
 /** Send one beacon; a no-op when the visitor opted out or the browser cannot send one */
 export function track(
