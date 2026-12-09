@@ -12,6 +12,8 @@
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
+    /* The Worker bundles the site's message files, to hold each draft to the text it replaces */
+    "resolveJsonModule": true,
     "noEmit": true,
 
     /* Linting */

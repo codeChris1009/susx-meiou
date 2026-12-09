@@ -14,11 +14,17 @@ src/
 ├── app.ts      # the routes, CORS, and the headers on every response
 ├── access.ts   # checks Access's token: signature, issuer, audience, expiry, and Alan's email
 ├── config.ts   # the settings, checked: while any is missing or malformed, every request gets 503
+├── drafts.ts   # drafts of the site's text, held to the published text they replace before D1 keeps them
+├── hash.ts     # SHA-256 in hex, for sign-in tokens and the text a draft replaces
 ├── notify.ts   # the Discord notice each sign-in sends
-└── store.ts    # the D1 statements: sign-ins, tracking links and visits, contact messages
+└── store.ts    # the D1 statements: sign-ins, tracking links and visits, contact messages, drafts and their saves
 test/
 └── sqlite.ts   # D1 for the tests: an in-memory SQLite with api/migrations applied
 ```
+
+The Worker bundles the site's message files (src/i18n/messages) when it is built: each draft is checked against the
+published text it replaces, by the rules in src/i18n/text.ts that the admin mode shows before saving. CI/CD deploys
+it from main with every change, so its copy of the text moves with the site's
 
 It shares the D1 database `meiou` with meiou-api; the schema and its migrations live in api/migrations and the API
 workflow applies them. The first request with each Access token, on any path, records the sign-in in the `logins`

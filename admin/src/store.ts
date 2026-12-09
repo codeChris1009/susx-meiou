@@ -1,9 +1,10 @@
 /**
  * What the admin API reads and writes in D1, the database meiou-api also uses (schema in api/migrations). Every value
- * is a bound parameter, and the API reaches no table or statement beyond the ones below: it cannot run other SQL or
- * delete anything (docs/cv-site-design.md §7)
+ * is a bound parameter, and the API reaches no table or statement beyond the ones below: it cannot run other SQL, and
+ * the one row it deletes is a draft put back to the published text (docs/cv-site-design.md §7)
  */
 import type { Edge } from "./edge"
+import { sha256 } from "./hash"
 
 /** A value D1 binds to a `?` placeholder */
 export type Param = string | number | null
@@ -18,6 +19,8 @@ export interface Statement {
 /** The part of a D1 binding this Worker uses */
 export interface Database {
   prepare(sql: string): Statement
+  /** Runs the statements in order as one transaction: all of them take effect, or none does */
+  batch(statements: Statement[]): Promise<unknown>
 }
 
 /**
@@ -43,16 +46,6 @@ export async function firstSeen(
     )
     .first()
   return row !== null
-}
-
-async function sha256(text: string): Promise<string> {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(text)
-  )
-  return Array.from(new Uint8Array(digest), (byte) =>
-    byte.toString(16).padStart(2, "0")
-  ).join("")
 }
 
 /** A tracking link with how many visits it brought and the companies they came from */
@@ -377,4 +370,64 @@ export async function dashboard(db: Database, since: Date): Promise<Dashboard> {
     languages,
     cases,
   }
+}
+
+/** A draft as D1 keeps it (api/migrations/0005_drafts.sql) */
+export interface DraftRow {
+  readonly key: string
+  readonly locale: string
+  readonly text: string
+  /** The first 8 hex digits of the SHA-256 of the published text when the draft began */
+  readonly base: string
+  readonly saved_at: string
+}
+
+/** Every draft, the latest saved first */
+export async function draftRows(db: Database): Promise<DraftRow[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT key, locale, text, base, saved_at FROM drafts
+       ORDER BY saved_at DESC, locale, key`
+    )
+    .all<DraftRow>()
+  return results
+}
+
+/** A draft to write: its text, or null to drop it, and the base a new draft takes */
+export interface DraftWrite {
+  readonly key: string
+  readonly locale: string
+  readonly text: string | null
+  readonly base: string
+}
+
+/**
+ * Writes a draft, or drops it when its text is null, and records the save with the sign-in that holds `token`, in one
+ * transaction. A new draft takes `base`; one already there keeps the base it began with, so a change published since
+ * then still stops the publish
+ */
+export async function writeDraft(
+  db: Database,
+  { key, locale, text, base }: DraftWrite,
+  token: string,
+  at: Date
+): Promise<void> {
+  const when = at.toISOString()
+  const save = db
+    .prepare(
+      `INSERT INTO draft_saves (key, locale, text, login, at) VALUES (?, ?, ?, ?, ?)`
+    )
+    .bind(key, locale, text, await sha256(token), when)
+  const change =
+    text === null
+      ? db
+          .prepare("DELETE FROM drafts WHERE key = ? AND locale = ?")
+          .bind(key, locale)
+      : db
+          .prepare(
+            `INSERT INTO drafts (key, locale, text, base, saved_at) VALUES (?, ?, ?, ?, ?)
+             ON CONFLICT (key, locale) DO UPDATE SET text = excluded.text, saved_at = excluded.saved_at`
+          )
+          .bind(key, locale, text, base, when)
+  await db.batch([save, change])
 }
