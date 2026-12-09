@@ -3,6 +3,9 @@
 The API behind the portfolio's admin mode: a TypeScript Worker behind Cloudflare Access, at
 https://meiou-admin.susx.workers.dev. Design and the decisions behind it: [docs/cv-site-design.md](../docs/cv-site-design.md) §7
 
+The admin mode itself is part of the site, in [src/features/admin](../src/features/admin): `?admin` on any page loads it,
+and it calls this Worker's routes from the site's origin
+
 ## Layout
 
 ```
