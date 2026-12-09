@@ -147,9 +147,15 @@ export const visits = (code: string) =>
 export const messages = (days: number) =>
   call(`/api/messages?days=${days}`, listOf(isMessage))
 
-/** Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back` */
-export const signInUrl = (href: string) =>
-  `${site.admin}/login?next=${encodeURIComponent(withSwitch(href, RETURNING))}`
+/**
+ * Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back`. It takes the way
+ * back as a path on the site (`back` in admin/src/app.ts) and sends anything else to the front page
+ */
+export function signInUrl(href: string): string {
+  const back = new URL(withSwitch(href, RETURNING))
+  const next = `${back.pathname}${back.search}${back.hash}`
+  return `${site.admin}/login?next=${encodeURIComponent(next)}`
+}
 
 /** Access's own sign-out for meiou-admin, which ends the session there */
 export const SIGN_OUT = `${site.admin}/cdn-cgi/access/logout`

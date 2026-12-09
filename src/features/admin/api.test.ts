@@ -122,9 +122,12 @@ describe("meiou-admin's API", () => {
   })
 
   it("signs in through meiou-admin and comes back to the same page, marked", () => {
-    const page = `${site.url}/cases/fovea/?p=3`
-    expect(signInUrl(page)).toBe(
-      `${site.admin}/login?next=${encodeURIComponent(`${page}&admin=back`)}`
+    // /login takes the way back as a path on the site, and sends a full address to the front page instead
+    expect(signInUrl(`${site.url}/zh-TW/cases/fovea/?p=3#top`)).toBe(
+      `${site.admin}/login?next=${encodeURIComponent("/zh-TW/cases/fovea/?p=3&admin=back#top")}`
+    )
+    expect(signInUrl(`${site.url}/?admin`)).toBe(
+      `${site.admin}/login?next=${encodeURIComponent("/?admin=back")}`
     )
   })
 })
