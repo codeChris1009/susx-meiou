@@ -148,6 +148,7 @@
   8. 每個 PR 合併前跑 security review
 - 儀表板照第 14 節做，不把聯絡訊息跟造訪連在一起（訊息本身有公司欄位）；L2、L3 個資和私人 PDF 之後再做（2026-12-09 使用者選擇）
 - PR 順序：1 Discord 通知；2 後台 Worker、Access 驗證、登入；3 開關、圖示列、儀表板、追蹤連結、聯絡訊息（取代 `api/tools/links.py` 與 `messages.py`）；4 編輯模式與 D1 草稿；5 發布流程
+- 2026-12-09 實作（第 5 段 PR 2，`admin/`）：`GET /login?next=` 驗過 token 就發 Discord 登入通知，303 回到 `next`（只收正式網站的網址，其他一律回首頁加 `?admin`）；`GET /api/session` 回 `{"admin": true}`；`/api/` 只回應正式網站的 `Origin`、要帶 `x-meiou-admin: 1`，preflight 只放行 GET 與這個標頭；token 無效回 401，email 不是 Alan 的回 403，設定缺任何一項全部回 503；驗 token 用 jose（Cloudflare 文件的 Workers 範例也用它），只收 RS256，`exp`、`nbf`、`email` 必須存在；Access 的 cookie 設 SameSite Lax、HttpOnly（Strict 會讓 Access 的登入重新導向打轉）；入口模組只匯出 handler，因為 workerd 把每個 export 都當成 entrypoint；CI 另開 Deploy admin job，失敗不會觸發網站的回滾
 
 ## 8 效能預算
 

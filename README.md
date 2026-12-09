@@ -61,7 +61,9 @@ Repository variable（同一頁的 Variables 分頁）：
 | -------------- | ----------------------------------------------------------------------------------------- |
 | `SYNC_EXCLUDE` | 不要上站的 repo 名稱，逗號分隔。本機放在 `.env.local`（已 gitignore），不寫進公開的原始碼 |
 
-`SYNC_TOKEN` 不能用內建的 `GITHUB_TOKEN` 代替：它只看得到這個 repo，私有 repo 的作品會從站上消失。
+`SYNC_TOKEN` 不能用內建的 `GITHUB_TOKEN` 代替：它只看得到這個 repo，私有 repo 的作品會從站上消失
+
+後台 Worker meiou-admin 不用新的 repository secret；它的 Cloudflare Access 與 secrets 照 [admin/README.md](admin/README.md) 設定
 
 ## 設計
 
