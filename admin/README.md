@@ -20,31 +20,31 @@ src/
 
 Once, after the first deploy from main. Until it is done the Worker answers 503 to everything.
 
-1. **GitHub as a login method.** Zero Trust → Settings → Authentication → Login methods → Add new → GitHub, as
+1. **GitHub as a login method.** Zero Trust → Integrations → Identity providers → Add new → GitHub, as
    Cloudflare's guide describes: https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/github/
-2. **Access in front of the Worker.** Workers & Pages → meiou-admin → Settings → Domains & Routes → workers.dev →
-   turn on Cloudflare Access. Then edit the application it made (Zero Trust → Access → Applications):
+2. **Access in front of the Worker.** Workers & Pages → **meiou-admin** → Settings → Domains & Routes → Cloudflare
+   Access. The tab belongs to each Worker: turning it on for the portfolio's Worker, susx-meiou, puts the public site
+   behind a login. Choose "A Worker's production and preview URLs"; "preview URLs" alone leaves
+   meiou-admin.susx.workers.dev open, so every request reaches the Worker without a token. Then edit the application
+   it made (Zero Trust → Access controls → Applications):
    - Policy: Allow, Include → Emails → Alan's email, nothing else
    - Login methods: GitHub only
    - Session duration: 8 hours
-   - Advanced settings → CORS: turn on "Bypass options requests to origin". The Worker answers preflights itself;
-     this setting clears Access's own CORS settings, which stay unused
-   - Advanced settings → Cookie settings: SameSite **Lax**, HttpOnly **on**. Strict breaks Access's sign-in redirect
-     (Cloudflare warns of `ERR_TOO_MANY_REDIRECTS`); Lax still sends the cookie with the portfolio's calls, since
-     every Worker under susx.workers.dev is the same site, and keeps it off other sites' requests. No script needs
-     the cookie, so HttpOnly costs nothing
-   - Copy the Application Audience (AUD) tag
-3. **Secrets.** Workers & Pages → meiou-admin → Settings → Variables and Secrets → Add, type Secret, one each:
+   - Copy the Application Audience (AUD) tag of **this** application; each one has its own
+   - An application whose destination is a Worker has no CORS or cookie settings in the dashboard, so preflights stop
+     at Access; until the admin mode's first call from the portfolio ships, nothing sends one
+3. **Secrets.** Workers & Pages → meiou-admin → Settings → Variables and Secrets → Add, type **Secret** for each of
+   the four (a plain-text variable is replaced by the next `wrangler deploy`):
 
-   | Name                  | Value                                                                       |
-   | --------------------- | --------------------------------------------------------------------------- |
-   | `TEAM_DOMAIN`         | `https://<team>.cloudflareaccess.com` (Zero Trust → Settings → team domain) |
-   | `POLICY_AUD`          | the AUD tag from step 2                                                     |
-   | `ADMIN_EMAIL`         | the email in the policy                                                     |
-   | `DISCORD_WEBHOOK_URL` | a Discord webhook, made as [api/README.md](../api/README.md) describes      |
+   | Name                  | Value                                                                                        |
+   | --------------------- | -------------------------------------------------------------------------------------------- |
+   | `TEAM_DOMAIN`         | `https://<team>.cloudflareaccess.com`, with `https://` (Zero Trust → Settings → team domain) |
+   | `POLICY_AUD`          | the AUD tag from step 2                                                                      |
+   | `ADMIN_EMAIL`         | the email in the policy                                                                      |
+   | `DISCORD_WEBHOOK_URL` | a Discord webhook, made as [api/README.md](../api/README.md) describes                       |
 
-   They are secrets, not vars in wrangler.jsonc: the repository is public, and `wrangler deploy` keeps secrets but
-   replaces vars. The values go nowhere else
+   They are secrets, not vars in wrangler.jsonc: the repository is public. The values go nowhere else.
+   `pnpm exec wrangler secret list --config admin/wrangler.jsonc` must show all four as `secret_text`
 
 4. **Check.** Open https://meiou-admin.susx.workers.dev/login: GitHub signs you in, the portfolio's front page opens
    with `?admin`, and Discord shows 「後台登入 · network · country」. Without a session nothing gets through:
