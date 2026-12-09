@@ -25,7 +25,9 @@
   ],
   // The contact form (src/meiou/features/contact): the site whose pages may read its replies and whose hostname
   // Turnstile must name. TURNSTILE_SECRET is a Worker secret (`uv run pywrangler secret put TURNSTILE_SECRET`), never
-  // written here; without it the form answers 503
+  // written here; without it the form answers 503. DISCORD_WEBHOOK_URL, also a secret, turns on the notices to Alan
+  // (src/meiou/kernel/notify.py); without it none is sent. Staging below is a Worker of its own that never gets it, so
+  // the gate's traffic never notifies
   "vars": { "SITE_ORIGIN": "https://susx-meiou.susx.workers.dev" },
   "env": {
     // meiou-api-staging: what the pull request performance gate deploys and measures. Its own D1 and KV, so test

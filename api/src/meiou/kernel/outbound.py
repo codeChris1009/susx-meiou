@@ -22,6 +22,11 @@ class Outbound(ABC):
     async def post_json(self, url: str, body: Mapping[str, str]) -> object:
         """POST `body` as JSON and return the parsed JSON reply; raises `OSError` when the service cannot be reached"""
 
+    @abstractmethod
+    async def deliver_json(self, url: str, body: Mapping[str, object]) -> int:
+        """POST `body` as JSON and return the reply's status, leaving its body unread, as a webhook needs; raises
+        `OSError` when the service cannot be reached"""
+
 
 async def outbound(request: Request) -> Outbound:
     found = request.scope.get(SCOPE_KEY)

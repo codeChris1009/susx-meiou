@@ -780,6 +780,11 @@
     "source": "af6ce862",
     "status": "machine"
   },
+  "privacy.who.p2": {
+    "text": "Wanneer een link die Alan heeft gestuurd voor het eerst wordt geopend, krijgt hij een korte melding in Discord, een chatdienst, met de naam van de link, de organisatie van het netwerk en het land. Een bericht via het contactformulier wordt daar alleen met zijn nummer en taal gemeld.",
+    "source": "52f3d664",
+    "status": "machine"
+  },
   "project.fovea": {
     "text": "Lange rapporten en cijfers van grote bedrijven, samengevat in overzichten, kernpunten en de argumenten voor en tegen.",
     "source": "dd571c9a",

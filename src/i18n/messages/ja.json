@@ -728,6 +728,11 @@
     "source": "af6ce862",
     "status": "machine"
   },
+  "privacy.who.p2": {
+    "text": "Alan が送ったリンクが初めて開かれると、チャットサービスの Discord に短い通知が届きます：リンクの名前、ネットワークの組織名、国です；お問い合わせフォームのメッセージは、番号と言語だけが通知されます",
+    "source": "52f3d664",
+    "status": "machine"
+  },
   "project.fovea": {
     "text": "大企業の長文レポートと数字を、要約、要点、賛否の両面に整理",
     "source": "dd571c9a",

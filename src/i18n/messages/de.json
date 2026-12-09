@@ -788,6 +788,11 @@
     "source": "af6ce862",
     "status": "machine"
   },
+  "privacy.who.p2": {
+    "text": "Wird ein Link, den Alan verschickt hat, zum ersten Mal geöffnet, bekommt er in Discord, einem Chatdienst, eine kurze Nachricht mit dem Namen des Links, der Organisation des Netzwerks und dem Land. Eine Nachricht aus dem Kontaktformular wird dort nur mit Nummer und Sprache gemeldet.",
+    "source": "52f3d664",
+    "status": "machine"
+  },
   "project.fovea": {
     "text": "Lange Berichte und Zahlen großer Unternehmen, verdichtet zu Zusammenfassungen, Kernpunkten und den Argumenten dafür und dagegen.",
     "source": "dd571c9a",

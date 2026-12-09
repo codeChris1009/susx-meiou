@@ -780,6 +780,11 @@
     "source": "af6ce862",
     "status": "machine"
   },
+  "privacy.who.p2": {
+    "text": "Cuando un enlace que envió Alan se abre por primera vez, una breve nota en Discord, un servicio de chat, le indica el nombre del enlace, la organización de la red y el país. Un mensaje del formulario de contacto solo se anuncia allí con su número y su idioma.",
+    "source": "52f3d664",
+    "status": "machine"
+  },
   "project.fovea": {
     "text": "Informes extensos y cifras de grandes empresas, condensados en resúmenes, puntos clave y los argumentos a favor y en contra.",
     "source": "dd571c9a",

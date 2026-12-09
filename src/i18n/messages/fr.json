@@ -780,6 +780,11 @@
     "source": "af6ce862",
     "status": "machine"
   },
+  "privacy.who.p2": {
+    "text": "Quand un lien envoyé par Alan est ouvert pour la première fois, une courte note sur Discord, un service de messagerie, lui indique le nom du lien, l’organisation du réseau et le pays. Un message du formulaire de contact n’y est signalé que par son numéro et sa langue.",
+    "source": "52f3d664",
+    "status": "machine"
+  },
   "project.fovea": {
     "text": "Les longs rapports et les chiffres de grandes entreprises, condensés en résumés, points clés et arguments pour et contre.",
     "source": "dd571c9a",

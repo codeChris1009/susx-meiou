@@ -54,6 +54,13 @@ in the dashboard (meiou-api → Settings → Variables and secrets, type Secret)
 loads `api/.env` on its own, and that token (Tail Read, D1 Edit) cannot write secrets, so with `.env` in place the
 put fails with "No access to the specified resource"
 
+Notices to Alan (a new contact message, a tracking link's first open) go to a Discord channel through a webhook, once
+`DISCORD_WEBHOOK_URL` is set on the production Worker; until then none is sent. In Discord: the channel's settings →
+Integrations → Webhooks → New Webhook → Copy Webhook URL. Set it as a secret the same way as `TURNSTILE_SECRET`, in
+the dashboard or with `uv run pywrangler secret put DISCORD_WEBHOOK_URL --env=""`. Anyone holding the URL can post to
+the channel, so it goes nowhere else: not into a file, a chat or an issue. A notice that Discord refuses is dropped
+and logged without the URL (`uv run pywrangler tail meiou-api`)
+
 When the form answers 403, `uv run pywrangler tail meiou-api` shows why: Siteverify's error-codes
 (`invalid-input-secret` is a wrong secret, `timeout-or-duplicate` a used or stale token) or the hostname and action the
 token was issued for

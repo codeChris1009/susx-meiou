@@ -1,22 +1,34 @@
-"""Recording beacons, and forgetting them after the retention period"""
+"""Recording beacons, announcing a link's first open, and forgetting visits after the retention period"""
 
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from meiou.features.tracking.network import classify
 from meiou.features.tracking.schemas import Beacon
 from meiou.kernel.edge import Edge
+from meiou.kernel.notify import country, language, plain
 from meiou.kernel.storage import Database, stamp
 
 RETENTION = timedelta(days=180)
 """How long a visit and its events are kept (docs/cv-site-design.md §14)"""
 
 
-async def record(db: Database, beacon: Beacon, edge: Edge, now: datetime) -> None:
+@dataclass(frozen=True, slots=True)
+class FirstOpen:
+    """A tracking link opened for the first time"""
+
+    label: str
+    """What Alan called the link when he made it, e.g. the company and the role"""
+
+
+async def record(db: Database, beacon: Beacon, edge: Edge, now: datetime) -> FirstOpen | None:
     """Store one beacon. An `open` starts the visit; any other event for a visit never opened is dropped, as is an
-    `open` repeated for a visit already started. The server's clock dates everything; the page's is not trusted"""
+    `open` repeated for a visit already started. The server's clock dates everything; the page's is not trusted.
+    Returns the link this beacon opened for the first time, if it did"""
     at = stamp(now)
+    opened = None
     if beacon.type == "open":
-        link = await db.first("SELECT id FROM links WHERE code = ?", beacon.code) if beacon.code else None
+        link = await db.first("SELECT id, label FROM links WHERE code = ?", beacon.code) if beacon.code else None
         link_id = link["id"] if link else None
         started = await db.run(
             "INSERT OR IGNORE INTO visits (id, link_id, started_at, organization, network, country, locale)"
@@ -30,9 +42,12 @@ async def record(db: Database, beacon: Beacon, edge: Edge, now: datetime) -> Non
             beacon.locale,
         )
         if not started:
-            return
-        if link_id is not None:
-            await db.run("UPDATE links SET first_opened_at = ? WHERE id = ? AND first_opened_at IS NULL", at, link_id)
+            return None
+        if link is not None:
+            first = await db.run(
+                "UPDATE links SET first_opened_at = ? WHERE id = ? AND first_opened_at IS NULL", at, link_id
+            )
+            opened = FirstOpen(label=str(link["label"])) if first else None
     await db.run(
         "INSERT INTO events (visit_id, at, type, target, ms)"
         " SELECT ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM visits WHERE id = ?)",
@@ -43,6 +58,15 @@ async def record(db: Database, beacon: Beacon, edge: Edge, now: datetime) -> Non
         beacon.ms,
         beacon.visit,
     )
+    return opened
+
+
+def notice(opened: FirstOpen, edge: Edge, locale: str | None) -> str:
+    """The Discord notice for a link's first open: its label, and the network's organization and country, as the
+    privacy notice says; the language when the page sent a real tag"""
+    where = plain(edge.organization) if edge.organization else "未知網路"
+    parts = (f"追蹤連結「{plain(opened.label)}」第一次被開啟", where, country(edge.country), language(locale))
+    return " · ".join(part for part in parts if part)
 
 
 FOLD = """

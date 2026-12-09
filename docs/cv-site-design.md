@@ -41,7 +41,7 @@
 
 ## 4 匯出
 
-- 2026-12-05 決定（使用者選擇）：CV 在 build 時印成 PDF；投影片不預印 40 份（4 案例 × 8 語言加 8 份總覽，PDF 帶建立時間，每次部署都會重傳），改成列印版面：每份投影片在 `<body>` 下多一份隱藏的全部投影片，列印時只印它，一張一頁 1920×1080，瀏覽器「另存 PDF」就是向量文字的投影片；控制列加列印按鈕。Chrome 把可變字型（Geist、Noto Sans TC）存成 Type 3，所以 PDF 偏大：英文總覽 5 頁約 7 MB、中文 Fovea 20 頁約 25 MB
+- 2026-12-05 決定（使用者選擇）：CV 在 build 時印成 PDF；投影片不預印 40 份（4 案例 × 8 語言加 8 份總覽，PDF 帶建立時間，每次部署都會重傳），改成列印版面：每份投影片在 `<body>` 下多一份隱藏的全部投影片，列印時只印它，一張一頁 1920×1080，瀏覽器「另存 PDF」就是向量文字的投影片；控制列加列印按鈕；Chrome 把可變字型（Geist、Noto Sans TC）存成 Type 3，所以 PDF 偏大：英文總覽 5 頁約 7 MB、中文 Fovea 20 頁約 25 MB
 - **PDF**：Playwright 開 `/present?print`，`@page { size: 1920px 1080px }`，`page.pdf()` 輸出向量文字；影片換成海報畫面加網址
 - **PPTX**：混合做法：背景是去掉文字的投影片截圖，上面疊原生文字框，座標取自 `boundingBox()`；備註寫進講者備註；用 pptxgenjs
   - pptxgenjs 不能嵌入字型，所以投影片字型要選有合理替代字型的
@@ -78,9 +78,10 @@
 
 - uv、FastAPI on Cloudflare Python Workers（`from workers import asgi`）、Vertical Slice 程式碼結構
 - 功能：
-  - **聯絡表單**：寫進 D1、寄通知信、Turnstile 防濫用
+  - **聯絡表單**：寫進 D1、Discord 通知、Turnstile 防濫用
     - 2026-12-03 實作（第 3 段 PR 6，`api/src/meiou/features/contact/`）：`POST /api/contact` 收 text/plain 的 JSON（CORS 簡單請求，不需要 preflight），回應帶 `Access-Control-Allow-Origin` 只給 `SITE_ORIGIN`；先用 Siteverify 兌換 Turnstile token（不送訪客 IP），檢查 hostname 與 action `contact`，通過才寫進 D1 `messages`；Turnstile 連不上回 503，token 不被接受回 403，缺 `TURNSTILE_SECRET` 或 `SITE_ORIGIN` 時表單整個關閉（503）
     - 通知信仍等第 5 段決定管道；在那之前用 `api/tools/messages.py` 從終端機看新訊息（使用者選擇，2026-12-03）
+    - 2026-12-09 決定（使用者選擇）：通知走 Discord webhook，只送摘要（「新的聯絡訊息 #12 · ja」），姓名、Email、公司與內文留在 D1；見第 14 節
     - 欄位：姓名、Email、公司（選填）、訊息；Email 只檢查格式
     - 這個路由不在部署前的 priming 裡：它要等真的 fetch 到 Turnstile，priming 沒有 event loop 推不動
   - **追蹤連結** `/r/<slug>`：記錄開啟、看了哪些案例、是否下載 PDF；用 `request.cf.asOrganization` 識別公司網路，只存組織名稱，不存 IP；儀表板分「已識別的公司」與「一般網路」
@@ -97,10 +98,27 @@
 
 網站執行時不讀 D1；有草稿與已發布之分；每次發布都有 git 紀錄可以回滾
 
+2026-12-09 決定（使用者選擇），取代上面的流程：
+
+```
+正式網站上的編輯模式 → D1 草稿 → 發布
+  → GitHub Actions：讀 D1 草稿 → 寫回 src/i18n/messages/*.json
+  → en-US 改過的鍵由 Claude Code（claude-code-action）翻譯其他語言 → pnpm i18n 記下原文 hash
+  → pnpm check → commit 到 main → 觸發 CI/CD（印 CV、部署、smoke test、失敗回滾）
+  → 刪掉已發布的草稿 → Discord 通知成功或失敗
+```
+
+- git 仍是已發布內容的唯一來源，D1 只放還沒發布的草稿；每筆草稿記下編輯時原文的 hash，發布時原文已經被 PR 改過就停下，不覆蓋
+- 翻譯用官方 `anthropics/claude-code-action`，token 由 `claude setup-token` 產生、存成 repo secret `CLAUDE_CODE_OAUTH_TOKEN`，用 Pro 方案的額度，不另外花錢；額度用完時發布失敗、草稿留著，晚點重試
+- 不做「存了就上線」：那要訪客每次從 D1 讀文字，舊字會先閃一下、搜尋引擎只看到舊字、每次造訪多一個請求；發布到上線約 5 分鐘
+- 可以編輯的是經過 `t()` 的文字；專案清單（每週同步）、案例架構圖的專有名詞和網站名稱留在程式
+- PPTX 不做：2026-12-05 決定投影片改用列印版面；CV PDF 照第 4 節在 build 時印
+
 ### 儲存分工
 
 - **D1（關聯式，SQLite）存事實**：內容、追蹤事件、聯絡訊息、L2 與 L3 個資
 - **KV 存讀多寫少、可以過期的查詢**：後台 session（TTL 8 小時）、追蹤連結查詢表（發布時從 D1 同步）
+  - 2026-12-09：後台的登入由 Cloudflare Access 的 session 管，不放 KV
 - KV 只是 D1 的投影，壞掉可以從 D1 重建；不用 KV 計數（同一個 key 每秒只能寫一次）
 - 目前不用 Durable Objects
 
@@ -111,6 +129,25 @@
   1. Cloudflare Access（邊緣）；Worker 驗證 `Cf-Access-Jwt-Assertion`（RS256，依 `kid` 從 JWKS 取公鑰，檢查 `iss`、`aud`、`exp`）
   2. GitHub OAuth，只放行 GitHub 數字 user id；cookie `HttpOnly`、`Secure`、`SameSite=Strict`，修改類請求檢查 CSRF
 - 拆成獨立 Worker 的理由：Access 在 `workers.dev` 上保護整個 Worker，不能只保護一個路徑
+- 2026-12-09 決定（使用者選擇），取代上面兩層驗證的設計：
+  - 後台做在正式網站上：網址加 `?admin` 是開關，打開才載入後台模組（獨立的 chunk），訪客不會下載或執行後台程式，也不會多送請求
+  - 後台模組先問 `meiou-admin` 的 `/api/session`：沒登入只顯示登入按鈕，整頁跳到 `meiou-admin.susx.workers.dev/login` 走 Access 登入，驗證後跳回原頁（只接受正式網站的網址，防開放式重新導向 Open Redirect）；確認登入後在這個分頁的 sessionStorage 記一個標記，換頁、換語言、重新整理都還在，關掉分頁就消失；訪客不會有這個標記，隱私權聲明加一句說明，`notice.test.ts` 放行這一項
+  - 登入後出現圖示列：編輯模式開關、儀表板、追蹤連結、聯絡訊息、發布（顯示待發布數量）、登出；面板用 `<dialog>`；介面文字用繁體中文，不走網站的 i18n
+  - 編輯模式：點頁面上的文字開編輯框，打字時頁面即時預覽，儲存寫進 D1 草稿；在翻譯頁上改的是那個語言，狀態改成 `reviewed`
+  - API：獨立的 Worker `meiou-admin`（TypeScript，只有 API），跟 meiou-api 共用 D1；公開的 meiou-api 不加後台程式
+  - 驗證：Cloudflare Access 在邊緣用 GitHub 登入，只放行 Alan 的 email，session 8 小時；Worker 再驗 `Cf-Access-Jwt-Assertion`（RS256 簽章、`aud`、`iss`、`exp`、`nbf`，email 必須是 Alan 的），設定缺漏時一律拒絕；不自己寫 OAuth、session 和 CSRF token
+  - 取捨：正式網站上只要跑了惡意 script（XSS、被汙染的套件），在 Alan 登入期間就能用他的身分呼叫後台 API，放在獨立網址就沒有這個風險；使用者選擇在真正的頁面上編輯，殘餘風險用下面的措施壓低
+- 資安措施：
+  1. API 只開窄的操作：存草稿（只限既有的鍵、純文字、placeholder 與原文一致、有長度上限）、建立追蹤連結、讀儀表板、觸發發布；不能下任意 SQL、不能刪資料，拿不到任何 secret
+  2. 草稿不直接上線：發布要通過 CI 全部檢查，每次發布都發 Discord 通知、留 git 紀錄，可以 `git revert`
+  3. 每次登入發 Discord 通知，帳號被盜用時馬上知道
+  4. 正式網站維持 hash 型嚴格 CSP，文字一律當純文字輸出，不用 `innerHTML`；`connect-src` 加上 `meiou-admin` 的網址
+  5. CORS 只允許正式網站（帶 credentials），每個請求要帶自訂標頭並檢查 `Origin`，只收 JSON：`workers.dev` 在 Public Suffix List 上，Alan 名下的 Worker 都算同一個 site，不能只靠 SameSite
+  6. Access 把 preflight 交給 Worker（Bypass OPTIONS requests to origin），Worker 對 preflight 只回 CORS 標頭
+  7. API 回應 `Cache-Control: no-store`，每次寫入記稽核紀錄；後台 Worker 關掉 preview URL
+  8. 每個 PR 合併前跑 security review
+- 儀表板照第 14 節做，不把聯絡訊息跟造訪連在一起（訊息本身有公司欄位）；L2、L3 個資和私人 PDF 之後再做（2026-12-09 使用者選擇）
+- PR 順序：1 Discord 通知；2 後台 Worker、Access 驗證、登入；3 開關、圖示列、儀表板、追蹤連結、聯絡訊息（取代 `api/tools/links.py` 與 `messages.py`）；4 編輯模式與 D1 草稿；5 發布流程
 
 ## 8 效能預算
 
@@ -174,6 +211,7 @@
 - 每頁輸出 `hreflang`；依瀏覽器語言提示可以切換，但不自動跳轉
 - D1 文字表 `(key, locale, text)`，加語言不改 schema
 - 翻譯流程：`en-US` 是唯一的來源語言；每筆翻譯記錄翻譯當時原文的 hash，原文改了就標成 stale；`just translate` 交給 Claude Code 依術語表與各語言語氣指南翻譯，透過後台 API 寫回 D1，狀態 `machine`；人工看過改成 `reviewed`；不呼叫付費 API
+  - 2026-12-09：改成發布流程裡的 claude-code-action 翻譯 en-US 改過的鍵，直接寫回 repo 的 JSON，不經 D1（見第 7 節內容發布流程）；在後台改翻譯頁的文字，狀態改成 `reviewed`
 - `machine` 語言依語言設定：上線並標示 machine-translated，或不上線；初始值：`en-US`、`en-GB`、`zh-TW` 檢查後上線，`ja` 先不上線，`fr`、`it`、`es`、`nl`、`de` 上線並標示
 - 日文字型要切子集
 - 2026-12-02 實作（第 3 段 PR 4）：文字先放 repo 的 `src/i18n/messages/<tag>.json`（後台上線後由發布流程把 D1 匯出成同樣的 JSON）；不加 i18n 套件，route loader 依網址載入該語言的字典，預先渲染時每頁只帶自己的語言（Next.js 官方 i18n 指南的字典做法）；`t()` 的鍵有型別，日期用 `Intl`
@@ -215,16 +253,22 @@
 - 有 `DNT` 或 `Sec-GPC` 就不記錄；造訪細節保留 180 天，每天的排程在刪除前先彙總進 `monthly_totals`（月份 × 網路類型 × 國家 × 語言，不含組織名稱與時間點），彙總與刪除是同一筆交易；彙總永久保留；頁尾放隱私權聲明；不放同意橫幅
 - 追蹤連結是隨機代碼（`?r=k3f9x2`，6 碼，不含易混淆字元），前端送出 `open` 之後把代碼從網址列拿掉
 - 第 2 段不做通知；第一次開啟的通知與聯絡表單的通知留到第 5 段決定管道（`workers.dev` 沒有網域，用不了 Cloudflare 的寄信）
+- 2026-12-09 決定（使用者選擇）：通知走 Discord webhook（`api/src/meiou/kernel/notify.py`，Worker secret `DISCORD_WEBHOOK_URL`，只設在正式環境）
+  - 事件：聯絡表單的新訊息、追蹤連結第一次被開啟、發布成功或失敗；另外每次登入後台都發一則，偵測帳號被盜用
+  - 只送摘要：訊息只有編號與語言；第一次開啟是連結標籤、網路的組織與國家、語言；訪客送來的語言標籤不合格式就不放，其他值跳脫 Discord 的 markdown，並關掉 mention 與連結預覽
+  - 在回應送出之後才送（FastAPI 背景工作，由 entrypoint 的 `wait_until` 撐住），訪客不用等 Discord；只送一次，失敗只記 log、不重試：Discord 會對共用 IP 的連續請求暫時封鎖（HTTP 429 或 Cloudflare 1015），重試只會讓封鎖更久；D1 的資料不受影響
+  - 隱私權聲明「誰看得到」加一段說明 Discord 收到什麼，9 種語言一起改，`notice.test.ts` 檢查每種語言都提到 Discord
 - 聯絡表單移到第 3 段，跟首屏的 Contact 與 Turnstile 一起做
 - 聯絡訊息保存 365 天，每天的排程刪除超過的（使用者選擇，2026-12-03）；隱私聲明新增「如果你寫信給 Alan」一節，寫出送出的欄位、保存天數，以及打開表單才載入 Cloudflare Turnstile；`notice.test.ts` 比對聲明與 API 的保存天數
 - CSP 為 Turnstile 開 `script-src` 與 `frame-src` 的 `https://challenges.cloudflare.com`（Cloudflare 文件列的兩項）；本機用正式 `_headers` 跑過，沒有違規
 - 2026-12-04 起案例頁與報告模式也送事件，儀表板「看了哪些案例」「是否進入報告模式」才有資料：打開案例頁送 `view`、離開送 `leave` 加停留時間，`target` 是 `case/<slug>`（作品是作品 id，兩者分得開）；投影片開始時觀眾視窗送一次 `present`，`target` 是案例 slug 或 `overview`，講者視窗不送；隱私聲明「一次造訪記錄什麼」同步改寫，更新日期改為 2026-12-04
 - 法規判斷不是法律意見 [不確定]
+- 2026-12-09 使用者問到歐盟的 cookie 橫幅：網站不設 cookie，深淺色是訪客主動選的介面設定，一般認定不需要同意（第 29 條工作小組意見書 04/2012 的介面客製豁免）；灰色地帶是 beacon：EDPB Guidelines 2/2023（2024-10 定稿）把 ePrivacy 第 5(3) 條擴大到 cookie 以外的追蹤像素、追蹤連結等技術，最嚴格的讀法下沒有 cookie 也可能需要同意 [不確定：沒讀到定稿全文]；追蹤連結對應到特定招募者，在 GDPR 下算個資，合法基礎主張正當利益；目前維持不放橫幅
 - 儀表板：
   - 每個追蹤連結：第一次開啟時間、次數、組織、看了哪些案例與停留時間、下載 CV 與語言、是否進入報告模式、是否送出聯絡表單
   - 漏斗：開啟 → 看到作品 → 案例頁 → 下載 CV 或聯絡
   - 整體：語言比例、案例熱門度、已識別公司與一般網路的比例
-  - 追蹤連結第一次被開啟時寄信通知
+  - 追蹤連結第一次被開啟時發 Discord 通知
 - 沒有追蹤連結的訪客只記整體統計
 
 ## 15 尚未決定

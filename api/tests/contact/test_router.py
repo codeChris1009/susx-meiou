@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from meiou.features.contact import router
 from meiou.features.contact.turnstile import SITEVERIFY
-from meiou.kernel import outbound
+from meiou.kernel import notify, outbound
 from tests.fakes import ScriptedOutbound, SqliteDatabase
 
 SITE = "https://susx-meiou.susx.workers.dev"
@@ -39,6 +39,45 @@ def turnstile(app: FastAPI) -> ScriptedOutbound:
     app.dependency_overrides[outbound.outbound] = scripted
     app.dependency_overrides[router.settings] = configured
     return fake
+
+
+@pytest.fixture
+def discord(app: FastAPI) -> ScriptedOutbound:
+    """The Discord webhook, taking every notice"""
+    fake = ScriptedOutbound(None)
+
+    async def configured() -> notify.Notifier:
+        return notify.Notifier(fake, "https://discord.com/api/webhooks/1/key")
+
+    app.dependency_overrides[notify.notifier] = configured
+    return fake
+
+
+def test_a_kept_message_is_announced_by_its_number_and_language_only(
+    client: TestClient, turnstile: ScriptedOutbound, discord: ScriptedOutbound
+) -> None:
+    assert client.post("/api/contact", content=json.dumps(MESSAGE)).status_code == 204
+    assert client.post("/api/contact", content=json.dumps(MESSAGE | {"locale": "<@123>"})).status_code == 204
+
+    assert discord.notices() == ["新的聯絡訊息 #1 · en-GB", "新的聯絡訊息 #2"]
+
+
+def test_a_refused_message_is_not_announced(
+    client: TestClient, turnstile: ScriptedOutbound, discord: ScriptedOutbound
+) -> None:
+    turnstile.reply = {"success": False, "error-codes": ["timeout-or-duplicate"]}
+
+    assert client.post("/api/contact", content=json.dumps(MESSAGE)).status_code == 403
+    assert discord.delivered == []
+
+
+def test_a_message_is_kept_even_when_discord_is_out_of_reach(
+    client: TestClient, db: SqliteDatabase, turnstile: ScriptedOutbound, discord: ScriptedOutbound
+) -> None:
+    discord.reply = OSError("network")
+
+    assert client.post("/api/contact", content=json.dumps(MESSAGE)).status_code == 204
+    assert db.connection.execute("SELECT count(*) FROM messages").fetchone()[0] == 1
 
 
 def test_a_message_from_a_person_is_kept_and_the_site_may_read_the_reply(

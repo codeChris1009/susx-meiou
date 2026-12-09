@@ -724,6 +724,11 @@
     "source": "af6ce862",
     "status": "machine"
   },
+  "privacy.who.p2": {
+    "text": "When a link Alan sent is opened for the first time, a short note in Discord, a chat service, tells him the link's name, the network's organisation and the country. A message from the contact form is announced there by its number and language only.",
+    "source": "52f3d664",
+    "status": "machine"
+  },
   "project.fovea": {
     "text": "Long reports and figures from major companies, distilled into summaries, key points and both sides of the argument.",
     "source": "dd571c9a",
