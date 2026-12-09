@@ -32,11 +32,11 @@ export const remoteKeys: Keys = (team) => {
 }
 
 /**
- * Who sent a request: Alan, someone without a valid token (`anonymous`, 401), or someone Access let in who is not
+ * Who sent a request: Alan, with the token that proved it, someone without a valid token (`anonymous`, 401), or someone Access let in who is not
  * Alan (`forbidden`, 403). `reason` is for the log and never holds the token or an email
  */
 export type Verdict =
-  | { readonly kind: "admin" }
+  | { readonly kind: "admin"; readonly token: string }
   | { readonly kind: "anonymous" | "forbidden"; readonly reason: string }
 
 export async function authenticate(
@@ -64,6 +64,6 @@ export async function authenticate(
     return { kind: "anonymous", reason }
   }
   return typeof email === "string" && email.toLowerCase() === config.admin
-    ? { kind: "admin" }
+    ? { kind: "admin", token }
     : { kind: "forbidden", reason: "the token is for another email" }
 }

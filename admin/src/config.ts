@@ -1,3 +1,5 @@
+import type { Database } from "./store"
+
 /**
  * The admin Worker's settings: `SITE_ORIGIN` sits in admin/wrangler.jsonc, the rest are secrets, since the
  * repository is public and `wrangler deploy` keeps secrets (admin/README.md). Until every one of them is in place the
@@ -11,6 +13,8 @@ export interface Env {
   readonly POLICY_AUD?: string
   readonly ADMIN_EMAIL?: string
   readonly DISCORD_WEBHOOK_URL?: string
+  /** The D1 database `meiou`, bound in admin/wrangler.jsonc */
+  readonly DB?: Database
 }
 
 export interface Config {
@@ -24,6 +28,8 @@ export interface Config {
   readonly admin: string
   /** The Discord webhook login notices go to */
   readonly webhook: string
+  /** Where sign-ins are recorded and the admin's data is read */
+  readonly db: Database
 }
 
 export type Settings =
@@ -48,8 +54,12 @@ export function configure(env: Env): Settings {
   const webhook = env.DISCORD_WEBHOOK_URL?.startsWith(WEBHOOKS)
     ? env.DISCORD_WEBHOOK_URL
     : undefined
-  if (site && team && audience && admin && webhook) {
-    return { kind: "ready", config: { site, team, audience, admin, webhook } }
+  const db = env.DB
+  if (site && team && audience && admin && webhook && db) {
+    return {
+      kind: "ready",
+      config: { site, team, audience, admin, webhook, db },
+    }
   }
   const checked = {
     SITE_ORIGIN: site,
@@ -57,6 +67,7 @@ export function configure(env: Env): Settings {
     POLICY_AUD: audience,
     ADMIN_EMAIL: admin,
     DISCORD_WEBHOOK_URL: webhook,
+    DB: db,
   }
   const names = Object.entries(checked)
     .filter(([, value]) => value === undefined)

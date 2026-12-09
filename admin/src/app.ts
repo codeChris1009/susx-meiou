@@ -1,9 +1,16 @@
 /**
  * meiou-admin: the API behind the portfolio's admin mode (docs/cv-site-design.md §7, setup in admin/README.md).
  *
- * - `GET /login?next=<path>`: the page the admin mode sends Alan to; Access signs him in on the way, the Worker sends
- *   a Discord notice and sends him back to `next`, which must be a page of the site (no open redirect)
+ * - `GET /login?next=<path>`: the page the admin mode sends Alan to; Access signs him in on the way, and the Worker
+ *   sends him back to `next`, which must be a page of the site (no open redirect)
  * - `GET /api/session`: `{"admin": true}` when Access's token is Alan's; the admin mode asks it before showing itself
+ * - `GET /api/links`, `POST /api/links` (`{"label": "..."}`), `GET /api/links/<code>`: the tracking links, a new one,
+ *   and the visits one brought
+ * - `GET /api/messages?days=<1-365>`: contact messages from the last `days` days (default 30)
+ *
+ * The first request with each Access token, on any path, records the sign-in in D1 and sends a Discord notice, so a
+ * session Alan did not start shows at once even if it never opens `/login`. While D1 cannot record it, nothing past
+ * Access's check is served
  *
  * Calls to `/api/` must come from the site's origin and carry `x-meiou-admin: 1`: a cross-origin request with that
  * header needs a preflight, which the Worker answers for the site alone (Access passes preflights through). workers.dev
@@ -13,6 +20,7 @@
 import { authenticate, type Keys, type Verdict } from "./access"
 import { configure, type Config, type Env } from "./config"
 import { announce, loginNotice, type Edge, type Post } from "./notify"
+import { createLink, firstSeen, links, messages, visits } from "./store"
 
 /** The header every API call carries */
 export const MARKER = "x-meiou-admin"
@@ -25,11 +33,23 @@ export interface Context {
 /** A request as Cloudflare delivers it, with where its edge places the sender */
 export type Incoming = Request & { readonly cf?: Edge }
 
-/** What the Worker reaches beyond itself, so tests can stand in for Access's keys and Discord */
+/** What the Worker reaches beyond itself, so tests can stand in for Access's keys, Discord and the clock */
 export interface Dependencies {
   readonly keys: Keys
   readonly post: Post
+  readonly now?: () => Date
 }
+
+/** The longest label a link takes, in characters */
+export const LABEL_LENGTH = 100
+
+/** How far back the messages panel may look: the retention job deletes messages after 365 days */
+const MESSAGE_DAYS = { fallback: 30, most: 365 }
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** A path under /api/links/ naming one link: the characters codes are made of, 6 to 12 of them */
+const LINK_PATH = /^\/api\/links\/([a-z\d]{6,12})$/
 
 /** On every response: nothing cached, nothing sniffed or rendered, and a different answer per `Origin` */
 const GUARDS = {
@@ -39,7 +59,33 @@ const GUARDS = {
   Vary: "Origin",
 }
 
-export function createWorker({ keys, post }: Dependencies) {
+export function createWorker({
+  keys,
+  post,
+  now = () => new Date(),
+}: Dependencies) {
+  /** Alan's verdict once his sign-in is recorded, with Discord told on its first request; 503 if D1 fails */
+  async function admit(
+    request: Incoming,
+    config: Config,
+    context: Context
+  ): Promise<Verdict | "unrecorded"> {
+    const verdict = await authenticate(request, config, keys)
+    if (verdict.kind !== "admin") return verdict
+    const edge = request.cf ?? {}
+    try {
+      if (await firstSeen(config.db, verdict.token, edge, now())) {
+        context.waitUntil(announce(post, config.webhook, loginNotice(edge)))
+      }
+    } catch (error) {
+      console.error(
+        `the sign-in could not be recorded (${error instanceof Error ? error.message : typeof error}); nothing is served`
+      )
+      return "unrecorded"
+    }
+    return verdict
+  }
+
   return {
     async fetch(
       request: Incoming,
@@ -57,28 +103,37 @@ export function createWorker({ keys, post }: Dependencies) {
       const url = new URL(request.url)
       if (url.pathname === "/login") {
         if (request.method !== "GET") return reply(405)
-        const verdict = await authenticate(request, config, keys)
+        const verdict = await admit(request, config, context)
+        if (verdict === "unrecorded") return reply(503)
         if (verdict.kind !== "admin") return refuse(verdict, url)
-        context.waitUntil(
-          announce(post, config.webhook, loginNotice(request.cf ?? {}))
-        )
         return reply(303, {
           Location: back(url.searchParams.get("next"), config.site),
         })
       }
       if (url.pathname.startsWith("/api/")) {
-        return api(request, url, config, keys)
+        return api(request, url, config, (r) => admit(r, config, context), now)
       }
       return reply(404)
     },
   }
 }
 
+/** The API routes: which methods each path takes */
+function route(pathname: string): readonly string[] | null {
+  if (pathname === "/api/session" || pathname === "/api/messages") {
+    return ["GET"]
+  }
+  if (pathname === "/api/links") return ["GET", "POST"]
+  if (LINK_PATH.test(pathname)) return ["GET"]
+  return null
+}
+
 async function api(
-  request: Request,
+  request: Incoming,
   url: URL,
   config: Config,
-  keys: Keys
+  admit: (request: Incoming) => Promise<Verdict | "unrecorded">,
+  now: () => Date
 ): Promise<Response> {
   // Another origin gets no CORS headers, so its scripts cannot read even the refusal
   if (request.headers.get("Origin") !== config.site) return reply(403)
@@ -86,19 +141,71 @@ async function api(
     "Access-Control-Allow-Origin": config.site,
     "Access-Control-Allow-Credentials": "true",
   }
-  if (url.pathname !== "/api/session") return reply(404, cors)
+  const methods = route(url.pathname)
+  if (!methods) return reply(404, cors)
   if (request.method === "OPTIONS") {
     return reply(204, {
       ...cors,
-      "Access-Control-Allow-Methods": "GET",
-      "Access-Control-Allow-Headers": MARKER,
+      "Access-Control-Allow-Methods": methods.join(", "),
+      "Access-Control-Allow-Headers": `${MARKER}, Content-Type`,
     })
   }
-  if (request.method !== "GET") return reply(405, cors)
+  if (!methods.includes(request.method)) return reply(405, cors)
   if (request.headers.get(MARKER) !== "1") return reply(403, cors)
-  const verdict = await authenticate(request, config, keys)
+  const verdict = await admit(request)
+  if (verdict === "unrecorded") return reply(503, cors)
   if (verdict.kind !== "admin") return refuse(verdict, url, cors)
-  return Response.json({ admin: true }, { headers: { ...GUARDS, ...cors } })
+
+  const json = (body: unknown, status = 200) =>
+    Response.json(body, { status, headers: { ...GUARDS, ...cors } })
+  const { db } = config
+  if (url.pathname === "/api/session") return json({ admin: true })
+  if (url.pathname === "/api/messages") {
+    const days = messageDays(url.searchParams.get("days"))
+    if (days === null) return reply(400, cors)
+    return json(await messages(db, new Date(now().getTime() - days * DAY_MS)))
+  }
+  if (url.pathname === "/api/links") {
+    if (request.method === "GET") return json(await links(db))
+    const label = await labelOf(request)
+    if (label === null) return reply(400, cors)
+    const code = await createLink(db, label)
+    if (code === null) return reply(503, cors)
+    return json({ code, url: `${config.site}/?r=${code}` }, 201)
+  }
+  const code = LINK_PATH.exec(url.pathname)?.[1] ?? ""
+  const found = await visits(db, code)
+  return found === null ? reply(404, cors) : json(found)
+}
+
+/** `?days=`: absent for the default, else a whole number of days the messages are still kept for */
+function messageDays(value: string | null): number | null {
+  if (value === null) return MESSAGE_DAYS.fallback
+  if (!/^\d{1,3}$/.test(value)) return null
+  const days = Number(value)
+  return days >= 1 && days <= MESSAGE_DAYS.most ? days : null
+}
+
+/** The label of a new link: JSON `{"label": "..."}`, trimmed, 1 to `LABEL_LENGTH` characters; null for anything else */
+async function labelOf(request: Request): Promise<string | null> {
+  const type = request.headers.get("Content-Type") ?? ""
+  if (type.split(";")[0].trim().toLowerCase() !== "application/json") {
+    return null
+  }
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return null
+  }
+  if (typeof body !== "object" || body === null || !("label" in body)) {
+    return null
+  }
+  const { label } = body
+  if (typeof label !== "string") return null
+  const trimmed = label.trim()
+  const length = Array.from(trimmed).length
+  return length >= 1 && length <= LABEL_LENGTH ? trimmed : null
 }
 
 /** Where Alan goes after signing in: `next` when it is a page of the site, else the front page in admin mode */
