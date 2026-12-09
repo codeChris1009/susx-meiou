@@ -679,6 +679,11 @@
     "source": "0bb44f79",
     "status": "machine"
   },
+  "privacy.never.p3": {
+    "text": "One more thing is kept, and only in Alan's own browser: when he signs in to manage the site, that tab notes it in sessionStorage, which the browser clears when the tab closes. A visitor's browser never gets it.",
+    "source": "a2d03568",
+    "status": "machine"
+  },
   "privacy.kept.heading": {
     "text": "How long it is kept",
     "source": "d63a99df",

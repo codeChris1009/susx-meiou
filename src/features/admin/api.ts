@@ -1,0 +1,158 @@
+/**
+ * meiou-admin's API (admin/src/app.ts) as the admin mode calls it. Every call carries Access's cookie for meiou-admin
+ * (credentials: include) and the marker header the Worker asks for, and every answer is checked before use: the shapes
+ * below mirror admin/src/store.ts, and a body that does not match is a failure, not a page that breaks.
+ */
+import { site } from "@/site"
+
+import { RETURNING, withSwitch } from "./flag"
+
+/** Whether a value is a `T`; a record of these describes a JSON object */
+type Check<T> = (value: unknown) => value is T
+type Checked<C> = C extends Check<infer T> ? T : never
+
+const text: Check<string> = (value): value is string =>
+  typeof value === "string"
+const count: Check<number> = (value): value is number =>
+  Number.isSafeInteger(value)
+const maybe =
+  <T>(check: Check<T>): Check<T | null> =>
+  (value): value is T | null =>
+    value === null || check(value)
+const listOf =
+  <T>(check: Check<T>): Check<readonly T[]> =>
+  (value): value is readonly T[] =>
+    Array.isArray(value) && value.every(check)
+const record =
+  <S extends Record<string, Check<unknown>>>(
+    fields: S
+  ): Check<{ readonly [K in keyof S]: Checked<S[K]> }> =>
+  (value): value is { readonly [K in keyof S]: Checked<S[K]> } =>
+    typeof value === "object" &&
+    value !== null &&
+    Object.entries(fields).every(([key, check]) =>
+      check((value as Record<string, unknown>)[key])
+    )
+
+const isLink = record({
+  code: text,
+  label: text,
+  created_at: text,
+  first_opened_at: maybe(text),
+  visits: count,
+  /** The organizations of the company networks it brought, joined by SQLite's group_concat */
+  companies: maybe(text),
+})
+const isEvent = record({
+  at: text,
+  type: text,
+  target: maybe(text),
+  ms: maybe(count),
+})
+const isVisit = record({
+  started_at: text,
+  organization: maybe(text),
+  network: text,
+  country: maybe(text),
+  locale: maybe(text),
+  events: listOf(isEvent),
+})
+const isMessage = record({
+  id: count,
+  received_at: text,
+  name: text,
+  email: text,
+  company: maybe(text),
+  body: text,
+  locale: maybe(text),
+})
+const isNewLink = record({ code: text, url: text })
+const isSession = record({
+  admin: (value): value is true => value === true,
+})
+
+export type Link = Checked<typeof isLink>
+export type Visit = Checked<typeof isVisit>
+export type Event = Checked<typeof isEvent>
+export type Message = Checked<typeof isMessage>
+export type NewLink = Checked<typeof isNewLink>
+
+/**
+ * Why a call came back empty-handed: no answer the page may read (offline, or Access turned the call away before the
+ * Worker saw it, which is how an expired or missing sign-in looks from here), an answer with an error status, or a
+ * body in a shape this page does not know
+ */
+export type Failure =
+  | { readonly kind: "network" }
+  | { readonly kind: "status"; readonly status: number }
+  | { readonly kind: "shape" }
+
+export type Result<T> =
+  | { readonly ok: true; readonly data: T }
+  | { readonly ok: false; readonly failure: Failure }
+
+/** The longest label meiou-admin takes for a new tracking link (LABEL_LENGTH in admin/src/app.ts) */
+export const LABEL_LENGTH = 100
+
+/** The header the Worker requires on every call (MARKER in admin/src/app.ts) */
+const MARKER = "x-meiou-admin"
+
+async function call<T>(
+  path: string,
+  check: Check<T>,
+  init: { method?: "GET" | "POST"; json?: unknown } = {}
+): Promise<Result<T>> {
+  let response: Response
+  try {
+    response = await fetch(`${site.admin}${path}`, {
+      method: init.method ?? "GET",
+      credentials: "include",
+      // Access answers a call without a valid session with a redirect to its sign-in page; a call never follows it
+      redirect: "error",
+      headers: {
+        [MARKER]: "1",
+        ...(init.json === undefined
+          ? {}
+          : { "Content-Type": "application/json" }),
+      },
+      body: init.json === undefined ? undefined : JSON.stringify(init.json),
+    })
+  } catch {
+    return { ok: false, failure: { kind: "network" } }
+  }
+  if (!response.ok) {
+    return { ok: false, failure: { kind: "status", status: response.status } }
+  }
+  const body: unknown = await response.json().catch(() => undefined)
+  return check(body)
+    ? { ok: true, data: body }
+    : { ok: false, failure: { kind: "shape" } }
+}
+
+/** Whether Alan's Access session holds */
+export const session = () => call("/api/session", isSession)
+
+/** Every tracking link, newest first */
+export const links = () => call("/api/links", listOf(isLink))
+
+/** A new tracking link with `label`, and the address to send */
+export const createLink = (label: string) =>
+  call("/api/links", isNewLink, { method: "POST", json: { label } })
+
+/** The visits a link brought, oldest first, each with its events */
+export const visits = (code: string) =>
+  call(`/api/links/${encodeURIComponent(code)}`, listOf(isVisit))
+
+/** Contact messages from the last `days` days, newest first */
+export const messages = (days: number) =>
+  call(`/api/messages?days=${days}`, listOf(isMessage))
+
+/** Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back` */
+export const signInUrl = (href: string) =>
+  `${site.admin}/login?next=${encodeURIComponent(withSwitch(href, RETURNING))}`
+
+/** Access's own sign-out for meiou-admin, which ends the session there */
+export const SIGN_OUT = `${site.admin}/cdn-cgi/access/logout`
+
+/** The address a tracking link sends people to (the API's SITE and the Worker's `url` build the same) */
+export const trackingUrl = (code: string) => `${site.url}/?r=${code}`

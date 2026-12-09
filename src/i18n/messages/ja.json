@@ -683,6 +683,11 @@
     "source": "0bb44f79",
     "status": "machine"
   },
+  "privacy.never.p3": {
+    "text": "もう一つ残るのは Alan 自身のブラウザだけで、訪問者のブラウザには残りません：サイトを管理するためにサインインしたタブが、そのことを sessionStorage に記録し、タブを閉じると消えます",
+    "source": "a2d03568",
+    "status": "machine"
+  },
   "privacy.kept.heading": {
     "text": "保存期間",
     "source": "d63a99df",

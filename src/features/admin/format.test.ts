@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest"
+
+import {
+  duration,
+  eventLabel,
+  explain,
+  needsSignIn,
+  networkLabel,
+  when,
+} from "./format"
+
+describe("the admin mode's formats", () => {
+  it("shows a time as a date and a 24-hour clock in the given zone", () => {
+    expect(when("2026-12-09T12:05:00.000Z", "Asia/Taipei")).toBe(
+      "2026-12-09 20:05"
+    )
+    expect(when("2026-12-09T16:00:00.000Z", "Asia/Taipei")).toBe(
+      "2026-12-10 00:00"
+    )
+    expect(when("not a time")).toBe("not a time")
+  })
+
+  it("says how long a page stayed open", () => {
+    expect(duration(400)).toBe("不到 1 秒")
+    expect(duration(45_000)).toBe("45 秒")
+    expect(duration(125_000)).toBe("2 分 05 秒")
+    expect(duration(3_720_000)).toBe("1 小時 02 分")
+  })
+
+  it("names events and networks, and passes on what it does not know", () => {
+    expect(eventLabel("download")).toBe("下載 CV")
+    expect(eventLabel("dance")).toBe("dance")
+    expect(networkLabel("company")).toBe("公司網路")
+    expect(networkLabel("satellite")).toBe("satellite")
+  })
+
+  it("explains a failure, and when signing in again could fix it", () => {
+    expect(explain({ kind: "status", status: 503 })).toContain("D1")
+    expect(explain({ kind: "status", status: 418 })).toBe(
+      "meiou-admin 回應 418"
+    )
+    expect(needsSignIn({ kind: "network" })).toBe(true)
+    expect(needsSignIn({ kind: "status", status: 401 })).toBe(true)
+    expect(needsSignIn({ kind: "status", status: 503 })).toBe(false)
+    expect(needsSignIn({ kind: "shape" })).toBe(false)
+  })
+})
