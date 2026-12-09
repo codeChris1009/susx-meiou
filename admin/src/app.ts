@@ -8,6 +8,9 @@
  *   and the visits one brought
  * - `GET /api/messages?days=<1-365>`: contact messages from the last `days` days (default 30)
  * - `GET /api/dashboard?days=<1-180>`: the dashboard's figures over the last `days` days (default 30)
+ * - `GET /api/drafts`: the drafts of the site's text, each beside what it replaces; `PUT /api/drafts`
+ *   (`{"key": "...", "locale": "...", "text": "..."}`) saves one, or drops it when the text is the published one, and
+ *   answers with all of them, or 400 with `{"refusal": "..."}` (drafts.ts says why)
  *
  * The first request with each Access token, on any path, records the sign-in in D1 and sends a Discord notice, so a
  * session Alan did not start shows at once even if it never opens `/login`. While D1 cannot record it, nothing past
@@ -20,6 +23,7 @@
  */
 import { authenticate, type Keys, type Verdict } from "./access"
 import { configure, type Config, type Env } from "./config"
+import { drafts, saveDraft, type Change } from "./drafts"
 import { edgeOf, type Edge } from "./edge"
 import { announce, loginNotice, type Post } from "./notify"
 import {
@@ -147,6 +151,7 @@ function route(pathname: string): readonly string[] | null {
   }
   if (pathname === "/api/links") return ["GET", "POST"]
   if (LINK_PATH.test(pathname)) return ["GET"]
+  if (pathname === "/api/drafts") return ["GET", "PUT"]
   return null
 }
 
@@ -193,11 +198,18 @@ async function api(
   }
   if (url.pathname === "/api/links") {
     if (request.method === "GET") return json(await links(db))
-    const label = await labelOf(request)
+    const label = labelOf(await jsonOf(request))
     if (label === null) return reply(400, cors)
     const code = await createLink(db, label)
     if (code === null) return reply(503, cors)
     return json({ code, url: `${config.site}/?r=${code}` }, 201)
+  }
+  if (url.pathname === "/api/drafts") {
+    if (request.method === "GET") return json(await drafts(db))
+    const change = changeOf(await jsonOf(request))
+    if (change === null) return reply(400, cors)
+    const refusal = await saveDraft(db, change, verdict.token, now())
+    return refusal ? json({ refusal }, 400) : json(await drafts(db))
   }
   const code = LINK_PATH.exec(url.pathname)?.[1] ?? ""
   const found = await visits(db, code)
@@ -216,18 +228,21 @@ function sinceOf(value: string | null, period: Period, now: Date): Date | null {
     : null
 }
 
-/** The label of a new link: JSON `{"label": "..."}`, trimmed, 1 to `LABEL_LENGTH` characters; null for anything else */
-async function labelOf(request: Request): Promise<string | null> {
+/** The body of a request that says it sends JSON, parsed; null for any other body */
+async function jsonOf(request: Request): Promise<unknown> {
   const type = request.headers.get("Content-Type") ?? ""
   if (type.split(";")[0].trim().toLowerCase() !== "application/json") {
     return null
   }
-  let body: unknown
   try {
-    body = await request.json()
+    return await request.json()
   } catch {
     return null
   }
+}
+
+/** The label of a new link: `{"label": "..."}`, trimmed, 1 to `LABEL_LENGTH` characters; null for anything else */
+function labelOf(body: unknown): string | null {
   if (typeof body !== "object" || body === null || !("label" in body)) {
     return null
   }
@@ -236,6 +251,23 @@ async function labelOf(request: Request): Promise<string | null> {
   const trimmed = label.trim()
   const length = Array.from(trimmed).length
   return length >= 1 && length <= LABEL_LENGTH ? trimmed : null
+}
+
+/** A change to a draft: `{"key": "...", "locale": "...", "text": "..."}`, each a string; null for anything else */
+function changeOf(body: unknown): Change | null {
+  if (
+    typeof body !== "object" ||
+    body === null ||
+    !("key" in body && "locale" in body && "text" in body)
+  ) {
+    return null
+  }
+  const { key, locale, text } = body
+  return typeof key === "string" &&
+    typeof locale === "string" &&
+    typeof text === "string"
+    ? { key, locale, text }
+    : null
 }
 
 /** Where Alan goes after signing in: `next` when it is a page of the site, else the front page in admin mode */

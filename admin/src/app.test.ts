@@ -22,6 +22,7 @@ import type { Post } from "./notify"
 import { garbled } from "../test/garbled"
 import { sqlite } from "../test/sqlite"
 import { createWorker, LABEL_LENGTH, MARKER } from "./app"
+import { publishedText } from "./drafts"
 
 const SITE = "https://site.example"
 const TEAM = "https://team.cloudflareaccess.com"
@@ -306,7 +307,9 @@ describe("GET /api/session", () => {
 
   it.each([
     ["POST", "/api/session", 405],
-    ["GET", "/api/drafts", 404],
+    ["GET", "/api/sql", 404],
+    ["DELETE", "/api/drafts", 405],
+    ["POST", "/api/drafts", 405],
     ["DELETE", "/api/links", 405],
     ["POST", "/api/messages", 405],
     ["GET", "/api/links/ABCDEF", 404],
@@ -712,5 +715,134 @@ describe("GET /api/dashboard", () => {
       await call({ [MARKER]: null })
     )
     expect(response.status).toBe(403)
+  })
+})
+
+/** A JSON PUT from the admin mode */
+async function put(
+  body: unknown,
+  type = "application/json"
+): Promise<RequestInit> {
+  const init = await call({ "Content-Type": type })
+  return { ...init, method: "PUT", body: JSON.stringify(body) }
+}
+
+describe("drafts", () => {
+  /** A message every page has, and what the site publishes for it in Traditional Chinese */
+  const KEY = "meta.title"
+  const published = publishedText(KEY, "zh-TW") ?? ""
+
+  it("saves a draft and answers with every draft, beside the text it replaces", async () => {
+    const { send, db } = harness()
+    const saved = await send(
+      "/api/drafts",
+      await put({ key: KEY, locale: "zh-TW", text: `${published} 草稿` })
+    )
+    expect(saved.status).toBe(200)
+    const all = [
+      {
+        key: KEY,
+        locale: "zh-TW",
+        text: `${published} 草稿`,
+        saved_at: NOW.toISOString(),
+        published,
+        stale: false,
+      },
+    ]
+    expect(await saved.json()).toEqual(all)
+    expect(
+      read(saved, ["Access-Control-Allow-Origin", "Cache-Control"])
+    ).toEqual({
+      "Access-Control-Allow-Origin": SITE,
+      "Cache-Control": "no-store",
+    })
+    expect(await (await send("/api/drafts", await call())).json()).toEqual(all)
+    // The save names a sign-in D1 recorded
+    expect(
+      db.raw
+        .prepare(
+          "SELECT count(*) AS saves FROM draft_saves JOIN logins ON logins.token = draft_saves.login"
+        )
+        .get()
+    ).toEqual({ saves: 1 })
+  })
+
+  it("drops the draft when the published text is put back", async () => {
+    const { send, db } = harness()
+    await send(
+      "/api/drafts",
+      await put({ key: KEY, locale: "zh-TW", text: "草稿" })
+    )
+    const back = await send(
+      "/api/drafts",
+      await put({ key: KEY, locale: "zh-TW", text: published })
+    )
+    expect(back.status).toBe(200)
+    expect(await back.json()).toEqual([])
+    expect(
+      db.raw.prepare("SELECT text FROM draft_saves ORDER BY id").all()
+    ).toEqual([{ text: "草稿" }, { text: null }])
+  })
+
+  it.each([
+    ["a language the site does not publish", { locale: "ja" }, "locale"],
+    ["a message it does not have", { key: "meta.nothing" }, "key"],
+    ["a bidirectional control", { text: "標\u{202e}題" }, "control"],
+    ["a placeholder the message lacks", { text: "{name}" }, "placeholders"],
+  ])("refuses %s, and says why", async (_, change, refusal) => {
+    const { send, db } = harness()
+    const response = await send(
+      "/api/drafts",
+      await put({ key: KEY, locale: "zh-TW", text: "標題", ...change })
+    )
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ refusal })
+    expect(db.raw.prepare("SELECT * FROM drafts").all()).toEqual([])
+    expect(db.raw.prepare("SELECT * FROM draft_saves").all()).toEqual([])
+  })
+
+  it.each([
+    ["no text", { key: KEY, locale: "zh-TW" }, "application/json"],
+    [
+      "a text that is not text",
+      { key: KEY, locale: "zh-TW", text: 7 },
+      "application/json",
+    ],
+    [
+      "a body that is not an object",
+      [KEY, "zh-TW", "標題"],
+      "application/json",
+    ],
+    ["a form", { key: KEY, locale: "zh-TW", text: "標題" }, "text/plain"],
+  ])("refuses %s, with nothing to say", async (_, body, type) => {
+    const { send, db } = harness()
+    const response = await send("/api/drafts", await put(body, type))
+    expect(response.status).toBe(400)
+    expect(await response.text()).toBe("")
+    expect(db.raw.prepare("SELECT * FROM draft_saves").all()).toEqual([])
+  })
+
+  it("answers the site's preflight for saving", async () => {
+    const response = await harness().send("/api/drafts", {
+      method: "OPTIONS",
+      headers: {
+        Origin: SITE,
+        "Access-Control-Request-Method": "PUT",
+        "Access-Control-Request-Headers": `${MARKER}, content-type`,
+      },
+    })
+    expect(response.status).toBe(204)
+    expect(read(response, ["Access-Control-Allow-Methods"])).toEqual({
+      "Access-Control-Allow-Methods": "GET, PUT",
+    })
+  })
+
+  it("saves nothing for a call without the admin header", async () => {
+    const { send, db } = harness()
+    const init = await put({ key: KEY, locale: "zh-TW", text: "草稿" })
+    const headers = new Headers(init.headers)
+    headers.delete(MARKER)
+    expect((await send("/api/drafts", { ...init, headers })).status).toBe(403)
+    expect(db.raw.prepare("SELECT * FROM draft_saves").all()).toEqual([])
   })
 })

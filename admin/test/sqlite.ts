@@ -19,6 +19,17 @@ export function sqlite(): Database & { readonly raw: DatabaseSync } {
   return {
     raw,
     prepare: (sql) => statement(raw, sql, []),
+    // D1 runs a batch as one transaction
+    batch: async (statements) => {
+      raw.exec("BEGIN")
+      try {
+        for (const each of statements) await each.all()
+        raw.exec("COMMIT")
+      } catch (error) {
+        raw.exec("ROLLBACK")
+        throw error
+      }
+    },
   }
 }
 
