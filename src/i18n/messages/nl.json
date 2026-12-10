@@ -675,14 +675,54 @@
     "source": "48845bff",
     "status": "machine"
   },
+  "consent.title": {
+    "text": "Je bezoek vastleggen",
+    "source": "8cf48389",
+    "status": "machine"
+  },
+  "consent.text": {
+    "text": "Mag deze site je bezoek vastleggen? Hij noteert welke projecten je opent en vanaf welk netwerk je komt, zonder cookies en zonder IP-adres.",
+    "source": "4a4968a3",
+    "status": "machine"
+  },
+  "consent.details": {
+    "text": "Details",
+    "source": "45989de4",
+    "status": "machine"
+  },
+  "consent.agree": {
+    "text": "Toestaan",
+    "source": "e213c161",
+    "status": "machine"
+  },
+  "consent.refuse": {
+    "text": "Weigeren",
+    "source": "a2d285b3",
+    "status": "machine"
+  },
+  "consent.state.yes": {
+    "text": "Je hebt deze site toegestaan je bezoeken vast te leggen.",
+    "source": "17a26c06",
+    "status": "machine"
+  },
+  "consent.state.no": {
+    "text": "Je hebt geweigerd, dus je bezoek wordt niet vastgelegd.",
+    "source": "7233a46e",
+    "status": "machine"
+  },
+  "consent.state.unset": {
+    "text": "Je hebt nog niet gekozen, dus er wordt niets vastgelegd.",
+    "source": "9895d6de",
+    "status": "machine"
+  },
   "privacy.title": {
     "text": "Privacy",
     "source": "54a57c31",
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Geen cookies, geen IP-adressen. Een bezoek legt vast welke projecten je opent en de naam van het netwerk waarvandaan je komt.",
-    "source": "02f14cc4",
+    "text": "Geen cookies, geen IP-adressen. Alleen als je het toestaat, legt een bezoek vast welke projecten je opent en de naam van het netwerk waarvandaan je komt.",
+    "source": "ff6001f1",
     "status": "machine"
   },
   "privacy.open": {
@@ -706,8 +746,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "Wanneer de pagina laadt, wanneer je een project of casestudy opent of sluit, en wanneer je de dia's start, stuurt de pagina een korte notitie naar de API van deze site: wat er gebeurde, welke pagina, welk project of welke dia's, hoelang een project of casestudy open bleef en de taal van je browser.",
-    "source": "b2f2b886",
+    "text": "Als je het toestaat, stuurt de pagina een korte notitie naar de API van deze site wanneer ze laadt, wanneer je een project of casestudy opent of sluit, wanneer je de dia's start en wanneer je het cv downloadt: wat er gebeurde, welke pagina, welk project, welke dia's of welk cv, hoelang een project of casestudy open bleef en de taal van je browser.",
+    "source": "070ce433",
     "status": "machine"
   },
   "privacy.records.p2": {
@@ -726,8 +766,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Geen cookies. Je browser bewaart alleen het lichte of donkere thema, als je er een kiest, en dat verlaat je browser nooit. Een bezoek is een willekeurig getal dat de pagina bij het laden maakt en vergeet zodra je weggaat, dus twee bezoeken kunnen niet aan elkaar of aan jou worden gekoppeld.",
-    "source": "01635209",
+    "text": "Geen cookies. Je browser bewaart hoogstens twee dingen, elk pas als je ervoor kiest: het lichte of donkere thema en je antwoord op de vraag of bezoeken mogen worden vastgelegd. Geen van beide wordt verstuurd. Een bezoek is een willekeurig getal dat de pagina bij het laden maakt en vergeet zodra je weggaat, dus twee bezoeken kunnen niet aan elkaar of aan jou worden gekoppeld.",
+    "source": "a9526f79",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -771,8 +811,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "Met Do Not Track of Global Privacy Control ingeschakeld in je browser stuurt de pagina niets, en de API gooit alles weg wat met een van beide signalen binnenkomt.",
-    "source": "55ffd1e7",
+    "text": "Er wordt niets verstuurd zolang je niet voor Toestaan kiest. Het vastleggen begint dan bij de pagina die je browser heeft geladen, en de code van de link als het adres van die pagina er een bevatte; wat je daarvoor sloot of downloadde, wordt niet alsnog verstuurd. Je kunt je antwoord hieronder altijd wijzigen, en wat al is vastgelegd, wordt bewaard zoals hierboven beschreven. Met Do Not Track of Global Privacy Control ingeschakeld in je browser vraagt de pagina niets en stuurt ze niets, en de API gooit alles weg wat met een van beide signalen binnenkomt.",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {

@@ -675,14 +675,54 @@
     "source": "48845bff",
     "status": "machine"
   },
+  "consent.title": {
+    "text": "Enregistrement de votre visite",
+    "source": "8cf48389",
+    "status": "machine"
+  },
+  "consent.text": {
+    "text": "Ce site peut-il enregistrer votre visite ? Il note les projets que vous ouvrez et le réseau d’où vous venez, sans cookies ni adresse IP.",
+    "source": "4a4968a3",
+    "status": "machine"
+  },
+  "consent.details": {
+    "text": "Détails",
+    "source": "45989de4",
+    "status": "machine"
+  },
+  "consent.agree": {
+    "text": "Autoriser",
+    "source": "e213c161",
+    "status": "machine"
+  },
+  "consent.refuse": {
+    "text": "Refuser",
+    "source": "a2d285b3",
+    "status": "machine"
+  },
+  "consent.state.yes": {
+    "text": "Vous avez autorisé ce site à enregistrer vos visites.",
+    "source": "17a26c06",
+    "status": "machine"
+  },
+  "consent.state.no": {
+    "text": "Vous avez refusé : votre visite n’est pas enregistrée.",
+    "source": "7233a46e",
+    "status": "machine"
+  },
+  "consent.state.unset": {
+    "text": "Vous n’avez pas encore choisi : rien n’est enregistré.",
+    "source": "9895d6de",
+    "status": "machine"
+  },
   "privacy.title": {
     "text": "Confidentialité",
     "source": "54a57c31",
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Ni cookies ni adresses IP. Une visite enregistre les projets que vous ouvrez et le nom du réseau d’où vous venez.",
-    "source": "02f14cc4",
+    "text": "Ni cookies ni adresses IP. Ce n’est que si vous l’autorisez qu’une visite enregistre les projets que vous ouvrez et le nom du réseau d’où vous venez.",
+    "source": "ff6001f1",
     "status": "machine"
   },
   "privacy.open": {
@@ -706,8 +746,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "Au chargement de la page, quand vous ouvrez ou fermez un projet ou une étude de cas, et quand vous lancez les diapositives, la page envoie une courte note à l’API du site : ce qui s’est passé, quelle page, quel projet ou quelles diapositives, combien de temps un projet ou une étude de cas est resté ouvert, et la langue de votre navigateur.",
-    "source": "b2f2b886",
+    "text": "Si vous l’autorisez, la page envoie une courte note à l’API du site à son chargement, quand vous ouvrez ou fermez un projet ou une étude de cas, quand vous lancez les diapositives et quand vous téléchargez le CV : ce qui s’est passé, quelle page, quel projet, quelles diapositives ou quel CV, combien de temps un projet ou une étude de cas est resté ouvert, et la langue de votre navigateur.",
+    "source": "070ce433",
     "status": "machine"
   },
   "privacy.records.p2": {
@@ -726,8 +766,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Aucun cookie. Votre navigateur ne conserve que le thème clair ou sombre, si vous en choisissez un, et il n’en sort jamais. Une visite est un nombre aléatoire créé au chargement de la page et oublié quand vous partez : deux visites ne peuvent être reliées ni entre elles ni à vous.",
-    "source": "01635209",
+    "text": "Aucun cookie. Votre navigateur conserve au plus deux choses, chacune seulement si vous la choisissez : le thème clair ou sombre, et votre réponse à l’enregistrement des visites. Aucune n’est envoyée où que ce soit. Une visite est un nombre aléatoire créé au chargement de la page et oublié quand vous partez : deux visites ne peuvent être reliées ni entre elles ni à vous.",
+    "source": "a9526f79",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -771,8 +811,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "Si Do Not Track ou Global Privacy Control est activé dans votre navigateur, la page n’envoie rien, et l’API écarte tout ce qui arrive avec l’un de ces signaux.",
-    "source": "55ffd1e7",
+    "text": "Rien n’est envoyé tant que vous n’avez pas choisi « Autoriser ». L’enregistrement commence alors par la page que votre navigateur a chargée, et par le code du lien si l’adresse de cette page en contenait un ; ce que vous avez fermé ou téléchargé avant n’est pas envoyé. Vous pouvez changer de réponse ci-dessous à tout moment, et ce qui a déjà été enregistré est conservé comme décrit plus haut. Si Do Not Track ou Global Privacy Control est activé dans votre navigateur, la page ne demande rien et n’envoie rien, et l’API écarte tout ce qui arrive avec l’un de ces signaux.",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {

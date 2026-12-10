@@ -623,14 +623,54 @@
     "source": "48845bff",
     "status": "machine"
   },
+  "consent.title": {
+    "text": "訪問の記録",
+    "source": "8cf48389",
+    "status": "machine"
+  },
+  "consent.text": {
+    "text": "今回の訪問を記録してもよいですか？記録するのは開いた作品と接続元ネットワークの名前で、Cookie も IP アドレスも使いません",
+    "source": "4a4968a3",
+    "status": "machine"
+  },
+  "consent.details": {
+    "text": "詳しく",
+    "source": "45989de4",
+    "status": "machine"
+  },
+  "consent.agree": {
+    "text": "許可する",
+    "source": "e213c161",
+    "status": "machine"
+  },
+  "consent.refuse": {
+    "text": "許可しない",
+    "source": "a2d285b3",
+    "status": "machine"
+  },
+  "consent.state.yes": {
+    "text": "訪問の記録を許可しています",
+    "source": "17a26c06",
+    "status": "machine"
+  },
+  "consent.state.no": {
+    "text": "許可していないため、訪問は記録されません",
+    "source": "7233a46e",
+    "status": "machine"
+  },
+  "consent.state.unset": {
+    "text": "まだ選択していないため、何も記録されません",
+    "source": "9895d6de",
+    "status": "machine"
+  },
   "privacy.title": {
     "text": "プライバシー",
     "source": "54a57c31",
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Cookie も IP アドレスも使わず、訪問ごとに記録するのは開いた作品と接続元ネットワークの名前だけ",
-    "source": "02f14cc4",
+    "text": "Cookie も IP アドレスも使いません；許可した場合にだけ、開いた作品と接続元ネットワークの名前を記録します",
+    "source": "ff6001f1",
     "status": "machine"
   },
   "privacy.open": {
@@ -654,8 +694,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "ページの読み込み時、作品やケーススタディを開閉したとき、スライドを始めたとき、ページはこのサイトの API に短いメモを送ります：何が起きたか、どのページ・作品・スライドか、作品やケーススタディを開いていた時間、ブラウザの言語",
-    "source": "b2f2b886",
+    "text": "許可すると、ページの読み込み時、作品やケーススタディを開閉したとき、スライドを始めたとき、CV をダウンロードしたときに、ページはこのサイトの API に短いメモを送ります：何が起きたか、どのページ・作品・スライド・CV か、作品やケーススタディを開いていた時間、ブラウザの言語",
+    "source": "070ce433",
     "status": "machine"
   },
   "privacy.records.p2": {
@@ -674,8 +714,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Cookie は使わず、ブラウザに残るのはあなたが選んだライトかダークのテーマだけで、それもブラウザの外へは出ません：訪問はページの読み込み時に生まれ、離れると忘れられる乱数にすぎないため、二つの訪問を互いに、あるいはあなたに結びつけることはできません",
-    "source": "01635209",
+    "text": "Cookie は使いません；ブラウザに残るのは、あなたが選んだライトかダークのテーマと、訪問を記録してよいかの回答の二つまでで、どちらも外へは送られません：訪問はページの読み込み時に生まれ、離れると忘れられる乱数にすぎないため、二つの訪問を互いに、あるいはあなたに結びつけることはできません",
+    "source": "a9526f79",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -719,8 +759,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "ブラウザで Do Not Track または Global Privacy Control を有効にすると、ページは何も送らず、API もいずれかの信号付きで届いたものをすべて破棄します",
-    "source": "55ffd1e7",
+    "text": "「許可する」を選ばない限り、何も送信しません；選ぶと、ブラウザが読み込んだページと（そのページのアドレスにリンクのコードがあれば）そのコードから記録が始まり、それ以前に閉じた作品やダウンロードは送りません；回答は下でいつでも変更でき、すでに記録した内容は上記の期間保存されます；ブラウザで Do Not Track または Global Privacy Control を有効にすると、ページは尋ねることも送ることもせず、API もいずれかの信号付きで届いたものをすべて破棄します",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {

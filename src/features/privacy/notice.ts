@@ -1,5 +1,6 @@
 /**
- * The privacy notice (docs/cv-site-design.md §14): what the visit beacon (features/tracking) records, what the
+ * The privacy notice (docs/cv-site-design.md §14): what the visit beacon (features/tracking) records once the visitor
+ * agrees, and the answer their browser keeps; what the
  * contact form (features/contact) keeps, what the API's Discord notices (api/src/meiou/kernel/notify.py) carry, and
  * the one mark the admin mode (features/admin/flag.ts) keeps in Alan's own tab, said plainly in the footer. The words are messages (privacy.* in src/i18n/messages), so every language says the same; this file
  * holds their order and the facts they quote. notice.test.ts holds every language to the code it describes. Change it
@@ -14,7 +15,7 @@ export const MESSAGE_RETENTION_DAYS = 365
 /** Days a contact message is kept; RETENTION in api/src/meiou/features/contact/service.py, which a test reads */
 
 /** When the notice last changed, as YYYY-MM-DD; shown in the page's language */
-export const UPDATED = "2026-12-09"
+export const UPDATED = "2026-12-10"
 
 export interface NoticeSection {
   heading: MessageKey

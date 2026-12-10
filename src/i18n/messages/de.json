@@ -683,14 +683,54 @@
     "source": "48845bff",
     "status": "machine"
   },
+  "consent.title": {
+    "text": "Aufzeichnung deines Besuchs",
+    "source": "8cf48389",
+    "status": "machine"
+  },
+  "consent.text": {
+    "text": "Darf diese Website deinen Besuch aufzeichnen? Sie hält fest, welche Projekte du öffnest und aus welchem Netzwerk du kommst, ohne Cookies und ohne IP-Adresse.",
+    "source": "4a4968a3",
+    "status": "machine"
+  },
+  "consent.details": {
+    "text": "Details",
+    "source": "45989de4",
+    "status": "machine"
+  },
+  "consent.agree": {
+    "text": "Erlauben",
+    "source": "e213c161",
+    "status": "machine"
+  },
+  "consent.refuse": {
+    "text": "Ablehnen",
+    "source": "a2d285b3",
+    "status": "machine"
+  },
+  "consent.state.yes": {
+    "text": "Du hast erlaubt, dass diese Website deine Besuche aufzeichnet.",
+    "source": "17a26c06",
+    "status": "machine"
+  },
+  "consent.state.no": {
+    "text": "Du hast abgelehnt, dein Besuch wird nicht aufgezeichnet.",
+    "source": "7233a46e",
+    "status": "machine"
+  },
+  "consent.state.unset": {
+    "text": "Du hast noch nicht gewählt, es wird nichts aufgezeichnet.",
+    "source": "9895d6de",
+    "status": "machine"
+  },
   "privacy.title": {
     "text": "Datenschutz",
     "source": "54a57c31",
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Keine Cookies, keine IP-Adressen. Ein Besuch hält fest, welche Projekte du öffnest, und den Namen des Netzwerks, aus dem du kommst.",
-    "source": "02f14cc4",
+    "text": "Keine Cookies, keine IP-Adressen. Nur wenn du es erlaubst, hält ein Besuch fest, welche Projekte du öffnest, und den Namen des Netzwerks, aus dem du kommst.",
+    "source": "ff6001f1",
     "status": "machine"
   },
   "privacy.open": {
@@ -714,8 +754,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "Wenn die Seite lädt, wenn du ein Projekt oder eine Fallstudie öffnest oder schließt und wenn du die Folien startest, schickt die Seite eine kurze Notiz an die API dieser Website: was passiert ist, welche Seite, welches Projekt oder welche Folien, wie lange ein Projekt oder eine Fallstudie offen war und die Sprache deines Browsers.",
-    "source": "b2f2b886",
+    "text": "Wenn du es erlaubst, schickt die Seite eine kurze Notiz an die API dieser Website, wenn sie lädt, wenn du ein Projekt oder eine Fallstudie öffnest oder schließt, wenn du die Folien startest und wenn du den Lebenslauf herunterlädst: was passiert ist, welche Seite, welches Projekt, welche Folien oder welcher Lebenslauf, wie lange ein Projekt oder eine Fallstudie offen war und die Sprache deines Browsers.",
+    "source": "070ce433",
     "status": "machine"
   },
   "privacy.records.p2": {
@@ -734,8 +774,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Keine Cookies. Dein Browser speichert nur das helle oder dunkle Design, falls du eines wählst, und es verlässt deinen Browser nie. Ein Besuch ist eine Zufallszahl, die die Seite beim Laden erzeugt und beim Verlassen vergisst, sodass zwei Besuche weder miteinander noch mit dir verknüpft werden können.",
-    "source": "01635209",
+    "text": "Keine Cookies. Dein Browser speichert höchstens zwei Dinge, jedes nur, wenn du es wählst: das helle oder dunkle Design und deine Antwort, ob Besuche aufgezeichnet werden dürfen. Nichts davon wird irgendwohin gesendet. Ein Besuch ist eine Zufallszahl, die die Seite beim Laden erzeugt und beim Verlassen vergisst, sodass zwei Besuche weder miteinander noch mit dir verknüpft werden können.",
+    "source": "a9526f79",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -779,8 +819,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "Ist Do Not Track oder Global Privacy Control in deinem Browser aktiviert, sendet die Seite nichts, und die API verwirft alles, was mit einem der beiden Signale ankommt.",
-    "source": "55ffd1e7",
+    "text": "Solange du nicht „Erlauben“ wählst, wird nichts gesendet. Danach beginnt die Aufzeichnung mit der Seite, die dein Browser geladen hat, und dem Code des Links, falls die Adresse dieser Seite einen enthielt; was du vorher geschlossen oder heruntergeladen hast, wird nicht nachgesendet. Deine Antwort kannst du unten jederzeit ändern; bereits Aufgezeichnetes wird wie oben beschrieben aufbewahrt. Ist Do Not Track oder Global Privacy Control in deinem Browser aktiviert, fragt die Seite nicht und sendet nichts, und die API verwirft alles, was mit einem der beiden Signale ankommt.",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {

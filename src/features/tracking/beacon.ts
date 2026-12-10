@@ -1,15 +1,21 @@
 /**
  * The visit beacon (docs/cv-site-design.md §14): what the page tells meiou's API as a visitor moves through it.
  *
- * Nothing is stored on the device. A visit is a random id this page makes at load and holds in memory only; a tracking
- * link's code (`?r=k3f9x2`) is read once and taken off the address bar, so a link passed on to a colleague carries no
- * code. Do Not Track and Global Privacy Control silence the beacon entirely, and so does any address but the site's
- * own: a local preview or dev server runs the same build, and its visits are not visitors'. So does Alan's own tab in
- * the admin mode (features/admin/flag.ts), so his checking the site is not counted. Beacons go with
- * `navigator.sendBeacon` as text/plain, which needs no CORS preflight and survives the page closing.
+ * Nothing is sent until the visitor says yes (consent.ts), wherever they are, and what they did before saying so is
+ * never sent. A visit is a random id this page makes at load and holds in memory only; a tracking link's code
+ * (`?r=k3f9x2`) is read once and taken off the address bar, so a link passed on to a colleague carries no code. Do Not
+ * Track and Global Privacy Control silence the beacon entirely, and so does Alan's own tab in the admin mode
+ * (features/admin/flag.ts), so his checking the site is not counted; neither is asked. Nor does any address but the
+ * site's own report: a local preview or dev server runs the same build, and its visits are not visitors'.
+ *
+ * The API drops an event of a visit it has not seen open, so `open` goes first, with `fetch`, which tells the page when
+ * it has arrived; the rest wait for that and go with `navigator.sendBeacon`. Both send text/plain, which needs no CORS
+ * preflight and survives the page closing.
  */
 import { adminTab } from "@/features/admin/flag"
 import { site } from "@/site"
+
+import { consent, onConsent } from "./consent"
 
 export type BeaconType = "open" | "view" | "leave" | "download" | "present"
 
@@ -48,40 +54,87 @@ export function onSite(origin: string, siteUrl: string = site.url): boolean {
 }
 
 const visit = crypto.randomUUID()
-// The prerender runs this module in Node, which has a navigator but no location
-const quiet =
-  typeof location === "undefined" ||
-  typeof navigator === "undefined" ||
-  !onSite(location.origin) ||
-  optedOut(navigator) ||
-  // Alan's own tab: the admin mode's pages count for nothing
-  adminTab(location.search)
 
-/** Send one beacon; a no-op when the visitor opted out or the browser cannot send one */
+/** Whether there is a visitor to ask: not a browser that already says no, nor Alan's tab in the admin mode */
+export const askable =
+  // The prerender runs this module in Node, which has a navigator but no location
+  typeof location !== "undefined" &&
+  typeof navigator !== "undefined" &&
+  !optedOut(navigator) &&
+  !adminTab(location.search)
+
+/** Whether this page reports at all, once the visitor agrees */
+const reports = askable && onSite(location.origin)
+
+const allowed = () =>
+  reports && consent() === "yes" && "sendBeacon" in navigator
+
+const endpoint = `${site.api}/api/beacon`
+
+const bodyOf = (beacon: Omit<Beacon, "visit">) =>
+  JSON.stringify({ visit, ...beacon })
+
+/** Settles once the API has answered `open`; every other event waits on it */
+let landed: () => void
+const opened = new Promise<void>((resolve) => {
+  landed = resolve
+})
+
+/** Send one beacon; a no-op unless the visitor agreed and this page reports */
 export function track(
   type: BeaconType,
   detail: Omit<Beacon, "visit" | "type"> = {}
 ): void {
-  if (quiet || !("sendBeacon" in navigator)) return
-  const body: Beacon = { visit, type, ...detail }
-  navigator.sendBeacon(`${site.api}/api/beacon`, JSON.stringify(body))
+  if (!allowed()) return
+  const body = bodyOf({ type, ...detail })
+  // Asked again at the send: the answer may have turned to no while `open` was on its way
+  void opened.then(() => {
+    if (allowed()) navigator.sendBeacon(endpoint, body)
+  })
 }
 
-/** At page load: start the visit, with the link code when the address had one, then drop the code from the address */
+/**
+ * At page load: note how the visit arrived, with the link code when the address had one, and drop the code from the
+ * address. The visit opens now if the visitor agreed before, otherwise when they do
+ */
 export function startVisit(): void {
   const code = linkCode(location.search)
   if (code) history.replaceState(history.state, "", withoutCode(location.href))
-  track("open", {
+  if (!reports) return
+  const body = bodyOf({
+    type: "open",
     code: code ?? undefined,
     locale: navigator.language,
     target: location.pathname,
   })
+  const open = () => {
+    if (!allowed()) return
+    stop()
+    // Should `open` fail, the rest still go, and the API drops them
+    void fetch(endpoint, {
+      method: "POST",
+      body,
+      mode: "no-cors",
+      keepalive: true,
+    }).then(landed, landed)
+  }
+  const stop = onConsent(open)
+  open()
 }
 
-/** Time a work being looked at: `view` now, `leave` with the duration when the returned function is called */
+/** Time a work being looked at: `view` now, or once the visitor agrees, and `leave` with the time since then */
 export function trackView(target: string): () => void {
-  const start = performance.now()
-  track("view", { target })
-  return () =>
-    track("leave", { target, ms: Math.round(performance.now() - start) })
+  let since: number | null = null
+  const look = () => {
+    if (since !== null || !allowed()) return
+    since = performance.now()
+    track("view", { target })
+  }
+  const stop = onConsent(look)
+  look()
+  return () => {
+    stop()
+    if (since === null) return
+    track("leave", { target, ms: Math.round(performance.now() - since) })
+  }
 }

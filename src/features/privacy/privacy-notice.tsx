@@ -5,6 +5,7 @@ import { SECTION, href } from "@/sections"
 
 import { useI18n } from "@/i18n/i18n"
 
+import { ConsentChoice } from "./consent-choice"
 import {
   MESSAGE_RETENTION_DAYS,
   RETENTION_DAYS,
@@ -130,6 +131,7 @@ export function PrivacyPanel({
           </div>
         ))}
       </div>
+      <ConsentChoice />
       <div
         lang={labels}
         className="mt-10 flex items-center justify-between gap-6 text-label tracking-20 text-muted-foreground uppercase"
