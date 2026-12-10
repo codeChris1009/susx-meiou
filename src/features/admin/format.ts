@@ -5,7 +5,7 @@
 import { type Flaw, TEXT_LENGTH } from "@/i18n/text"
 import { pad } from "@/lib/format"
 
-import type { Failure } from "./api"
+import type { Failure, Run } from "./api"
 
 /** "2026-12-09 20:15" in `timeZone`, the browser's when left out; the text as given when it is not a time */
 export function when(iso: string, timeZone?: string): string {
@@ -86,6 +86,26 @@ const STATUSES = new Map([
   ],
   [503, "後台暫時不能用：設定不完整，或 D1 寫不進去"],
 ])
+
+/**
+ * What the panel says about the latest publish, and the words of its link to the run; null when there is nothing to
+ * say. A success is only worth saying when the panel watched it happen
+ */
+export function publishNote(
+  state: Run["state"],
+  watched: boolean
+): { readonly text: string; readonly link: string } | null {
+  switch (state) {
+    case "running":
+      return { text: "發布進行中，成功後草稿會清掉", link: "看進度" }
+    case "failed":
+      return { text: "上次發布沒有成功", link: "看紀錄" }
+    case "succeeded":
+      return watched
+        ? { text: "發布完成，重新整理就是新內容", link: "看紀錄" }
+        : null
+  }
+}
 
 /**
  * The rules a draft's text must keep (src/i18n/text.ts), the two things meiou-admin checks besides, and why it starts

@@ -4,6 +4,7 @@ import {
   duration,
   eventLabel,
   explain,
+  publishNote,
   needsSignIn,
   networkLabel,
   refusalText,
@@ -12,6 +13,23 @@ import {
 } from "./format"
 
 describe("the admin mode's formats", () => {
+  it("says how the latest publish stands", () => {
+    expect(publishNote("running", false)).toEqual({
+      text: "發布進行中，成功後草稿會清掉",
+      link: "看進度",
+    })
+    expect(publishNote("failed", false)).toEqual({
+      text: "上次發布沒有成功",
+      link: "看紀錄",
+    })
+    expect(publishNote("succeeded", true)).toEqual({
+      text: "發布完成，重新整理就是新內容",
+      link: "看紀錄",
+    })
+    // One that succeeded before the panel opened is old news
+    expect(publishNote("succeeded", false)).toBeNull()
+  })
+
   it("shows a time as a date and a 24-hour clock in the given zone", () => {
     expect(when("2026-12-09T12:05:00.000Z", "Asia/Taipei")).toBe(
       "2026-12-09 20:05"

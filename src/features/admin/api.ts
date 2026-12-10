@@ -68,7 +68,13 @@ const isMessage = record({
 })
 const isNewLink = record({ code: text, url: text })
 /** The page on GitHub where a publish can be followed */
-const isRun = record({ url: text })
+const isStarted = record({ url: text })
+const STATES = ["running", "succeeded", "failed"] as const
+const isState: Check<(typeof STATES)[number]> = (
+  value
+): value is (typeof STATES)[number] => STATES.some((state) => state === value)
+/** The latest publish (Run in admin/src/publish.ts); null before the first */
+const isLatest = record({ run: maybe(record({ url: text, state: isState })) })
 const isDashboard = record({
   visits: count,
   linked: count,
@@ -110,6 +116,7 @@ export type Message = Checked<typeof isMessage>
 export type NewLink = Checked<typeof isNewLink>
 export type Dashboard = Checked<typeof isDashboard>
 export type Draft = Checked<typeof isDraft>
+export type Run = NonNullable<Checked<typeof isLatest>["run"]>
 
 /**
  * Why a call came back empty-handed: no answer the page may read (offline, or Access turned the call away before the
@@ -211,7 +218,10 @@ export const saveDraft = (key: string, locale: string, text: string) =>
 
 /** Starts the publish of every saved draft, which GitHub Actions carries out */
 export const publishDrafts = () =>
-  call("/api/publish", isRun, { method: "POST" })
+  call("/api/publish", isStarted, { method: "POST" })
+
+/** How the latest publish stands, whoever started it */
+export const latestPublish = () => call("/api/publish", isLatest)
 
 /**
  * Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back`. It takes the way

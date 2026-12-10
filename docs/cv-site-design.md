@@ -123,6 +123,8 @@
 - 2026-12-10 實作（第 5 段 PR 5b）：圖示列的「草稿（n）」改成「發布（n）」，同一個面板：上面是按兩次才送出的發布按鈕，下面的草稿對照就是送出前的確認（沒有審稿這步）；有會讓發布停下的草稿時按鈕停用
   - meiou-admin 加 `POST /api/publish`，沿用其他寫入路由的 Access、`Origin`、`x-meiou-admin` 檢查：沒有草稿回 400 `{refusal: "nothing"}`；用 GitHub REST API（版本 2026-03-10，直接回傳 run 的網址）在 main 觸發 `publish.yml`，回 202 與連結；GitHub 拒絕回 502
   - token 是只限這個 repo、Actions 讀寫的 fine-grained token，存成 Worker secret `PUBLISH_GITHUB_TOKEN`；沒設或過期只有發布不能用，其他後台功能照常，Actions 頁面仍可手動跑
+- 2026-12-10 實作（發布狀態，第一次線上發布後使用者回報：草稿還在、按鈕又能按）：meiou-admin 加 `GET /api/publish`，回 publish.yml 在 main 最新一次 run 的網址與狀態（running／succeeded／failed）；面板打開時讀一次，進行中每 15 秒再問，期間發布按鈕停用，結束時重讀草稿
+  - 狀態來自 GitHub 而不是瀏覽器記憶，所以重新整理、換裝置、從 Actions 頁面啟動的都看得到（含 dry_run）；讀不到狀態時按鈕照常可按，重複觸發由 workflow 的 concurrency 擋住
 
 ### 儲存分工
 
