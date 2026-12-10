@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react"
 
-import { type Draft, type Failure, saveDraft } from "./api"
+import { type Draft, type Failure, publishDrafts, saveDraft } from "./api"
 import { when } from "./format"
 import { Confirm, Trouble } from "./parts"
+import { stopsPublish } from "./use-drafts"
 
 /**
- * Every draft, in every language, against the text it would replace, the latest saved first. A draft goes back to the
- * published text from here; one whose key is gone from the site cannot, since the API only saves keys the site has
+ * Every draft, in every language, against the text it would replace, the latest saved first, under the button that
+ * publishes them. A draft goes back to the published text from here; one whose key is gone from the site cannot, since
+ * the API only saves keys the site has
  */
 export function DraftsPanel({
   drafts,
@@ -29,15 +31,74 @@ export function DraftsPanel({
     )
   }
   return (
-    <ul className="admin-list">
-      {drafts.map((draft) => (
-        <DraftCard
-          key={`${draft.locale} ${draft.key}`}
-          draft={draft}
-          onSaved={onSaved}
-        />
-      ))}
-    </ul>
+    <>
+      <Publish drafts={drafts} />
+      <ul className="admin-list">
+        {drafts.map((draft) => (
+          <DraftCard
+            key={`${draft.locale} ${draft.key}`}
+            draft={draft}
+            onSaved={onSaved}
+          />
+        ))}
+      </ul>
+    </>
+  )
+}
+
+type Sending =
+  | { readonly phase: "idle" | "sending" }
+  | { readonly phase: "sent"; readonly url: string }
+  | { readonly phase: "failed"; readonly failure: Failure }
+
+/**
+ * Publishes every saved draft. The list below is the one look they get: nobody reviews the translations on the way.
+ * One press is enough until the panel is opened again
+ */
+function Publish({ drafts }: { drafts: readonly Draft[] }) {
+  const [sending, setSending] = useState<Sending>({ phase: "idle" })
+  const stopping = drafts.filter(stopsPublish).length
+
+  const send = async () => {
+    setSending({ phase: "sending" })
+    const result = await publishDrafts()
+    setSending(
+      result.ok
+        ? { phase: "sent", url: result.data.url }
+        : { phase: "failed", failure: result.failure }
+    )
+  }
+
+  return (
+    <div className="admin-publish">
+      <p className="admin-quiet">
+        下面的草稿會一起發布：en-US 改過的鍵由 Claude 翻成其他語言，不再審稿；約
+        5 分鐘後上線，結果發到 Discord
+      </p>
+      {stopping > 0 && (
+        <p className="admin-trouble">
+          有 {stopping} 筆草稿的原文改過了，先把它們放回原文才能發布
+        </p>
+      )}
+      <Confirm
+        label={`發布 ${drafts.length} 筆草稿`}
+        disabled={
+          stopping > 0 ||
+          sending.phase === "sending" ||
+          sending.phase === "sent"
+        }
+        onConfirm={() => void send()}
+      />
+      {sending.phase === "sent" && (
+        <p role="status">
+          已交給 GitHub Actions，
+          <a href={sending.url} target="_blank" rel="noreferrer">
+            看進度
+          </a>
+        </p>
+      )}
+      {sending.phase === "failed" && <Trouble failure={sending.failure} />}
+    </div>
   )
 }
 
@@ -72,7 +133,7 @@ function DraftCard({
       {published === null ? (
         <p className="admin-trouble">網站上已經沒有這個鍵，不能放回原文</p>
       ) : (
-        draft.stale && (
+        stopsPublish(draft) && (
           <p className="admin-trouble">
             原文在草稿開始之後改過了，發布時會停下
           </p>

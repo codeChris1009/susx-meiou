@@ -120,6 +120,9 @@
   - Commit and deploy job（寫入權限，不跑 `pnpm install`，依賴套件碰不到寫入 token）：push 到 main（檢查期間 main 動過就失敗，重跑一次）、觸發 CI/CD、刪掉已發布的草稿（只刪讀到的那一版；發布中又存的保留，`base` 改成剛發布的文字）、等部署結果
   - Notify job：Discord 通知完成、停下、失敗，或已提交但沒確認部署；repo 公開，所有 log 只印語言和鍵
   - 限制：一次改很多段長文字時，8 種語言的翻譯可能超過模型單次回答的長度（沒實測），那次發布會失敗、草稿留著；meiou-admin 的原文要等部署完才更新，部署中對剛發布的鍵再存的草稿會標成 stale
+- 2026-12-10 實作（第 5 段 PR 5b）：圖示列的「草稿（n）」改成「發布（n）」，同一個面板：上面是按兩次才送出的發布按鈕，下面的草稿對照就是送出前的確認（沒有審稿這步）；有會讓發布停下的草稿時按鈕停用
+  - meiou-admin 加 `POST /api/publish`，沿用其他寫入路由的 Access、`Origin`、`x-meiou-admin` 檢查：沒有草稿回 400 `{refusal: "nothing"}`；用 GitHub REST API（版本 2026-03-10，直接回傳 run 的網址）在 main 觸發 `publish.yml`，回 202 與連結；GitHub 拒絕回 502
+  - token 是只限這個 repo、Actions 讀寫的 fine-grained token，存成 Worker secret `PUBLISH_GITHUB_TOKEN`；沒設或過期只有發布不能用，其他後台功能照常，Actions 頁面仍可手動跑
 
 ### 儲存分工
 

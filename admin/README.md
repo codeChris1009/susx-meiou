@@ -17,6 +17,7 @@ src/
 ├── drafts.ts   # drafts of the site's text, held to the published text they replace before D1 keeps them
 ├── hash.ts     # SHA-256 in hex, for sign-in tokens and the text a draft replaces
 ├── notify.ts   # the Discord notice each sign-in sends
+├── publish.ts  # asks GitHub to run the Publish workflow
 └── store.ts    # the D1 statements: sign-ins, tracking links and visits, contact messages, drafts and their saves
 test/
 └── sqlite.ts   # D1 for the tests: an in-memory SQLite with api/migrations applied
@@ -27,7 +28,8 @@ published text it replaces, by the rules in src/i18n/text.ts that the admin mode
 it from main with every change, so its copy of the text moves with the site's
 
 The [Publish workflow](../.github/workflows/publish.yml) turns the drafts into a commit on main and deletes them. It
-reads and deletes them over Cloudflare's HTTP API, not through this Worker, and the Worker has no route that publishes
+reads and deletes them over Cloudflare's HTTP API, not through this Worker. The admin mode's publish button only
+starts it: `POST /api/publish` asks GitHub to run it on main, with a token that can reach no other repository
 
 It shares the D1 database `meiou` with meiou-api; the schema and its migrations live in api/migrations and the API
 workflow applies them. The first request with each Access token, on any path, records the sign-in in the `logins`
@@ -77,7 +79,21 @@ Once, after the first deploy from main. Until it is done the Worker answers 503 
    with `?admin`, and Discord shows 「後台登入 · network · country」. Without a session nothing gets through:
    `curl -si https://meiou-admin.susx.workers.dev/api/session | head -1` shows Access's redirect, never 200
 
+5. **The publish button.** On GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+   Generate new token, with Repository access → Only select repositories → this repository, and Repository permissions
+   → Actions → Read and write (GitHub adds Metadata: read by itself), nothing else. Then run this in a terminal and
+   paste the token at its prompt, so it reaches Cloudflare and nowhere else:
+
+   ```bash
+   pnpm exec wrangler secret put PUBLISH_GITHUB_TOKEN --config admin/wrangler.jsonc
+   ```
+
+   Until then, and once the token expires, only publishing fails (503 without it, 502 when GitHub refuses it); the
+   drafts stay, and Actions → Publish → Run workflow publishes them all the same. `PUBLISH_REPOSITORY` in
+   wrangler.jsonc names the repository. Actions: write also cancels, reruns and disables workflows, but changes no code
+
 ## Local
 
-`pnpm exec wrangler dev --config admin/wrangler.jsonc` with the four settings in `admin/.dev.vars` (gitignored).
+`pnpm exec wrangler dev --config admin/wrangler.jsonc` with the four secrets of step 3 in `admin/.dev.vars`
+(gitignored).
 No Access stands in front of localhost, so every call without a real token gets 401: that is the check working.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { Draft } from "./api"
-import { overridesOf } from "./use-drafts"
+import { overridesOf, stopsPublish } from "./use-drafts"
 
 const draft = (key: string, locale: string, text: string): Draft => ({
   key,
@@ -37,5 +37,20 @@ describe("overridesOf", () => {
     expect(Object.getPrototypeOf(shown)).toBe(Object.prototype)
     expect(Object.hasOwn(shown, "__proto__")).toBe(true)
     expect(Object.hasOwn(shown["__proto__"]!, "__proto__")).toBe(true)
+  })
+})
+
+describe("stopsPublish", () => {
+  const stale = { ...draft("hero.title", "zh-TW", "草稿"), stale: true }
+
+  it("is the draft whose published text changed after it began", () => {
+    expect(stopsPublish(stale)).toBe(true)
+    expect(stopsPublish({ ...stale, stale: false })).toBe(false)
+  })
+
+  // The publish drops these two instead (planPublish in scripts/publish-plan.ts)
+  it("is not one of a message that is gone, or one already published", () => {
+    expect(stopsPublish({ ...stale, published: null })).toBe(false)
+    expect(stopsPublish({ ...stale, published: stale.text })).toBe(false)
   })
 })

@@ -1,9 +1,10 @@
+import type { Publishing } from "./publish"
 import type { Database } from "./store"
 
 /**
- * The admin Worker's settings: `SITE_ORIGIN` sits in admin/wrangler.jsonc, the rest are secrets, since the
- * repository is public and `wrangler deploy` keeps secrets (admin/README.md). Until every one of them is in place the
- * Worker serves nothing
+ * The admin Worker's settings: `SITE_ORIGIN` and `PUBLISH_REPOSITORY` sit in admin/wrangler.jsonc, the rest are
+ * secrets, since the repository is public and `wrangler deploy` keeps secrets (admin/README.md). Until every one of
+ * them is in place the Worker serves nothing, except the two for publishing, which only the publish button needs
  */
 
 /** The bindings Cloudflare hands the Worker; any of them is missing until the Worker is set up */
@@ -13,6 +14,10 @@ export interface Env {
   readonly POLICY_AUD?: string
   readonly ADMIN_EMAIL?: string
   readonly DISCORD_WEBHOOK_URL?: string
+  /** The GitHub repository whose publish workflow the button starts, "owner/name" */
+  readonly PUBLISH_REPOSITORY?: string
+  /** A fine-grained token for that repository alone, with Actions: write */
+  readonly PUBLISH_GITHUB_TOKEN?: string
   /** The D1 database `meiou`, bound in admin/wrangler.jsonc */
   readonly DB?: Database
 }
@@ -30,6 +35,8 @@ export interface Config {
   readonly webhook: string
   /** Where sign-ins are recorded and the admin's data is read */
   readonly db: Database
+  /** What the publish button needs; null until both settings are usable, and then only publishing is off */
+  readonly publish: Publishing | null
 }
 
 export type Settings =
@@ -44,6 +51,9 @@ export const WEBHOOKS = "https://discord.com/api/webhooks/"
 
 const EMAIL = /^[^\s@]+@[^\s@]+$/
 
+/** "owner/name", as it goes into GitHub's addresses */
+const REPOSITORY = /^[A-Za-z\d-]+\/[\w.-]+$/
+
 /** `env` checked: the settings when all are usable, else the names of those missing or malformed, never their values */
 export function configure(env: Env): Settings {
   const site = origin(env.SITE_ORIGIN)
@@ -55,10 +65,16 @@ export function configure(env: Env): Settings {
     ? env.DISCORD_WEBHOOK_URL
     : undefined
   const db = env.DB
+  const repository = env.PUBLISH_REPOSITORY
+  const token = env.PUBLISH_GITHUB_TOKEN?.trim()
+  const publish =
+    repository && REPOSITORY.test(repository) && token
+      ? { repository, token }
+      : null
   if (site && team && audience && admin && webhook && db) {
     return {
       kind: "ready",
-      config: { site, team, audience, admin, webhook, db },
+      config: { site, team, audience, admin, webhook, db, publish },
     }
   }
   const checked = {

@@ -3,12 +3,12 @@ import "./admin.css"
 import { useEffect, useState } from "react"
 import {
   ChartNoAxesColumn,
-  FilePen,
   Inbox,
   Link2,
   LogOut,
   type LucideIcon,
   PencilLine,
+  Upload,
 } from "lucide-react"
 
 import { actionVariants } from "@/components/action"
@@ -113,8 +113,8 @@ function Toolbar() {
           onClick={() => setOpen("messages")}
         />
         <Tool
-          label={`草稿（${drafts.list.length}）`}
-          icon={FilePen}
+          label={`發布（${drafts.list.length}）`}
+          icon={Upload}
           count={drafts.list.length}
           onClick={() => setOpen("drafts")}
         />
@@ -138,7 +138,7 @@ function Toolbar() {
       <Panel title="聯絡訊息" open={open === "messages"} onClose={close}>
         <MessagesPanel />
       </Panel>
-      <Panel title="草稿" open={open === "drafts"} onClose={close}>
+      <Panel title="發布" open={open === "drafts"} onClose={close}>
         <DraftsPanel
           drafts={drafts.list}
           failure={drafts.failure}

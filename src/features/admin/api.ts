@@ -67,6 +67,8 @@ const isMessage = record({
   locale: maybe(text),
 })
 const isNewLink = record({ code: text, url: text })
+/** The page on GitHub where a publish can be followed */
+const isRun = record({ url: text })
 const isDashboard = record({
   visits: count,
   linked: count,
@@ -112,7 +114,7 @@ export type Draft = Checked<typeof isDraft>
 /**
  * Why a call came back empty-handed: no answer the page may read (offline, or Access turned the call away before the
  * Worker saw it, which is how an expired or missing sign-in looks from here), an answer with an error status, a draft
- * the Worker turned down and why, or a body in a shape this page does not know
+ * or publish the Worker turned down and why, or a body in a shape this page does not know
  */
 export type Failure =
   | { readonly kind: "network" }
@@ -154,7 +156,7 @@ async function call<T>(
     return { ok: false, failure: { kind: "network" } }
   }
   if (!response.ok) {
-    // Only a draft turned down answers 400 with a reason; any other 400 has an empty body
+    // A draft or publish turned down answers 400 with a reason; any other 400 has an empty body
     const reason: unknown =
       response.status === 400
         ? await response.json().catch(() => undefined)
@@ -206,6 +208,10 @@ export const saveDraft = (key: string, locale: string, text: string) =>
     method: "PUT",
     json: { key, locale, text },
   })
+
+/** Starts the publish of every saved draft, which GitHub Actions carries out */
+export const publishDrafts = () =>
+  call("/api/publish", isRun, { method: "POST" })
 
 /**
  * Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back`. It takes the way

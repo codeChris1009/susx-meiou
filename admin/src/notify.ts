@@ -6,7 +6,7 @@
  */
 import type { Edge } from "./edge"
 
-/** How the Worker reaches Discord: `fetch`, or a stand-in in tests */
+/** How the Worker reaches Discord and GitHub: `fetch`, or a stand-in in tests */
 export type Post = (url: string, init: RequestInit) => Promise<Response>
 
 /** Discord's message flag that turns off link previews */
