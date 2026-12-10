@@ -1,5 +1,6 @@
-# Weekly: re-scan GitHub for live front ends, screenshot any new one, and when the list changed, commit it and start
-# CI/CD to deploy. A quiet week changes nothing and deploys nothing.
+# Weekly: re-scan GitHub for live front ends, picture any new one, and when something changed, commit it and start
+# CI/CD to deploy. A quiet week changes nothing and deploys nothing. The admin mode starts it too, to take pictures
+# again (admin/src/workflows.ts).
 #
 # Needs the repository secret SYNC_TOKEN: a fine-grained token, read-only, with access to all your repositories
 # (Metadata, Contents, Deployments, Pages). The built-in GITHUB_TOKEN sees only this repository, so the private ones
@@ -11,6 +12,11 @@ on:
     # Mondays 01:17 UTC (09:17 Taipei); off the hour, when GitHub's scheduler is busiest
     - cron: "17 1 * * 1"
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Pictures to take again: "stale" (pushed since taken) or one repository; empty takes only new ones'
+        type: string
+        default: ""
 
 permissions:
   contents: write # commit the refreshed list
@@ -47,9 +53,22 @@ jobs:
           # Repository variable, not a file: the names of the hidden repositories stay out of this public repository
           SYNC_EXCLUDE: ${{ vars.SYNC_EXCLUDE }}
         run: pnpm sync
-      - name: Screenshot new projects
-        # Google Chrome is preinstalled on GitHub's Ubuntu runners; a failed shot falls back to a typographic cover
-        run: pnpm shots
+      - name: Install Chinese, Japanese and Korean fonts
+        # The runner has none, and a capture would show empty boxes in their place
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Take pictures
+        # Google Chrome is preinstalled on GitHub's Ubuntu runners; a failed capture keeps the picture there was
+        env:
+          # Through the environment, never into the script's text: it is typed by whoever starts the run
+          TARGET: ${{ inputs.target }}
+        run: |
+          case "$TARGET" in
+            "") pnpm shots ;;
+            stale) pnpm shots --stale ;;
+            *) pnpm shots "$TARGET" ;;
+          esac
 
       - name: Commit and deploy if anything changed
         env:

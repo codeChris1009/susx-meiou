@@ -2,20 +2,25 @@
  * Pictures each live site, and this one, into public/og/<repo>.jpg at the size link previews expect. A picture keeps
  * its address from one capture to the next, so a site can name it as its own og:image.
  *
- *   pnpm shots          # only the ones that have no picture yet (what CI runs after a sync)
+ *   pnpm shots          # only the ones that have no picture yet (what the weekly sync runs)
+ *   pnpm shots --stale  # also those whose repository was pushed since their picture was taken
  *   pnpm shots --all    # recapture everything, e.g. after a redesign
  *   pnpm shots fovea    # recapture the named repositories
  *
  * A site whose first screen is a gate is walked to its view (scripts/shot-views.ts).
- * src/data/shots.json records when each was taken. WebGL / WebGPU scenes need a real GPU, and CI renders in software:
- * a capture that comes out blank is not kept.
+ * src/data/shots.json records when each was taken. CI renders in software: the sites that need a real GPU
+ * (src/lib/pictures.ts) are left alone there, and a capture that comes out blank is not kept. A repository the list no
+ * longer has loses its picture.
+ *
+ * A named site that could not be pictured fails the run; among many, the others still count.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises"
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
 
 import { chromium } from "playwright"
 
 import type { SyncFile } from "../src/features/projects/types.ts"
 import { SHOT, shotPath } from "../src/lib/assets.ts"
+import { NEEDS_GPU, orphaned, targetsFor } from "../src/lib/pictures.ts"
 import { site } from "../src/site.ts"
 import { isBlank } from "./shot-check.ts"
 import { VIEWS } from "./shot-views.ts"
@@ -30,20 +35,41 @@ const SETTLE_MS = Number(process.env.SHOT_SETTLE_MS ?? 6000)
 const SAMPLE = { width: 120, height: 63 }
 
 const args = process.argv.slice(2)
-const all = args.includes("--all")
-const named = new Set(args.filter((a) => !a.startsWith("--")))
 
 const { projects } = JSON.parse(await readFile(DATA, "utf8")) as SyncFile
-const taken = JSON.parse(
+const before = JSON.parse(
   await readFile(TAKEN, "utf8").catch(() => "{}")
 ) as Record<string, string>
-const targets = [
-  ...projects.filter((p) => p.online),
-  { repo: site.repo, url: `${site.url}/` },
-].filter((p) => (named.size ? named.has(p.repo) : all || !(p.repo in taken)))
+
+const gone = orphaned(before, [...projects.map((p) => p.repo), site.repo])
+for (const repo of gone) {
+  await rm(fileOf(repo), { force: true })
+  console.log(`- ${repo}`)
+}
+const taken = Object.fromEntries(
+  Object.entries(before).filter(([repo]) => !gone.includes(repo))
+)
+
+async function record() {
+  const sorted = Object.entries(taken).sort(([a], [b]) => (a < b ? -1 : 1))
+  await writeFile(
+    TAKEN,
+    `${JSON.stringify(Object.fromEntries(sorted), null, 2)}\n`
+  )
+}
+
+const targets = targetsFor(
+  [
+    ...projects.filter((p) => p.online),
+    { repo: site.repo, url: `${site.url}/` },
+  ],
+  taken,
+  args
+)
 
 if (!targets.length) {
-  console.log("Every live site already has a picture")
+  await record()
+  console.log("Nothing to picture")
   process.exit(0)
 }
 
@@ -52,12 +78,34 @@ await mkdir(new URL(".", fileOf(site.repo)), { recursive: true })
 // runners, and it has the GPU paths (WebGPU) a headless shell lacks
 const browser = await chromium.launch({
   channel: "chrome",
-  args: ["--enable-unsafe-webgpu", "--ignore-gpu-blocklist"],
+  // The last one lets WebGL fall back to software where there is no GPU; only the owner's sites are loaded
+  args: [
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--enable-unsafe-swiftshader",
+  ],
 })
 let failed = 0
 try {
   // A page of our own to look captures over: a site's policy may forbid it the picture
   const desk = await browser.newPage()
+  // What this machine can draw. Without fonts for them, Chinese characters come out as the same empty box
+  const { cjk, renderer } = (await desk.evaluate(`(() => {
+    const ink = (letter) => {
+      const paint = new OffscreenCanvas(40, 40).getContext("2d")
+      paint.font = "32px sans-serif"
+      paint.fillText(letter, 2, 32)
+      return paint.getImageData(0, 0, 40, 40).data.join()
+    }
+    const gl = new OffscreenCanvas(1, 1).getContext("webgl")
+    const info = gl?.getExtension("WEBGL_debug_renderer_info")
+    return {
+      cjk: ink("漢") !== ink("字"),
+      renderer: info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "none",
+    }
+  })()`)) as { cjk: boolean; renderer: string }
+  if (!cjk) throw new Error("no Chinese font here (fonts-noto-cjk)")
+  const gpu = !/swiftshader|llvmpipe|^none$/i.test(renderer)
   const sample = async (jpeg: Buffer) =>
     (await desk.evaluate(`(async () => {
       const picture = new Image()
@@ -83,6 +131,10 @@ try {
       reducedMotion: view.still ? "reduce" : "no-preference",
     })
     try {
+      if (!gpu && NEEDS_GPU.includes(repo))
+        throw new Error(
+          "needs a GPU; run `pnpm shots` for it where there is one"
+        )
       if (view.before) await page.addInitScript(view.before)
       await page.goto(`${url.replace(/\/?$/, "/")}${view.path ?? ""}`, {
         waitUntil: "load",
@@ -97,7 +149,11 @@ try {
       console.log(`✓ ${repo}`)
     } catch (error) {
       failed++
-      console.error(`✘ ${repo}: ${(error as Error).message.split("\n")[0]}`)
+      const why = `${repo}: ${(error as Error).message.split("\n")[0]}`
+      console.error(`✘ ${why}`)
+      // On the run's own page, where the admin mode's link leads
+      if (process.env.GITHUB_ACTIONS)
+        console.log(`::warning title=Not pictured::${why}`)
     } finally {
       await page.close()
     }
@@ -106,10 +162,7 @@ try {
   await browser.close()
 }
 
-const sorted = Object.entries(taken).sort(([a], [b]) => (a < b ? -1 : 1))
-await writeFile(
-  TAKEN,
-  `${JSON.stringify(Object.fromEntries(sorted), null, 2)}\n`
-)
+await record()
 // A missing picture is not fatal: the one taken before stays, and a card without any falls back to a typographic cover
 if (failed) console.warn(`${failed} capture(s) failed`)
+if (failed && args.some((arg) => !arg.startsWith("--"))) process.exitCode = 1
