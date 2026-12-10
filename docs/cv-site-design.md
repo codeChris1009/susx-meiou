@@ -113,6 +113,12 @@
 - 不做「存了就上線」：那要訪客每次從 D1 讀文字，舊字會先閃一下、搜尋引擎只看到舊字、每次造訪多一個請求；發布到上線約 5 分鐘
 - 可以編輯的是經過 `t()` 的文字；專案清單（每週同步）、案例架構圖的專有名詞和網站名稱留在程式
 - PPTX 不做：2026-12-05 決定投影片改用列印版面；CV PDF 照第 4 節在 build 時印
+- 2026-12-10 實作（第 5 段 PR 5a，使用者選方案 A：後台按鈕觸發，拆成 5a workflow 與 5b 按鈕）：`.github/workflows/publish.yml` 手動啟動，`dry_run` 只翻譯與檢查；一次只跑一個；判斷寫在 `scripts/publish-plan.ts`（純函式，有測試），`scripts/publish.ts` 只搬資料
+  - Prepare job（唯讀權限）：用 D1 HTTP API 帶參數讀草稿；任何一筆的原文在草稿開始後改過（stale），或不符合文字規則，整次停下；跟現在文字一字不差的草稿（上次 commit 後沒刪到）清掉，鍵或語言已經不在網站上的草稿刪掉並列在通知裡；en-US 改過的鍵，其他 8 種語言（含沒上線的 `ja`）交給翻譯，同一次也改了的語言用草稿的字、標 `reviewed`；`pnpm check` 加印 CV 通過才往下
+  - 翻譯用 `anthropics/claude-code-action/base-action`（固定在 commit SHA）：prompt 走檔案，文字不會以步驟輸入的形式印在 log；在空目錄執行，讀不到 repo 的設定；Claude 只有回答用的 `StructuredOutput` 一個工具（`--tools=`，action 解析參數時會丟掉空字串，不能寫 `--tools ""`），腳本再檢查執行紀錄裡的工具清單；回答必須剛好是要求的語言與鍵，每筆過 `flawOf`，U+3002 由腳本刪掉或換成「；」，標 `machine`
+  - Commit and deploy job（寫入權限，不跑 `pnpm install`，依賴套件碰不到寫入 token）：push 到 main（檢查期間 main 動過就失敗，重跑一次）、觸發 CI/CD、刪掉已發布的草稿（只刪讀到的那一版；發布中又存的保留，`base` 改成剛發布的文字）、等部署結果
+  - Notify job：Discord 通知完成、停下、失敗，或已提交但沒確認部署；repo 公開，所有 log 只印語言和鍵
+  - 限制：一次改很多段長文字時，8 種語言的翻譯可能超過模型單次回答的長度（沒實測），那次發布會失敗、草稿留著；meiou-admin 的原文要等部署完才更新，部署中對剛發布的鍵再存的草稿會標成 stale
 
 ### 儲存分工
 

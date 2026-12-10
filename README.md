@@ -43,23 +43,28 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
 - **CI/CD**（[ci.yml](.github/workflows/ci.yml)）：PR 與 push 都跑 `pnpm check`；main 上通過後，把通過檢查的那份
   `build/client/` 原封不動部署到 Cloudflare（不重新 build），再對線上站做 smoke test（連同延遲載入的展間 chunk 與畫作），失敗就 rollback
 - **Sync**（[sync.yml](.github/workflows/sync.yml)）：每週一 09:17（台北）重掃 GitHub 並截新圖，有變動才 commit，
-  再觸發 CI/CD 部署。Actions 頁面的 Run workflow 可以隨時手動跑
+  再觸發 CI/CD 部署；Actions 頁面的 Run workflow 可以隨時手動跑
+- **Publish**（[publish.yml](.github/workflows/publish.yml)）：後台的草稿寫進 `src/i18n/messages`，en-US 改過的鍵由 Claude 翻譯
+  其他語言；`pnpm check` 通過後 commit 到 main、觸發 CI/CD 部署，再用 Discord 通知結果；在 Actions 頁面按 Run workflow 啟動，
+  勾 `dry_run` 只翻譯與檢查，不 commit、不刪草稿
 
 ## Setup
 
-Repository secrets（Settings → Secrets and variables → Actions），三個都是免費、不用綁卡：
+Repository secrets（Settings → Secrets and variables → Actions），都不另外花錢：
 
-| Secret                  | 怎麼拿                                                                                                                                                                |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`  | Cloudflare → My Profile → API Tokens → Create Token → 範本「Edit Cloudflare Workers」                                                                                 |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare → Workers & Pages 右側欄的 Account ID                                                                                                                      |
-| `SYNC_TOKEN`            | GitHub → Settings → Developer settings → Fine-grained tokens：Repository access 選 All repositories，權限只給 Metadata、Contents、Deployments、Pages 的 **Read-only** |
+| Secret                    | 怎麼拿                                                                                                                                                                |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`    | Cloudflare → My Profile → API Tokens → Create Token → 範本「Edit Cloudflare Workers」，另加 D1 的 Edit 權限                                                           |
+| `CLOUDFLARE_ACCOUNT_ID`   | Cloudflare → Workers & Pages 右側欄的 Account ID                                                                                                                      |
+| `SYNC_TOKEN`              | GitHub → Settings → Developer settings → Fine-grained tokens：Repository access 選 All repositories，權限只給 Metadata、Contents、Deployments、Pages 的 **Read-only** |
+| `CLAUDE_CODE_OAUTH_TOKEN` | 在自己的電腦跑 `claude setup-token`（需要 Claude 訂閱，翻譯用訂閱的額度），再用 `gh secret set CLAUDE_CODE_OAUTH_TOKEN` 貼上；效期一年，過期後發布停在翻譯那步        |
+| `DISCORD_WEBHOOK_URL`     | Discord 頻道的 Webhook 網址，可以跟 meiou-api、meiou-admin 用同一個                                                                                                   |
 
 Repository variable（同一頁的 Variables 分頁）：
 
 | Variable       | 值                                                                                        |
 | -------------- | ----------------------------------------------------------------------------------------- |
-| `SYNC_EXCLUDE` | 不要上站的 repo 名稱，逗號分隔。本機放在 `.env.local`（已 gitignore），不寫進公開的原始碼 |
+| `SYNC_EXCLUDE` | 不要上站的 repo 名稱，逗號分隔；本機放在 `.env.local`（已 gitignore），不寫進公開的原始碼 |
 
 `SYNC_TOKEN` 不能用內建的 `GITHUB_TOKEN` 代替：它只看得到這個 repo，私有 repo 的作品會從站上消失
 
