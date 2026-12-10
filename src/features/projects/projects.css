@@ -300,7 +300,7 @@
   position: relative;
   flex-shrink: 0;
   width: 4.5rem;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1200 / 630;
   overflow: hidden;
   border-radius: calc(var(--radius) - 0.125rem);
   background: var(--muted);
@@ -441,7 +441,7 @@ html:not(.dark) .index-row:focus-visible .index-name {
     z-index: var(--z-plate);
     display: block;
     width: clamp(16rem, 24vw, 24rem);
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1200 / 630;
     padding: 0.125rem;
     border-radius: var(--radius);
     background-image: linear-gradient(

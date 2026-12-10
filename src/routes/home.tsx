@@ -2,6 +2,7 @@ import { App } from "@/App"
 import { messagesFor } from "@/i18n/messages"
 import { LIVE, SOURCE, isLiveLocale, pathOf } from "@/i18n/locales"
 import { site } from "@/site"
+import { socialImage } from "@/lib/social"
 
 import type { Route } from "./+types/home"
 
@@ -43,6 +44,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
     { property: "og:locale", content: ogLocale(locale) },
     { property: "og:title", content: messages["meta.title"] },
     { property: "og:description", content: messages["meta.description"] },
+    ...socialImage(),
   ]
 }
 

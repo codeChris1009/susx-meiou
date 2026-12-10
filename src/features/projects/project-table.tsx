@@ -15,6 +15,7 @@ import {
   type SortKey,
 } from "./collection"
 import { displayDate, displayUrl, pad } from "@/lib/format"
+import { SHOT } from "@/lib/assets"
 
 const SHOWN_FROM = {
   sm: "hidden sm:table-cell",
@@ -79,8 +80,8 @@ function ProjectCell({ project: p }: { project: Entry }) {
           <img
             src={p.shot}
             alt=""
-            width={1280}
-            height={800}
+            width={SHOT.width}
+            height={SHOT.height}
             loading="lazy"
             decoding="async"
           />

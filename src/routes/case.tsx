@@ -5,6 +5,7 @@ import { reloadOnPathOnly } from "@/features/present/path"
 import { messagesFor } from "@/i18n/messages"
 import { LIVE, SOURCE, isLiveLocale } from "@/i18n/locales"
 import { site } from "@/site"
+import { socialImage } from "@/lib/social"
 
 import type { Route } from "./+types/case"
 
@@ -52,6 +53,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
     { property: "og:locale", content: locale.replace("-", "_") },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
+    ...socialImage(study.repos[0]),
   ]
 }
 

@@ -6,6 +6,7 @@ import { casePath } from "@/features/cases/case"
 import { caseOf } from "@/features/cases/cases"
 import { useReveal } from "@/hooks/use-reveal"
 import { useI18n } from "@/i18n/i18n"
+import { SHOT } from "@/lib/assets"
 import { cn } from "@/lib/utils"
 import { HOST_LABEL, type Entry } from "./collection"
 import { displayUrl, pad } from "@/lib/format"
@@ -70,8 +71,8 @@ export function ProjectCard({
         className={cn(
           "sheen relative overflow-hidden bg-muted",
           feature
-            ? "aspect-[16/10] lg:aspect-auto lg:min-h-full"
-            : "aspect-[16/10]",
+            ? "aspect-[1200/630] lg:aspect-auto lg:min-h-full"
+            : "aspect-[1200/630]",
           feature ? "border-b lg:border-r lg:border-b-0" : "border-b"
         )}
       >
@@ -79,8 +80,8 @@ export function ProjectCard({
           <img
             src={project.shot}
             alt=""
-            width={1280}
-            height={800}
+            width={SHOT.width}
+            height={SHOT.height}
             loading={eager ? "eager" : "lazy"}
             decoding="async"
             ref={markLoaded}
