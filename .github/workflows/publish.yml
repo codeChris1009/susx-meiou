@@ -1,6 +1,6 @@
 # Publishing the admin mode's drafts (docs/cv-site-design.md §7): D1's drafts go into src/i18n/messages, Claude
 # translates the messages whose English changed, and once the checks CI/CD runs have passed, a second job commits to
-# main and starts CI/CD, which deploys. "Run workflow" on main starts it; the admin mode's publish button will too.
+# main and starts CI/CD, which deploys. The admin mode's publish button starts it, and so does "Run workflow" on main.
 #
 # Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (read and delete drafts),
 # CLAUDE_CODE_OAUTH_TOKEN (translation, on a Claude subscription) and DISCORD_WEBHOOK_URL (the notice): README → Setup.

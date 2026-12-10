@@ -45,8 +45,8 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
 - **Sync**（[sync.yml](.github/workflows/sync.yml)）：每週一 09:17（台北）重掃 GitHub 並截新圖，有變動才 commit，
   再觸發 CI/CD 部署；Actions 頁面的 Run workflow 可以隨時手動跑
 - **Publish**（[publish.yml](.github/workflows/publish.yml)）：後台的草稿寫進 `src/i18n/messages`，en-US 改過的鍵由 Claude 翻譯
-  其他語言；`pnpm check` 通過後 commit 到 main、觸發 CI/CD 部署，再用 Discord 通知結果；在 Actions 頁面按 Run workflow 啟動，
-  勾 `dry_run` 只翻譯與檢查，不 commit、不刪草稿
+  其他語言；`pnpm check` 通過後 commit 到 main、觸發 CI/CD 部署，再用 Discord 通知結果；從後台的「發布」面板啟動（token 設定
+  見 [admin/README.md](admin/README.md)），或在 Actions 頁面按 Run workflow，勾 `dry_run` 只翻譯與檢查，不 commit、不刪草稿
 
 ## Setup
 
