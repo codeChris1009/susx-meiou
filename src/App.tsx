@@ -2,11 +2,12 @@ import { LanguageHint } from "@/components/language-hint"
 import { SectionHeading } from "@/components/section-heading"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { featured, gallery, practice } from "@/content"
+import { gallery } from "@/content"
 import { GallerySection } from "@/features/gallery/gallery-section"
 import { useI18n } from "@/i18n/i18n"
 import { Hero } from "@/features/hero/hero"
 import { ProjectCollection } from "@/features/projects/project-collection"
+import { useShowcase } from "@/features/projects/use-showcase"
 import { useScrollEffects } from "@/hooks/use-scroll-effects"
 import { useScrollToAddress } from "@/hooks/use-scroll-to-address"
 import { pad } from "@/lib/format"
@@ -17,6 +18,7 @@ export function App() {
   useScrollEffects(SECTION.hero)
   useScrollToAddress("home")
   const { t, maybe } = useI18n()
+  const { featured, practice } = useShowcase()
   // Descriptions and captions in the page's language; a project the sync has only just found keeps its own
   const works = useMemo(
     () =>
@@ -24,7 +26,7 @@ export function App() {
         ...p,
         description: maybe(`project.${p.repo}`) ?? p.description,
       })),
-    [maybe]
+    [featured, maybe]
   )
   const studies = useMemo(
     () =>
@@ -32,7 +34,7 @@ export function App() {
         ...p,
         description: maybe(`project.${p.repo}`) ?? p.description,
       })),
-    [maybe]
+    [practice, maybe]
   )
   const pieces = useMemo(
     () => gallery.map((p) => ({ ...p, caption: maybe(`piece.${p.id}`) ?? "" })),

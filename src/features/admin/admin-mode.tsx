@@ -3,7 +3,7 @@ import "./admin.css"
 import { useEffect, useState } from "react"
 import {
   ChartNoAxesColumn,
-  Images,
+  LayoutGrid,
   Inbox,
   Link2,
   LogOut,
@@ -23,7 +23,7 @@ import { explain } from "./format"
 import { LinksPanel } from "./links-panel"
 import { MessagesPanel } from "./messages-panel"
 import { Panel } from "./panel"
-import { PicturesPanel } from "./pictures-panel"
+import { SitesPanel } from "./sites-panel"
 import { useDrafts } from "./use-drafts"
 
 type Check =
@@ -86,7 +86,7 @@ function SignIn({ note }: { note: string | null }) {
   )
 }
 
-type PanelName = "dashboard" | "links" | "messages" | "pictures" | "drafts"
+type PanelName = "dashboard" | "links" | "messages" | "sites" | "drafts"
 
 function Toolbar() {
   const [open, setOpen] = useState<PanelName | null>(null)
@@ -114,11 +114,7 @@ function Toolbar() {
           icon={Inbox}
           onClick={() => setOpen("messages")}
         />
-        <Tool
-          label="網站縮圖"
-          icon={Images}
-          onClick={() => setOpen("pictures")}
-        />
+        <Tool label="網站" icon={LayoutGrid} onClick={() => setOpen("sites")} />
         <Tool
           label={`發布（${drafts.list.length}）`}
           icon={Upload}
@@ -145,8 +141,8 @@ function Toolbar() {
       <Panel title="聯絡訊息" open={open === "messages"} onClose={close}>
         <MessagesPanel />
       </Panel>
-      <Panel title="網站縮圖" open={open === "pictures"} onClose={close}>
-        <PicturesPanel />
+      <Panel title="網站" open={open === "sites"} onClose={close}>
+        <SitesPanel />
       </Panel>
       <Panel title="發布" open={open === "drafts"} onClose={close}>
         <DraftsPanel

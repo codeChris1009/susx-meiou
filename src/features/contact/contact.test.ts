@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest"
 
+import { api } from "@/lib/api"
 import { site } from "@/site"
 
-import { type Draft, api, outcomeOf, send } from "./contact"
+import { type Draft, outcomeOf, send } from "./contact"
 import { TEST_SITE_KEY, siteKey } from "./turnstile"
 
 const DRAFT: Draft = {

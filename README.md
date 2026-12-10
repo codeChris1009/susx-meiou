@@ -20,10 +20,11 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
 - **`pnpm shots`**（[scripts/shots.ts](scripts/shots.ts)）：用本機的 Google Chrome 幫各站和本站拍 1200×630 的圖到
   `public/og/`（各站可指向它當 `og:image`），拍成一片空白就不收，首頁是進場畫面的站照 [shot-views.ts](scripts/shot-views.ts) 走到指定畫面再拍。預設只拍還沒有圖的（每週的
   sync 就是這樣跑）；`--stale` 加拍上次拍完後 repo 又 push 過的，`--all` 全部重拍，`pnpm shots <repo>` 只重拍指定的；清單裡沒有的 repo
-  會一起拿掉它的圖。平常從後台的「網站縮圖」按；列在 [pictures.ts](src/lib/pictures.ts) `NEEDS_GPU` 的站在 CI 的軟體繪圖下會畫錯，
+  會一起拿掉它的圖。平常從後台的「網站」面板按；列在 [pictures.ts](src/lib/pictures.ts) `NEEDS_GPU` 的站在 CI 的軟體繪圖下會畫錯，
   只能在有 GPU 的電腦拍好再提交
 - **[curation.ts](src/features/projects/curation.ts)**：練習區（`practice`）、
-  主區排序（`order`）與顯示名稱（`overrides`）。sync 找到的新專案會自動出現在主區最後面
+  主區排序（`order`）與顯示名稱（`overrides`）。sync 找到的新專案會自動出現在主區最後面。後台的「網站」面板可以改任一專案放在 Works 或 Practice：
+  選擇存在 D1，網站每次載入時向 meiou-api 讀，重新整理就生效；`practice` 是預先渲染和讀不到時用的預設
 - 私有 repo 只放網站連結，不放原始碼連結；離線的網站不顯示
 
 ## 指令
