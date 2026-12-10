@@ -29,7 +29,9 @@ it from main with every change, so its copy of the text moves with the site's
 
 The [Publish workflow](../.github/workflows/publish.yml) turns the drafts into a commit on main and deletes them. It
 reads and deletes them over Cloudflare's HTTP API, not through this Worker. The admin mode's publish button only
-starts it: `POST /api/publish` asks GitHub to run it on main, with a token that can reach no other repository
+starts it: `POST /api/publish` asks GitHub to run it on main, with a token that can reach no other repository.
+`GET /api/publish` says how the latest run stands, so the panel shows a publish in progress (and rests its button) even
+after a reload, and one started from the Actions page too, a dry run included
 
 It shares the D1 database `meiou` with meiou-api; the schema and its migrations live in api/migrations and the API
 workflow applies them. The first request with each Access token, on any path, records the sign-in in the `logins`
