@@ -8,6 +8,21 @@
 export const placeholders = (text: string) =>
   [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
 
+/**
+ * The text a language shows for `key`: its translation's, or else the source's, as the source language itself does.
+ * Null if the site has no such message. A draft replaces this text, and its `base` is this text's hash
+ */
+export function shownText(
+  key: string,
+  source: Readonly<Record<string, string>>,
+  translation?: Readonly<Record<string, { readonly text: string }>>
+): string | null {
+  if (!Object.hasOwn(source, key)) return null
+  return translation && Object.hasOwn(translation, key)
+    ? translation[key].text
+    : source[key]
+}
+
 /** The longest draft, in characters: about three times the longest message today (1,234, a case chapter in French) */
 export const TEXT_LENGTH = 4000
 

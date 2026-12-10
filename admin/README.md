@@ -26,6 +26,9 @@ The Worker bundles the site's message files (src/i18n/messages) when it is built
 published text it replaces, by the rules in src/i18n/text.ts that the admin mode shows before saving. CI/CD deploys
 it from main with every change, so its copy of the text moves with the site's
 
+The [Publish workflow](../.github/workflows/publish.yml) turns the drafts into a commit on main and deletes them. It
+reads and deletes them over Cloudflare's HTTP API, not through this Worker, and the Worker has no route that publishes
+
 It shares the D1 database `meiou` with meiou-api; the schema and its migrations live in api/migrations and the API
 workflow applies them. The first request with each Access token, on any path, records the sign-in in the `logins`
 table (the token's SHA-256, never the token) and sends the Discord notice; while D1 cannot record it, the Worker
