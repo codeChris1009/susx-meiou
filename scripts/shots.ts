@@ -6,6 +6,7 @@
  *   pnpm shots --all    # recapture everything, e.g. after a redesign
  *   pnpm shots fovea    # recapture the named repositories
  *
+ * A site whose first screen is a gate is walked to its view (scripts/shot-views.ts).
  * src/data/shots.json records when each was taken. WebGL / WebGPU scenes need a real GPU, and CI renders in software:
  * a capture that comes out blank is not kept.
  */
@@ -17,6 +18,7 @@ import type { SyncFile } from "../src/features/projects/types.ts"
 import { SHOT, shotPath } from "../src/lib/assets.ts"
 import { site } from "../src/site.ts"
 import { isBlank } from "./shot-check.ts"
+import { VIEWS } from "./shot-views.ts"
 
 const DATA = new URL("../src/data/projects.json", import.meta.url)
 const TAKEN = new URL("../src/data/shots.json", import.meta.url)
@@ -67,25 +69,27 @@ try {
     })()`)) as number[]
 
   for (const { repo, url } of targets) {
+    const view = VIEWS[repo] ?? {}
+    const width = view.width ?? SHOT.width
     const page = await browser.newPage({
-      viewport: SHOT,
+      viewport: {
+        width,
+        height: Math.round((width * SHOT.height) / SHOT.width),
+      },
+      deviceScaleFactor: SHOT.width / width,
       colorScheme: "dark",
       // The same on this machine and in CI
       locale: "en-US",
-      // This site's greeting changes language as it moves; held still, it reads in English
-      reducedMotion: repo === site.repo ? "reduce" : "no-preference",
+      reducedMotion: view.still ? "reduce" : "no-preference",
     })
     try {
-      // This site asks before it records a visit; answered no, the question stays out of its own picture
-      if (repo === site.repo)
-        await page.addInitScript('localStorage.setItem("consent", "no")')
-      await page.goto(url, { waitUntil: "load", timeout: 30_000 })
+      if (view.before) await page.addInitScript(view.before)
+      await page.goto(`${url.replace(/\/?$/, "/")}${view.path ?? ""}`, {
+        waitUntil: "load",
+        timeout: 60_000,
+      })
       await page.waitForTimeout(SETTLE_MS)
-      // This site waits behind its ENTER gate; its picture is the page behind it
-      if (repo === site.repo) {
-        await page.keyboard.press("Enter")
-        await page.waitForTimeout(SETTLE_MS)
-      }
+      await view.reach?.(page)
       const jpeg = await page.screenshot({ type: "jpeg", quality: 80 })
       if (isBlank(await sample(jpeg))) throw new Error("came out blank")
       await writeFile(fileOf(repo), jpeg)
