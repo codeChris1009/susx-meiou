@@ -58,7 +58,7 @@ Repository secrets（Settings → Secrets and variables → Actions），都不�
 | `CLOUDFLARE_ACCOUNT_ID`   | Cloudflare → Workers & Pages 右側欄的 Account ID                                                                                                                      |
 | `SYNC_TOKEN`              | GitHub → Settings → Developer settings → Fine-grained tokens：Repository access 選 All repositories，權限只給 Metadata、Contents、Deployments、Pages 的 **Read-only** |
 | `CLAUDE_CODE_OAUTH_TOKEN` | 在自己的電腦跑 `claude setup-token`（需要 Claude 訂閱，翻譯用訂閱的額度），再用 `gh secret set CLAUDE_CODE_OAUTH_TOKEN` 貼上；效期一年，過期後發布停在翻譯那步        |
-| `DISCORD_WEBHOOK_URL`     | Discord 頻道的 Webhook 網址，可以跟 meiou-api、meiou-admin 用同一個                                                                                                   |
+| `DISCORD_WEBHOOK_URL`     | Discord 的 Webhook 網址；頻道可以跟 meiou-api、meiou-admin 的通知同一個，但另外建一個 Webhook，外洩時只要刪這一個                                                     |
 
 Repository variable（同一頁的 Variables 分頁）：
 
