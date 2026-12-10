@@ -146,18 +146,18 @@
     "status": "machine"
   },
   "cv.job.trading": {
-    "text": "Plattform für den Handel mit Vermögenswerten über Front-, Middle- und Backoffice: Prüfung von Banktransaktionen und Messaging mit RabbitMQ.",
-    "source": "fca6826c",
+    "text": "Plattform für den Handel mit Vermögenswerten über Front-, Middle- und Backoffice: 20+ Prüfregeln für Banktransaktionen und Messaging mit RabbitMQ.",
+    "source": "53fcde74",
     "status": "machine"
   },
   "cv.job.crm": {
-    "text": "Vertragseinsatz bei einem großen Elektronikhersteller: CRM-Integration mit Dynamics 365 über OData.",
-    "source": "de11b060",
+    "text": "Vertragseinsatz bei einem großen Elektronikhersteller: CRM-Integration mit Dynamics 365 über OData für 3+ Datentypen.",
+    "source": "21c5521d",
     "status": "machine"
   },
   "cv.job.cards": {
-    "text": "Kartenzahlungen: APIs für Ausgabe, Autorisierung und Clearing bei Visa und Mastercard, Parsing von VCF-Dateien und geplante Prüfjobs; Migration der Dienste von .NET Core 3.1 auf .NET 6 gemeinsam mit einem Go-Team.",
-    "source": "fa525640",
+    "text": "Kartenzahlungen: 10+ APIs für Ausgabe, Autorisierung und Clearing bei Visa und Mastercard, Parsing von VCF-Dateien und geplante Prüfjobs; Migration von 2+ Diensten von .NET Core 3.1 auf .NET 6 gemeinsam mit einem Go-Team.",
+    "source": "c07f35ea",
     "status": "machine"
   },
   "cv.education": {

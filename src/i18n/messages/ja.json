@@ -126,18 +126,18 @@
     "status": "machine"
   },
   "cv.job.trading": {
-    "text": "フロント・ミドル・バックオフィスにわたる資産取引プラットフォーム：銀行取引の検証と RabbitMQ によるメッセージング",
-    "source": "fca6826c",
+    "text": "フロント・ミドル・バックオフィスにわたる資産取引プラットフォーム：20 件以上の銀行取引チェックルールと RabbitMQ によるメッセージング",
+    "source": "53fcde74",
     "status": "machine"
   },
   "cv.job.crm": {
-    "text": "大手電子機器メーカーへの常駐契約：OData による Dynamics 365 CRM 連携",
-    "source": "de11b060",
+    "text": "大手電子機器メーカーへの常駐契約：OData による Dynamics 365 CRM 連携（3 種類以上のデータ）",
+    "source": "21c5521d",
     "status": "machine"
   },
   "cv.job.cards": {
-    "text": "カード決済：Visa と Mastercard の発行・オーソリ・清算 API、VCF ファイルの解析と定期検証ジョブ；Go チームと協力してサービスを .NET Core 3.1 から .NET 6 へ移行",
-    "source": "fa525640",
+    "text": "カード決済：Visa と Mastercard の発行・オーソリ・清算 API を 10 本以上、VCF ファイルの解析と定期検証ジョブ；Go チームと協力して 2 つ以上のサービスを .NET Core 3.1 から .NET 6 へ移行",
+    "source": "c07f35ea",
     "status": "machine"
   },
   "cv.education": { "text": "学歴", "source": "512ab3c6", "status": "machine" },
