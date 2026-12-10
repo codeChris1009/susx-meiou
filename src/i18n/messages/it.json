@@ -76,8 +76,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "I progetti online di {name}, {role}: lettura di dati, narrazione interattiva e scene WebGPU, pubblicati su Cloudflare Workers e GitHub Pages. GitHub Actions sincronizza l’elenco ogni settimana.",
-    "source": "f3c554bc",
+    "text": "I progetti di {name}, {role}: una selezione di racconti di dati, narrazione interattiva ed esperimenti WebGPU. Ospitati su Cloudflare Workers e GitHub Pages, con aggiornamenti settimanali automatici.",
+    "source": "b2185132",
     "status": "machine"
   },
   "hero.explore": {

@@ -68,8 +68,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "{role} {name} 的線上作品：資料閱讀、互動敘事與 WebGPU 場景，部署在 Cloudflare Workers 與 GitHub Pages，清單每週由 GitHub Actions 自動同步",
-    "source": "f3c554bc",
+    "text": "{role} {name} 的精選作品：資料敘事、互動式敘事與 WebGPU 實驗；託管於 Cloudflare Workers 與 GitHub Pages，並每週自動更新",
+    "source": "b2185132",
     "status": "machine"
   },
   "hero.explore": {

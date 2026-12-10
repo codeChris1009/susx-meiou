@@ -68,8 +68,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "{role} {name}'s live work: data reading, interactive storytelling and WebGPU scenes, deployed on Cloudflare Workers and GitHub Pages. GitHub Actions syncs the list every week.",
-    "source": "f3c554bc",
+    "text": "{role} {name}'s : A curated showcase of data narratives, interactive storytelling, and WebGPU experiments. Hosted on Cloudflare Workers and GitHub Pages with automated weekly updates.",
+    "source": "b2185132",
     "status": "machine"
   },
   "hero.explore": {

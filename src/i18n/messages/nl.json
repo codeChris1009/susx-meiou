@@ -80,8 +80,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "Het online werk van {name}, {role}: data lezen, interactieve verhalen en WebGPU-scènes, gepubliceerd op Cloudflare Workers en GitHub Pages. GitHub Actions synchroniseert de lijst elke week.",
-    "source": "f3c554bc",
+    "text": "Het werk van {name}, {role}: een samengestelde selectie van dataverhalen, interactieve verhalen en WebGPU-experimenten. Gehost op Cloudflare Workers en GitHub Pages, met automatische wekelijkse updates.",
+    "source": "b2185132",
     "status": "machine"
   },
   "hero.explore": {
