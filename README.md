@@ -23,7 +23,7 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
   會一起拿掉它的圖。平常從後台的「網站」面板按；列在 [pictures.ts](src/lib/pictures.ts) `NEEDS_GPU` 的站在 CI 的軟體繪圖下會畫錯，
   只能在有 GPU 的電腦拍好再提交
 - **[curation.ts](src/features/projects/curation.ts)**：練習區（`practice`）、
-  主區排序（`order`）與顯示名稱（`overrides`）。sync 找到的新專案會自動出現在主區最後面，前提是網站有 `og:image`；沒有的先不上架（已上架的不受影響），Actions 會留一則警告，私有 repo 只報數量、不寫名稱；慣例是指向本站代管的圖：`<meta property="og:image" content="https://susx-meiou.susx.workers.dev/og/<repo>.jpg">`，上架時同一次 sync 就會拍好後台的「網站」面板可以改任一專案放在 Works 或 Practice：
+  主區排序（`order`）與顯示名稱（`overrides`）。sync 找到的新專案會自動出現在主區最後面，前提是網站有 `og:image`；沒有的先不上架（已上架的不受影響），Actions 會留一則警告，私有 repo 只報數量、不寫名稱；慣例是指向本站代管的圖：`<meta property="og:image" content="https://susx-meiou.susx.workers.dev/og/<repo>.jpg">`，上架時同一次 sync 就會拍好；後台的「網站」面板可以改任一專案放在 Works 或 Practice：
   選擇存在 D1，網站每次載入時向 meiou-api 讀，重新整理就生效；`practice` 是預先渲染和讀不到時用的預設
 - 私有 repo 只放網站連結，不放原始碼連結；離線的網站不顯示
 
