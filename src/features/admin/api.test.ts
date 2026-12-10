@@ -8,6 +8,7 @@ import {
   drafts,
   links,
   messages,
+  publishDrafts,
   saveDraft,
   session,
   signInUrl,
@@ -196,6 +197,25 @@ describe("meiou-admin's API", () => {
     expect(await saveDraft("hero.title", "en-US", "Hi")).toEqual({
       ok: false,
       failure: { kind: "status", status: 403 },
+    })
+  })
+
+  it("starts a publish and reads back where to follow it", async () => {
+    const url = "https://github.com/owner/site/actions/runs/42"
+    const fetch = answer(json({ url }, 202))
+    expect(await publishDrafts()).toEqual({ ok: true, data: { url } })
+    expect(fetch).toHaveBeenCalledWith(`${site.admin}/api/publish`, {
+      method: "POST",
+      credentials: "include",
+      redirect: "error",
+      headers: { "x-meiou-admin": "1" },
+      body: undefined,
+    })
+
+    answer(json({ refusal: "nothing" }, 400))
+    expect(await publishDrafts()).toEqual({
+      ok: false,
+      failure: { kind: "refused", refusal: "nothing" },
     })
   })
 

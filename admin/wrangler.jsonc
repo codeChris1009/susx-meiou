@@ -8,8 +8,9 @@
   // Access guards the workers.dev URL; preview URLs would be more doors for it to guard
   "workers_dev": true,
   "preview_urls": false,
-  // TEAM_DOMAIN, POLICY_AUD, ADMIN_EMAIL and DISCORD_WEBHOOK_URL are secrets: the repository is public, and
-  // `wrangler deploy` keeps secrets but replaces vars. Without all of them the Worker answers 503 to everything
+  // TEAM_DOMAIN, POLICY_AUD, ADMIN_EMAIL, DISCORD_WEBHOOK_URL and PUBLISH_GITHUB_TOKEN are secrets: the repository is
+  // public, and `wrangler deploy` keeps secrets but replaces vars. Without the first four the Worker answers 503 to
+  // everything; without the token only publishing does
   // meiou-api's database: sign-ins are recorded here, and the admin reads links, visits and messages from it. The
   // migrations live in api/migrations and are applied by the API workflow
   "d1_databases": [
@@ -21,5 +22,7 @@
   ],
   "vars": {
     "SITE_ORIGIN": "https://susx-meiou.susx.workers.dev",
+    // The repository whose publish workflow the admin mode's button starts
+    "PUBLISH_REPOSITORY": "codeChris1009/susx-meiou",
   },
 }

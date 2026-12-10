@@ -65,7 +65,10 @@ export function Trouble({ failure }: { failure: Failure }) {
   )
 }
 
-/** A button for a step that throws text away: the first press asks, the second does it, and leaving it lets go */
+/**
+ * A button for a step worth a second thought, as it throws text away or publishes it: the first press asks, the second
+ * does it, and leaving it lets go
+ */
 export function Confirm({
   label,
   disabled,

@@ -436,6 +436,14 @@
   font-size: 0.9375rem;
   line-height: 1.6;
 }
+.admin-publish {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+.admin-publish a {
+  text-decoration: underline;
+}
 .admin-actions {
   display: flex;
   flex-wrap: wrap;

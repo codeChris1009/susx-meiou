@@ -11,6 +11,9 @@
  * - `GET /api/drafts`: the drafts of the site's text, each beside what it replaces; `PUT /api/drafts`
  *   (`{"key": "...", "locale": "...", "text": "..."}`) saves one, or drops it when the text is the published one, and
  *   answers with all of them, or 400 with `{"refusal": "..."}` (drafts.ts says why)
+ * - `POST /api/publish`: starts the publish workflow on the drafts and answers 202 with `{"url": "..."}`, the run to
+ *   follow (publish.ts); 400 `{"refusal": "nothing"}` with no draft, 502 when GitHub does not take it, 503 until its
+ *   two settings are in place
  *
  * The first request with each Access token, on any path, records the sign-in in D1 and sends a Discord notice, so a
  * session Alan did not start shows at once even if it never opens `/login`. While D1 cannot record it, nothing past
@@ -26,9 +29,11 @@ import { configure, type Config, type Env } from "./config"
 import { drafts, saveDraft, type Change } from "./drafts"
 import { edgeOf, type Edge } from "./edge"
 import { announce, loginNotice, type Post } from "./notify"
+import { startPublish } from "./publish"
 import {
   createLink,
   dashboard,
+  draftRows,
   firstSeen,
   links,
   messages,
@@ -46,7 +51,7 @@ export interface Context {
 /** A request as Cloudflare delivers it, with where its edge places the sender */
 export type Incoming = Request & { readonly cf?: Edge }
 
-/** What the Worker reaches beyond itself, so tests can stand in for Access's keys, Discord and the clock */
+/** What the Worker reaches beyond itself, so tests can stand in for Access's keys, Discord, GitHub and the clock */
 export interface Dependencies {
   readonly keys: Keys
   readonly post: Post
@@ -133,7 +138,8 @@ export function createWorker({
         })
       }
       if (url.pathname.startsWith("/api/")) {
-        return api(request, url, config, (r) => admit(r, config, context), now)
+        const gate = (r: Incoming) => admit(r, config, context)
+        return api(request, url, config, gate, { post, now })
       }
       return reply(404)
     },
@@ -152,6 +158,7 @@ function route(pathname: string): readonly string[] | null {
   if (pathname === "/api/links") return ["GET", "POST"]
   if (LINK_PATH.test(pathname)) return ["GET"]
   if (pathname === "/api/drafts") return ["GET", "PUT"]
+  if (pathname === "/api/publish") return ["POST"]
   return null
 }
 
@@ -160,7 +167,7 @@ async function api(
   url: URL,
   config: Config,
   admit: (request: Incoming) => Promise<Verdict | "unrecorded">,
-  now: () => Date
+  { post, now }: { post: Post; now: () => Date }
 ): Promise<Response> {
   // Another origin gets no CORS headers, so its scripts cannot read even the refusal
   if (request.headers.get("Origin") !== config.site) return reply(403)
@@ -210,6 +217,19 @@ async function api(
     if (change === null) return reply(400, cors)
     const refusal = await saveDraft(db, change, verdict.token, now())
     return refusal ? json({ refusal }, 400) : json(await drafts(db))
+  }
+  if (url.pathname === "/api/publish") {
+    if (!config.publish) {
+      console.error(
+        "publishing is off until PUBLISH_REPOSITORY and PUBLISH_GITHUB_TOKEN are set"
+      )
+      return reply(503, cors)
+    }
+    if ((await draftRows(db)).length === 0) {
+      return json({ refusal: "nothing" }, 400)
+    }
+    const run = await startPublish(post, config.publish)
+    return run ? json({ url: run }, 202) : reply(502, cors)
   }
   const code = LINK_PATH.exec(url.pathname)?.[1] ?? ""
   const found = await visits(db, code)

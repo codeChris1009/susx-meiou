@@ -846,3 +846,146 @@ describe("drafts", () => {
     expect(db.raw.prepare("SELECT * FROM draft_saves").all()).toEqual([])
   })
 })
+
+describe("publishing", () => {
+  const TOKEN = "github_pat_t0ken"
+  const PUBLISHING = {
+    ...ENV,
+    PUBLISH_REPOSITORY: "owner/site",
+    PUBLISH_GITHUB_TOKEN: `${TOKEN}\n`,
+  } satisfies Env
+  const DISPATCHES =
+    "https://api.github.com/repos/owner/site/actions/workflows/publish.yml/dispatches"
+  const WORKFLOW = "https://github.com/owner/site/actions/workflows/publish.yml"
+  const RUN = "https://github.com/owner/site/actions/runs/42"
+
+  /** A Worker whose calls to GitHub `github` answers, with a draft saved unless `drafted` says not */
+  async function publishing({
+    github = async () => Response.json({ html_url: RUN }),
+    env = PUBLISHING,
+    drafted = true,
+  }: {
+    github?: () => Promise<Response>
+    env?: Env
+    drafted?: boolean
+  } = {}) {
+    const asked: { url: string; init: RequestInit }[] = []
+    const made = harness(env, async (url, init) => {
+      if (url === WEBHOOK) return new Response(null, { status: 204 })
+      asked.push({ url, init })
+      return github()
+    })
+    if (drafted) {
+      await made.send(
+        "/api/drafts",
+        await put({ key: "meta.title", locale: "zh-TW", text: "草稿" })
+      )
+    }
+    const press = async (change?: Change) =>
+      made.send("/api/publish", { ...(await call(change)), method: "POST" })
+    return { ...made, asked, press }
+  }
+
+  it("starts the publish workflow on main and answers with its run", async () => {
+    const { press, asked } = await publishing()
+    const response = await press()
+    expect(response.status).toBe(202)
+    expect(await response.json()).toEqual({ url: RUN })
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe(SITE)
+    expect(asked.map(({ url }) => url)).toEqual([DISPATCHES])
+    const { method, headers, body } = asked[0]!.init
+    expect(method).toBe("POST")
+    expect(headers).toEqual({
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${TOKEN}`,
+      "Content-Type": "application/json",
+      "User-Agent": "meiou-admin",
+      "X-GitHub-Api-Version": "2026-03-10",
+    })
+    expect(JSON.parse(String(body))).toEqual({ ref: "main" })
+  })
+
+  it.each([
+    ["no body", () => new Response(null, { status: 204 })],
+    ["no run", () => Response.json({})],
+    [
+      "a run somewhere else",
+      () => Response.json({ html_url: "https://x.example/owner/site/" }),
+    ],
+  ])(
+    "answers with the workflow's page when GitHub sends %s",
+    async (_, answer) => {
+      const { press } = await publishing({ github: async () => answer() })
+      const response = await press()
+      expect(response.status).toBe(202)
+      expect(await response.json()).toEqual({ url: WORKFLOW })
+    }
+  )
+
+  it("answers 502 when GitHub refuses, logging its status and never the token", async () => {
+    const { press } = await publishing({
+      github: async () => new Response("Bad credentials", { status: 401 }),
+    })
+    const response = await press()
+    expect(response.status).toBe(502)
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe(SITE)
+    expect(logged()).toContain("401")
+    expect(logged()).not.toContain(TOKEN)
+  })
+
+  it("answers 502 when GitHub cannot be reached", async () => {
+    const { press } = await publishing({
+      github: async () => {
+        throw new TypeError(`could not send Bearer ${TOKEN}`)
+      },
+    })
+    expect((await press()).status).toBe(502)
+    expect(logged()).toContain("TypeError")
+    expect(logged()).not.toContain(TOKEN)
+  })
+
+  it("starts nothing when there is no draft", async () => {
+    const { press, asked } = await publishing({ drafted: false })
+    const response = await press()
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ refusal: "nothing" })
+    expect(asked).toEqual([])
+  })
+
+  it.each([
+    ["PUBLISH_REPOSITORY", undefined],
+    ["PUBLISH_REPOSITORY", "https://github.com/owner/site"],
+    ["PUBLISH_GITHUB_TOKEN", undefined],
+    ["PUBLISH_GITHUB_TOKEN", " "],
+  ])("turns only publishing off with %s set to %s", async (name, value) => {
+    const { press, send, asked } = await publishing({
+      env: { ...PUBLISHING, [name]: value },
+    })
+    expect((await press()).status).toBe(503)
+    expect(asked).toEqual([])
+    expect(logged()).toContain(name)
+    expect((await send("/api/session", await call())).status).toBe(200)
+  })
+
+  it.each<[string, Change, number]>([
+    ["without the admin header", { [MARKER]: null }, 403],
+    ["from another origin", { Origin: "https://x.susx.workers.dev" }, 403],
+    ["without Access's token", { [ASSERTION]: null }, 401],
+  ])("starts nothing for a call %s", async (_, change, status) => {
+    const { press, asked } = await publishing()
+    expect((await press(change)).status).toBe(status)
+    expect(asked).toEqual([])
+  })
+
+  it("takes only POST", async () => {
+    const { send, asked } = await publishing()
+    expect((await send("/api/publish", await call())).status).toBe(405)
+    const preflight = await send("/api/publish", {
+      method: "OPTIONS",
+      headers: { Origin: SITE, "Access-Control-Request-Method": "POST" },
+    })
+    expect(preflight.status).toBe(204)
+    expect(preflight.headers.get("Access-Control-Allow-Methods")).toBe("POST")
+    expect(asked).toEqual([])
+  })
+})

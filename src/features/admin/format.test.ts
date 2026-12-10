@@ -63,6 +63,8 @@ describe("the admin mode's formats", () => {
     )
     expect(refusalText("length")).toBe("不能超過 4,000 字")
     expect(refusalText("period")).toContain("U+3002")
+    expect(refusalText("nothing")).toContain("沒有草稿")
+    expect(explain({ kind: "status", status: 502 })).toContain("GitHub")
     expect(refusalText("toString")).toBe("meiou-admin 不收這個草稿（toString）")
     expect(refusalText("tone")).toBe("meiou-admin 不收這個草稿（tone）")
   })

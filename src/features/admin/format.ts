@@ -80,23 +80,32 @@ const STATUSES = new Map([
   [401, "Access 的登入已失效，請重新登入"],
   [403, "這個帳號沒有後台的權限"],
   [404, "找不到這筆資料"],
+  [
+    502,
+    "GitHub 沒接下這次發布：token 可能過期或權限不夠；重按前先到 Actions 確認",
+  ],
   [503, "後台暫時不能用：設定不完整，或 D1 寫不進去"],
 ])
 
-/** The rules a draft's text must keep (src/i18n/text.ts), and the two things meiou-admin checks besides */
-const REFUSALS: Readonly<Record<Flaw | "locale" | "key", string>> = {
-  locale: "這個語言還沒上線，不能改",
-  key: "網站上沒有這個鍵，可能已經被移除",
-  empty: "文字不能是空的",
-  length: `不能超過 ${amount(TEXT_LENGTH)} 字`,
-  spaces: "開頭和結尾不能有空白",
-  control: "有看不見的控制字元或 bidi 字元",
-  period: "不能用全形句號（U+3002）",
-  newline: "原文只有一行，草稿不能換行",
-  placeholders: "大括號裡的 placeholder 要跟原文完全一樣",
-}
+/**
+ * The rules a draft's text must keep (src/i18n/text.ts), the two things meiou-admin checks besides, and why it starts
+ * no publish
+ */
+const REFUSALS: Readonly<Record<Flaw | "locale" | "key" | "nothing", string>> =
+  {
+    nothing: "沒有草稿可以發布，可能已經發布完了",
+    locale: "這個語言還沒上線，不能改",
+    key: "網站上沒有這個鍵，可能已經被移除",
+    empty: "文字不能是空的",
+    length: `不能超過 ${amount(TEXT_LENGTH)} 字`,
+    spaces: "開頭和結尾不能有空白",
+    control: "有看不見的控制字元或 bidi 字元",
+    period: "不能用全形句號（U+3002）",
+    newline: "原文只有一行，草稿不能換行",
+    placeholders: "大括號裡的 placeholder 要跟原文完全一樣",
+  }
 
-/** Why a draft cannot be saved: what flawOf found, or the reason meiou-admin turned it down */
+/** Why a draft cannot be saved or published: what flawOf found, or the reason meiou-admin gave */
 export const refusalText = (code: string) =>
   Object.hasOwn(REFUSALS, code)
     ? REFUSALS[code as keyof typeof REFUSALS]

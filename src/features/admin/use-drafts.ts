@@ -29,6 +29,13 @@ export function overridesOf(
 }
 
 /**
+ * Whether a draft would stop a publish: the published text changed after it began. One of a message that is gone, or
+ * one that reads as published already, is only dropped (planPublish in scripts/publish-plan.ts)
+ */
+export const stopsPublish = ({ stale, published, text }: Draft) =>
+  stale && published !== null && published !== text
+
+/**
  * Alan's drafts, read when the toolbar appears and again on `refresh`, and replaced by the list each save answers
  * with. While the admin mode is on, the page shows every draft, and what he is typing over them
  */
