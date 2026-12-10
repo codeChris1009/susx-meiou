@@ -80,8 +80,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "Het werk van {name}, {role}: een samengestelde selectie van dataverhalen, interactieve verhalen en WebGPU-experimenten. Gehost op Cloudflare Workers en GitHub Pages, met automatische wekelijkse updates.",
-    "source": "b2185132",
+    "text": "{role} {name}: een samengestelde selectie van dataverhalen, interactieve verhalen en WebGPU-experimenten. Gehost op Cloudflare Workers en GitHub Pages, met automatische wekelijkse updates.",
+    "source": "72f27951",
     "status": "machine"
   },
   "hero.explore": {

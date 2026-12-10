@@ -80,8 +80,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "Los proyectos de {name}, {role}: una selección de narrativas de datos, narrativa interactiva y experimentos WebGPU. Alojados en Cloudflare Workers y GitHub Pages, con actualizaciones semanales automáticas.",
-    "source": "b2185132",
+    "text": "{role} {name}: una selección de narrativas de datos, narrativa interactiva y experimentos WebGPU. Alojada en Cloudflare Workers y GitHub Pages, con actualizaciones semanales automáticas.",
+    "source": "72f27951",
     "status": "machine"
   },
   "hero.explore": {

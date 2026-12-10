@@ -76,8 +76,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "Les projets de {name}, {role} : une sélection de récits de données, de narration interactive et d’expériences WebGPU. Hébergés sur Cloudflare Workers et GitHub Pages, avec des mises à jour hebdomadaires automatiques.",
-    "source": "b2185132",
+    "text": "{role} {name} : une sélection de récits de données, de narration interactive et d’expériences WebGPU. Hébergée sur Cloudflare Workers et GitHub Pages, avec des mises à jour hebdomadaires automatiques.",
+    "source": "72f27951",
     "status": "machine"
   },
   "hero.explore": {

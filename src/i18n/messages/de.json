@@ -80,8 +80,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "Die Projekte von {name}, {role}: eine kuratierte Auswahl aus Datengeschichten, interaktivem Erzählen und WebGPU-Experimenten. Gehostet auf Cloudflare Workers und GitHub Pages, mit automatischen wöchentlichen Updates.",
-    "source": "b2185132",
+    "text": "{role} {name}: eine kuratierte Auswahl aus Datengeschichten, interaktivem Erzählen und WebGPU-Experimenten. Gehostet auf Cloudflare Workers und GitHub Pages, mit automatischen wöchentlichen Updates.",
+    "source": "72f27951",
     "status": "machine"
   },
   "hero.explore": {

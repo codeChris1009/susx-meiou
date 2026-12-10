@@ -15,7 +15,7 @@
   "hero.live": "{count} live sites",
   "hero.hello": "Hello world {name}",
   "hero.tagline": "Driven by the craft Proud of the impact",
-  "hero.lede": "{role} {name}'s : A curated showcase of data narratives, interactive storytelling, and WebGPU experiments. Hosted on Cloudflare Workers and GitHub Pages with automated weekly updates.",
+  "hero.lede": "{role} {name} A curated showcase of data narratives, interactive storytelling, and WebGPU experiments. Hosted on Cloudflare Workers and GitHub Pages with automated weekly updates.",
   "hero.explore": "Explore works",
   "hero.stat.works": "Works",
   "hero.stat.practice": "Practice",

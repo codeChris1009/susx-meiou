@@ -64,8 +64,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "{role} {name} の厳選作品：データストーリー、インタラクティブな物語、WebGPU の実験；Cloudflare Workers と GitHub Pages でホストし、毎週自動で更新",
-    "source": "b2185132",
+    "text": "{role} {name} 厳選作品：データストーリー、インタラクティブな物語、WebGPU の実験；Cloudflare Workers と GitHub Pages でホストし、毎週自動で更新",
+    "source": "72f27951",
     "status": "machine"
   },
   "hero.explore": {

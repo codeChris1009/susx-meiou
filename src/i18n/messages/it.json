@@ -76,8 +76,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "I progetti di {name}, {role}: una selezione di racconti di dati, narrazione interattiva ed esperimenti WebGPU. Ospitati su Cloudflare Workers e GitHub Pages, con aggiornamenti settimanali automatici.",
-    "source": "b2185132",
+    "text": "{role} {name}: una selezione di racconti di dati, narrazione interattiva ed esperimenti WebGPU. Ospitata su Cloudflare Workers e GitHub Pages, con aggiornamenti settimanali automatici.",
+    "source": "72f27951",
     "status": "machine"
   },
   "hero.explore": {

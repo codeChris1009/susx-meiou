@@ -68,8 +68,8 @@
     "status": "machine"
   },
   "hero.lede": {
-    "text": "{role} {name} 的精選作品：資料敘事、互動式敘事與 WebGPU 實驗；託管於 Cloudflare Workers 與 GitHub Pages，並每週自動更新",
-    "source": "b2185132",
+    "text": "{role} {name} 精選作品：資料敘事、互動式敘事與 WebGPU 實驗；託管於 Cloudflare Workers 與 GitHub Pages，並每週自動更新",
+    "source": "72f27951",
     "status": "machine"
   },
   "hero.explore": {
