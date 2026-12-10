@@ -12,8 +12,6 @@
       "runtimeExecutable": "uv",
       "runtimeArgs": [
         "run",
-        "--project",
-        "api",
         "--directory",
         "api",
         "pywrangler",
