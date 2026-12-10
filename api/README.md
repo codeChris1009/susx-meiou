@@ -21,7 +21,8 @@ src/
     └── features/         # one folder per slice: router, schemas, service
         ├── health/
         ├── tracking/     # the visit beacon, network classification, 180-day retention and monthly totals
-        └── contact/      # the contact form: Turnstile's Siteverify, then D1; 365-day retention
+        ├── contact/      # the contact form: Turnstile's Siteverify, then D1; 365-day retention
+        └── placements/   # which of the front page's lists each project sits in, read by the site on every load
 migrations/               # D1 schema; CI applies it before each deploy
 tests/                  # mirrors features/; fakes.py swaps D1 and KV for SQLite and a dict
 bench/bench.py          # the performance gate (against production) and the budget check (of production)

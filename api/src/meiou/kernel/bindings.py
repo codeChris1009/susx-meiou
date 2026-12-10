@@ -36,9 +36,17 @@ async def version(request: Request) -> str:
     return str(metadata.id) if metadata is not None else "local"
 
 
+async def site_origin(request: Request) -> str | None:
+    """`SITE_ORIGIN`: the site whose pages may read a reply; None where it is not set"""
+    value = getattr(request.scope.get("env"), "SITE_ORIGIN", None)
+    return str(value) if value else None
+
+
 DatabaseDep = Annotated[Database, Depends(database)]
 """The D1 database, as a route parameter"""
 KeyValueDep = Annotated[KeyValue, Depends(key_value)]
 """The KV namespace, as a route parameter"""
 VersionDep = Annotated[str, Depends(version)]
 """The serving Worker version id, as a route parameter"""
+SiteOriginDep = Annotated[str | None, Depends(site_origin)]
+"""The site's origin, as a route parameter"""
