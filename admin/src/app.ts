@@ -12,9 +12,12 @@
  *   (`{"key": "...", "locale": "...", "text": "..."}`) saves one, or drops it when the text is the published one, and
  *   answers with all of them, or 400 with `{"refusal": "..."}` (drafts.ts says why)
  * - `POST /api/publish`: starts the publish workflow on the drafts and answers 202 with `{"url": "..."}`, the run to
- *   follow (publish.ts), or 400 `{"refusal": "nothing"}` with no draft. `GET /api/publish`: the workflow's latest run,
- *   `{"run": {"url": "...", "state": "running" | "succeeded" | "failed"}}`, or `{"run": null}` before the first. Both
- *   answer 502 when GitHub does not, and 503 until the two settings are in place
+ *   follow (workflows.ts), or 400 `{"refusal": "nothing"}` with no draft. `GET /api/publish`: the workflow's latest run,
+ *   `{"run": {"url": "...", "state": "running" | "succeeded" | "failed"}}`, or `{"run": null}` before the first
+ * - `POST /api/pictures` (`{"target": "stale" | "<repository>"}`): starts the sync workflow to take pictures of the
+ *   sites again, and answers 202 with the run. `GET /api/pictures`: that workflow's latest run, the weekly ones included
+ *
+ * The publish and picture paths answer 502 when GitHub does not, and 503 until the two settings are in place
  *
  * The first request with each Access token, on any path, records the sign-in in D1 and sends a Discord notice, so a
  * session Alan did not start shows at once even if it never opens `/login`. While D1 cannot record it, nothing past
@@ -30,7 +33,6 @@ import { configure, type Config, type Env } from "./config"
 import { drafts, saveDraft, type Change } from "./drafts"
 import { edgeOf, type Edge } from "./edge"
 import { announce, loginNotice, type Post } from "./notify"
-import { latestPublish, startPublish } from "./publish"
 import {
   createLink,
   dashboard,
@@ -40,6 +42,7 @@ import {
   messages,
   visits,
 } from "./store"
+import { latestRun, startRun, type Workflow } from "./workflows"
 
 /** The header every API call carries */
 export const MARKER = "x-meiou-admin"
@@ -147,6 +150,12 @@ export function createWorker({
   }
 }
 
+/** The paths that run a workflow, and which */
+const WORKFLOWS: Readonly<Record<string, Workflow | undefined>> = {
+  "/api/publish": "publish.yml",
+  "/api/pictures": "sync.yml",
+}
+
 /** The API routes: which methods each path takes */
 function route(pathname: string): readonly string[] | null {
   if (
@@ -159,7 +168,9 @@ function route(pathname: string): readonly string[] | null {
   if (pathname === "/api/links") return ["GET", "POST"]
   if (LINK_PATH.test(pathname)) return ["GET"]
   if (pathname === "/api/drafts") return ["GET", "PUT"]
-  if (pathname === "/api/publish") return ["GET", "POST"]
+  if (pathname === "/api/publish" || pathname === "/api/pictures") {
+    return ["GET", "POST"]
+  }
   return null
 }
 
@@ -219,21 +230,27 @@ async function api(
     const refusal = await saveDraft(db, change, verdict.token, now())
     return refusal ? json({ refusal }, 400) : json(await drafts(db))
   }
-  if (url.pathname === "/api/publish") {
-    if (!config.publish) {
+  const workflow = WORKFLOWS[url.pathname]
+  if (workflow) {
+    if (!config.actions) {
       console.error(
-        "publishing is off until PUBLISH_REPOSITORY and PUBLISH_GITHUB_TOKEN are set"
+        "workflows are off until PUBLISH_REPOSITORY and PUBLISH_GITHUB_TOKEN are set"
       )
       return reply(503, cors)
     }
     if (request.method === "GET") {
-      const latest = await latestPublish(post, config.publish)
+      const latest = await latestRun(post, config.actions, workflow)
       return latest ? json(latest) : reply(502, cors)
     }
-    if ((await draftRows(db)).length === 0) {
+    let inputs: Record<string, string> | undefined
+    if (workflow === "sync.yml") {
+      const target = targetOf(await jsonOf(request))
+      if (target === null) return reply(400, cors)
+      inputs = { target }
+    } else if ((await draftRows(db)).length === 0) {
       return json({ refusal: "nothing" }, 400)
     }
-    const run = await startPublish(post, config.publish)
+    const run = await startRun(post, config.actions, workflow, inputs)
     return run ? json({ url: run }, 202) : reply(502, cors)
   }
   const code = LINK_PATH.exec(url.pathname)?.[1] ?? ""
@@ -293,6 +310,18 @@ function changeOf(body: unknown): Change | null {
     typeof text === "string"
     ? { key, locale, text }
     : null
+}
+
+/** "stale" or a repository's name, which sync.yml hands to `pnpm shots`: never anything that reads as a flag */
+const TARGET = /^(?!-)[\w.-]{1,100}$/
+
+/** Which pictures to take again: `{"target": "..."}`; null for anything else */
+function targetOf(body: unknown): string | null {
+  if (typeof body !== "object" || body === null || !("target" in body)) {
+    return null
+  }
+  const { target } = body
+  return typeof target === "string" && TARGET.test(target) ? target : null
 }
 
 /** Where Alan goes after signing in: `next` when it is a page of the site, else the front page in admin mode */

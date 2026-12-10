@@ -1062,4 +1062,68 @@ describe("publishing", () => {
       expect(logged()).not.toContain(TOKEN)
     }
   )
+
+  describe("pictures", () => {
+    const SYNC =
+      "https://api.github.com/repos/owner/site/actions/workflows/sync.yml"
+
+    it.each(["stale", "fovea", "demo-3js-Gallery0"])(
+      "starts the sync workflow on main for %s",
+      async (target) => {
+        const { send, asked } = await publishing({ drafted: false })
+        const response = await send("/api/pictures", await post({ target }))
+        expect(response.status).toBe(202)
+        expect(await response.json()).toEqual({ url: RUN })
+        expect(asked.map(({ url }) => url)).toEqual([`${SYNC}/dispatches`])
+        expect(JSON.parse(String(asked[0]!.init.body))).toEqual({
+          ref: "main",
+          inputs: { target },
+        })
+      }
+    )
+
+    it.each<[string, unknown]>([
+      ["nothing", {}],
+      ["an empty name", { target: "" }],
+      ["a flag", { target: "--all" }],
+      ["two names", { target: "fovea yi-64" }],
+      ["a name too long", { target: "x".repeat(101) }],
+      ["not a name", { target: 7 }],
+    ])("starts nothing when asked for %s", async (_, body) => {
+      const { send, asked } = await publishing({ drafted: false })
+      const response = await send("/api/pictures", await post(body))
+      expect(response.status).toBe(400)
+      expect(asked).toEqual([])
+    })
+
+    it("reads the sync workflow's latest run", async () => {
+      const { send, asked } = await publishing({
+        drafted: false,
+        github: async () =>
+          Response.json({
+            total_count: 1,
+            workflow_runs: [{ status: "in_progress", html_url: RUN }],
+          }),
+      })
+      const response = await send("/api/pictures", await call())
+      expect(await response.json()).toEqual({
+        run: { url: RUN, state: "running" },
+      })
+      expect(asked.map(({ url }) => url)).toEqual([
+        `${SYNC}/runs?branch=main&per_page=1`,
+      ])
+    })
+
+    it("is off without the token, like publishing", async () => {
+      const { send, asked } = await publishing({
+        env: { ...PUBLISHING, PUBLISH_GITHUB_TOKEN: undefined },
+      })
+      const response = await send(
+        "/api/pictures",
+        await post({ target: "stale" })
+      )
+      expect(response.status).toBe(503)
+      expect(asked).toEqual([])
+    })
+  })
 })

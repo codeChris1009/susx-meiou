@@ -18,7 +18,10 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
   用 homepage → 成功的 deployment → GitHub Pages 的順序找出網站網址，再抓網站自己的 `<title>` 與 meta description。
   清單沒變就不寫檔；一次少掉一半以上的專案會直接失敗，因為那通常是 token 權限出了問題
 - **`pnpm shots`**（[scripts/shots.ts](scripts/shots.ts)）：用本機的 Google Chrome 幫各站和本站拍 1200×630 的圖到
-  `public/og/`（各站可指向它當 `og:image`），拍成一片空白就不收，首頁是進場畫面的站照 [shot-views.ts](scripts/shot-views.ts) 走到指定畫面再拍；`--all` 全部重拍，`pnpm shots <repo>` 只重拍指定的
+  `public/og/`（各站可指向它當 `og:image`），拍成一片空白就不收，首頁是進場畫面的站照 [shot-views.ts](scripts/shot-views.ts) 走到指定畫面再拍。預設只拍還沒有圖的（每週的
+  sync 就是這樣跑）；`--stale` 加拍上次拍完後 repo 又 push 過的，`--all` 全部重拍，`pnpm shots <repo>` 只重拍指定的；清單裡沒有的 repo
+  會一起拿掉它的圖。平常從後台的「網站縮圖」按；列在 [pictures.ts](src/lib/pictures.ts) `NEEDS_GPU` 的站在 CI 的軟體繪圖下會畫錯，
+  只能在有 GPU 的電腦拍好再提交
 - **[curation.ts](src/features/projects/curation.ts)**：練習區（`practice`）、
   主區排序（`order`）與顯示名稱（`overrides`）。sync 找到的新專案會自動出現在主區最後面
 - 私有 repo 只放網站連結，不放原始碼連結；離線的網站不顯示
@@ -30,7 +33,7 @@ GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
 | `pnpm dev`                            | 本機開發                                     |
 | `pnpm check`                          | 格式、lint、型別、測試、build，CI 跑的就是它 |
 | `GH_TOKEN=$(gh auth token) pnpm sync` | 用自己的 gh 登入重新掃描 GitHub              |
-| `pnpm shots`                          | 截新網站的圖                                 |
+| `pnpm shots`                          | 截新網站的圖（`--stale` 加拍更新過的）       |
 | `pnpm tokens`                         | 改完 `src/theme/tokens.ts` 後重寫 tokens.css |
 | `pnpm i18n`                           | 改完翻譯後記下各筆翻譯對應的英文原文         |
 
