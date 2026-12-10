@@ -193,7 +193,7 @@ describe("withTranslations", () => {
     )
   })
 
-  it("refuses an answer that is not the translations asked for, naming keys but no text", () => {
+  it("refuses an answer that is not the translations asked for, naming nothing Claude wrote", () => {
     const good = answer((tag) => `${tag} secret`).translations
     // en-GB is missing, ja comes twice, de has a message nobody asked for and zh-TW a placeholder of its own
     const broken = {
@@ -214,7 +214,8 @@ describe("withTranslations", () => {
 
     expect(refusal).toContain("missing: en-GB hero.about")
     expect(refusal).toContain("twice: ja hero.about")
-    expect(refusal).toContain("not asked for: de nav.works")
+    expect(refusal).toContain("1 not asked for")
+    expect(refusal).not.toContain("nav.works")
     expect(refusal).toContain("placeholders: zh-TW hero.about")
     expect(refusal).not.toContain("secret")
   })
@@ -259,6 +260,19 @@ describe("translationPrompt", () => {
     expect(prompt).toContain(JSON.stringify(requests, null, 2))
     expect(prompt).toContain("U+3002")
     expect(prompt).not.toContain("\u{3002}")
+  })
+
+  it("holds no @, which Claude Code would read as a file to attach", () => {
+    const { requests } = planPublish(messages(), [
+      draft("en-US", "nav.works", "Mail a@example.com about @/etc/hosts"),
+    ])
+
+    const prompt = translationPrompt(requests)
+
+    expect(prompt).not.toContain("@")
+    expect(JSON.parse(prompt.slice(prompt.indexOf("\n[") + 1))).toEqual(
+      requests
+    )
   })
 })
 
