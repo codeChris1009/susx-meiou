@@ -3,6 +3,7 @@
  * is a bound parameter, and the API reaches no table or statement beyond the ones below: it cannot run other SQL, and
  * the one row it deletes is a draft put back to the published text (docs/cv-site-design.md §7)
  */
+import type { Section } from "../../src/features/projects/placement"
 import type { Edge } from "./edge"
 import { sha256 } from "./hash"
 
@@ -430,4 +431,31 @@ export async function writeDraft(
           )
           .bind(key, locale, text, base, when)
   await db.batch([save, change])
+}
+
+/** Every project Alan has placed */
+export async function placementRows(
+  db: Database
+): Promise<{ readonly repo: string; readonly section: Section }[]> {
+  const { results } = await db
+    .prepare("SELECT repo, section FROM placements ORDER BY repo")
+    .all<{ repo: string; section: Section }>()
+  return results
+}
+
+/** Puts a project in a section, replacing the choice before */
+export async function writePlacement(
+  db: Database,
+  repo: string,
+  section: Section,
+  at: Date
+): Promise<void> {
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO placements (repo, section, saved_at) VALUES (?, ?, ?)
+         ON CONFLICT (repo) DO UPDATE SET section = excluded.section, saved_at = excluded.saved_at`
+      )
+      .bind(repo, section, at.toISOString()),
+  ])
 }

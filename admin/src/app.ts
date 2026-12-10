@@ -16,6 +16,9 @@
  *   `{"run": {"url": "...", "state": "running" | "succeeded" | "failed"}}`, or `{"run": null}` before the first
  * - `POST /api/pictures` (`{"target": "stale" | "<repository>"}`): starts the sync workflow to take pictures of the
  *   sites again, and answers 202 with the run. `GET /api/pictures`: that workflow's latest run, the weekly ones included
+ * - `GET /api/placements`: which section, Works or Practice, Alan has put each project in; `PUT /api/placements`
+ *   (`{"repo": "...", "section": "work" | "practice"}`) saves one and answers with all of them, or 400 for a project
+ *   the site does not list
  *
  * The publish and picture paths answer 502 when GitHub does not, and 503 until the two settings are in place
  *
@@ -33,6 +36,7 @@ import { configure, type Config, type Env } from "./config"
 import { drafts, saveDraft, type Change } from "./drafts"
 import { edgeOf, type Edge } from "./edge"
 import { announce, loginNotice, type Post } from "./notify"
+import { placements, placingOf } from "./placements"
 import {
   createLink,
   dashboard,
@@ -41,6 +45,7 @@ import {
   links,
   messages,
   visits,
+  writePlacement,
 } from "./store"
 import { latestRun, startRun, type Workflow } from "./workflows"
 
@@ -167,7 +172,9 @@ function route(pathname: string): readonly string[] | null {
   }
   if (pathname === "/api/links") return ["GET", "POST"]
   if (LINK_PATH.test(pathname)) return ["GET"]
-  if (pathname === "/api/drafts") return ["GET", "PUT"]
+  if (pathname === "/api/drafts" || pathname === "/api/placements") {
+    return ["GET", "PUT"]
+  }
   if (pathname === "/api/publish" || pathname === "/api/pictures") {
     return ["GET", "POST"]
   }
@@ -229,6 +236,14 @@ async function api(
     if (change === null) return reply(400, cors)
     const refusal = await saveDraft(db, change, verdict.token, now())
     return refusal ? json({ refusal }, 400) : json(await drafts(db))
+  }
+  if (url.pathname === "/api/placements") {
+    if (request.method === "PUT") {
+      const placing = placingOf(await jsonOf(request))
+      if (placing === null) return reply(400, cors)
+      await writePlacement(db, placing.repo, placing.section, now())
+    }
+    return json(await placements(db))
   }
   const workflow = WORKFLOWS[url.pathname]
   if (workflow) {

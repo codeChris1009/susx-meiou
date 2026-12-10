@@ -17,7 +17,8 @@ src/
 ├── drafts.ts   # drafts of the site's text, held to the published text they replace before D1 keeps them
 ├── hash.ts     # SHA-256 in hex, for sign-in tokens and the text a draft replaces
 ├── notify.ts   # the Discord notice each sign-in sends
-├── store.ts    # the D1 statements: sign-ins, tracking links and visits, contact messages, drafts and their saves
+├── placements.ts  # which of the front page's lists each project sits in
+├── store.ts    # the D1 statements: sign-ins, tracking links and visits, contact messages, drafts and their saves, placements
 └── workflows.ts  # asks GitHub to run the Publish and the sync workflow, and how their latest runs stand
 test/
 └── sqlite.ts   # D1 for the tests: an in-memory SQLite with api/migrations applied
@@ -36,6 +37,10 @@ after a reload, and one started from the Actions page too, a dry run included
 The pictures of the sites (`public/og/`) are taken again the same way: `POST /api/pictures` starts the
 [sync workflow](../.github/workflows/sync.yml) with `stale` or one repository's name, using the same token, and
 `GET /api/pictures` says how its latest run stands
+
+Which list a project sits in, Works or Practice, is set with `PUT /api/placements` and kept in D1. The site reads it
+from meiou-api on every load, so a change shows on a reload with no deploy; where it cannot be read, the page keeps the
+split it was built with (`src/features/projects/curation.ts`)
 
 It shares the D1 database `meiou` with meiou-api; the schema and its migrations live in api/migrations and the API
 workflow applies them. The first request with each Access token, on any path, records the sign-in in the `logins`

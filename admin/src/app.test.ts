@@ -1127,3 +1127,53 @@ describe("publishing", () => {
     })
   })
 })
+
+describe("placements", () => {
+  const stored = async (send: ReturnType<typeof harness>["send"]) =>
+    (await send("/api/placements", await call())).json()
+
+  it("saves where a project sits and answers with every choice", async () => {
+    const { send } = harness()
+    const saved = await send(
+      "/api/placements",
+      await put({ repo: "fovea", section: "practice" })
+    )
+    expect(saved.status).toBe(200)
+    expect(await saved.json()).toEqual({ placements: { fovea: "practice" } })
+    expect(read(saved, ["Access-Control-Allow-Origin"])).toEqual({
+      "Access-Control-Allow-Origin": SITE,
+    })
+    await send("/api/placements", await put({ repo: "fovea", section: "work" }))
+    expect(await stored(send)).toEqual({ placements: { fovea: "work" } })
+  })
+
+  it.each<[string, unknown]>([
+    ["a repository the site does not list", { repo: "nope", section: "work" }],
+    ["a section there is not", { repo: "fovea", section: "gallery" }],
+    ["no section", { repo: "fovea" }],
+    ["no repository", { section: "work" }],
+    ["not an object", "fovea"],
+  ])("saves nothing for %s", async (_, body) => {
+    const { send } = harness()
+    expect((await send("/api/placements", await put(body))).status).toBe(400)
+    expect(await stored(send)).toEqual({ placements: {} })
+  })
+
+  it("saves nothing without Access's token", async () => {
+    const { send, db } = harness()
+    const init = await put({ repo: "fovea", section: "practice" })
+    const headers = new Headers(init.headers)
+    headers.delete(ASSERTION)
+    const refused = await send("/api/placements", { ...init, headers })
+    expect(refused.status).toBe(401)
+    expect(
+      db.raw.prepare("SELECT count(*) AS rows FROM placements").get()
+    ).toEqual({ rows: 0 })
+  })
+
+  it("takes GET and PUT, and nothing else", async () => {
+    const { send } = harness()
+    const removal = { ...(await call()), method: "DELETE" }
+    expect((await send("/api/placements", removal)).status).toBe(405)
+  })
+})
