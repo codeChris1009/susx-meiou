@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react"
 
 import { type Draft, type Failure, publishDrafts, saveDraft } from "./api"
-import { when } from "./format"
+import { publishNote, when } from "./format"
 import { Confirm, Trouble } from "./parts"
 import { stopsPublish } from "./use-drafts"
+import { useLatestRun } from "./use-latest-run"
 
 /**
  * Every draft, in every language, against the text it would replace, the latest saved first, under the button that
@@ -25,77 +26,96 @@ export function DraftsPanel({
   useEffect(onOpen, [onOpen])
 
   if (failure) return <Trouble failure={failure} />
-  if (drafts.length === 0) {
-    return (
-      <p className="admin-quiet">沒有草稿：打開編輯模式，點頁面上的文字開始</p>
-    )
-  }
+  // Publish stays when the list is empty: a run deletes its drafts before the site has the new text
   return (
     <>
-      <Publish drafts={drafts} />
-      <ul className="admin-list">
-        {drafts.map((draft) => (
-          <DraftCard
-            key={`${draft.locale} ${draft.key}`}
-            draft={draft}
-            onSaved={onSaved}
-          />
-        ))}
-      </ul>
+      <Publish drafts={drafts} onFinished={onOpen} />
+      {drafts.length === 0 ? (
+        <p className="admin-quiet">
+          沒有草稿：打開編輯模式，點頁面上的文字開始
+        </p>
+      ) : (
+        <ul className="admin-list">
+          {drafts.map((draft) => (
+            <DraftCard
+              key={`${draft.locale} ${draft.key}`}
+              draft={draft}
+              onSaved={onSaved}
+            />
+          ))}
+        </ul>
+      )}
     </>
   )
 }
 
 type Sending =
   | { readonly phase: "idle" | "sending" }
-  | { readonly phase: "sent"; readonly url: string }
   | { readonly phase: "failed"; readonly failure: Failure }
 
 /**
  * Publishes every saved draft. The list below is the one look they get: nobody reviews the translations on the way.
- * One press is enough until the panel is opened again
+ * The button rests while a publish runs, and until the panel has heard whether one does
  */
-function Publish({ drafts }: { drafts: readonly Draft[] }) {
+function Publish({
+  drafts,
+  onFinished,
+}: {
+  drafts: readonly Draft[]
+  onFinished: () => void
+}) {
   const [sending, setSending] = useState<Sending>({ phase: "idle" })
+  const { latest, watched, follow } = useLatestRun(onFinished)
   const stopping = drafts.filter(stopsPublish).length
+  const run = typeof latest === "object" ? latest : null
+  const note = run && publishNote(run.state, watched)
 
   const send = async () => {
     setSending({ phase: "sending" })
     const result = await publishDrafts()
-    setSending(
-      result.ok
-        ? { phase: "sent", url: result.data.url }
-        : { phase: "failed", failure: result.failure }
-    )
+    if (result.ok) {
+      follow(result.data.url)
+      setSending({ phase: "idle" })
+    } else {
+      setSending({ phase: "failed", failure: result.failure })
+    }
   }
 
   return (
     <div className="admin-publish">
-      <p className="admin-quiet">
-        下面的草稿會一起發布：en-US 改過的鍵由 Claude 翻成其他語言，不再審稿；約
-        5 分鐘後上線，結果發到 Discord
-      </p>
-      {stopping > 0 && (
-        <p className="admin-trouble">
-          有 {stopping} 筆草稿的原文改過了，先把它們放回原文才能發布
-        </p>
+      {drafts.length > 0 && (
+        <>
+          <p className="admin-quiet">
+            下面的草稿會一起發布：en-US 改過的鍵由 Claude
+            翻成其他語言，不再審稿；約 5 分鐘後上線，結果發到 Discord
+          </p>
+          {stopping > 0 && (
+            <p className="admin-trouble">
+              有 {stopping} 筆草稿的原文改過了，先把它們放回原文才能發布
+            </p>
+          )}
+          <Confirm
+            label={`發布 ${drafts.length} 筆草稿`}
+            disabled={
+              stopping > 0 ||
+              sending.phase === "sending" ||
+              latest === "reading" ||
+              run?.state === "running"
+            }
+            onConfirm={() => void send()}
+          />
+        </>
       )}
-      <Confirm
-        label={`發布 ${drafts.length} 筆草稿`}
-        disabled={
-          stopping > 0 ||
-          sending.phase === "sending" ||
-          sending.phase === "sent"
-        }
-        onConfirm={() => void send()}
-      />
-      {sending.phase === "sent" && (
+      {run && note && (
         <p role="status">
-          已交給 GitHub Actions，
-          <a href={sending.url} target="_blank" rel="noreferrer">
-            看進度
+          {note.text}，
+          <a href={run.url} target="_blank" rel="noreferrer">
+            {note.link}
           </a>
         </p>
+      )}
+      {latest === "unread" && (
+        <p className="admin-quiet">讀不到上次發布的狀態</p>
       )}
       {sending.phase === "failed" && <Trouble failure={sending.failure} />}
     </div>

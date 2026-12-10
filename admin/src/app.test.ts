@@ -883,7 +883,9 @@ describe("publishing", () => {
     }
     const press = async (change?: Change) =>
       made.send("/api/publish", { ...(await call(change)), method: "POST" })
-    return { ...made, asked, press }
+    const look = async (change?: Change) =>
+      made.send("/api/publish", await call(change))
+    return { ...made, asked, press, look }
   }
 
   it("starts the publish workflow on main and answers with its run", async () => {
@@ -958,10 +960,11 @@ describe("publishing", () => {
     ["PUBLISH_GITHUB_TOKEN", undefined],
     ["PUBLISH_GITHUB_TOKEN", " "],
   ])("turns only publishing off with %s set to %s", async (name, value) => {
-    const { press, send, asked } = await publishing({
+    const { press, look, send, asked } = await publishing({
       env: { ...PUBLISHING, [name]: value },
     })
     expect((await press()).status).toBe(503)
+    expect((await look()).status).toBe(503)
     expect(asked).toEqual([])
     expect(logged()).toContain(name)
     expect((await send("/api/session", await call())).status).toBe(200)
@@ -971,21 +974,92 @@ describe("publishing", () => {
     ["without the admin header", { [MARKER]: null }, 403],
     ["from another origin", { Origin: "https://x.susx.workers.dev" }, 403],
     ["without Access's token", { [ASSERTION]: null }, 401],
-  ])("starts nothing for a call %s", async (_, change, status) => {
-    const { press, asked } = await publishing()
+  ])("asks GitHub nothing for a call %s", async (_, change, status) => {
+    const { press, look, asked } = await publishing()
     expect((await press(change)).status).toBe(status)
+    expect((await look(change)).status).toBe(status)
     expect(asked).toEqual([])
   })
 
-  it("takes only POST", async () => {
+  it("takes GET and POST, and nothing else", async () => {
     const { send, asked } = await publishing()
-    expect((await send("/api/publish", await call())).status).toBe(405)
+    const removal = { ...(await call()), method: "DELETE" }
+    expect((await send("/api/publish", removal)).status).toBe(405)
     const preflight = await send("/api/publish", {
       method: "OPTIONS",
       headers: { Origin: SITE, "Access-Control-Request-Method": "POST" },
     })
     expect(preflight.status).toBe(204)
-    expect(preflight.headers.get("Access-Control-Allow-Methods")).toBe("POST")
+    expect(preflight.headers.get("Access-Control-Allow-Methods")).toBe(
+      "GET, POST"
+    )
     expect(asked).toEqual([])
   })
+
+  const LATEST =
+    "https://api.github.com/repos/owner/site/actions/workflows/publish.yml/runs?branch=main&per_page=1"
+
+  /** GitHub listing one run of the workflow, as `run` describes it */
+  const listing = (run: object) => async () =>
+    Response.json({
+      total_count: 1,
+      workflow_runs: [{ html_url: RUN, ...run }],
+    })
+
+  it.each([
+    ["queued", null, "running"],
+    ["in_progress", null, "running"],
+    ["completed", "success", "succeeded"],
+    ["completed", "failure", "failed"],
+    ["completed", "cancelled", "failed"],
+  ])("reads a %s run concluded %s as %s", async (status, conclusion, state) => {
+    const { look, asked } = await publishing({
+      github: listing({ status, conclusion }),
+    })
+    const response = await look()
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ run: { url: RUN, state } })
+    expect(asked.map(({ url }) => url)).toEqual([LATEST])
+    expect(asked[0]!.init.method).toBe("GET")
+    expect(asked[0]!.init.headers).toEqual({
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${TOKEN}`,
+      "User-Agent": "meiou-admin",
+      "X-GitHub-Api-Version": "2026-03-10",
+    })
+  })
+
+  it("links a run listed somewhere else to the workflow's page", async () => {
+    const { look } = await publishing({
+      github: listing({ status: "queued", html_url: "https://x.example/" }),
+    })
+    expect(await (await look()).json()).toEqual({
+      run: { url: WORKFLOW, state: "running" },
+    })
+  })
+
+  it("says there is no run before the first publish", async () => {
+    const { look } = await publishing({
+      github: async () => Response.json({ total_count: 0, workflow_runs: [] }),
+    })
+    expect(await (await look()).json()).toEqual({ run: null })
+  })
+
+  it.each([
+    ["refuses", () => new Response("Bad credentials", { status: 401 })],
+    ["sends no list", () => Response.json({})],
+    ["sends no JSON", () => new Response("<!doctype html>")],
+    [
+      "lists a run without a status",
+      () => Response.json({ workflow_runs: [{}] }),
+    ],
+  ])(
+    "answers 502 for the latest run when GitHub %s, never logging the token",
+    async (_, answer) => {
+      const { look } = await publishing({ github: async () => answer() })
+      expect((await look()).status).toBe(502)
+      expect(logged()).toContain("GitHub")
+      expect(logged()).not.toContain(TOKEN)
+    }
+  )
 })

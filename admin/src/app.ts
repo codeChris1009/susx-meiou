@@ -12,8 +12,9 @@
  *   (`{"key": "...", "locale": "...", "text": "..."}`) saves one, or drops it when the text is the published one, and
  *   answers with all of them, or 400 with `{"refusal": "..."}` (drafts.ts says why)
  * - `POST /api/publish`: starts the publish workflow on the drafts and answers 202 with `{"url": "..."}`, the run to
- *   follow (publish.ts); 400 `{"refusal": "nothing"}` with no draft, 502 when GitHub does not take it, 503 until its
- *   two settings are in place
+ *   follow (publish.ts), or 400 `{"refusal": "nothing"}` with no draft. `GET /api/publish`: the workflow's latest run,
+ *   `{"run": {"url": "...", "state": "running" | "succeeded" | "failed"}}`, or `{"run": null}` before the first. Both
+ *   answer 502 when GitHub does not, and 503 until the two settings are in place
  *
  * The first request with each Access token, on any path, records the sign-in in D1 and sends a Discord notice, so a
  * session Alan did not start shows at once even if it never opens `/login`. While D1 cannot record it, nothing past
@@ -29,7 +30,7 @@ import { configure, type Config, type Env } from "./config"
 import { drafts, saveDraft, type Change } from "./drafts"
 import { edgeOf, type Edge } from "./edge"
 import { announce, loginNotice, type Post } from "./notify"
-import { startPublish } from "./publish"
+import { latestPublish, startPublish } from "./publish"
 import {
   createLink,
   dashboard,
@@ -158,7 +159,7 @@ function route(pathname: string): readonly string[] | null {
   if (pathname === "/api/links") return ["GET", "POST"]
   if (LINK_PATH.test(pathname)) return ["GET"]
   if (pathname === "/api/drafts") return ["GET", "PUT"]
-  if (pathname === "/api/publish") return ["POST"]
+  if (pathname === "/api/publish") return ["GET", "POST"]
   return null
 }
 
@@ -224,6 +225,10 @@ async function api(
         "publishing is off until PUBLISH_REPOSITORY and PUBLISH_GITHUB_TOKEN are set"
       )
       return reply(503, cors)
+    }
+    if (request.method === "GET") {
+      const latest = await latestPublish(post, config.publish)
+      return latest ? json(latest) : reply(502, cors)
     }
     if ((await draftRows(db)).length === 0) {
       return json({ refusal: "nothing" }, 400)
