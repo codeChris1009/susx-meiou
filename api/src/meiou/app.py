@@ -10,6 +10,7 @@ from scalar_fastapi import get_scalar_api_reference
 
 from meiou.features.contact.router import router as contact_router
 from meiou.features.health.router import router as health_router
+from meiou.features.placements.router import router as placements_router
 from meiou.features.tracking.router import router as tracking_router
 from meiou.kernel.prime import Call
 
@@ -19,6 +20,7 @@ PRIMED: tuple[Call, ...] = (
     ("GET", f"{PREFIX}/health", b""),
     ("GET", f"{PREFIX}/health/ready", b""),
     ("GET", f"{PREFIX}/openapi.json", b""),
+    ("GET", f"{PREFIX}/placements", b""),
     (
         "POST",
         f"{PREFIX}/beacon",
@@ -42,6 +44,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router, prefix=PREFIX)
     app.include_router(tracking_router, prefix=PREFIX)
     app.include_router(contact_router, prefix=PREFIX)
+    app.include_router(placements_router, prefix=PREFIX)
 
     @app.get(f"{PREFIX}/docs", include_in_schema=False)
     def docs() -> HTMLResponse:

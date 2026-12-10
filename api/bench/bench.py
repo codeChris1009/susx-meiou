@@ -39,7 +39,7 @@ from tools.cloudflare import credentials, remote
 from websockets.sync.client import ClientConnection, connect
 from websockets.typing import Subprotocol
 
-ROUTES = ("/api/health", "/api/health/ready", "/api/beacon")
+ROUTES = ("/api/health", "/api/health/ready", "/api/beacon", "/api/placements")
 """What the gate exercises; each slice adds the requests its visitors make. `/api/beacon` is sent as a visitor's
 browser sends it: a POST of text/plain JSON opening a new visit"""
 BUDGET_CPU_P95_MS = {"cold": 50.0, "warm": 25.0}

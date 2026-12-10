@@ -6,6 +6,7 @@ import data from "@/data/projects.json"
 import taken from "@/data/shots.json"
 import { HANG, buildGallery } from "@/features/gallery/pieces"
 import { curation } from "@/features/projects/curation"
+import { type Placements, practiceWith } from "@/features/projects/placement"
 import { buildShowcase } from "@/features/projects/showcase"
 import type { SyncFile } from "@/features/projects/types"
 import { byFileStem, shotPath } from "@/lib/assets"
@@ -24,11 +25,15 @@ const frames = byFileStem(
   })
 )
 
-export const { featured, practice } = buildShowcase(
-  sync.projects,
-  curation,
-  shots
-)
+/** The works and practice sections, with the choices made since the build laid over curation.ts */
+export const showcaseWith = (chosen: Placements) =>
+  buildShowcase(
+    sync.projects,
+    { ...curation, practice: practiceWith(curation.practice, chosen) },
+    shots
+  )
+
+export const { featured, practice } = showcaseWith({})
 const films = byFileStem(
   import.meta.glob<string>("/src/assets/promo/*.mp4", {
     eager: true,

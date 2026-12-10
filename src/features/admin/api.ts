@@ -3,6 +3,7 @@
  * (credentials: include) and the marker header the Worker asks for, and every answer is checked before use: the shapes
  * below mirror admin/src/store.ts, and a body that does not match is a failure, not a page that breaks.
  */
+import { isSection, type Section } from "@/features/projects/placement"
 import { site } from "@/site"
 
 import { RETURNING, withSwitch } from "./flag"
@@ -75,6 +76,13 @@ const isState: Check<(typeof STATES)[number]> = (
 ): value is (typeof STATES)[number] => STATES.some((state) => state === value)
 /** A workflow's latest run (Run in admin/src/workflows.ts); null before the first */
 const isLatest = record({ run: maybe(record({ url: text, state: isState })) })
+const mapOf =
+  <T>(check: Check<T>): Check<Readonly<Record<string, T>>> =>
+  (value): value is Readonly<Record<string, T>> =>
+    typeof value === "object" &&
+    value !== null &&
+    Object.values(value).every(check)
+const isPlaced = record({ placements: mapOf(isSection) })
 const isDashboard = record({
   visits: count,
   linked: count,
@@ -229,6 +237,16 @@ export const takePictures = (target: string) =>
 
 /** How the latest run that takes pictures stands, the weekly ones included */
 export const latestPictures = () => call("/api/pictures", isLatest)
+
+/** Which list, Works or Practice, each project Alan has placed sits in */
+export const placements = () => call("/api/placements", isPlaced)
+
+/** Puts a project in a list, and answers with every choice */
+export const place = (repo: string, section: Section) =>
+  call("/api/placements", isPlaced, {
+    method: "PUT",
+    json: { repo, section },
+  })
 
 /**
  * Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back`. It takes the way

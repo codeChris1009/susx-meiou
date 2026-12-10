@@ -237,6 +237,10 @@
 .admin-small:hover {
   box-shadow: var(--shadow-outline-metal);
 }
+.admin-small[aria-pressed="true"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
 .admin-small:disabled {
   opacity: 0.5;
   cursor: not-allowed;

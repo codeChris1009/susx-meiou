@@ -2,7 +2,7 @@
  * Sending the contact form to meiou's API (POST /api/contact). The body is JSON sent as text/plain with no custom
  * header, a CORS simple request: no preflight, and the API's reply names the site so the page can read its status.
  */
-import { site } from "@/site"
+import { api } from "@/lib/api"
 
 /** What the visitor typed; company may be empty */
 export interface Draft {
@@ -19,9 +19,6 @@ export interface Draft {
  * - `failed`: the network, or the API or Turnstile out of reach; trying again later may work
  */
 export type Outcome = "sent" | "refused" | "invalid" | "failed"
-
-/** The API to send to: `VITE_API` for a local Worker (`VITE_API=http://localhost:8787 pnpm dev`), else the site's */
-export const api = import.meta.env.VITE_API ?? site.api
 
 export function outcomeOf(status: number): Outcome {
   if (status >= 200 && status < 300) return "sent"

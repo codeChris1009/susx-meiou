@@ -3,10 +3,11 @@ import { useEffect, useRef } from "react"
 
 import { Roll, actionVariants } from "@/components/action"
 import { GithubMark } from "@/components/github-mark"
-import { featured, platforms, practice, year } from "@/content"
+import { platforms, year } from "@/content"
 import { ContactAction } from "@/features/contact/contact-dialog"
 import { HeroCv } from "@/features/cv/hero-cv"
 import { cvPdf } from "@/features/cv/path"
+import { useShowcase } from "@/features/projects/use-showcase"
 import { track } from "@/features/tracking/beacon"
 import { useMagnetic } from "@/hooks/use-magnetic"
 import { useI18n } from "@/i18n/i18n"
@@ -78,6 +79,7 @@ export function Hero() {
   const explore = useMagnetic<HTMLAnchorElement>()
   const github = useMagnetic<HTMLAnchorElement>()
   const { t, labels, locale } = useI18n()
+  const { featured, practice } = useShowcase()
   const role = t("hero.role")
   return (
     <section
