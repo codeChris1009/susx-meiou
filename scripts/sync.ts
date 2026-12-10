@@ -1,6 +1,7 @@
 /**
  * Rebuilds src/data/projects.json from GitHub: every repository the token's owner has, minus forks, archives and the
- * SYNC_EXCLUDE list, that has a live front end (homepage, a successful deployment, or GitHub Pages).
+ * SYNC_EXCLUDE list, that has a live front end (homepage, a successful deployment, or GitHub Pages). A site not yet
+ * listed goes on only once it names a link preview picture (og:image).
  *
  *   GH_TOKEN=$(gh auth token) pnpm sync          # locally, with your gh login; SYNC_EXCLUDE from .env.local
  *   GH_TOKEN=${{ secrets.SYNC_TOKEN }} ...       # in CI (.github/workflows/sync.yml)
@@ -13,7 +14,10 @@ import { styleText } from "node:util"
 import type { SyncFile, SyncedProject } from "../src/features/projects/types.ts"
 import { isWebUrl } from "../src/lib/url.ts"
 import {
+  admit,
   type Candidate,
+  type Found,
+  heldNotices,
   hostOf,
   parseSiteMeta,
   pickSiteUrl,
@@ -111,24 +115,31 @@ async function readSite(url: string) {
     })
     return { online: res.ok, ...parseSiteMeta(res.ok ? await res.text() : "") }
   } catch {
-    return { online: false, title: null, description: null }
+    return { online: false, title: null, description: null, image: null }
   }
 }
 
-async function toProject(repo: Repo): Promise<SyncedProject | null> {
+async function find(
+  repo: Repo
+): Promise<(Found & { project: SyncedProject }) | null> {
   const url = pickSiteUrl(await candidatesFor(repo))
   if (!url) return null
   const site = await readSite(url)
   return {
     repo: repo.name,
-    url,
-    host: hostOf(url),
-    sourceUrl: repo.private ? null : repo.html_url,
-    language: repo.language,
-    title: site.title ?? repo.name,
-    description: site.description ?? repo.description ?? "",
-    pushedAt: repo.pushed_at,
-    online: site.online,
+    private: repo.private,
+    pictured: site.image !== null,
+    project: {
+      repo: repo.name,
+      url,
+      host: hostOf(url),
+      sourceUrl: repo.private ? null : repo.html_url,
+      language: repo.language,
+      title: site.title ?? repo.name,
+      description: site.description ?? repo.description ?? "",
+      pushedAt: repo.pushed_at,
+      online: site.online,
+    },
   }
 }
 
@@ -178,12 +189,18 @@ excluded.add(self)
 const repos = (await ownedRepos()).filter(
   (r) => !r.fork && !r.archived && !excluded.has(r.name)
 )
-const projects = (await mapPool(repos, CONCURRENCY, toProject))
-  .filter((p): p is SyncedProject => p !== null)
+const found = (await mapPool(repos, CONCURRENCY, find)).filter(
+  (f) => f !== null
+)
+const existing = await readExisting()
+const { admitted, held } = admit(
+  found,
+  new Set(existing?.projects.map((p) => p.repo))
+)
+const projects = admitted
+  .map((f) => f.project)
   // Code-point order, not localeCompare: the same bytes on every machine and runner
   .sort((a, b) => (a.repo.toLowerCase() < b.repo.toLowerCase() ? -1 : 1))
-
-const existing = await readExisting()
 // Losing half the list at once is a token that lost access, not half the sites going away: refuse to publish that
 const kept = new Set(projects.map((p) => p.repo))
 const lost = existing?.projects.filter((p) => !kept.has(p.repo)) ?? []
@@ -210,4 +227,8 @@ if (
 for (const p of projects) {
   const mark = p.online ? "✓" : styleText("red", "✘")
   console.log(`${mark} ${p.repo.padEnd(24)} ${p.url}`)
+}
+const inActions = process.env.GITHUB_ACTIONS === "true"
+for (const notice of heldNotices(held, inActions)) {
+  console.log(inActions ? `::warning::${notice}` : styleText("yellow", notice))
 }
