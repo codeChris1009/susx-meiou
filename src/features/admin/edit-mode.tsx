@@ -190,6 +190,18 @@ type Save =
   | { readonly phase: "saved"; readonly drafted: boolean }
   | { readonly phase: "failed"; readonly failure: Failure }
 
+/**
+ * The editor's text once the key's saved text moves: the editor saves a draft, or while it is open the drafts panel
+ * puts one back or reads the list again with another tab's change. A text Alan has not changed since follows it, and
+ * what he typed stays; white space at the ends is no change, as saving trims it
+ */
+export function follow(
+  text: string,
+  { from, to }: { readonly from: string; readonly to: string }
+): string {
+  return text.trim() === from ? to : text
+}
+
 /** One key's text in the page's language: the published text above, the draft or new text below */
 function Editor({
   name,
@@ -213,6 +225,18 @@ function Editor({
   const saved = draft?.text ?? published
   const [text, setText] = useState(saved)
   const [save, setSave] = useState<Save>({ phase: "idle" })
+  // The saved text as the last render saw it. When it moves, the text follows in this render, before the page shows
+  // a stale box (react.dev, useState: storing information from previous renders)
+  const [seen, setSeen] = useState(saved)
+  if (seen !== saved) {
+    setSeen(saved)
+    const followed = follow(text, { from: seen, to: saved })
+    if (followed !== text) {
+      setText(followed)
+      // What the last save said is about a text that is no longer there
+      setSave({ phase: "idle" })
+    }
+  }
   // What would be saved: the ends' white space cannot be seen, and the rules turn it down
   const next = text.trim()
   const changed = next !== saved
