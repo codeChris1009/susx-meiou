@@ -13,7 +13,7 @@ import it from "../../src/i18n/messages/it.json"
 import ja from "../../src/i18n/messages/ja.json"
 import nl from "../../src/i18n/messages/nl.json"
 import zhTW from "../../src/i18n/messages/zh-TW.json"
-import { flawOf, type Flaw } from "../../src/i18n/text"
+import { flawOf, shownText, type Flaw } from "../../src/i18n/text"
 import { sha256 } from "./hash"
 import { draftRows, writeDraft, type Database } from "./store"
 
@@ -39,11 +39,9 @@ const translations: Partial<Record<Locale, Translated>> = TRANSLATIONS
  * publish
  */
 export function publishedText(key: string, locale: string): string | null {
-  if (!isLiveLocale(locale) || !Object.hasOwn(source, key)) return null
-  const file = translations[locale]
-  return file && Object.hasOwn(file, key)
-    ? file[key].text
-    : source[key as keyof typeof source]
+  return isLiveLocale(locale)
+    ? shownText(key, source, translations[locale])
+    : null
 }
 
 /** The first 8 hex digits of a text's SHA-256, as a translation records its source (scripts/i18n-messages.ts) */

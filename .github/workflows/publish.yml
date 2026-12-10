@@ -1,0 +1,204 @@
+# Publishing the admin mode's drafts (docs/cv-site-design.md §7): D1's drafts go into src/i18n/messages, Claude
+# translates the messages whose English changed, and once the checks CI/CD runs have passed, a second job commits to
+# main and starts CI/CD, which deploys. "Run workflow" on main starts it; the admin mode's publish button will too.
+#
+# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (read and delete drafts),
+# CLAUDE_CODE_OAUTH_TOKEN (translation, on a Claude subscription) and DISCORD_WEBHOOK_URL (the notice): README → Setup.
+# Only languages and keys are printed: the repository is public, and so are these logs
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Translate and check, but commit nothing, keep the drafts and send no notice
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # One publish at a time; a second press waits, and finds only what the first did not take
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      status: ${{ steps.plan.outputs.status }}
+      changed: ${{ steps.plan.outputs.changed }}
+      summary: ${{ steps.plan.outputs.summary }}
+      message: ${{ steps.plan.outputs.message }}
+      sha: ${{ steps.head.outputs.sha }}
+    # The secrets are set per step, never job-wide: `pnpm install` runs dependency install scripts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The latest main, not the commit at dispatch: a publish queued behind another builds on its commit
+          ref: main
+          persist-credentials: false
+      - id: head
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup
+
+      - name: Write the drafts into the message files
+        id: plan
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/publish.ts plan
+
+      - name: Keep Node for the translation action
+        if: steps.plan.outputs.translate == 'true'
+        # It installs Node 18 unless NODE_VERSION says otherwise, and the steps after it need this repository's
+        run: echo "NODE_VERSION=$(cat .node-version)" >> "$GITHUB_ENV"
+      - name: Translate the changed English
+        id: translate
+        if: steps.plan.outputs.translate == 'true'
+        uses: anthropics/claude-code-action/base-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+        env:
+          # An empty directory: the session reads no CLAUDE.md or settings of this repository
+          CLAUDE_WORKING_DIR: ${{ runner.temp }}/publish/work
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # A file, so no draft's text shows in this log as an input of the step
+          prompt_file: ${{ runner.temp }}/publish/prompt.txt
+          # No tools but the one that gives the answer; `--tools=`, as the action drops the value of `--tools ""`
+          claude_args: |
+            --model sonnet
+            --tools=
+            --strict-mcp-config
+            --json-schema '{"type":"object","properties":{"translations":{"type":"array","items":{"type":"object","properties":{"locale":{"type":"string"},"key":{"type":"string"},"text":{"type":"string"}},"required":["locale","key","text"],"additionalProperties":false}}},"required":["translations"],"additionalProperties":false}'
+      - name: Write the translations
+        if: steps.plan.outputs.translate == 'true'
+        env:
+          EXECUTION_FILE: ${{ steps.translate.outputs.execution_file }}
+        run: node scripts/publish.ts translate "$EXECUTION_FILE"
+
+      # What CI/CD runs on main, before anything is committed there
+      - if: steps.plan.outputs.changed == 'true'
+        run: pnpm check
+      - name: Print the CV
+        if: steps.plan.outputs.changed == 'true'
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm cv:pdf
+
+      - name: Collect what the commit job needs
+        if: steps.plan.outputs.status == 'ready' && !inputs.dry_run
+        run: |
+          mkdir "$RUNNER_TEMP/publish/out"
+          cp -r src/i18n/messages "$RUNNER_TEMP/publish/settle.json" "$RUNNER_TEMP/publish/out/"
+      - name: Hand it over
+        if: steps.plan.outputs.status == 'ready' && !inputs.dry_run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publish
+          path: ${{ runner.temp }}/publish/out
+          retention-days: 1
+          if-no-files-found: error
+
+  commit:
+    name: Commit and deploy
+    needs: prepare
+    if: needs.prepare.outputs.status == 'ready' && !inputs.dry_run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # push the commit
+      actions: write # start CI/CD and read how it ended: a push made with GITHUB_TOKEN starts no workflow
+    outputs:
+      committed: ${{ steps.push.outputs.committed }}
+    # No `pnpm install` here: this job holds a token that can write to the repository, so it runs only this
+    # repository's own scripts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: publish
+          path: ${{ runner.temp }}/publish
+
+      - name: Commit the texts to main
+        id: push
+        if: needs.prepare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ needs.prepare.outputs.message }}
+        run: |
+          cp "$RUNNER_TEMP"/publish/messages/*.json src/i18n/messages/
+          git add src/i18n/messages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MESSAGE"
+          # Refused if main has moved since the checks ran: publish again then
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          echo "committed=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Start CI/CD
+        if: steps.push.outputs.committed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref main
+
+      - name: Delete the published drafts
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/publish.ts settle
+
+      - name: Wait for the deploy
+        if: steps.push.outputs.committed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.push.outputs.committed }}
+        run: |
+          for _ in $(seq 24); do
+            run=$(gh run list --workflow ci.yml --event workflow_dispatch --commit "$SHA" \
+              --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$run" ] && break
+            sleep 5
+          done
+          if [ -z "$run" ]; then
+            echo "::error title=Publish::CI/CD did not start for $SHA"
+            exit 1
+          fi
+          until [ "$(gh run view "$run" --json status --jq .status)" = completed ]; do
+            sleep 20
+          done
+          gh run view "$run" --json conclusion,url --jq '.conclusion + " " + .url'
+          [ "$(gh run view "$run" --json conclusion --jq .conclusion)" = success ]
+
+  notify:
+    name: Notify
+    needs: [prepare, commit]
+    # Nothing to publish needs no notice, and neither does a dry run
+    if: >-
+      always() && !inputs.dry_run && needs.prepare.result != 'skipped' && needs.prepare.outputs.status != 'nothing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PREPARE_STATUS: ${{ needs.prepare.outputs.status }}
+          COMMIT_RESULT: ${{ needs.commit.result }}
+          COMMITTED: ${{ needs.commit.outputs.committed }}
+          SUMMARY: ${{ needs.prepare.outputs.summary }}
+        run: node scripts/publish.ts notify
