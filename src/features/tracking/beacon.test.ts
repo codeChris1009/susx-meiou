@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { site } from "@/site"
 
@@ -53,5 +53,124 @@ describe("onSite", () => {
       "https://copy.example.com",
     ])
       expect(onSite(origin), origin).toBe(false)
+  })
+})
+
+/**
+ * The beacon as a visitor's page loads it: on the published site, arriving through a tracking link. `open` goes with
+ * fetch and the rest with sendBeacon; both are noted in the order they leave
+ */
+async function arrive({ choice = null as string | null, dnt = false } = {}) {
+  const sent: Record<string, unknown>[] = []
+  const note = (body: unknown) =>
+    sent.push(JSON.parse(String(body)) as Record<string, unknown>)
+  const kept = new Map<string, string>(choice ? [["consent", choice]] : [])
+  const events = new EventTarget()
+  const replaceState = vi.fn()
+  const url = new URL("/work/fovea/?r=k3f9x2", site.url)
+
+  vi.stubGlobal("window", events)
+  vi.stubGlobal("addEventListener", events.addEventListener.bind(events))
+  vi.stubGlobal("removeEventListener", events.removeEventListener.bind(events))
+  vi.stubGlobal("location", url)
+  vi.stubGlobal("history", { state: null, replaceState })
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => kept.get(key) ?? null,
+    setItem: (key: string, value: string) => kept.set(key, value),
+  })
+  vi.stubGlobal("navigator", {
+    doNotTrack: dnt ? "1" : null,
+    language: "de-DE",
+    sendBeacon: (_: string, body: unknown) => {
+      note(body)
+      return true
+    },
+  })
+  vi.stubGlobal("fetch", async (_: string, init: RequestInit) => {
+    note(init.body)
+    return new Response(null, { status: 204 })
+  })
+
+  vi.resetModules()
+  const beacon = await import("./beacon")
+  const { choose } = await import("./consent")
+  /** What has left the page, once everything waiting on `open` has had its turn */
+  const types = async () => {
+    await new Promise((done) => setTimeout(done))
+    return sent.map((one) => one.type)
+  }
+  return { ...beacon, choose, sent, types, replaceState }
+}
+
+describe("the beacon and the visitor's choice", () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it("sends nothing before an answer, and takes the code off the address all the same", async () => {
+    const page = await arrive()
+    page.startVisit()
+    page.track("download", { target: "en-US" })
+    page.trackView("case/fovea")()
+
+    expect(await page.types()).toEqual([])
+    expect(page.replaceState).toHaveBeenCalledWith(null, "", "/work/fovea/")
+  })
+
+  it("sends nothing after a no", async () => {
+    const page = await arrive({ choice: "no" })
+    page.startVisit()
+    const leave = page.trackView("case/fovea")
+    leave()
+
+    expect(await page.types()).toEqual([])
+  })
+
+  it("starts the visit on a yes, with the code it arrived by and what is on screen, and nothing done before", async () => {
+    const page = await arrive()
+    const leave = page.trackView("case/fovea")
+    page.startVisit()
+    page.track("download", { target: "en-US" })
+
+    page.choose("yes")
+    leave()
+
+    expect(await page.types()).toEqual(["open", "view", "leave"])
+    expect(page.sent[0]).toMatchObject({
+      code: "k3f9x2",
+      locale: "de-DE",
+      target: "/work/fovea/",
+    })
+    expect(page.sent[1]).toMatchObject({ target: "case/fovea" })
+    expect(new Set(page.sent.map((one) => one.visit)).size).toBe(1)
+  })
+
+  it("sends open first even when a work is on screen before the visit starts", async () => {
+    // A case page's effect runs before the root's, and the API drops an event of a visit it has not seen open
+    const page = await arrive({ choice: "yes" })
+    page.trackView("case/fovea")
+    page.startVisit()
+
+    expect(await page.types()).toEqual(["open", "view"])
+  })
+
+  it("opens the visit once, and stops at a change of mind", async () => {
+    const page = await arrive({ choice: "yes" })
+    page.startVisit()
+    const leave = page.trackView("case/fovea")
+    expect(await page.types()).toEqual(["open", "view"])
+
+    page.choose("no")
+    leave()
+    page.choose("yes")
+    page.track("download", { target: "en-US" })
+    expect(await page.types()).toEqual(["open", "view", "download"])
+  })
+
+  it("does not ask a browser that already said no", async () => {
+    const page = await arrive({ choice: "yes", dnt: true })
+    page.startVisit()
+    page.trackView("case/fovea")()
+
+    expect(page.askable).toBe(false)
+    expect(await page.types()).toEqual([])
   })
 })

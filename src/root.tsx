@@ -13,6 +13,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { adminTab } from "@/features/admin/flag"
 import { pageReady, startIntro } from "@/features/intro/intro"
 import { startVisit } from "@/features/tracking/beacon"
+import { ConsentBanner } from "@/features/tracking/consent-banner"
 import { casePath } from "@/features/cases/case"
 import { cvPath } from "@/features/cv/path"
 import { presentPath } from "@/features/present/path"
@@ -20,6 +21,7 @@ import { useHydrated } from "@/hooks/use-hydrated"
 import { I18nProvider, useI18n } from "@/i18n/i18n"
 import { SOURCE, htmlLang, pathOf, type Locale } from "@/i18n/locales"
 import source from "@/i18n/messages/en-US.json"
+import { SECTION, href } from "@/sections"
 import { resolve, semantic } from "@/theme/tokens"
 
 import type { loader as caseLoader } from "./routes/case"
@@ -161,8 +163,22 @@ export default function Root() {
     // No transition-blocking <style> injection on theme change: the CSP (public/_headers) forbids inline styles
     <ThemeProvider disableTransitionOnChange={false}>
       <Outlet />
+      <ConsentPrompt />
       <AdminSwitch />
     </ThemeProvider>
+  )
+}
+
+/** The consent banner, pointed at the privacy notice: in this page's footer, or the home page's where it has none */
+function ConsentPrompt() {
+  const { locale } = useI18n()
+  const cv = useRouteLoaderData<typeof cvLoader>("routes/cv")
+  const talk = useRouteLoaderData<typeof presentLoader>("routes/present")
+  const privacy = href(SECTION.privacy)
+  return (
+    <ConsentBanner
+      details={cv || talk ? `${pathOf(locale)}${privacy}` : privacy}
+    />
   )
 }
 

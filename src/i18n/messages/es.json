@@ -675,14 +675,54 @@
     "source": "48845bff",
     "status": "machine"
   },
+  "consent.title": {
+    "text": "Registro de tu visita",
+    "source": "8cf48389",
+    "status": "machine"
+  },
+  "consent.text": {
+    "text": "¿Puede este sitio registrar tu visita? Anota qué proyectos abres y la red desde la que llegas, sin cookies ni dirección IP.",
+    "source": "4a4968a3",
+    "status": "machine"
+  },
+  "consent.details": {
+    "text": "Detalles",
+    "source": "45989de4",
+    "status": "machine"
+  },
+  "consent.agree": {
+    "text": "Permitir",
+    "source": "e213c161",
+    "status": "machine"
+  },
+  "consent.refuse": {
+    "text": "Rechazar",
+    "source": "a2d285b3",
+    "status": "machine"
+  },
+  "consent.state.yes": {
+    "text": "Has permitido que este sitio registre tus visitas.",
+    "source": "17a26c06",
+    "status": "machine"
+  },
+  "consent.state.no": {
+    "text": "Lo has rechazado, así que tu visita no se registra.",
+    "source": "7233a46e",
+    "status": "machine"
+  },
+  "consent.state.unset": {
+    "text": "Aún no has elegido, así que no se registra nada.",
+    "source": "9895d6de",
+    "status": "machine"
+  },
   "privacy.title": {
     "text": "Privacidad",
     "source": "54a57c31",
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Sin cookies ni direcciones IP. Una visita registra qué proyectos abres y el nombre de la red desde la que llegas.",
-    "source": "02f14cc4",
+    "text": "Sin cookies ni direcciones IP. Solo si lo permites, una visita registra qué proyectos abres y el nombre de la red desde la que llegas.",
+    "source": "ff6001f1",
     "status": "machine"
   },
   "privacy.open": {
@@ -706,8 +746,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "Cuando la página se carga, cuando abres o cierras un proyecto o un caso de estudio, y cuando inicias las diapositivas, la página envía una nota breve a la API del sitio: qué pasó, qué página, proyecto o diapositivas, cuánto tiempo estuvo abierto un proyecto o caso de estudio y el idioma de tu navegador.",
-    "source": "b2f2b886",
+    "text": "Si lo permites, la página envía una nota breve a la API del sitio cuando se carga, cuando abres o cierras un proyecto o un caso de estudio, cuando inicias las diapositivas y cuando descargas el CV: qué pasó, qué página, proyecto, diapositivas o CV, cuánto tiempo estuvo abierto un proyecto o caso de estudio y el idioma de tu navegador.",
+    "source": "070ce433",
     "status": "machine"
   },
   "privacy.records.p2": {
@@ -726,8 +766,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Sin cookies. Tu navegador solo guarda el tema claro u oscuro, si eliges uno, y nunca sale de él. Una visita es un número aleatorio que la página crea al cargarse y olvida cuando te vas, así que dos visitas no pueden vincularse entre sí ni contigo.",
-    "source": "01635209",
+    "text": "Sin cookies. Tu navegador guarda como mucho dos cosas, cada una solo si la eliges: el tema claro u oscuro y tu respuesta sobre si se pueden registrar las visitas. Ninguna se envía a ningún sitio. Una visita es un número aleatorio que la página crea al cargarse y olvida cuando te vas, así que dos visitas no pueden vincularse entre sí ni contigo.",
+    "source": "a9526f79",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -771,8 +811,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "Con Do Not Track o Global Privacy Control activado en tu navegador, la página no envía nada, y la API descarta todo lo que llegue con cualquiera de las dos señales.",
-    "source": "55ffd1e7",
+    "text": "No se envía nada a menos que elijas Permitir. El registro empieza entonces por la página a la que llegaste, y por el código del enlace si viniste por uno; lo que cerraste o descargaste antes no se envía. Puedes cambiar tu respuesta aquí abajo cuando quieras, y lo ya registrado se conserva como se describe arriba. Con Do Not Track o Global Privacy Control activado en tu navegador, la página no pregunta ni envía nada, y la API descarta todo lo que llegue con cualquiera de las dos señales.",
+    "source": "ca559798",
     "status": "machine"
   },
   "privacy.who.heading": {

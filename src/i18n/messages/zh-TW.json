@@ -619,14 +619,54 @@
     "source": "48845bff",
     "status": "machine"
   },
+  "consent.title": {
+    "text": "記錄這次造訪",
+    "source": "8cf48389",
+    "status": "machine"
+  },
+  "consent.text": {
+    "text": "可以記錄這次造訪嗎？只記你打開了哪些作品和你所在網路的名稱，不用 cookie，不記 IP 位址",
+    "source": "4a4968a3",
+    "status": "machine"
+  },
+  "consent.details": {
+    "text": "詳細說明",
+    "source": "45989de4",
+    "status": "machine"
+  },
+  "consent.agree": {
+    "text": "同意",
+    "source": "e213c161",
+    "status": "machine"
+  },
+  "consent.refuse": {
+    "text": "不同意",
+    "source": "a2d285b3",
+    "status": "machine"
+  },
+  "consent.state.yes": {
+    "text": "你已同意本站記錄你的造訪",
+    "source": "17a26c06",
+    "status": "machine"
+  },
+  "consent.state.no": {
+    "text": "你選了不同意，你的造訪不會被記錄",
+    "source": "7233a46e",
+    "status": "machine"
+  },
+  "consent.state.unset": {
+    "text": "你還沒選擇，目前什麼都不記錄",
+    "source": "9895d6de",
+    "status": "machine"
+  },
   "privacy.title": {
     "text": "Privacy",
     "source": "54a57c31",
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "不用 cookie，不記 IP 位址；一次造訪只記下你打開了哪些作品，以及你所在網路的名稱",
-    "source": "02f14cc4",
+    "text": "不用 cookie，不記 IP 位址；經你同意後，一次造訪只記下你打開了哪些作品，以及你所在網路的名稱",
+    "source": "ff6001f1",
     "status": "machine"
   },
   "privacy.open": {
@@ -650,8 +690,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "頁面載入時、你打開或關上一件作品或一個案例時，以及你開始播放投影片時，頁面會送一則簡短的紀錄給本站的 API：發生了什麼、是哪一頁、哪件作品或哪份投影片、作品或案例開了多久，以及你瀏覽器的語言",
-    "source": "b2f2b886",
+    "text": "經你同意後，頁面會在載入時、你打開或關上一件作品或一個案例時、開始播放投影片時，以及下載 CV 時，送一則簡短的紀錄給本站的 API：發生了什麼、是哪一頁、哪件作品、哪份投影片或 CV、作品或案例開了多久，以及你瀏覽器的語言",
+    "source": "070ce433",
     "status": "machine"
   },
   "privacy.records.p2": {
@@ -670,8 +710,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "不用 cookie；瀏覽器裡只會記住你選的淺色或深色主題，而且它不會離開你的瀏覽器；一次造訪只是頁面載入時產生、離開時就忘掉的一個隨機數字，所以兩次造訪無法互相連結，也連不到你",
-    "source": "01635209",
+    "text": "不用 cookie；瀏覽器裡最多只記兩樣你自己選的東西：淺色或深色主題，以及是否同意記錄造訪，兩者都不會送出；一次造訪只是頁面載入時產生、離開時就忘掉的一個隨機數字，所以兩次造訪無法互相連結，也連不到你",
+    "source": "a9526f79",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -715,8 +755,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "瀏覽器開啟 Do Not Track 或 Global Privacy Control 時，頁面什麼都不送，API 也會丟掉任何帶有這兩種訊號的紀錄",
-    "source": "55ffd1e7",
+    "text": "你沒有按「同意」，頁面什麼都不送；按下之後，紀錄從你進站的那一頁開始（經追蹤連結進來的話含連結代碼），在那之前關掉的作品和下載過的檔案不會補送；下方隨時可以改選，已經記下的資料照上面的期限保存；瀏覽器開啟 Do Not Track 或 Global Privacy Control 時，頁面不詢問也什麼都不送，API 也會丟掉任何帶有這兩種訊號的紀錄",
+    "source": "ca559798",
     "status": "machine"
   },
   "privacy.who.heading": {

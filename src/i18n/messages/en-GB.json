@@ -619,14 +619,54 @@
     "source": "48845bff",
     "status": "machine"
   },
+  "consent.title": {
+    "text": "Recording your visit",
+    "source": "8cf48389",
+    "status": "machine"
+  },
+  "consent.text": {
+    "text": "May this site record your visit? It notes which works you open and the network you come from, with no cookies and no IP address.",
+    "source": "4a4968a3",
+    "status": "machine"
+  },
+  "consent.details": {
+    "text": "Details",
+    "source": "45989de4",
+    "status": "machine"
+  },
+  "consent.agree": {
+    "text": "Allow",
+    "source": "e213c161",
+    "status": "machine"
+  },
+  "consent.refuse": {
+    "text": "Decline",
+    "source": "a2d285b3",
+    "status": "machine"
+  },
+  "consent.state.yes": {
+    "text": "You have allowed this site to record your visits.",
+    "source": "17a26c06",
+    "status": "machine"
+  },
+  "consent.state.no": {
+    "text": "You have declined, so your visit is not recorded.",
+    "source": "7233a46e",
+    "status": "machine"
+  },
+  "consent.state.unset": {
+    "text": "You have not chosen yet, so nothing is recorded.",
+    "source": "9895d6de",
+    "status": "machine"
+  },
   "privacy.title": {
     "text": "Privacy",
     "source": "54a57c31",
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "No cookies, no IP addresses. A visit records which works you open, and the name of the network you came from.",
-    "source": "02f14cc4",
+    "text": "No cookies, no IP addresses. Only if you allow it, a visit records which works you open, and the name of the network you came from.",
+    "source": "ff6001f1",
     "status": "machine"
   },
   "privacy.open": {
@@ -650,8 +690,8 @@
     "status": "machine"
   },
   "privacy.records.p1": {
-    "text": "When the page loads, when you open or close a work or a case study, and when you start the slides, the page sends a short note to this site's API: what happened, which page, work or slides, how long a work or case study stayed open, and your browser's language.",
-    "source": "b2f2b886",
+    "text": "If you allow it, the page sends a short note to this site's API when it loads, when you open or close a work or a case study, when you start the slides and when you download the CV: what happened, which page, work, slides or CV, how long a work or case study stayed open, and your browser's language.",
+    "source": "070ce433",
     "status": "machine"
   },
   "privacy.records.p2": {
@@ -670,8 +710,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "No cookies. The only thing kept in your browser is the light or dark theme, if you choose one, and it never leaves your browser. A visit is a random number the page makes when it loads and forgets when you leave, so two visits cannot be linked to each other or to you.",
-    "source": "01635209",
+    "text": "No cookies. Your browser keeps at most two things, each only once you choose it: the light or dark theme, and your answer to whether visits may be recorded. Neither is sent anywhere. A visit is a random number the page makes when it loads and forgets when you leave, so two visits cannot be linked to each other or to you.",
+    "source": "a9526f79",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -715,8 +755,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "With Do Not Track or Global Privacy Control turned on in your browser, the page sends nothing, and the API discards anything that arrives with either signal.",
-    "source": "55ffd1e7",
+    "text": "Nothing is sent unless you choose Allow. The record then starts with the page you arrived on, and the link's code if you came through one; nothing you closed or downloaded before that is sent. You can change your answer below at any time, and what was already recorded is kept as described above. With Do Not Track or Global Privacy Control turned on in your browser, the page does not ask and sends nothing, and the API discards anything that arrives with either signal.",
+    "source": "ca559798",
     "status": "machine"
   },
   "privacy.who.heading": {
