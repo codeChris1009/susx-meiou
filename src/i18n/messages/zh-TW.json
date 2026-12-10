@@ -130,18 +130,18 @@
     "status": "machine"
   },
   "cv.job.trading": {
-    "text": "資產交易平台，涵蓋前台、中台與後台：銀行交易驗證與 RabbitMQ 訊息整合",
-    "source": "fca6826c",
+    "text": "資產交易平台，涵蓋前台、中台與後台：20 條以上的銀行交易檢核規則與 RabbitMQ 訊息整合",
+    "source": "53fcde74",
     "status": "machine"
   },
   "cv.job.crm": {
-    "text": "派駐大型電子製造商的約聘職：透過 OData 整合 Dynamics 365 CRM",
-    "source": "de11b060",
+    "text": "派駐大型電子製造商的約聘職：透過 OData 整合 Dynamics 365 CRM，涵蓋 3 類以上資料",
+    "source": "21c5521d",
     "status": "machine"
   },
   "cv.job.cards": {
-    "text": "信用卡支付：Visa 與 Mastercard 的發卡、授權與清算 API，VCF 檔案解析與排程驗證作業；與 Go 團隊合作，把服務從 .NET Core 3.1 升級到 .NET 6",
-    "source": "fa525640",
+    "text": "信用卡支付：10 支以上的 Visa 與 Mastercard 發卡、授權與清算 API，VCF 檔案解析與排程驗證作業；與 Go 團隊合作，把 2 個以上的服務從 .NET Core 3.1 升級到 .NET 6",
+    "source": "c07f35ea",
     "status": "machine"
   },
   "cv.education": {

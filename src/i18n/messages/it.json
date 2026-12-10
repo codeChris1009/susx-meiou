@@ -138,18 +138,18 @@
     "status": "machine"
   },
   "cv.job.trading": {
-    "text": "Piattaforma di trading di asset per front, middle e back office: validazione delle transazioni bancarie e messaggistica RabbitMQ.",
-    "source": "fca6826c",
+    "text": "Piattaforma di trading di asset per front, middle e back office: 20+ regole di validazione delle transazioni bancarie e messaggistica RabbitMQ.",
+    "source": "53fcde74",
     "status": "machine"
   },
   "cv.job.crm": {
-    "text": "Incarico a contratto presso un grande produttore di elettronica: integrazione CRM con Dynamics 365 tramite OData.",
-    "source": "de11b060",
+    "text": "Incarico a contratto presso un grande produttore di elettronica: integrazione CRM con Dynamics 365 tramite OData su 3+ tipi di record.",
+    "source": "21c5521d",
     "status": "machine"
   },
   "cv.job.cards": {
-    "text": "Pagamenti con carta: API di emissione, autorizzazione e clearing Visa e Mastercard, parsing di file VCF e job di validazione pianificati; migrazione dei servizi da .NET Core 3.1 a .NET 6 insieme a un team Go.",
-    "source": "fa525640",
+    "text": "Pagamenti con carta: 10+ API di emissione, autorizzazione e clearing Visa e Mastercard, parsing di file VCF e job di validazione pianificati; migrazione di 2+ servizi da .NET Core 3.1 a .NET 6 insieme a un team Go.",
+    "source": "c07f35ea",
     "status": "machine"
   },
   "cv.education": {

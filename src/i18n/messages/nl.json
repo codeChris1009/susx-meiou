@@ -142,18 +142,18 @@
     "status": "machine"
   },
   "cv.job.trading": {
-    "text": "Platform voor vermogenshandel over front-, middle- en backoffice: validatie van banktransacties en messaging met RabbitMQ.",
-    "source": "fca6826c",
+    "text": "Platform voor vermogenshandel over front-, middle- en backoffice: 20+ validatieregels voor banktransacties en messaging met RabbitMQ.",
+    "source": "53fcde74",
     "status": "machine"
   },
   "cv.job.crm": {
-    "text": "Detachering bij een grote elektronicafabrikant: CRM-integratie met Dynamics 365 via OData.",
-    "source": "de11b060",
+    "text": "Detachering bij een grote elektronicafabrikant: CRM-integratie met Dynamics 365 via OData voor 3+ soorten records.",
+    "source": "21c5521d",
     "status": "machine"
   },
   "cv.job.cards": {
-    "text": "Kaartbetalingen: API’s voor uitgifte, autorisatie en clearing van Visa en Mastercard, parsing van VCF-bestanden en geplande validatietaken; de services van .NET Core 3.1 naar .NET 6 gemigreerd, samen met een Go-team.",
-    "source": "fa525640",
+    "text": "Kaartbetalingen: 10+ API’s voor uitgifte, autorisatie en clearing van Visa en Mastercard, parsing van VCF-bestanden en geplande validatietaken; 2+ services van .NET Core 3.1 naar .NET 6 gemigreerd, samen met een Go-team.",
+    "source": "c07f35ea",
     "status": "machine"
   },
   "cv.education": {

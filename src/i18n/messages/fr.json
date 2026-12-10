@@ -142,18 +142,18 @@
     "status": "machine"
   },
   "cv.job.trading": {
-    "text": "Plateforme de négociation d’actifs couvrant front, middle et back office : validation des transactions bancaires et messagerie RabbitMQ.",
-    "source": "fca6826c",
+    "text": "Plateforme de négociation d’actifs couvrant front, middle et back office : 20+ règles de validation des transactions bancaires et messagerie RabbitMQ.",
+    "source": "53fcde74",
     "status": "machine"
   },
   "cv.job.crm": {
-    "text": "Mission chez un grand fabricant d’électronique : intégration CRM avec Dynamics 365 via OData.",
-    "source": "de11b060",
+    "text": "Mission chez un grand fabricant d’électronique : intégration CRM avec Dynamics 365 via OData sur 3+ types de données.",
+    "source": "21c5521d",
     "status": "machine"
   },
   "cv.job.cards": {
-    "text": "Paiement par carte : API d’émission, d’autorisation et de compensation Visa et Mastercard, analyse de fichiers VCF et tâches de validation planifiées ; migration des services de .NET Core 3.1 vers .NET 6 avec une équipe Go.",
-    "source": "fa525640",
+    "text": "Paiement par carte : 10+ API d’émission, d’autorisation et de compensation Visa et Mastercard, analyse de fichiers VCF et tâches de validation planifiées ; migration de 2+ services de .NET Core 3.1 vers .NET 6 avec une équipe Go.",
+    "source": "c07f35ea",
     "status": "machine"
   },
   "cv.education": {
