@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest"
 
 import {
+  admit,
   decodeEntities,
+  type Found,
+  heldNotices,
   hostOf,
   isApiUrl,
   normalizeSiteUrl,
@@ -86,17 +89,65 @@ describe("parseSiteMeta", () => {
     expect(parseSiteMeta(html)).toEqual({
       title: "A & B",
       description: "說明 · 文字",
+      image: null,
     })
+  })
+
+  it("reads og:image in either attribute order, and no other image tag", () => {
+    const own = `<meta content="https://x.dev/a.jpg?a=1&amp;b=2" property="og:image">`
+    expect(parseSiteMeta(own).image).toBe("https://x.dev/a.jpg?a=1&b=2")
+    const others = `<meta property="og:image:width" content="1200">
+      <meta name="twitter:image" content="https://x.dev/a.jpg">
+      <meta property="og:image" content=" ">`
+    expect(parseSiteMeta(others).image).toBeNull()
   })
 
   it("ignores og:description and returns null for missing fields", () => {
     const html = `<meta property="og:description" content="x"><title></title>`
-    expect(parseSiteMeta(html)).toEqual({ title: null, description: null })
+    expect(parseSiteMeta(html)).toEqual({
+      title: null,
+      description: null,
+      image: null,
+    })
   })
 })
 
 describe("decodeEntities", () => {
   it("decodes numeric and named entities, leaves unknown ones", () => {
     expect(decodeEntities("&#8216;x&#x2019; &foo;")).toBe("‘x’ &foo;")
+  })
+})
+
+const found = (repo: string, over: Partial<Found> = {}): Found => ({
+  repo,
+  private: false,
+  pictured: false,
+  ...over,
+})
+
+describe("admit", () => {
+  it("holds back a newcomer without a picture, and nothing already listed", () => {
+    const { admitted, held } = admit(
+      [found("old"), found("new"), found("ready", { pictured: true })],
+      new Set(["old"])
+    )
+    expect(admitted.map((f) => f.repo)).toEqual(["old", "ready"])
+    expect(held.map((f) => f.repo)).toEqual(["new"])
+  })
+})
+
+describe("heldNotices", () => {
+  const held = [found("open"), found("secret", { private: true })]
+
+  it("never names a private repository in a public log", () => {
+    const text = heldNotices(held, true).join("\n")
+    expect(text).toContain("open")
+    expect(text).not.toContain("secret")
+    expect(text).toContain("1 private")
+  })
+
+  it("names every one on a laptop, and says nothing when none is held", () => {
+    expect(heldNotices(held, false).join("\n")).toContain("secret")
+    expect(heldNotices([], true)).toEqual([])
   })
 })

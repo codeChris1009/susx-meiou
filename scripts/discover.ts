@@ -84,20 +84,74 @@ export function decodeEntities(text: string): string {
 export interface SiteMeta {
   title: string | null
   description: string | null
+  /** The link preview picture the site names for itself (og:image) */
+  image: string | null
 }
 
-/** Enough HTML reading for a <title> and a meta description; attribute order and quoting vary by framework */
+/**
+ * Enough HTML reading for a <title>, a meta description and og:image; attribute order and quoting vary by framework
+ */
 export function parseSiteMeta(html: string): SiteMeta {
   const title = /<title[^>]*>([^<]*)<\/title>/i.exec(html)?.[1]
-  const metaTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
-    .map((m) => m[0])
-    .find((tag) => /\bname\s*=\s*["']description["']/i.test(tag))
-  const description = metaTag
-    ? /\bcontent\s*=\s*(["'])([\s\S]*?)\1/i.exec(metaTag)?.[2]
-    : undefined
+  const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0])
+  const content = (key: RegExp) => {
+    const tag = tags.find((t) => key.test(t))
+    return tag
+      ? /\bcontent\s*=\s*(["'])([\s\S]*?)\1/i.exec(tag)?.[2]
+      : undefined
+  }
   const clean = (s: string | undefined) => {
     const text = s ? decodeEntities(s).replace(/\s+/g, " ").trim() : ""
     return text || null
   }
-  return { title: clean(title), description: clean(description) }
+  return {
+    title: clean(title),
+    description: clean(content(/\bname\s*=\s*["']description["']/i)),
+    image: clean(content(/\bproperty\s*=\s*["']og:image["']/i)),
+  }
+}
+
+export interface Found {
+  repo: string
+  private: boolean
+  /** Whether the site names a link preview picture */
+  pictured: boolean
+}
+
+/**
+ * A site goes on the list once it names a link preview picture. Only newcomers are asked: a listed site stays through
+ * a failed fetch or a redeploy that lost the tag
+ */
+export function admit<T extends Found>(
+  found: readonly T[],
+  listed: ReadonlySet<string>
+): { admitted: T[]; held: T[] } {
+  const admitted: T[] = []
+  const held: T[] = []
+  for (const f of found) {
+    if (f.pictured || listed.has(f.repo)) admitted.push(f)
+    else held.push(f)
+  }
+  return { admitted, held }
+}
+
+/**
+ * What to say about the sites held back. A public log never names a private repository: it is not on the site, so the
+ * name is not public
+ */
+export function heldNotices(
+  held: readonly Found[],
+  publicLog: boolean
+): string[] {
+  const named = held.filter((f) => !publicLog || !f.private)
+  const unnamed = held.length - named.length
+  const why = "no og:image found on the site"
+  return [
+    ...named.map((f) => `Not listed, ${why}: ${f.repo}`),
+    ...(unnamed
+      ? [
+          `Not listed, ${why}: ${unnamed} private (run pnpm sync locally to see which)`,
+        ]
+      : []),
+  ]
 }
