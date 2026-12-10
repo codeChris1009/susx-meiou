@@ -60,7 +60,11 @@ describe("onSite", () => {
  * The beacon as a visitor's page loads it: on the published site, arriving through a tracking link. `open` goes with
  * fetch and the rest with sendBeacon; both are noted in the order they leave
  */
-async function arrive({ choice = null as string | null, dnt = false } = {}) {
+async function arrive({
+  choice = null as string | null,
+  dnt = false,
+  held = false,
+} = {}) {
   const sent: Record<string, unknown>[] = []
   const note = (body: unknown) =>
     sent.push(JSON.parse(String(body)) as Record<string, unknown>)
@@ -86,9 +90,14 @@ async function arrive({ choice = null as string | null, dnt = false } = {}) {
       return true
     },
   })
-  vi.stubGlobal("fetch", async (_: string, init: RequestInit) => {
+  /** Answers `open`, which a `held` one waits for */
+  let answer = () => {}
+  vi.stubGlobal("fetch", (_: string, init: RequestInit) => {
     note(init.body)
-    return new Response(null, { status: 204 })
+    return new Promise<Response>((resolve) => {
+      answer = () => resolve(new Response(null, { status: 204 }))
+      if (!held) answer()
+    })
   })
 
   vi.resetModules()
@@ -99,7 +108,14 @@ async function arrive({ choice = null as string | null, dnt = false } = {}) {
     await new Promise((done) => setTimeout(done))
     return sent.map((one) => one.type)
   }
-  return { ...beacon, choose, sent, types, replaceState }
+  return {
+    ...beacon,
+    choose,
+    sent,
+    types,
+    replaceState,
+    answer: () => answer(),
+  }
 }
 
 describe("the beacon and the visitor's choice", () => {
@@ -163,6 +179,17 @@ describe("the beacon and the visitor's choice", () => {
     page.choose("yes")
     page.track("download", { target: "en-US" })
     expect(await page.types()).toEqual(["open", "view", "download"])
+  })
+
+  it("drops what still waits for open when the answer turns to no", async () => {
+    const page = await arrive({ choice: "yes", held: true })
+    page.startVisit()
+    page.track("download", { target: "en-US" })
+
+    page.choose("no")
+    page.answer()
+
+    expect(await page.types()).toEqual(["open"])
   })
 
   it("does not ask a browser that already said no", async () => {

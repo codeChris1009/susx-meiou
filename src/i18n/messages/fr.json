@@ -811,8 +811,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "Rien n’est envoyé tant que vous n’avez pas choisi « Autoriser ». L’enregistrement commence alors par la page où vous êtes arrivé, et par le code du lien si vous en avez suivi un ; ce que vous avez fermé ou téléchargé avant n’est pas envoyé. Vous pouvez changer de réponse ci-dessous à tout moment, et ce qui a déjà été enregistré est conservé comme décrit plus haut. Si Do Not Track ou Global Privacy Control est activé dans votre navigateur, la page ne demande rien et n’envoie rien, et l’API écarte tout ce qui arrive avec l’un de ces signaux.",
-    "source": "ca559798",
+    "text": "Rien n’est envoyé tant que vous n’avez pas choisi « Autoriser ». L’enregistrement commence alors par la page que votre navigateur a chargée, et par le code du lien si l’adresse de cette page en contenait un ; ce que vous avez fermé ou téléchargé avant n’est pas envoyé. Vous pouvez changer de réponse ci-dessous à tout moment, et ce qui a déjà été enregistré est conservé comme décrit plus haut. Si Do Not Track ou Global Privacy Control est activé dans votre navigateur, la page ne demande rien et n’envoie rien, et l’API écarte tout ce qui arrive avec l’un de ces signaux.",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {

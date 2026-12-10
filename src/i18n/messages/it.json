@@ -807,8 +807,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "Non viene inviato nulla finché non scegli Consenti. La registrazione inizia allora dalla pagina su cui sei arrivato, e dal codice del link se ne hai seguito uno; ciò che hai chiuso o scaricato prima non viene inviato. Puoi cambiare risposta qui sotto in qualsiasi momento, e quanto già registrato è conservato come descritto sopra. Con Do Not Track o Global Privacy Control attivo nel browser, la pagina non chiede e non invia nulla, e l’API scarta tutto ciò che arriva con uno dei due segnali.",
-    "source": "ca559798",
+    "text": "Non viene inviato nulla finché non scegli Consenti. La registrazione inizia allora dalla pagina che il browser ha caricato, e dal codice del link se l’indirizzo di quella pagina ne conteneva uno; ciò che hai chiuso o scaricato prima non viene inviato. Puoi cambiare risposta qui sotto in qualsiasi momento, e quanto già registrato è conservato come descritto sopra. Con Do Not Track o Global Privacy Control attivo nel browser, la pagina non chiede e non invia nulla, e l’API scarta tutto ciò che arriva con uno dei due segnali.",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {

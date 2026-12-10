@@ -87,7 +87,10 @@ export function track(
 ): void {
   if (!allowed()) return
   const body = bodyOf({ type, ...detail })
-  void opened.then(() => navigator.sendBeacon(endpoint, body))
+  // Asked again at the send: the answer may have turned to no while `open` was on its way
+  void opened.then(() => {
+    if (allowed()) navigator.sendBeacon(endpoint, body)
+  })
 }
 
 /**

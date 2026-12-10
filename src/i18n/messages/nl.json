@@ -811,8 +811,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "Er wordt niets verstuurd zolang je niet voor Toestaan kiest. Het vastleggen begint dan bij de pagina waarop je binnenkwam, en de code van de link als je via een link kwam; wat je daarvoor sloot of downloadde, wordt niet alsnog verstuurd. Je kunt je antwoord hieronder altijd wijzigen, en wat al is vastgelegd, wordt bewaard zoals hierboven beschreven. Met Do Not Track of Global Privacy Control ingeschakeld in je browser vraagt de pagina niets en stuurt ze niets, en de API gooit alles weg wat met een van beide signalen binnenkomt.",
-    "source": "ca559798",
+    "text": "Er wordt niets verstuurd zolang je niet voor Toestaan kiest. Het vastleggen begint dan bij de pagina die je browser heeft geladen, en de code van de link als het adres van die pagina er een bevatte; wat je daarvoor sloot of downloadde, wordt niet alsnog verstuurd. Je kunt je antwoord hieronder altijd wijzigen, en wat al is vastgelegd, wordt bewaard zoals hierboven beschreven. Met Do Not Track of Global Privacy Control ingeschakeld in je browser vraagt de pagina niets en stuurt ze niets, en de API gooit alles weg wat met een van beide signalen binnenkomt.",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {

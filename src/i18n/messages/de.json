@@ -819,8 +819,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "Solange du nicht „Erlauben“ wählst, wird nichts gesendet. Danach beginnt die Aufzeichnung mit der Seite, auf der du angekommen bist, und dem Code des Links, falls du über einen kamst; was du vorher geschlossen oder heruntergeladen hast, wird nicht nachgesendet. Deine Antwort kannst du unten jederzeit ändern; bereits Aufgezeichnetes wird wie oben beschrieben aufbewahrt. Ist Do Not Track oder Global Privacy Control in deinem Browser aktiviert, fragt die Seite nicht und sendet nichts, und die API verwirft alles, was mit einem der beiden Signale ankommt.",
-    "source": "ca559798",
+    "text": "Solange du nicht „Erlauben“ wählst, wird nichts gesendet. Danach beginnt die Aufzeichnung mit der Seite, die dein Browser geladen hat, und dem Code des Links, falls die Adresse dieser Seite einen enthielt; was du vorher geschlossen oder heruntergeladen hast, wird nicht nachgesendet. Deine Antwort kannst du unten jederzeit ändern; bereits Aufgezeichnetes wird wie oben beschrieben aufbewahrt. Ist Do Not Track oder Global Privacy Control in deinem Browser aktiviert, fragt die Seite nicht und sendet nichts, und die API verwirft alles, was mit einem der beiden Signale ankommt.",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {

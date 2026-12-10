@@ -811,8 +811,8 @@
     "status": "machine"
   },
   "privacy.no.p1": {
-    "text": "No se envía nada a menos que elijas Permitir. El registro empieza entonces por la página a la que llegaste, y por el código del enlace si viniste por uno; lo que cerraste o descargaste antes no se envía. Puedes cambiar tu respuesta aquí abajo cuando quieras, y lo ya registrado se conserva como se describe arriba. Con Do Not Track o Global Privacy Control activado en tu navegador, la página no pregunta ni envía nada, y la API descarta todo lo que llegue con cualquiera de las dos señales.",
-    "source": "ca559798",
+    "text": "No se envía nada a menos que elijas Permitir. El registro empieza entonces por la página que cargó tu navegador, y por el código del enlace si la dirección de esa página lo llevaba; lo que cerraste o descargaste antes no se envía. Puedes cambiar tu respuesta aquí abajo cuando quieras, y lo ya registrado se conserva como se describe arriba. Con Do Not Track o Global Privacy Control activado en tu navegador, la página no pregunta ni envía nada, y la API descarta todo lo que llegue con cualquiera de las dos señales.",
+    "source": "2392b486",
     "status": "machine"
   },
   "privacy.who.heading": {
