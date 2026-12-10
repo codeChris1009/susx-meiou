@@ -82,10 +82,36 @@ const STATUSES = new Map([
   [404, "找不到這筆資料"],
   [
     502,
-    "GitHub 沒接下這次發布：token 可能過期或權限不夠；重按前先到 Actions 確認",
+    "GitHub 沒接下這次請求：token 可能過期或權限不夠；重按前先到 Actions 確認",
   ],
   [503, "後台暫時不能用：設定不完整，或 D1 寫不進去"],
 ])
+
+/** What a panel says about the latest run of its workflow, and the words of its link to the run */
+export interface RunNote {
+  readonly text: string
+  readonly link: string
+}
+
+/** The same for the sync workflow, which takes the pictures: the weekly runs are among its latest */
+export function picturesNote(
+  state: Run["state"],
+  watched: boolean
+): RunNote | null {
+  switch (state) {
+    case "running":
+      return { text: "同步與拍圖進行中，完成後會自動部署", link: "看進度" }
+    case "failed":
+      return { text: "上次同步與拍圖沒有成功", link: "看紀錄" }
+    case "succeeded":
+      return watched
+        ? {
+            text: "拍圖完成，部署好（約幾分鐘）後重新整理就看得到；拍不成的列在紀錄裡",
+            link: "看紀錄",
+          }
+        : null
+  }
+}
 
 /**
  * What the panel says about the latest publish, and the words of its link to the run; null when there is nothing to
@@ -94,7 +120,7 @@ const STATUSES = new Map([
 export function publishNote(
   state: Run["state"],
   watched: boolean
-): { readonly text: string; readonly link: string } | null {
+): RunNote | null {
   switch (state) {
     case "running":
       return { text: "發布進行中，成功後草稿會清掉", link: "看進度" }

@@ -4,6 +4,7 @@ import {
   duration,
   eventLabel,
   explain,
+  picturesNote,
   publishNote,
   needsSignIn,
   networkLabel,
@@ -13,6 +14,14 @@ import {
 } from "./format"
 
 describe("the admin mode's formats", () => {
+  it("says how the latest picture run stands", () => {
+    expect(picturesNote("running", false)?.link).toBe("看進度")
+    expect(picturesNote("failed", false)?.link).toBe("看紀錄")
+    expect(picturesNote("succeeded", true)?.link).toBe("看紀錄")
+    // One that succeeded before the panel opened, the weekly ones among them, is old news
+    expect(picturesNote("succeeded", false)).toBeNull()
+  })
+
   it("says how the latest publish stands", () => {
     expect(publishNote("running", false)).toEqual({
       text: "發布進行中，成功後草稿會清掉",

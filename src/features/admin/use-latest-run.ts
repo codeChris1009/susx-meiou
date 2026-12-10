@@ -1,18 +1,24 @@
 import { useCallback, useEffect, useState } from "react"
 
-import { latestPublish, type Run } from "./api"
+import { type latestPublish, type Run } from "./api"
 
-/** How often a running publish is asked after, in milliseconds */
+/** How often a run that is going is asked after, in milliseconds */
 const EVERY = 15_000
 
-/** What is known of the latest publish: not asked yet, no answer, or the answer, null before the first run */
-type Latest = Run | null | "reading" | "unread"
+/** What is known of the latest run: not asked yet, no answer, or the answer, null before the first run */
+export type Latest = Run | null | "reading" | "unread"
+
+const nothing = () => {}
 
 /**
- * The latest publish, read when the panel opens and every few seconds while it runs; `onFinished` when a run the panel
- * was watching ends. `follow` takes up the run the button just started, which GitHub may not list yet
+ * A workflow's latest run, as `read` answers it: read when the panel opens and every few seconds while it runs;
+ * `onFinished` when a run the panel was watching ends. `follow` takes up the run the button just started, which GitHub
+ * may not list yet. Both functions must keep their identity from one render to the next
  */
-export function useLatestRun(onFinished: () => void) {
+export function useLatestRun(
+  read: typeof latestPublish,
+  onFinished: () => void = nothing
+) {
   const [latest, setLatest] = useState<Latest>("reading")
   const [watched, setWatched] = useState(false)
   const running = typeof latest === "object" && latest?.state === "running"
@@ -27,15 +33,15 @@ export function useLatestRun(onFinished: () => void) {
   )
 
   useEffect(() => {
-    void latestPublish().then((result) =>
+    void read().then((result) =>
       result.ok ? see(result.data.run) : setLatest("unread")
     )
-  }, [see])
+  }, [read, see])
 
   useEffect(() => {
     if (!running) return
     const timer = setInterval(() => {
-      void latestPublish().then((result) => {
+      void read().then((result) => {
         // A read that fails is tried again at the next turn
         if (!result.ok) return
         see(result.data.run)
@@ -43,7 +49,7 @@ export function useLatestRun(onFinished: () => void) {
       })
     }, EVERY)
     return () => clearInterval(timer)
-  }, [running, see, onFinished])
+  }, [running, read, see, onFinished])
 
   return { latest, watched, follow }
 }

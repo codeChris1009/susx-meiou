@@ -436,6 +436,24 @@
   font-size: 0.9375rem;
   line-height: 1.6;
 }
+.admin-site {
+  grid-template-columns: clamp(5.5rem, 28%, 11rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.admin-site-text {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+.admin-shot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-outline);
+}
 .admin-publish {
   display: grid;
   justify-items: start;

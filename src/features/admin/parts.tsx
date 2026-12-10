@@ -1,7 +1,8 @@
 import { type ReactNode, useState } from "react"
 
-import { type Failure, type Result, signInUrl } from "./api"
-import { explain, needsSignIn } from "./format"
+import { type Failure, type Result, type Run, signInUrl } from "./api"
+import { explain, needsSignIn, type RunNote } from "./format"
+import type { Latest } from "./use-latest-run"
 
 /** A call's result: a line while it is on its way, what went wrong when it failed, else `children` with the data */
 export function Outcome<T>({
@@ -63,6 +64,36 @@ export function Trouble({ failure }: { failure: Failure }) {
       )}
     </p>
   )
+}
+
+/** Where a button that starts a workflow stands with its own request */
+export type Sending =
+  | { readonly phase: "idle" | "sending" }
+  | { readonly phase: "failed"; readonly failure: Failure }
+
+/** How a workflow's latest run stands: the note `say` has on it, with a link to its page */
+export function RunStatus({
+  latest,
+  watched,
+  say,
+  unread,
+}: {
+  latest: Latest
+  watched: boolean
+  say: (state: Run["state"], watched: boolean) => RunNote | null
+  unread: string
+}) {
+  if (latest === "reading") return null
+  if (latest === "unread") return <p className="admin-quiet">{unread}</p>
+  const note = latest && say(latest.state, watched)
+  return note ? (
+    <p role="status">
+      {note.text}，
+      <a href={latest.url} target="_blank" rel="noreferrer">
+        {note.link}
+      </a>
+    </p>
+  ) : null
 }
 
 /**

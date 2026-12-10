@@ -67,13 +67,13 @@ const isMessage = record({
   locale: maybe(text),
 })
 const isNewLink = record({ code: text, url: text })
-/** The page on GitHub where a publish can be followed */
+/** The page on GitHub where a run can be followed */
 const isStarted = record({ url: text })
 const STATES = ["running", "succeeded", "failed"] as const
 const isState: Check<(typeof STATES)[number]> = (
   value
 ): value is (typeof STATES)[number] => STATES.some((state) => state === value)
-/** The latest publish (Run in admin/src/publish.ts); null before the first */
+/** A workflow's latest run (Run in admin/src/workflows.ts); null before the first */
 const isLatest = record({ run: maybe(record({ url: text, state: isState })) })
 const isDashboard = record({
   visits: count,
@@ -222,6 +222,13 @@ export const publishDrafts = () =>
 
 /** How the latest publish stands, whoever started it */
 export const latestPublish = () => call("/api/publish", isLatest)
+
+/** Takes pictures of the sites again: "stale" ones, or the repository named, which GitHub Actions carries out */
+export const takePictures = (target: string) =>
+  call("/api/pictures", isStarted, { method: "POST", json: { target } })
+
+/** How the latest run that takes pictures stands, the weekly ones included */
+export const latestPictures = () => call("/api/pictures", isLatest)
 
 /**
  * Where the sign-in link goes: meiou-admin's /login, which comes back to `href` with `?admin=back`. It takes the way

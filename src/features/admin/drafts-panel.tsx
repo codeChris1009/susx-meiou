@@ -1,8 +1,14 @@
 import { useEffect, useState } from "react"
 
-import { type Draft, type Failure, publishDrafts, saveDraft } from "./api"
+import {
+  type Draft,
+  type Failure,
+  latestPublish,
+  publishDrafts,
+  saveDraft,
+} from "./api"
 import { publishNote, when } from "./format"
-import { Confirm, Trouble } from "./parts"
+import { Confirm, RunStatus, type Sending, Trouble } from "./parts"
 import { stopsPublish } from "./use-drafts"
 import { useLatestRun } from "./use-latest-run"
 
@@ -49,10 +55,6 @@ export function DraftsPanel({
   )
 }
 
-type Sending =
-  | { readonly phase: "idle" | "sending" }
-  | { readonly phase: "failed"; readonly failure: Failure }
-
 /**
  * Publishes every saved draft. The list below is the one look they get: nobody reviews the translations on the way.
  * The button rests while a publish runs, and until the panel has heard whether one does
@@ -65,10 +67,9 @@ function Publish({
   onFinished: () => void
 }) {
   const [sending, setSending] = useState<Sending>({ phase: "idle" })
-  const { latest, watched, follow } = useLatestRun(onFinished)
+  const { latest, watched, follow } = useLatestRun(latestPublish, onFinished)
   const stopping = drafts.filter(stopsPublish).length
-  const run = typeof latest === "object" ? latest : null
-  const note = run && publishNote(run.state, watched)
+  const running = typeof latest === "object" && latest?.state === "running"
 
   const send = async () => {
     setSending({ phase: "sending" })
@@ -100,23 +101,18 @@ function Publish({
               stopping > 0 ||
               sending.phase === "sending" ||
               latest === "reading" ||
-              run?.state === "running"
+              running
             }
             onConfirm={() => void send()}
           />
         </>
       )}
-      {run && note && (
-        <p role="status">
-          {note.text}，
-          <a href={run.url} target="_blank" rel="noreferrer">
-            {note.link}
-          </a>
-        </p>
-      )}
-      {latest === "unread" && (
-        <p className="admin-quiet">讀不到上次發布的狀態</p>
-      )}
+      <RunStatus
+        latest={latest}
+        watched={watched}
+        say={publishNote}
+        unread="讀不到上次發布的狀態"
+      />
       {sending.phase === "failed" && <Trouble failure={sending.failure} />}
     </div>
   )

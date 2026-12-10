@@ -1,10 +1,10 @@
-import type { Publishing } from "./publish"
 import type { Database } from "./store"
+import type { Actions } from "./workflows"
 
 /**
  * The admin Worker's settings: `SITE_ORIGIN` and `PUBLISH_REPOSITORY` sit in admin/wrangler.jsonc, the rest are
  * secrets, since the repository is public and `wrangler deploy` keeps secrets (admin/README.md). Until every one of
- * them is in place the Worker serves nothing, except the two for publishing, which only the publish button needs
+ * them is in place the Worker serves nothing, except the two for GitHub, which only the publish and picture buttons need
  */
 
 /** The bindings Cloudflare hands the Worker; any of them is missing until the Worker is set up */
@@ -14,7 +14,7 @@ export interface Env {
   readonly POLICY_AUD?: string
   readonly ADMIN_EMAIL?: string
   readonly DISCORD_WEBHOOK_URL?: string
-  /** The GitHub repository whose publish workflow the button starts, "owner/name" */
+  /** The GitHub repository whose workflows the buttons start, "owner/name" */
   readonly PUBLISH_REPOSITORY?: string
   /** A fine-grained token for that repository alone, with Actions: write */
   readonly PUBLISH_GITHUB_TOKEN?: string
@@ -35,8 +35,8 @@ export interface Config {
   readonly webhook: string
   /** Where sign-ins are recorded and the admin's data is read */
   readonly db: Database
-  /** What the publish button needs; null until both settings are usable, and then only publishing is off */
-  readonly publish: Publishing | null
+  /** What the publish and picture buttons need; null until both settings are usable, and then only they are off */
+  readonly actions: Actions | null
 }
 
 export type Settings =
@@ -67,14 +67,14 @@ export function configure(env: Env): Settings {
   const db = env.DB
   const repository = env.PUBLISH_REPOSITORY
   const token = env.PUBLISH_GITHUB_TOKEN?.trim()
-  const publish =
+  const actions =
     repository && REPOSITORY.test(repository) && token
       ? { repository, token }
       : null
   if (site && team && audience && admin && webhook && db) {
     return {
       kind: "ready",
-      config: { site, team, audience, admin, webhook, db, publish },
+      config: { site, team, audience, admin, webhook, db, actions },
     }
   }
   const checked = {
