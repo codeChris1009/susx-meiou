@@ -2,6 +2,8 @@
 export const site = {
   /** The wordmark. meiou = Latin mei + Greek μου, both "of me" */
   brand: "susx.meiou",
+  /** This repository's name, which its own picture goes by */
+  repo: "susx-meiou",
   /** The person behind the work, as the hero introduces them */
   name: "Alan Su",
   github: "https://github.com/codeChris1009",

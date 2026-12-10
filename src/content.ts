@@ -3,21 +3,18 @@
  * sections; the hang + gallery frames + launch films → the gallery. Components import finished data from here and only lay it out.
  */
 import data from "@/data/projects.json"
+import taken from "@/data/shots.json"
 import { HANG, buildGallery } from "@/features/gallery/pieces"
 import { curation } from "@/features/projects/curation"
 import { buildShowcase } from "@/features/projects/showcase"
 import type { SyncFile } from "@/features/projects/types"
-import { byFileStem } from "@/lib/assets"
+import { byFileStem, shotPath } from "@/lib/assets"
 
 // Written by scripts/sync.ts against the same SyncFile type; JSON imports widen string unions, hence the assertion
 const sync = data as SyncFile
 
-const shots = byFileStem(
-  import.meta.glob<string>("/src/assets/shots/*.jpg", {
-    eager: true,
-    query: "?url",
-    import: "default",
-  })
+const shots = Object.fromEntries(
+  Object.keys(taken).map((repo) => [repo, shotPath(repo)])
 )
 const frames = byFileStem(
   import.meta.glob<string>("/src/assets/gallery/*.webp", {

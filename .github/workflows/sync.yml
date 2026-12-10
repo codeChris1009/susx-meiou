@@ -55,7 +55,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data src/assets/shots
+          git add src/data public/og
           if git diff --cached --quiet; then
             echo "No change"
             exit 0

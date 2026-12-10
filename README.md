@@ -10,15 +10,15 @@ meiou = Latin _mei_ + Greek _μου_，兩個都是「我的」。
 
 ```
 GitHub API ──pnpm sync──▶ src/data/projects.json ─┐
-各站首頁  ──pnpm shots─▶ src/assets/shots/*.jpg ──┼─▶ react-router build（預先渲染）─▶ Cloudflare Workers（純靜態資源）
+各站首頁  ──pnpm shots─▶ public/og/*.jpg        ──┼─▶ react-router build（預先渲染）─▶ Cloudflare Workers（純靜態資源）
 手寫的取捨 ────────────▶ src/features/projects/curation.ts ┘
 ```
 
 - **`pnpm sync`**（[scripts/sync.ts](scripts/sync.ts)）：列出自己擁有的 repo，跳過 fork、封存與 `SYNC_EXCLUDE` 列出的 repo，
   用 homepage → 成功的 deployment → GitHub Pages 的順序找出網站網址，再抓網站自己的 `<title>` 與 meta description。
   清單沒變就不寫檔；一次少掉一半以上的專案會直接失敗，因為那通常是 token 權限出了問題
-- **`pnpm shots`**（[scripts/shots.ts](scripts/shots.ts)）：用本機的 Google Chrome 幫還沒有截圖的網站截圖，
-  `--all` 全部重截，`pnpm shots <repo>` 只重截指定的
+- **`pnpm shots`**（[scripts/shots.ts](scripts/shots.ts)）：用本機的 Google Chrome 幫各站和本站拍 1200×630 的圖到
+  `public/og/`（各站可指向它當 `og:image`），拍成一片空白就不收；`--all` 全部重拍，`pnpm shots <repo>` 只重拍指定的
 - **[curation.ts](src/features/projects/curation.ts)**：練習區（`practice`）、
   主區排序（`order`）與顯示名稱（`overrides`）。sync 找到的新專案會自動出現在主區最後面
 - 私有 repo 只放網站連結，不放原始碼連結；離線的網站不顯示

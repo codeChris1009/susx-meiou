@@ -3,6 +3,7 @@ import { CvPage } from "@/features/cv/cv-page"
 import { cvPath } from "@/features/cv/path"
 import { SOURCE, isLiveLocale } from "@/i18n/locales"
 import { site } from "@/site"
+import { socialImage } from "@/lib/social"
 
 import type { Route } from "./+types/cv"
 
@@ -23,6 +24,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
   return [
     { title: messages["cv.metaTitle"].replace("{name}", site.name) },
     { name: "description", content: messages["cv.positioning"] },
+    ...socialImage(),
     { tagName: "link", rel: "canonical", href: `${site.url}${cvPath(locale)}` },
   ]
 }

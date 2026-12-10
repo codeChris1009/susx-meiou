@@ -48,6 +48,6 @@ export interface Curation {
 
 /** A card on the page: synced facts with the curation applied */
 export interface Project extends SyncedProject {
-  /** Fingerprinted screenshot URL, null until `pnpm shots` has captured one */
+  /** Where the site's picture is served, null until `pnpm shots` has taken one */
   shot: string | null
 }
