@@ -7,34 +7,35 @@ import { GallerySection } from "@/features/gallery/gallery-section"
 import { useI18n } from "@/i18n/i18n"
 import { Hero } from "@/features/hero/hero"
 import { ProjectCollection } from "@/features/projects/project-collection"
+import type { Project } from "@/features/projects/types"
 import { useShowcase } from "@/features/projects/use-showcase"
 import { useScrollEffects } from "@/hooks/use-scroll-effects"
 import { useScrollToAddress } from "@/hooks/use-scroll-to-address"
 import { pad } from "@/lib/format"
 import { SECTION } from "@/sections"
-import { useMemo } from "react"
+import { useCallback, useMemo } from "react"
 
 export function App() {
   useScrollEffects(SECTION.hero)
   useScrollToAddress("home")
   const { t, maybe } = useI18n()
   const { featured, practice } = useShowcase()
-  // Descriptions and captions in the page's language; a project the sync has only just found keeps its own
+  // Project text and captions in the page's language; a project the sync has only just found keeps its own description
+  const inPageLanguage = useCallback(
+    (p: Project) => ({
+      ...p,
+      description: maybe(`project.${p.repo}`) ?? p.description,
+      tech: maybe(`project.${p.repo}.tech`),
+    }),
+    [maybe]
+  )
   const works = useMemo(
-    () =>
-      featured.map((p) => ({
-        ...p,
-        description: maybe(`project.${p.repo}`) ?? p.description,
-      })),
-    [featured, maybe]
+    () => featured.map(inPageLanguage),
+    [featured, inPageLanguage]
   )
   const studies = useMemo(
-    () =>
-      practice.map((p) => ({
-        ...p,
-        description: maybe(`project.${p.repo}`) ?? p.description,
-      })),
-    [practice, maybe]
+    () => practice.map(inPageLanguage),
+    [practice, inPageLanguage]
   )
   const pieces = useMemo(
     () => gallery.map((p) => ({ ...p, caption: maybe(`piece.${p.id}`) ?? "" })),

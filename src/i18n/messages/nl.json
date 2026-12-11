@@ -517,6 +517,21 @@
     "source": "daee7606",
     "status": "machine"
   },
+  "projects.summary": {
+    "text": "Overzicht",
+    "source": "8e76a94a",
+    "status": "machine"
+  },
+  "projects.technical": {
+    "text": "Techniek",
+    "source": "e851504f",
+    "status": "machine"
+  },
+  "projects.faces": {
+    "text": "Weergave van de kaart {title}",
+    "source": "e2f2c0a2",
+    "status": "machine"
+  },
   "table.no": { "text": "Nr.", "source": "1ea442a1", "status": "machine" },
   "table.project": {
     "text": "Project",
@@ -835,9 +850,19 @@
     "source": "dd571c9a",
     "status": "machine"
   },
+  "project.fovea.tech": {
+    "text": "De pagina's worden vooraf gebouwd uit de inhoud in D1; alleen het blad dat omslaat wordt in WebGL getekend, de rest blijft echte tekst",
+    "source": "6b2ca859",
+    "status": "machine"
+  },
   "project.yi-64": {
     "text": "Een posthumaan archief van de I Tjing: acht trigrammen en vierenzestig hexagrammen, herbouwd als machinale levensvormen door de intelligenties die hun makers overleefden.",
     "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.yi-64.tech": {
+    "text": "De server werpt het hexagram en verzegelt het in een ondertekend token, dus de browser kan niet zelf kiezen",
+    "source": "0f8393ce",
     "status": "machine"
   },
   "project.pokemon-ash": {
@@ -845,9 +870,19 @@
     "source": "97bc7987",
     "status": "machine"
   },
+  "project.pokemon-ash.tech": {
+    "text": "De back-end beheert de contracten, de pipeline en een alleen-lezen API; CI blokkeert elk bestand dat te groot is om uit te rollen",
+    "source": "a57135e0",
+    "status": "machine"
+  },
   "project.pokemon-rivals": {
     "text": "Dossiers in de eerste persoon over vijftien legendarische rivalen en de Masters Eight, elk in tien dimensies, gebracht met de spanning van een eindbaasgevecht: een stormwereld in WebGPU, door AI gegenereerde arena's en filmische overgangen naar elk treffen.",
     "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-rivals.tech": {
+    "text": "Eén set Pydantic-contracten bedient de pipeline en de API en genereert de TypeScript-typen",
+    "source": "a9ac758f",
     "status": "machine"
   },
   "project.pokemon-gym-leaders": {
@@ -855,9 +890,19 @@
     "source": "da6fe868",
     "status": "machine"
   },
+  "project.pokemon-gym-leaders.tech": {
+    "text": "Het onderzoek is ongewijzigd overgenomen, gecontroleerd met SHA-256, boven een WebGPU-wereld die tussen pagina's blijft leven",
+    "source": "e63ac4ca",
+    "status": "machine"
+  },
   "project.pokemon-girl-friends": {
     "text": "Van een fiets die door de bliksem werd geschroeid tot een lint dat in tweeën werd geknipt, een beloofde high five, de drakenbrul van een kampioen, haar dat als gelofte werd afgeknipt en een bekentenis die oude wonden onder ogen ziet: zes reisgenoten geven antwoord op één vraag. Naast een jongen die altijd tien blijft, groeiden we uit tot wie we het trotst zijn.",
     "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends.tech": {
+    "text": "Shaders worden gecompileerd voordat iets verschijnt, dus hoofdstukken wisselen zonder haperen; de resolutie zakt alleen als frames achterblijven",
+    "source": "81435f27",
     "status": "machine"
   },
   "project.pokemon-anti-org": {
@@ -865,9 +910,19 @@
     "source": "23e68460",
     "status": "machine"
   },
+  "project.pokemon-anti-org.tech": {
+    "text": "Een podium van één scherm dat niet scrolt: een 3D-kaart, betoog en grafieken ernaast, elke maat uit design tokens",
+    "source": "0d3d1afe",
+    "status": "machine"
+  },
   "project.React-TodoList0": {
     "text": "Mijn eerste React-project: een takenlijst in neonstijl",
     "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.React-TodoList0.tech": {
+    "text": "Eén oudercomponent houdt de lijst in zijn state en geeft die door; niets wordt bewaard, herladen begint opnieuw",
+    "source": "3efc5b69",
     "status": "machine"
   },
   "project.demoIndieBookstore": {
@@ -875,14 +930,39 @@
     "source": "aa9e0474",
     "status": "machine"
   },
+  "project.demoIndieBookstore.tech": {
+    "text": "Geen framework en geen buildstap: CSS grid, media queries en een IntersectionObserver voor de vaste kop",
+    "source": "ee83f4f4",
+    "status": "machine"
+  },
   "project.Py-Bookshelf0": {
     "text": "Een boekenkast in neonstijl: boeken toevoegen en oplijsten",
     "source": "39195974",
     "status": "machine"
   },
+  "project.Py-Bookshelf0.tech": {
+    "text": "De React-pagina roept een FastAPI-service met Pydantic-modellen aan; boeken staan in het geheugen en verdwijnen bij een herstart",
+    "source": "d4e19148",
+    "status": "machine"
+  },
   "project.demo-3js-Gallery0": {
     "text": "Een 3D-kunstgalerie gebouwd met Three.js",
     "source": "7332e911",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0.tech": {
+    "text": "Kale three.js: schilderijen in een cirkel, pijlen via raycasting, een tween om te draaien en een spiegelvloer met shader",
+    "source": "c81062b1",
+    "status": "machine"
+  },
+  "project.Pardonomics": {
+    "text": "De kalkoengratie van het Witte Huis tegenover de beurs na Thanksgiving: speelse indicatoren, alleen uit controleerbare openbare data",
+    "source": "aad650d0",
+    "status": "machine"
+  },
+  "project.Pardonomics.tech": {
+    "text": "Een Python-pipeline zet officiële bronnen om in JSON, en een data-update publiceert niets zolang een controle faalt",
+    "source": "4d391414",
     "status": "machine"
   },
   "piece.anthology": {

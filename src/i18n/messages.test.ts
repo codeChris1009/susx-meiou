@@ -25,6 +25,16 @@ describe("messages", () => {
       expect(source, id).toHaveProperty([`piece.${id}`])
   })
 
+  it("tell how every project with a stack is built, and no other", () => {
+    const stacked = Object.entries(curation.overrides)
+      .filter(([, choice]) => "stack" in choice)
+      .map(([repo]) => repo)
+    const told = Object.keys(source).flatMap(
+      (key) => /^project\.(.+)\.tech$/.exec(key)?.[1] ?? []
+    )
+    expect(told.sort()).toEqual(stacked.sort())
+  })
+
   it("label every piece without punctuation, in every language", () => {
     for (const [name, file] of Object.entries(files))
       for (const { id } of HANG)

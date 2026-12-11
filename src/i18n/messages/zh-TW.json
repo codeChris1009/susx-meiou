@@ -477,6 +477,21 @@
     "source": "daee7606",
     "status": "machine"
   },
+  "projects.summary": {
+    "text": "Summary",
+    "source": "8e76a94a",
+    "status": "machine"
+  },
+  "projects.technical": {
+    "text": "Technical",
+    "source": "e851504f",
+    "status": "machine"
+  },
+  "projects.faces": {
+    "text": "Card view for {title}",
+    "source": "e2f2c0a2",
+    "status": "machine"
+  },
   "table.no": { "text": "No", "source": "1ea442a1", "status": "machine" },
   "table.project": {
     "text": "Project",
@@ -779,9 +794,19 @@
     "source": "dd571c9a",
     "status": "machine"
   },
+  "project.fovea.tech": {
+    "text": "頁面事先由 D1 的內容建好；只有正在翻的那一頁用 WebGL 畫，停著的頁面仍是真正的文字",
+    "source": "6b2ca859",
+    "status": "machine"
+  },
   "project.yi-64": {
     "text": "易經的後人類檔案：八卦與六十四卦，由比作者活得更久的智慧重建成機械生命",
     "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.yi-64.tech": {
+    "text": "卦由伺服器起好、封進簽章 token，瀏覽器沒辦法自己挑卦",
+    "source": "0f8393ce",
     "status": "machine"
   },
   "project.pokemon-ash": {
@@ -789,9 +814,19 @@
     "source": "97bc7987",
     "status": "machine"
   },
+  "project.pokemon-ash.tech": {
+    "text": "後端管資料契約、資料管線和唯讀 API；CI 會擋下大到無法部署的檔案",
+    "source": "a57135e0",
+    "status": "machine"
+  },
   "project.pokemon-rivals": {
     "text": "十五位傳奇宿敵與世界錦標賽八大師的第一人稱十大維度檔案，以 Boss 戰的壓迫感重新呈現：WebGPU 風暴世界、AI 生成的競技場與電影感遭遇換場",
     "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-rivals.tech": {
+    "text": "一套 Pydantic 契約同時給資料管線和 API 用，並產生 TypeScript 型別",
+    "source": "a9ac758f",
     "status": "machine"
   },
   "project.pokemon-gym-leaders": {
@@ -799,9 +834,19 @@
     "source": "da6fe868",
     "status": "machine"
   },
+  "project.pokemon-gym-leaders.tech": {
+    "text": "考據內容原封不動搬入並以 SHA-256 核對；底下的 WebGPU 世界換頁時不重建",
+    "source": "e63ac4ca",
+    "status": "machine"
+  },
   "project.pokemon-girl-friends": {
     "text": "從一輛被電焦的腳踏車，到剖成兩半的緞帶、並肩擊掌的約定、登頂冠軍的龍之長嘯、剪髮明志的蔚藍誓言，再到直面創傷、破繭救贖的深情告白——我們六個人回答了同一個問題：和一個永遠十歲的少年同行，我們長成了最驕傲的自己",
     "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends.tech": {
+    "text": "物件登場前先編好著色器，換章節不卡頓；只有掉幀時才降解析度",
+    "source": "81435f27",
     "status": "machine"
   },
   "project.pokemon-anti-org": {
@@ -809,9 +854,19 @@
     "source": "23e68460",
     "status": "machine"
   },
+  "project.pokemon-anti-org.tech": {
+    "text": "只有一個畫面、不往下捲的舞台：中央 3D 卡牌，兩側是論述與圖表，尺寸全來自 design token",
+    "source": "0d3d1afe",
+    "status": "machine"
+  },
   "project.React-TodoList0": {
     "text": "第一個 React 專案：霓虹風格的待辦清單",
     "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.React-TodoList0.tech": {
+    "text": "清單狀態放在一個父元件、往下傳給子元件；不做儲存，重新整理就回到起點",
+    "source": "3efc5b69",
     "status": "machine"
   },
   "project.demoIndieBookstore": {
@@ -819,14 +874,39 @@
     "source": "aa9e0474",
     "status": "machine"
   },
+  "project.demoIndieBookstore.tech": {
+    "text": "不用框架、沒有建置步驟：CSS grid、media query，加上固定頁首用的 IntersectionObserver",
+    "source": "ee83f4f4",
+    "status": "machine"
+  },
   "project.Py-Bookshelf0": {
     "text": "霓虹風格的書櫃：新增書籍與書單列表",
     "source": "39195974",
     "status": "machine"
   },
+  "project.Py-Bookshelf0.tech": {
+    "text": "React 頁面呼叫以 Pydantic 定義模型的 FastAPI 服務；書存在記憶體，服務重啟就清空",
+    "source": "d4e19148",
+    "status": "machine"
+  },
   "project.demo-3js-Gallery0": {
     "text": "Three.js 打造的 3D 藝廊展間",
     "source": "7332e911",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0.tech": {
+    "text": "純 three.js：畫作排成一圈，用 raycaster 判斷點到哪個箭頭，tween 轉動展間，地板倒影用自訂 shader",
+    "source": "c81062b1",
+    "status": "machine"
+  },
+  "project.Pardonomics": {
+    "text": "白宮赦免火雞對上感恩節後的股市：只用可查證的公開資料做成的一套趣味指標",
+    "source": "aad650d0",
+    "status": "machine"
+  },
+  "project.Pardonomics.tech": {
+    "text": "Python 管線把官方來源轉成 JSON；資料更新要每項檢查都通過才會發布",
+    "source": "4d391414",
     "status": "machine"
   },
   "piece.anthology": {

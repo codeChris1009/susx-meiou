@@ -513,6 +513,21 @@
     "source": "daee7606",
     "status": "machine"
   },
+  "projects.summary": {
+    "text": "Résumé",
+    "source": "8e76a94a",
+    "status": "machine"
+  },
+  "projects.technical": {
+    "text": "Technique",
+    "source": "e851504f",
+    "status": "machine"
+  },
+  "projects.faces": {
+    "text": "Affichage de la carte {title}",
+    "source": "e2f2c0a2",
+    "status": "machine"
+  },
   "table.no": { "text": "N°", "source": "1ea442a1", "status": "machine" },
   "table.project": {
     "text": "Projet",
@@ -835,9 +850,19 @@
     "source": "dd571c9a",
     "status": "machine"
   },
+  "project.fovea.tech": {
+    "text": "Les pages sont générées à l'avance depuis le contenu en D1 ; seule la feuille qui tourne est dessinée en WebGL, les autres restent du vrai texte",
+    "source": "6b2ca859",
+    "status": "machine"
+  },
   "project.yi-64": {
     "text": "Une archive post-humaine du Yi King : huit trigrammes et soixante-quatre hexagrammes, reconstruits en formes de vie machiniques par les intelligences qui ont survécu à leurs auteurs.",
     "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.yi-64.tech": {
+    "text": "Le serveur tire l'hexagramme et le scelle dans un jeton signé : le navigateur ne peut pas choisir le sien",
+    "source": "0f8393ce",
     "status": "machine"
   },
   "project.pokemon-ash": {
@@ -845,9 +870,19 @@
     "source": "97bc7987",
     "status": "machine"
   },
+  "project.pokemon-ash.tech": {
+    "text": "Le back-end détient les contrats, le pipeline et une API en lecture seule ; la CI bloque tout fichier trop gros pour être déployé",
+    "source": "a57135e0",
+    "status": "machine"
+  },
   "project.pokemon-rivals": {
     "text": "Les dossiers à la première personne de quinze rivaux légendaires et des Huit Maîtres, en dix dimensions chacun, mis en scène avec la pression d’un combat de boss : un monde d’orage en WebGPU, des arènes générées par IA et des transitions de rencontre cinématographiques.",
     "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-rivals.tech": {
+    "text": "Un seul jeu de contrats Pydantic sert le pipeline et l'API, et génère les types TypeScript",
+    "source": "a9ac758f",
     "status": "machine"
   },
   "project.pokemon-gym-leaders": {
@@ -855,9 +890,19 @@
     "source": "da6fe868",
     "status": "machine"
   },
+  "project.pokemon-gym-leaders.tech": {
+    "text": "La recherche est reprise telle quelle, vérifiée par SHA-256, sur un monde WebGPU qui reste en vie d'une page à l'autre",
+    "source": "e63ac4ca",
+    "status": "machine"
+  },
   "project.pokemon-girl-friends": {
     "text": "D’un vélo grillé par la foudre à un ruban coupé en deux, une promesse de check, le rugissement de dragon d’une championne, des cheveux coupés en guise de serment et une confession qui affronte de vieilles blessures, six compagnes répondent à une seule question : en voyageant aux côtés d’un garçon qui aura toujours dix ans, nous sommes devenues celles dont nous sommes le plus fières.",
     "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends.tech": {
+    "text": "Les shaders sont compilés avant qu'un objet n'apparaisse, sans à-coup entre les chapitres ; la résolution ne baisse que si les images traînent",
+    "source": "81435f27",
     "status": "machine"
   },
   "project.pokemon-anti-org": {
@@ -865,9 +910,19 @@
     "source": "23e68460",
     "status": "machine"
   },
+  "project.pokemon-anti-org.tech": {
+    "text": "Une scène d'un seul écran qui ne défile pas : une carte 3D, l'argumentaire et les graphiques de part et d'autre, toutes les tailles issues de design tokens",
+    "source": "0d3d1afe",
+    "status": "machine"
+  },
   "project.React-TodoList0": {
     "text": "Mon premier projet React : une liste de tâches au style néon",
     "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.React-TodoList0.tech": {
+    "text": "Un composant parent garde la liste dans son état et la transmet ; rien n'est enregistré, un rechargement repart de zéro",
+    "source": "3efc5b69",
     "status": "machine"
   },
   "project.demoIndieBookstore": {
@@ -875,14 +930,39 @@
     "source": "aa9e0474",
     "status": "machine"
   },
+  "project.demoIndieBookstore.tech": {
+    "text": "Ni framework ni build : CSS grid, media queries et un IntersectionObserver pour l'en-tête fixe",
+    "source": "ee83f4f4",
+    "status": "machine"
+  },
   "project.Py-Bookshelf0": {
     "text": "Une bibliothèque au style néon : ajouter des livres et les lister",
     "source": "39195974",
     "status": "machine"
   },
+  "project.Py-Bookshelf0.tech": {
+    "text": "La page React appelle un service FastAPI avec des modèles Pydantic ; les livres restent en mémoire et disparaissent au redémarrage",
+    "source": "d4e19148",
+    "status": "machine"
+  },
   "project.demo-3js-Gallery0": {
     "text": "Une galerie d’art en 3D construite avec Three.js",
     "source": "7332e911",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0.tech": {
+    "text": "three.js seul : des toiles en cercle, les flèches détectées par raycasting, un tween pour tourner et un sol miroir en shader",
+    "source": "c81062b1",
+    "status": "machine"
+  },
+  "project.Pardonomics": {
+    "text": "La grâce de la dinde à la Maison-Blanche face à la Bourse après Thanksgiving : des indicateurs pour rire, tirés uniquement de données publiques vérifiables",
+    "source": "aad650d0",
+    "status": "machine"
+  },
+  "project.Pardonomics.tech": {
+    "text": "Un pipeline Python transforme des sources officielles en JSON, et une mise à jour ne publie rien tant qu'un contrôle échoue",
+    "source": "4d391414",
     "status": "machine"
   },
   "piece.anthology": {

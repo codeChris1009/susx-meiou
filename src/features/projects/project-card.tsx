@@ -8,6 +8,7 @@ import { useReveal } from "@/hooks/use-reveal"
 import { useI18n } from "@/i18n/i18n"
 import { SHOT } from "@/lib/assets"
 import { cn } from "@/lib/utils"
+import { CardFaces } from "./card-faces"
 import { HOST_LABEL, type Entry } from "./collection"
 import { displayUrl, pad } from "@/lib/format"
 
@@ -48,6 +49,26 @@ export function ProjectCard({
   const study = caseOf(project.repo)
   const feature = variant === "feature"
   const compact = variant === "compact"
+  // The large cards say how the site is built too; a project the sync has only just found has no text for it yet
+  const { tech, stack } = project
+  const faced = !compact && Boolean(tech && stack)
+  const description = project.description && (
+    <p
+      className={cn(
+        "prose-cjk text-pretty text-muted-foreground",
+        compact
+          ? "line-clamp-2 text-xs"
+          : feature
+            ? "line-clamp-4 text-lede"
+            : // beside a technical face, a third line fills the room that face takes anyway
+              faced
+              ? "line-clamp-3 text-sm"
+              : "line-clamp-2 text-sm"
+      )}
+    >
+      {project.description}
+    </p>
+  )
 
   return (
     <article
@@ -134,19 +155,12 @@ export function ProjectCard({
           </a>
         </h3>
 
-        {project.description && (
-          <p
-            className={cn(
-              "prose-cjk text-pretty text-muted-foreground",
-              compact
-                ? "line-clamp-2 text-xs"
-                : feature
-                  ? "line-clamp-4 text-lede"
-                  : "line-clamp-2 text-sm"
-            )}
-          >
-            {project.description}
-          </p>
+        {faced && tech && stack ? (
+          <CardFaces title={project.title} stack={stack} tech={tech}>
+            {description}
+          </CardFaces>
+        ) : (
+          description
         )}
         {feature && (
           // The whole card is the link (the stretched title); this only says so, in the space a short description leaves
