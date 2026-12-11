@@ -200,7 +200,7 @@ export const CASES: readonly CaseStudy[] = [
     architecture: [
       {
         id: "pages",
-        nodes: ["Next.js 14", "Static export", "GitHub Pages", "FastAPI"],
+        nodes: ["Next.js 15", "Static export", "GitHub Pages", "FastAPI"],
       },
       { id: "edge", nodes: ["Next.js 16", "Workers static assets", "Hono"] },
       {

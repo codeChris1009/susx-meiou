@@ -1630,8 +1630,8 @@
     "status": "machine"
   },
   "case.pokemon.overview.body": {
-    "text": "Jede Website zeigt ein Recherche-Archiv, das nach zehn festen Dimensionen geschrieben ist, als 3D-Bühne statt als Liste von Seiten. Die ersten beiden, zu den Schurkenorganisationen und den Heldinnen, sind Next.js 14 und React 18, nach GitHub Pages exportiert, mit einer FastAPI-Daten-API auf Cloudflare Python Workers. Die Arenaleiter-Website wechselte zu Next.js 16, React 19 und Cloudflare Workers Static Assets, mit einer Hono-API. Die Rivalen-Website wurde ein Monorepo: eine Python-Pipeline, Pydantic-Verträge, die sie mit der API teilt, generierte TypeScript-Typen und eine dauerhafte WebGPU-Welt. Die Ash-Website teilte sich in Frontend und Backend, das Backend mit den Verträgen, der Pipeline und einer reinen Lese-API.",
-    "source": "5681bf9a",
+    "text": "Jede Website zeigt ein Recherche-Archiv, das nach zehn festen Dimensionen geschrieben ist, als 3D-Bühne statt als Liste von Seiten. Die ersten beiden, zu den Schurkenorganisationen und den Heldinnen, begannen mit Next.js 14 und React 18, wechselten im Dezember 2026 zu Next.js 15 und React 19 und werden nach GitHub Pages exportiert, mit einer FastAPI-Daten-API auf Cloudflare Python Workers. Die Arenaleiter-Website wechselte zu Next.js 16, React 19 und Cloudflare Workers Static Assets, mit einer Hono-API. Die Rivalen-Website wurde ein Monorepo: eine Python-Pipeline, Pydantic-Verträge, die sie mit der API teilt, generierte TypeScript-Typen und eine dauerhafte WebGPU-Welt. Die Ash-Website teilte sich in Frontend und Backend, das Backend mit den Verträgen, der Pipeline und einer reinen Lese-API.",
+    "source": "7759b372",
     "status": "machine"
   },
   "case.pokemon.overview.notes": {

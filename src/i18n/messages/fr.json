@@ -1626,8 +1626,8 @@
     "status": "machine"
   },
   "case.pokemon.overview.body": {
-    "text": "Chaque site présente une archive de recherche rédigée selon dix dimensions fixes, sous forme de scène 3D plutôt que de liste de pages. Les deux premiers, sur les organisations criminelles et les héroïnes, sont en Next.js 14 et React 18 exportés sur GitHub Pages, avec une API de données FastAPI sur Cloudflare Python Workers. Le site des champions d'arène est passé à Next.js 16, React 19 et aux fichiers statiques de Cloudflare Workers, avec une API Hono. Le site des rivaux est devenu un monorepo : un pipeline Python, des contrats Pydantic partagés avec l'API, des types TypeScript générés et un monde WebGPU persistant. Le site de Sacha s'est scindé en frontend et backend, le backend portant les contrats, le pipeline et une API en lecture seule.",
-    "source": "5681bf9a",
+    "text": "Chaque site présente une archive de recherche rédigée selon dix dimensions fixes, sous forme de scène 3D plutôt que de liste de pages. Les deux premiers, sur les organisations criminelles et les héroïnes, ont débuté en Next.js 14 et React 18, sont passés à Next.js 15 et React 19 en décembre 2026, et sont exportés sur GitHub Pages, avec une API de données FastAPI sur Cloudflare Python Workers. Le site des champions d'arène est passé à Next.js 16, React 19 et aux fichiers statiques de Cloudflare Workers, avec une API Hono. Le site des rivaux est devenu un monorepo : un pipeline Python, des contrats Pydantic partagés avec l'API, des types TypeScript générés et un monde WebGPU persistant. Le site de Sacha s'est scindé en frontend et backend, le backend portant les contrats, le pipeline et une API en lecture seule.",
+    "source": "7759b372",
     "status": "machine"
   },
   "case.pokemon.overview.notes": {

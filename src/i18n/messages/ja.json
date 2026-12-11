@@ -1566,8 +1566,8 @@
     "status": "machine"
   },
   "case.pokemon.overview.body": {
-    "text": "各サイトは、決まった十の観点で書かれた調査アーカイブを、ページの羅列ではなく 3D の舞台として見せる；最初の二つ、悪の組織とヒロインは Next.js 14 と React 18 を GitHub Pages に書き出し、データ API は Cloudflare Python Workers 上の FastAPI；ジムリーダーのサイトは Next.js 16、React 19、Cloudflare Workers の静的アセットに移り、API は Hono；ライバルのサイトは monorepo になった：Python のパイプライン、API と共有する Pydantic の契約、生成される TypeScript の型、常駐する WebGPU の世界；サトシのサイトはフロントエンドとバックエンドに分かれ、バックエンドに契約、パイプライン、読み取り専用の API を置いた",
-    "source": "5681bf9a",
+    "text": "各サイトは、決まった十の観点で書かれた調査アーカイブを、ページの羅列ではなく 3D の舞台として見せる；最初の二つ、悪の組織とヒロインは Next.js 14 と React 18 で始まり、2026 年 12 月に Next.js 15 と React 19 へ移り、GitHub Pages に書き出し、データ API は Cloudflare Python Workers 上の FastAPI；ジムリーダーのサイトは Next.js 16、React 19、Cloudflare Workers の静的アセットに移り、API は Hono；ライバルのサイトは monorepo になった：Python のパイプライン、API と共有する Pydantic の契約、生成される TypeScript の型、常駐する WebGPU の世界；サトシのサイトはフロントエンドとバックエンドに分かれ、バックエンドに契約、パイプライン、読み取り専用の API を置いた",
+    "source": "7759b372",
     "status": "machine"
   },
   "case.pokemon.overview.notes": {

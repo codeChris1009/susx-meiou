@@ -1562,8 +1562,8 @@
     "status": "machine"
   },
   "case.pokemon.overview.body": {
-    "text": "每個網站呈現一份以固定十大維度寫成的考據檔案庫，形式是 3D 舞台而不是一串頁面；前兩個，反派組織與女主角，是 Next.js 14 與 React 18 匯出到 GitHub Pages，資料 API 是 Cloudflare Python Workers 上的 FastAPI；道館館主網站改用 Next.js 16、React 19 與 Cloudflare Workers 靜態資產，API 用 Hono；宿敵網站變成 monorepo：Python pipeline、與 API 共用的 Pydantic 契約、產生出來的 TypeScript 型別，以及常駐的 WebGPU 世界；小智網站拆成前端與後端，後端放契約、pipeline 與唯讀 API",
-    "source": "5681bf9a",
+    "text": "每個網站呈現一份以固定十大維度寫成的考據檔案庫，形式是 3D 舞台而不是一串頁面；前兩個，反派組織與女主角，起初是 Next.js 14 與 React 18，2026 年 12 月升到 Next.js 15 與 React 19，匯出到 GitHub Pages，資料 API 是 Cloudflare Python Workers 上的 FastAPI；道館館主網站改用 Next.js 16、React 19 與 Cloudflare Workers 靜態資產，API 用 Hono；宿敵網站變成 monorepo：Python pipeline、與 API 共用的 Pydantic 契約、產生出來的 TypeScript 型別，以及常駐的 WebGPU 世界；小智網站拆成前端與後端，後端放契約、pipeline 與唯讀 API",
+    "source": "7759b372",
     "status": "machine"
   },
   "case.pokemon.overview.notes": {
