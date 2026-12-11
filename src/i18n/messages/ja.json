@@ -473,6 +473,21 @@
     "source": "daee7606",
     "status": "machine"
   },
+  "projects.summary": {
+    "text": "概要",
+    "source": "8e76a94a",
+    "status": "machine"
+  },
+  "projects.technical": {
+    "text": "技術",
+    "source": "e851504f",
+    "status": "machine"
+  },
+  "projects.faces": {
+    "text": "{title} の表示切り替え",
+    "source": "e2f2c0a2",
+    "status": "machine"
+  },
   "table.no": { "text": "No", "source": "1ea442a1", "status": "machine" },
   "table.project": {
     "text": "プロジェクト",
@@ -783,9 +798,19 @@
     "source": "dd571c9a",
     "status": "machine"
   },
+  "project.fovea.tech": {
+    "text": "ページは D1 の内容から事前に生成し、めくっている一枚だけを WebGL で描くので、静止したページは本物のテキストのまま",
+    "source": "6b2ca859",
+    "status": "machine"
+  },
   "project.yi-64": {
     "text": "易経のポストヒューマン・アーカイブ：八卦と六十四卦を、作者より長く生き延びた知性が機械の生命体として再構築",
     "source": "923f3e56",
+    "status": "machine"
+  },
+  "project.yi-64.tech": {
+    "text": "卦はサーバーが立てて署名付きトークンに封じるので、ブラウザは好きな卦を選べない",
+    "source": "0f8393ce",
     "status": "machine"
   },
   "project.pokemon-ash": {
@@ -793,9 +818,19 @@
     "source": "97bc7987",
     "status": "machine"
   },
+  "project.pokemon-ash.tech": {
+    "text": "バックエンドがデータ契約、パイプライン、読み取り専用 API を持ち、CI は大きすぎて配備できないファイルを止める",
+    "source": "a57135e0",
+    "status": "machine"
+  },
   "project.pokemon-rivals": {
     "text": "十五人の伝説のライバルとマスターズエイトを一人称で十の次元から描くファイル、ボス戦の緊張感で再構成：WebGPU の嵐の世界、AI が生成したスタジアム、映画のような遭遇演出",
     "source": "3003d70f",
+    "status": "machine"
+  },
+  "project.pokemon-rivals.tech": {
+    "text": "一組の Pydantic 契約をパイプラインと API が共有し、TypeScript の型もそこから生成する",
+    "source": "a9ac758f",
     "status": "machine"
   },
   "project.pokemon-gym-leaders": {
@@ -803,9 +838,19 @@
     "source": "da6fe868",
     "status": "machine"
   },
+  "project.pokemon-gym-leaders.tech": {
+    "text": "調査内容は SHA-256 で照合してそのまま取り込み、背後の WebGPU の世界はページを移っても作り直さない",
+    "source": "e63ac4ca",
+    "status": "machine"
+  },
   "project.pokemon-girl-friends": {
     "text": "雷で焦げた自転車から、二つに切ったリボン、約束のハイタッチ、チャンピオンの竜の咆哮、誓いの断髪、古傷と向き合う告白まで、六人の仲間がひとつの問いに答える：永遠に十歳の少年と旅をして、私たちは誇れる自分になった",
     "source": "1163a56a",
+    "status": "machine"
+  },
+  "project.pokemon-girl-friends.tech": {
+    "text": "物体が現れる前にシェーダーをコンパイルするので章の切り替えで引っかからず、解像度はコマ落ちした時だけ下げる",
+    "source": "81435f27",
     "status": "machine"
   },
   "project.pokemon-anti-org": {
@@ -813,9 +858,19 @@
     "source": "23e68460",
     "status": "machine"
   },
+  "project.pokemon-anti-org.tech": {
+    "text": "縦にスクロールしない一画面の舞台：中央に 3D カード、両側に論考とグラフ、寸法はすべてデザイントークンから",
+    "source": "0d3d1afe",
+    "status": "machine"
+  },
   "project.React-TodoList0": {
     "text": "初めての React プロジェクト：ネオン風の ToDo リスト",
     "source": "d75960bc",
+    "status": "machine"
+  },
+  "project.React-TodoList0.tech": {
+    "text": "一つの親コンポーネントがリストを state で持って下へ渡す；保存はしないので再読み込みで最初に戻る",
+    "source": "3efc5b69",
     "status": "machine"
   },
   "project.demoIndieBookstore": {
@@ -823,14 +878,39 @@
     "source": "aa9e0474",
     "status": "machine"
   },
+  "project.demoIndieBookstore.tech": {
+    "text": "フレームワークもビルドもなし：CSS grid、media query、固定ヘッダー用の IntersectionObserver",
+    "source": "ee83f4f4",
+    "status": "machine"
+  },
   "project.Py-Bookshelf0": {
     "text": "ネオン風の本棚：本を追加して一覧表示",
     "source": "39195974",
     "status": "machine"
   },
+  "project.Py-Bookshelf0.tech": {
+    "text": "React のページが Pydantic モデルを持つ FastAPI サービスを呼ぶ；本はメモリ上にあり、再起動で消える",
+    "source": "d4e19148",
+    "status": "machine"
+  },
   "project.demo-3js-Gallery0": {
     "text": "Three.js で作った 3D アートギャラリー",
     "source": "7332e911",
+    "status": "machine"
+  },
+  "project.demo-3js-Gallery0.tech": {
+    "text": "素の three.js：絵を円周に並べ、矢印はレイキャストで判定し、tween で回し、床の鏡面は自作シェーダー",
+    "source": "c81062b1",
+    "status": "machine"
+  },
+  "project.Pardonomics": {
+    "text": "ホワイトハウスの七面鳥の恩赦と感謝祭後の株式市場：検証できる公開データだけで作った遊びの指標",
+    "source": "aad650d0",
+    "status": "machine"
+  },
+  "project.Pardonomics.tech": {
+    "text": "Python のパイプラインが公的な情報源を JSON に変換し、データ更新はすべての検査に通らなければ何も公開しない",
+    "source": "4d391414",
     "status": "machine"
   },
   "piece.anthology": {

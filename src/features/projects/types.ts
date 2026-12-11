@@ -35,6 +35,8 @@ export interface ProjectOverride {
   /** Shorter display name than the site's <title> */
   title?: string
   description?: string
+  /** Tools it is built with, proper names; goes with the message `project.<repo>.tech` */
+  stack?: readonly string[]
 }
 
 /** Hand-written choices layered over what the sync finds */
@@ -50,4 +52,8 @@ export interface Curation {
 export interface Project extends SyncedProject {
   /** Where the site's picture is served, null until `pnpm shots` has taken one */
   shot: string | null
+  /** From curation.ts */
+  stack?: readonly string[]
+  /** How it is built, in the page's language: the page sets it from `project.<repo>.tech` */
+  tech?: string
 }

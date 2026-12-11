@@ -11,8 +11,12 @@ import { Confirm, Trouble } from "./parts"
 import { patternsOf, pick, plain } from "./pick"
 import type { Typing } from "./use-drafts"
 
-/** The admin mode's own interface, which a click in the edit mode leaves to itself */
-const ADMIN_UI = ".admin-bar, .admin-dialog, .admin-editor"
+/**
+ * What a click in the edit mode leaves to itself: the admin mode's own interface, and the other choice of a switch,
+ * which still switches, so that what it shows can be edited too
+ */
+const LEFT_ALONE =
+  ".admin-bar, .admin-dialog, .admin-editor, .segmented-item[aria-pressed='false']"
 
 /** The most keys a search lists */
 const LISTED = 40
@@ -60,7 +64,7 @@ export function EditMode({
     root.dataset.adminEditing = ""
     const onClick = (event: MouseEvent) => {
       const { target } = event
-      if (!(target instanceof Element) || target.closest(ADMIN_UI)) return
+      if (!(target instanceof Element) || target.closest(LEFT_ALONE)) return
       // The click picks text: a link does not open and a button does not press
       event.preventDefault()
       event.stopPropagation()
