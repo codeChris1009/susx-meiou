@@ -1618,8 +1618,8 @@
     "status": "machine"
   },
   "case.pokemon.overview.body": {
-    "text": "Ogni sito presenta un archivio di ricerca scritto secondo dieci dimensioni fisse, come una scena 3D anziché un elenco di pagine. I primi due, sulle organizzazioni malvagie e sulle eroine, sono Next.js 14 e React 18 esportati su GitHub Pages, con un'API di dati FastAPI su Cloudflare Python Workers. Il sito dei capipalestra è passato a Next.js 16, React 19 e agli asset statici di Cloudflare Workers, con un'API Hono. Il sito dei rivali è diventato un monorepo: una pipeline Python, contratti Pydantic condivisi con l'API, tipi TypeScript generati e un mondo WebGPU persistente. Il sito di Ash si è diviso in frontend e backend, con il backend che contiene i contratti, la pipeline e un'API di sola lettura.",
-    "source": "5681bf9a",
+    "text": "Ogni sito presenta un archivio di ricerca scritto secondo dieci dimensioni fisse, come una scena 3D anziché un elenco di pagine. I primi due, sulle organizzazioni malvagie e sulle eroine, sono nati con Next.js 14 e React 18, sono passati a Next.js 15 e React 19 nel dicembre 2026 e vengono esportati su GitHub Pages, con un'API di dati FastAPI su Cloudflare Python Workers. Il sito dei capipalestra è passato a Next.js 16, React 19 e agli asset statici di Cloudflare Workers, con un'API Hono. Il sito dei rivali è diventato un monorepo: una pipeline Python, contratti Pydantic condivisi con l'API, tipi TypeScript generati e un mondo WebGPU persistente. Il sito di Ash si è diviso in frontend e backend, con il backend che contiene i contratti, la pipeline e un'API di sola lettura.",
+    "source": "7759b372",
     "status": "machine"
   },
   "case.pokemon.overview.notes": {

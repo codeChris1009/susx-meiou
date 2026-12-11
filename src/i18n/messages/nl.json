@@ -1622,8 +1622,8 @@
     "status": "machine"
   },
   "case.pokemon.overview.body": {
-    "text": "Elke site toont een onderzoeksarchief dat volgens tien vaste dimensies is geschreven, als 3D-podium in plaats van een rij pagina's. De eerste twee, over de schurkenorganisaties en de heldinnen, zijn Next.js 14 en React 18, geëxporteerd naar GitHub Pages, met een FastAPI-data-API op Cloudflare Python Workers. De gymleiderssite stapte over op Next.js 16, React 19 en Cloudflare Workers static assets, met een Hono-API. De rivalensite werd een monorepo: een Python-pipeline, Pydantic-contracten die met de API gedeeld worden, gegenereerde TypeScript-types en een blijvende WebGPU-wereld. De Ash-site splitste zich in een frontend en een backend, met in de backend de contracten, de pipeline en een alleen-lezen-API.",
-    "source": "5681bf9a",
+    "text": "Elke site toont een onderzoeksarchief dat volgens tien vaste dimensies is geschreven, als 3D-podium in plaats van een rij pagina's. De eerste twee, over de schurkenorganisaties en de heldinnen, begonnen op Next.js 14 en React 18, stapten in december 2026 over op Next.js 15 en React 19 en worden geëxporteerd naar GitHub Pages, met een FastAPI-data-API op Cloudflare Python Workers. De gymleiderssite stapte over op Next.js 16, React 19 en Cloudflare Workers static assets, met een Hono-API. De rivalensite werd een monorepo: een Python-pipeline, Pydantic-contracten die met de API gedeeld worden, gegenereerde TypeScript-types en een blijvende WebGPU-wereld. De Ash-site splitste zich in een frontend en een backend, met in de backend de contracten, de pipeline en een alleen-lezen-API.",
+    "source": "7759b372",
     "status": "machine"
   },
   "case.pokemon.overview.notes": {

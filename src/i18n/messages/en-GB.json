@@ -1562,8 +1562,8 @@
     "status": "machine"
   },
   "case.pokemon.overview.body": {
-    "text": "Each site presents a research archive written in a fixed set of ten dimensions, as a 3D stage rather than a list of pages. The first two, on the villain organisations and the heroines, are Next.js 14 and React 18 exported to GitHub Pages, with a FastAPI data API on Cloudflare Python Workers. The gym leaders site moved to Next.js 16, React 19 and Cloudflare Workers static assets, with a Hono API. The rivals site became a monorepo: a Python pipeline, Pydantic contracts shared with the API, generated TypeScript types, and a persistent WebGPU world. The Ash site split into a frontend and a backend, the backend holding the contracts, the pipeline and a read-only API.",
-    "source": "5681bf9a",
+    "text": "Each site presents a research archive written in a fixed set of ten dimensions, as a 3D stage rather than a list of pages. The first two, on the villain organisations and the heroines, began on Next.js 14 and React 18, moved to Next.js 15 and React 19 in December 2026, and are exported to GitHub Pages, with a FastAPI data API on Cloudflare Python Workers. The gym leaders site moved to Next.js 16, React 19 and Cloudflare Workers static assets, with a Hono API. The rivals site became a monorepo: a Python pipeline, Pydantic contracts shared with the API, generated TypeScript types, and a persistent WebGPU world. The Ash site split into a frontend and a backend, the backend holding the contracts, the pipeline and a read-only API.",
+    "source": "7759b372",
     "status": "machine"
   },
   "case.pokemon.overview.notes": {
