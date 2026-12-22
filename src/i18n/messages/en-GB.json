@@ -640,8 +640,8 @@
     "status": "machine"
   },
   "consent.text": {
-    "text": "May this site record your visit? It notes which works you open and the network you come from, with no cookies and no IP address.",
-    "source": "4a4968a3",
+    "text": "May Alan Su record this visit, to learn whether applications are read and which works interest people? It notes the pages and works you open and for how long, CV downloads and slide shows, your network's name, country and browser language, and, through a link he sent, which application it was. No cookies, no IP address kept. You can withdraw at any time in the privacy notice.",
+    "source": "746df690",
     "status": "machine"
   },
   "consent.details": {
@@ -680,8 +680,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "No cookies, no IP addresses. Only if you allow it, a visit records which works you open, and the name of the network you came from.",
-    "source": "ff6001f1",
+    "text": "No cookies, no IP addresses kept. Only if you allow it, a visit records what you open and for how long, and your network, country and language. From the European Economic Area nothing is recorded.",
+    "source": "b6be15e0",
     "status": "machine"
   },
   "privacy.open": {
@@ -697,6 +697,16 @@
   "privacy.updated": {
     "text": "Last updated {date}",
     "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.controller.heading": {
+    "text": "Who is responsible",
+    "source": "78263442",
+    "status": "machine"
+  },
+  "privacy.controller.p1": {
+    "text": "Alan Su, a developer in Taipei, runs this site and decides what it records. To ask about your data, or to use your rights, write through the contact form.",
+    "source": "f700e7da",
     "status": "machine"
   },
   "privacy.records.heading": {
@@ -725,8 +735,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "No cookies. Your browser keeps at most two things, each only once you choose it: the light or dark theme, and your answer to whether visits may be recorded. Neither is sent anywhere. A visit is a random number the page makes when it loads and forgets when you leave, so two visits cannot be linked to each other or to you.",
-    "source": "a9526f79",
+    "text": "No cookies. Your browser keeps at most two things, each only once you choose it: the light or dark theme, and your answer to whether visits may be recorded. Neither is sent anywhere. A visit is a random number the page makes when it loads and forgets when you leave, so the site cannot tell that two visits were yours. The exception is a link Alan sent you: visits that arrive through it are filed under that link, and so under the application it went with.",
+    "source": "2e02d85b",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -774,6 +784,26 @@
     "source": "2392b486",
     "status": "machine"
   },
+  "privacy.no.p2": {
+    "text": "Visits from the European Economic Area are not recorded at all: the page asks nothing and sends nothing, and the API discards what arrives from there. The same holds when the country cannot be told.",
+    "source": "396132bc",
+    "status": "machine"
+  },
+  "privacy.rights.heading": {
+    "text": "On what grounds, and your rights",
+    "source": "a80edf0a",
+    "status": "machine"
+  },
+  "privacy.rights.p1": {
+    "text": "A visit is recorded only with your consent, which you can withdraw at any time. A message is handled because you asked for a reply, and Turnstile keeps bots out of the form; both rest on legitimate interests.",
+    "source": "d1211c06",
+    "status": "machine"
+  },
+  "privacy.rights.p2": {
+    "text": "You can ask for a copy of your data, have it corrected, deleted or restricted, object to its use, or have it handed to you, and you can complain to your data protection authority. A visit carries no name, so Alan can find yours only if it came through a link he sent you.",
+    "source": "b5ca62af",
+    "status": "machine"
+  },
   "privacy.who.heading": {
     "text": "Who sees it",
     "source": "957e5066",
@@ -787,6 +817,11 @@
   "privacy.who.p2": {
     "text": "When a link Alan sent is opened for the first time, a short note in Discord, a chat service, tells him the link's name, the network's organisation and the country. A message from the contact form is announced there by its number and language only.",
     "source": "52f3d664",
+    "status": "machine"
+  },
+  "privacy.who.p3": {
+    "text": "Cloudflare and Discord are US companies. The site's database is in Cloudflare's Asia-Pacific region, outside the European Economic Area; Cloudflare's data processing terms include the EU's standard contractual clauses. Cloudflare also uses Turnstile's signals on its own account, to get better at telling bots apart.",
+    "source": "3f8bcd7d",
     "status": "machine"
   },
   "project.fovea": {

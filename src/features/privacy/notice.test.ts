@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import contact from "../../../api/src/meiou/features/contact/service.py?raw"
+import router from "../../../api/src/meiou/features/tracking/router.py?raw"
 import service from "../../../api/src/meiou/features/tracking/service.py?raw"
 import notify from "../../../api/src/meiou/kernel/notify.py?raw"
 import beacon from "../tracking/beacon.ts?raw"
@@ -92,6 +93,21 @@ describe("the privacy notice", () => {
       expect(text("consent.agree"), tag).not.toBe("")
       expect(text("privacy.no.p1"), tag).toContain(text("consent.agree"))
     }
+  })
+
+  it("says who is asking, in the banner and in the notice", () => {
+    for (const [tag, text] of texts) {
+      expect(text("consent.text"), tag).toContain("Alan Su")
+      expect(text("privacy.controller.p1"), tag).toContain("Alan Su")
+    }
+  })
+
+  it("says nothing is recorded from the EEA, as the beacon and the API have it", () => {
+    expect(beacon).toContain("recordable()")
+    expect(router).toContain("if not recordable(edge.country):")
+
+    for (const [tag, text] of texts)
+      expect(text("privacy.no.p2"), tag).not.toBe("")
   })
 
   it("names the one thing the admin mode keeps in Alan's tab", () => {

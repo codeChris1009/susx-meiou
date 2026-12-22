@@ -644,8 +644,8 @@
     "status": "machine"
   },
   "consent.text": {
-    "text": "今回の訪問を記録してもよいですか？記録するのは開いた作品と接続元ネットワークの名前で、Cookie も IP アドレスも使いません",
-    "source": "4a4968a3",
+    "text": "Alan Su がこの訪問を記録してもよいですか？応募が読まれたか、どの作品が関心を集めたかを知るためです：開いたページや作品とその時間、CV のダウンロードとスライドの開始、ネットワークの名前、国、ブラウザの言語、彼が送ったリンクから来た場合はどの応募かを記録します；Cookie は使わず、IP アドレスは保存しません；同意はプライバシーの通知でいつでも撤回できます",
+    "source": "746df690",
     "status": "machine"
   },
   "consent.details": {
@@ -684,8 +684,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Cookie も IP アドレスも使いません；許可した場合にだけ、開いた作品と接続元ネットワークの名前を記録します",
-    "source": "ff6001f1",
+    "text": "Cookie は使わず、IP アドレスは保存しません；許可した場合にだけ、開いたものと時間、ネットワーク、国、言語を記録します；欧州経済領域（EEA）からの訪問は何も記録しません",
+    "source": "b6be15e0",
     "status": "machine"
   },
   "privacy.open": {
@@ -701,6 +701,16 @@
   "privacy.updated": {
     "text": "最終更新 {date}",
     "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.controller.heading": {
+    "text": "管理者",
+    "source": "78263442",
+    "status": "machine"
+  },
+  "privacy.controller.p1": {
+    "text": "台北の開発者 Alan Su がこのサイトを運営し、何を記録するかを決めています；ご自身のデータについての質問や権利の行使は、お問い合わせフォームからご連絡ください",
+    "source": "f700e7da",
     "status": "machine"
   },
   "privacy.records.heading": {
@@ -729,8 +739,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Cookie は使いません；ブラウザに残るのは、あなたが選んだライトかダークのテーマと、訪問を記録してよいかの回答の二つまでで、どちらも外へは送られません：訪問はページの読み込み時に生まれ、離れると忘れられる乱数にすぎないため、二つの訪問を互いに、あるいはあなたに結びつけることはできません",
-    "source": "a9526f79",
+    "text": "Cookie は使いません；ブラウザに残るのは、あなたが選んだライトかダークのテーマと、訪問を記録してよいかの回答の二つまでで、どちらも外へは送られません：訪問はページの読み込み時に生まれ、離れると忘れられる乱数にすぎないため、二つの訪問があなたのものだとはサイトに分かりません；例外は Alan があなたに送ったリンクで、そこから来た訪問はそのリンクに、つまりリンクを添えた応募にまとめられます",
+    "source": "2e02d85b",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -778,6 +788,26 @@
     "source": "2392b486",
     "status": "machine"
   },
+  "privacy.no.p2": {
+    "text": "欧州経済領域（EEA）からの訪問は一切記録しません：ページは尋ねることも送ることもせず、API はそこから届いたものを破棄します；国が判別できない場合も同じです",
+    "source": "396132bc",
+    "status": "machine"
+  },
+  "privacy.rights.heading": {
+    "text": "根拠とあなたの権利",
+    "source": "a80edf0a",
+    "status": "machine"
+  },
+  "privacy.rights.p1": {
+    "text": "訪問はあなたの同意がある場合にのみ記録し、同意はいつでも撤回できます；メッセージは返信の依頼に応えるために扱い、Turnstile はフォームをボットから守るためのもので、いずれも正当な利益に基づきます",
+    "source": "d1211c06",
+    "status": "machine"
+  },
+  "privacy.rights.p2": {
+    "text": "データの写し、訂正、削除、利用の制限、データの受け取りを求めたり、利用に異議を述べたりでき、データ保護当局に苦情を申し立てることもできます；訪問には名前がないため、Alan があなたの訪問を特定できるのは、彼が送ったリンクから来た場合だけです",
+    "source": "b5ca62af",
+    "status": "machine"
+  },
   "privacy.who.heading": {
     "text": "誰が見るか",
     "source": "957e5066",
@@ -791,6 +821,11 @@
   "privacy.who.p2": {
     "text": "Alan が送ったリンクが初めて開かれると、チャットサービスの Discord に短い通知が届きます：リンクの名前、ネットワークの組織名、国です；お問い合わせフォームのメッセージは、番号と言語だけが通知されます",
     "source": "52f3d664",
+    "status": "machine"
+  },
+  "privacy.who.p3": {
+    "text": "Cloudflare と Discord は米国の会社です；サイトのデータベースは欧州経済領域の外、Cloudflare のアジア太平洋地域にあり、Cloudflare のデータ処理条件には EU の標準契約条項が含まれます；Turnstile の信号は、ボットの判別を改善するために Cloudflare 自身も利用します",
+    "source": "3f8bcd7d",
     "status": "machine"
   },
   "project.fovea": {
