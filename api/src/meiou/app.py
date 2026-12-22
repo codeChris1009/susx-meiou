@@ -21,6 +21,7 @@ PRIMED: tuple[Call, ...] = (
     ("GET", f"{PREFIX}/health/ready", b""),
     ("GET", f"{PREFIX}/openapi.json", b""),
     ("GET", f"{PREFIX}/placements", b""),
+    ("GET", f"{PREFIX}/beacon/region", b""),
     (
         "POST",
         f"{PREFIX}/beacon",

@@ -58,12 +58,15 @@ describe("onSite", () => {
 
 /**
  * The beacon as a visitor's page loads it: on the published site, arriving through a tracking link. `open` goes with
- * fetch and the rest with sendBeacon; both are noted in the order they leave
+ * fetch and the rest with sendBeacon; both are noted in the order they leave. The API answers the region question with
+ * `recordable`, and has done so already unless `placed` is false
  */
 async function arrive({
   choice = null as string | null,
   dnt = false,
   held = false,
+  recordable = true,
+  placed = true,
 } = {}) {
   const sent: Record<string, unknown>[] = []
   const note = (body: unknown) =>
@@ -92,7 +95,9 @@ async function arrive({
   })
   /** Answers `open`, which a `held` one waits for */
   let answer = () => {}
-  vi.stubGlobal("fetch", (_: string, init: RequestInit) => {
+  vi.stubGlobal("fetch", (address: string, init: RequestInit) => {
+    if (address.endsWith("/api/beacon/region"))
+      return Promise.resolve(Response.json({ recordable }))
     note(init.body)
     return new Promise<Response>((resolve) => {
       answer = () => resolve(new Response(null, { status: 204 }))
@@ -103,6 +108,12 @@ async function arrive({
   vi.resetModules()
   const beacon = await import("./beacon")
   const { choose } = await import("./consent")
+  if (placed) {
+    // The banner has asked by the time a visitor can answer it
+    const region = await import("./region")
+    region.onRecordable(() => undefined)
+    await new Promise((done) => setTimeout(done))
+  }
   /** What has left the page, once everything waiting on `open` has had its turn */
   const types = async () => {
     await new Promise((done) => setTimeout(done))
@@ -190,6 +201,24 @@ describe("the beacon and the visitor's choice", () => {
     page.answer()
 
     expect(await page.types()).toEqual(["open"])
+  })
+
+  it("opens the visit when the region answers, for a visitor who agreed before", async () => {
+    const page = await arrive({ choice: "yes", placed: false })
+    page.startVisit()
+    page.trackView("case/fovea")
+
+    expect(await page.types()).toEqual(["open", "view"])
+  })
+
+  it("sends nothing from where nothing is recorded, whatever was answered before", async () => {
+    const page = await arrive({ choice: "yes", recordable: false })
+    page.startVisit()
+    page.trackView("case/fovea")()
+    page.track("download", { target: "en-US" })
+    page.choose("yes")
+
+    expect(await page.types()).toEqual([])
   })
 
   it("does not ask a browser that already said no", async () => {

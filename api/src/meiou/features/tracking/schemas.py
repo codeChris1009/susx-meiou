@@ -34,3 +34,8 @@ class Beacon(BaseModel):
     target: Annotated[str | None, Field(max_length=120, examples=["fovea"])] = None
     ms: Annotated[int | None, Field(ge=0, le=86_400_000, description="Duration, for `leave`")] = None
     locale: Annotated[str | None, Field(max_length=35, examples=["en-US"])] = None
+
+
+class Region(BaseModel):
+    recordable: bool
+    """False in the European Economic Area, and where the country cannot be told"""

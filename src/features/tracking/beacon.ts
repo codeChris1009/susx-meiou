@@ -1,12 +1,14 @@
 /**
  * The visit beacon (docs/cv-site-design.md §14): what the page tells meiou's API as a visitor moves through it.
  *
- * Nothing is sent until the visitor says yes (consent.ts), wherever they are, and what they did before saying so is
- * never sent. A visit is a random id this page makes at load and holds in memory only; a tracking link's code
- * (`?r=k3f9x2`) is read once and taken off the address bar, so a link passed on to a colleague carries no code. Do Not
- * Track and Global Privacy Control silence the beacon entirely, and so does Alan's own tab in the admin mode
- * (features/admin/flag.ts), so his checking the site is not counted; neither is asked. Nor does any address but the
- * site's own report: a local preview or dev server runs the same build, and its visits are not visitors'.
+ * Nothing is sent until the visitor says yes (consent.ts), and what they did before saying so is never sent. From the
+ * European Economic Area nothing is asked or sent at all (region.ts).
+ *
+ * A visit is a random id this page makes at load and holds in memory only; a tracking link's code (`?r=k3f9x2`) is read
+ * once and taken off the address bar, so a link passed on to a colleague carries no code. Do Not Track and Global
+ * Privacy Control silence the beacon entirely, and so does Alan's own tab in the admin mode (features/admin/flag.ts),
+ * so his checking the site is not counted; neither is asked. Nor does any address but the site's own report: a local
+ * preview or dev server runs the same build, and its visits are not visitors'.
  *
  * The API drops an event of a visit it has not seen open, so `open` goes first, with `fetch`, which tells the page when
  * it has arrived; the rest wait for that and go with `navigator.sendBeacon`. Both send text/plain, which needs no CORS
@@ -16,6 +18,7 @@ import { adminTab } from "@/features/admin/flag"
 import { site } from "@/site"
 
 import { consent, onConsent } from "./consent"
+import { onRecordable, recordable } from "./region"
 
 export type BeaconType = "open" | "view" | "leave" | "download" | "present"
 
@@ -67,7 +70,13 @@ export const askable =
 const reports = askable && onSite(location.origin)
 
 const allowed = () =>
-  reports && consent() === "yes" && "sendBeacon" in navigator
+  reports && consent() === "yes" && recordable() && "sendBeacon" in navigator
+
+/** Hear of what may let this page send: the visitor's answer, or the API's about where they are */
+function onAllowed(listener: () => void): () => void {
+  const stops = [onConsent(listener), onRecordable(listener)]
+  return () => stops.forEach((stop) => stop())
+}
 
 const endpoint = `${site.api}/api/beacon`
 
@@ -118,19 +127,20 @@ export function startVisit(): void {
       keepalive: true,
     }).then(landed, landed)
   }
-  const stop = onConsent(open)
+  const stop = onAllowed(open)
   open()
 }
 
 /** Time a work being looked at: `view` now, or once the visitor agrees, and `leave` with the time since then */
 export function trackView(target: string): () => void {
+  if (!reports) return () => undefined
   let since: number | null = null
   const look = () => {
     if (since !== null || !allowed()) return
     since = performance.now()
     track("view", { target })
   }
-  const stop = onConsent(look)
+  const stop = onAllowed(look)
   look()
   return () => {
     stop()
