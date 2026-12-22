@@ -732,8 +732,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Niente cookie, nessun indirizzo IP conservato. Solo se lo consenti, una visita registra cosa apri e per quanto tempo, oltre a rete, paese e lingua. Dallo Spazio economico europeo non viene registrato nulla.",
-    "source": "b6be15e0",
+    "text": "Niente cookie, nessun indirizzo IP conservato. Solo se lo consenti, una visita registra cosa apri e per quanto tempo, oltre a rete, paese e lingua. Le visite dallo Spazio economico europeo non vengono registrate.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {

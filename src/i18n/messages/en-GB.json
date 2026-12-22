@@ -680,8 +680,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "No cookies, no IP addresses kept. Only if you allow it, a visit records what you open and for how long, and your network, country and language. From the European Economic Area nothing is recorded.",
-    "source": "b6be15e0",
+    "text": "No cookies, no IP addresses kept. Only if you allow it, a visit records what you open and for how long, and your network, country and language. Visits from the European Economic Area are not recorded.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {

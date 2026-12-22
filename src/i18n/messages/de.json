@@ -744,8 +744,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Keine Cookies, keine gespeicherten IP-Adressen. Nur wenn du es erlaubst, hält ein Besuch fest, was du öffnest und wie lange, sowie Netzwerk, Land und Sprache. Aus dem Europäischen Wirtschaftsraum wird nichts aufgezeichnet.",
-    "source": "b6be15e0",
+    "text": "Keine Cookies, keine gespeicherten IP-Adressen. Nur wenn du es erlaubst, hält ein Besuch fest, was du öffnest und wie lange, sowie Netzwerk, Land und Sprache. Besuche aus dem Europäischen Wirtschaftsraum werden nicht aufgezeichnet.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {

@@ -736,8 +736,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Geen cookies, geen bewaarde IP-adressen. Alleen als je het toestaat, legt een bezoek vast wat je opent en hoe lang, plus je netwerk, land en taal. Vanuit de Europese Economische Ruimte wordt niets vastgelegd.",
-    "source": "b6be15e0",
+    "text": "Geen cookies, geen bewaarde IP-adressen. Alleen als je het toestaat, legt een bezoek vast wat je opent en hoe lang, plus je netwerk, land en taal. Bezoeken vanuit de Europese Economische Ruimte worden niet vastgelegd.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {

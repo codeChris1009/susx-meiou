@@ -736,8 +736,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Ni cookies ni adresses IP conservées. Ce n’est que si vous l’autorisez qu’une visite enregistre ce que vous ouvrez et combien de temps, ainsi que votre réseau, votre pays et votre langue. Depuis l’Espace économique européen, rien n’est enregistré.",
-    "source": "b6be15e0",
+    "text": "Ni cookies ni adresses IP conservées. Ce n’est que si vous l’autorisez qu’une visite enregistre ce que vous ouvrez et combien de temps, ainsi que votre réseau, votre pays et votre langue. Les visites depuis l’Espace économique européen ne sont pas enregistrées.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {

@@ -736,8 +736,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Sin cookies ni direcciones IP guardadas. Solo si lo permites, una visita registra qué abres y durante cuánto tiempo, además de tu red, país e idioma. Desde el Espacio Económico Europeo no se registra nada.",
-    "source": "b6be15e0",
+    "text": "Sin cookies ni direcciones IP guardadas. Solo si lo permites, una visita registra qué abres y durante cuánto tiempo, además de tu red, país e idioma. Las visitas desde el Espacio Económico Europeo no se registran.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {
