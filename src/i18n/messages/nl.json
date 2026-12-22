@@ -696,8 +696,8 @@
     "status": "machine"
   },
   "consent.text": {
-    "text": "Mag deze site je bezoek vastleggen? Hij noteert welke projecten je opent en vanaf welk netwerk je komt, zonder cookies en zonder IP-adres.",
-    "source": "4a4968a3",
+    "text": "Mag Alan Su dit bezoek vastleggen, om te weten of sollicitaties worden gelezen en welke projecten interesseren? Genoteerd worden de pagina’s en projecten die je opent en hoe lang, cv-downloads en diavoorstellingen, de naam van je netwerk, land en browsertaal en, via een door hem gestuurde link, bij welke sollicitatie die hoort. Geen cookies en je IP-adres wordt niet bewaard. Je kunt je toestemming altijd intrekken in de privacyverklaring.",
+    "source": "746df690",
     "status": "machine"
   },
   "consent.details": {
@@ -736,8 +736,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Geen cookies, geen IP-adressen. Alleen als je het toestaat, legt een bezoek vast welke projecten je opent en de naam van het netwerk waarvandaan je komt.",
-    "source": "ff6001f1",
+    "text": "Geen cookies, geen bewaarde IP-adressen. Alleen als je het toestaat, legt een bezoek vast wat je opent en hoe lang, plus je netwerk, land en taal. Bezoeken vanuit de Europese Economische Ruimte worden niet vastgelegd.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {
@@ -753,6 +753,16 @@
   "privacy.updated": {
     "text": "Bijgewerkt op {date}",
     "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.controller.heading": {
+    "text": "Wie verantwoordelijk is",
+    "source": "78263442",
+    "status": "machine"
+  },
+  "privacy.controller.p1": {
+    "text": "Alan Su, ontwikkelaar in Taipei, beheert deze site en bepaalt wat die vastlegt. Voor vragen over je gegevens of om je rechten uit te oefenen, schrijf via het contactformulier.",
+    "source": "f700e7da",
     "status": "machine"
   },
   "privacy.records.heading": {
@@ -781,8 +791,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Geen cookies. Je browser bewaart hoogstens twee dingen, elk pas als je ervoor kiest: het lichte of donkere thema en je antwoord op de vraag of bezoeken mogen worden vastgelegd. Geen van beide wordt verstuurd. Een bezoek is een willekeurig getal dat de pagina bij het laden maakt en vergeet zodra je weggaat, dus twee bezoeken kunnen niet aan elkaar of aan jou worden gekoppeld.",
-    "source": "a9526f79",
+    "text": "Geen cookies. Je browser bewaart hoogstens twee dingen, elk pas als je ervoor kiest: het lichte of donkere thema en je antwoord op de vraag of bezoeken mogen worden vastgelegd. Geen van beide wordt verstuurd. Een bezoek is een willekeurig getal dat de pagina bij het laden maakt en vergeet zodra je weggaat, dus de site kan niet weten dat twee bezoeken van jou zijn. De uitzondering is een link die Alan je stuurde: bezoeken die daarlangs binnenkomen, staan onder die link en dus onder de sollicitatie waar hij bij zat.",
+    "source": "2e02d85b",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -830,6 +840,26 @@
     "source": "2392b486",
     "status": "machine"
   },
+  "privacy.no.p2": {
+    "text": "Bezoeken vanuit de Europese Economische Ruimte worden helemaal niet vastgelegd: de pagina vraagt niets en verstuurt niets, en de API gooit weg wat daarvandaan binnenkomt. Hetzelfde geldt als het land niet te bepalen is.",
+    "source": "396132bc",
+    "status": "machine"
+  },
+  "privacy.rights.heading": {
+    "text": "Op welke grond, en je rechten",
+    "source": "a80edf0a",
+    "status": "machine"
+  },
+  "privacy.rights.p1": {
+    "text": "Een bezoek wordt alleen met je toestemming vastgelegd, en die kun je altijd intrekken. Een bericht wordt behandeld omdat je om antwoord vraagt, en Turnstile houdt bots uit het formulier; beide berusten op een gerechtvaardigd belang.",
+    "source": "d1211c06",
+    "status": "machine"
+  },
+  "privacy.rights.p2": {
+    "text": "Je kunt een kopie van je gegevens opvragen, ze laten verbeteren, wissen of beperken, bezwaar maken tegen het gebruik of ze laten overdragen, en je kunt een klacht indienen bij je privacytoezichthouder. Een bezoek heeft geen naam, dus Alan kan het jouwe alleen vinden als het via een link kwam die hij je stuurde.",
+    "source": "b5ca62af",
+    "status": "machine"
+  },
   "privacy.who.heading": {
     "text": "Wie het ziet",
     "source": "957e5066",
@@ -843,6 +873,11 @@
   "privacy.who.p2": {
     "text": "Wanneer een link die Alan heeft gestuurd voor het eerst wordt geopend, krijgt hij een korte melding in Discord, een chatdienst, met de naam van de link, de organisatie van het netwerk en het land. Een bericht via het contactformulier wordt daar alleen met zijn nummer en taal gemeld.",
     "source": "52f3d664",
+    "status": "machine"
+  },
+  "privacy.who.p3": {
+    "text": "Cloudflare en Discord zijn Amerikaanse bedrijven. De database van de site staat in Cloudflares regio Azië-Pacific, buiten de Europese Economische Ruimte; de verwerkingsvoorwaarden van Cloudflare bevatten de modelcontractbepalingen van de EU. De signalen van Turnstile gebruikt Cloudflare ook voor eigen doeleinden, om bots beter te herkennen.",
+    "source": "3f8bcd7d",
     "status": "machine"
   },
   "project.fovea": {

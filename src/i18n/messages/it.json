@@ -692,8 +692,8 @@
     "status": "machine"
   },
   "consent.text": {
-    "text": "Questo sito può registrare la tua visita? Annota quali progetti apri e la rete da cui arrivi, senza cookie né indirizzo IP.",
-    "source": "4a4968a3",
+    "text": "Alan Su può registrare questa visita, per sapere se le candidature vengono lette e quali progetti interessano? Annota le pagine e i progetti che apri e per quanto tempo, i download del CV e le presentazioni, il nome della tua rete, il paese e la lingua del browser e, da un link inviato da lui, di quale candidatura si tratta. Niente cookie e l’indirizzo IP non viene conservato. Puoi revocare in qualsiasi momento nell’informativa sulla privacy.",
+    "source": "746df690",
     "status": "machine"
   },
   "consent.details": {
@@ -732,8 +732,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Niente cookie, niente indirizzi IP. Solo se lo consenti, una visita registra quali progetti apri e il nome della rete da cui arrivi.",
-    "source": "ff6001f1",
+    "text": "Niente cookie, nessun indirizzo IP conservato. Solo se lo consenti, una visita registra cosa apri e per quanto tempo, oltre a rete, paese e lingua. Le visite dallo Spazio economico europeo non vengono registrate.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {
@@ -749,6 +749,16 @@
   "privacy.updated": {
     "text": "Aggiornata il {date}",
     "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.controller.heading": {
+    "text": "Chi è il responsabile",
+    "source": "78263442",
+    "status": "machine"
+  },
+  "privacy.controller.p1": {
+    "text": "Alan Su, sviluppatore a Taipei, gestisce questo sito e decide che cosa registra. Per domande sui tuoi dati o per esercitare i tuoi diritti, scrivi dal modulo di contatto.",
+    "source": "f700e7da",
     "status": "machine"
   },
   "privacy.records.heading": {
@@ -777,8 +787,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Nessun cookie. Il tuo browser conserva al massimo due cose, ciascuna solo se la scegli: il tema chiaro o scuro e la tua risposta sulla registrazione delle visite. Nessuna delle due viene inviata. Una visita è un numero casuale che la pagina crea al caricamento e dimentica quando esci: due visite non possono essere collegate tra loro né a te.",
-    "source": "a9526f79",
+    "text": "Nessun cookie. Il tuo browser conserva al massimo due cose, ciascuna solo se la scegli: il tema chiaro o scuro e la tua risposta sulla registrazione delle visite. Nessuna delle due viene inviata. Una visita è un numero casuale che la pagina crea al caricamento e dimentica quando esci, quindi il sito non può sapere che due visite sono tue. L’eccezione è un link che ti ha inviato Alan: le visite che arrivano da lì sono archiviate sotto quel link, e quindi sotto la candidatura che accompagnava.",
+    "source": "2e02d85b",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -826,6 +836,26 @@
     "source": "2392b486",
     "status": "machine"
   },
+  "privacy.no.p2": {
+    "text": "Le visite dallo Spazio economico europeo non vengono registrate affatto: la pagina non chiede e non invia nulla, e l’API scarta ciò che arriva da lì. Lo stesso vale quando non si riesce a stabilire il paese.",
+    "source": "396132bc",
+    "status": "machine"
+  },
+  "privacy.rights.heading": {
+    "text": "Su quale base, e i tuoi diritti",
+    "source": "a80edf0a",
+    "status": "machine"
+  },
+  "privacy.rights.p1": {
+    "text": "Una visita viene registrata solo con il tuo consenso, che puoi revocare in qualsiasi momento. Un messaggio viene gestito perché chiedi una risposta, e Turnstile tiene i bot lontani dal modulo; entrambi si fondano sul legittimo interesse.",
+    "source": "d1211c06",
+    "status": "machine"
+  },
+  "privacy.rights.p2": {
+    "text": "Puoi chiedere una copia dei tuoi dati, farli correggere, cancellare o limitare, opporti al loro uso o farteli consegnare, e puoi rivolgerti all’autorità per la protezione dei dati. Una visita non ha un nome: Alan può trovare la tua solo se è arrivata da un link che ti ha inviato.",
+    "source": "b5ca62af",
+    "status": "machine"
+  },
   "privacy.who.heading": {
     "text": "Chi la vede",
     "source": "957e5066",
@@ -839,6 +869,11 @@
   "privacy.who.p2": {
     "text": "Quando un link inviato da Alan viene aperto per la prima volta, una breve notifica su Discord, un servizio di chat, gli indica il nome del link, l’organizzazione della rete e il paese. Un messaggio dal modulo di contatto vi è segnalato solo con il suo numero e la sua lingua.",
     "source": "52f3d664",
+    "status": "machine"
+  },
+  "privacy.who.p3": {
+    "text": "Cloudflare e Discord sono aziende statunitensi. Il database del sito si trova nella regione Asia-Pacifico di Cloudflare, fuori dallo Spazio economico europeo; i termini di trattamento dei dati di Cloudflare includono le clausole contrattuali tipo dell’UE. Cloudflare usa i segnali di Turnstile anche per conto proprio, per riconoscere meglio i bot.",
+    "source": "3f8bcd7d",
     "status": "machine"
   },
   "project.fovea": {

@@ -640,8 +640,8 @@
     "status": "machine"
   },
   "consent.text": {
-    "text": "可以記錄這次造訪嗎？只記你打開了哪些作品和你所在網路的名稱，不用 cookie，不記 IP 位址",
-    "source": "4a4968a3",
+    "text": "Alan Su 可以記錄這次造訪嗎？用來知道應徵有沒有被看、哪些作品有人看：你打開的頁面與作品和停留時間、下載 CV 與播放簡報、網路名稱、國家與瀏覽器語言；點他寄的連結進來的話，還有是哪一封應徵；不用 cookie，不保存 IP 位址，隨時可在隱私權聲明撤回",
+    "source": "746df690",
     "status": "machine"
   },
   "consent.details": {
@@ -680,8 +680,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "不用 cookie，不記 IP 位址；經你同意後，一次造訪只記下你打開了哪些作品，以及你所在網路的名稱",
-    "source": "ff6001f1",
+    "text": "不用 cookie，不保存 IP 位址；經你同意後，一次造訪只記下你打開了什麼、停留多久，以及網路、國家與語言；來自歐洲經濟區的造訪不做任何記錄",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {
@@ -697,6 +697,16 @@
   "privacy.updated": {
     "text": "Last updated {date}",
     "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.controller.heading": {
+    "text": "由誰負責",
+    "source": "78263442",
+    "status": "machine"
+  },
+  "privacy.controller.p1": {
+    "text": "本站由人在台北的開發者 Alan Su 經營，記錄什麼由他決定；想詢問你的資料或行使權利，請用聯絡表單寫給他",
+    "source": "f700e7da",
     "status": "machine"
   },
   "privacy.records.heading": {
@@ -725,8 +735,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "不用 cookie；瀏覽器裡最多只記兩樣你自己選的東西：淺色或深色主題，以及是否同意記錄造訪，兩者都不會送出；一次造訪只是頁面載入時產生、離開時就忘掉的一個隨機數字，所以兩次造訪無法互相連結，也連不到你",
-    "source": "a9526f79",
+    "text": "不用 cookie；瀏覽器裡最多只記兩樣你自己選的東西：淺色或深色主題，以及是否同意記錄造訪，兩者都不會送出；一次造訪只是頁面載入時產生、離開時就忘掉的一個隨機數字，所以本站無法知道兩次造訪都是你；例外是 Alan 寄給你的連結：從它進來的造訪會歸在那個連結底下，也就是歸在附上它的那封應徵",
+    "source": "2e02d85b",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -774,6 +784,26 @@
     "source": "2392b486",
     "status": "machine"
   },
+  "privacy.no.p2": {
+    "text": "來自歐洲經濟區的造訪完全不記錄：頁面不詢問也什麼都不送，API 也會丟掉從那裡送來的資料；無法判斷國家時也一樣",
+    "source": "396132bc",
+    "status": "machine"
+  },
+  "privacy.rights.heading": {
+    "text": "依據與你的權利",
+    "source": "a80edf0a",
+    "status": "machine"
+  },
+  "privacy.rights.p1": {
+    "text": "只有經你同意才記錄造訪，同意隨時可以撤回；處理訊息是因為你要求回覆，Turnstile 則用來把機器人擋在表單外，兩者都基於正當利益",
+    "source": "d1211c06",
+    "status": "machine"
+  },
+  "privacy.rights.p2": {
+    "text": "你可以要求取得資料副本、更正、刪除或限制處理、反對使用，或要求把資料交給你，也可以向資料保護主管機關申訴；造訪紀錄沒有名字，只有從他寄給你的連結進來的造訪，Alan 才找得到",
+    "source": "b5ca62af",
+    "status": "machine"
+  },
   "privacy.who.heading": {
     "text": "誰看得到",
     "source": "957e5066",
@@ -787,6 +817,11 @@
   "privacy.who.p2": {
     "text": "Alan 寄出的連結第一次被開啟時，聊天服務 Discord 會傳一則簡短通知給他：連結的名稱、網路所屬的組織與國家；聯絡表單的訊息在那裡只會顯示編號與語言",
     "source": "52f3d664",
+    "status": "machine"
+  },
+  "privacy.who.p3": {
+    "text": "Cloudflare 與 Discord 是美國公司；本站的資料庫位於歐洲經濟區以外的 Cloudflare 亞太區，Cloudflare 的資料處理條款包含歐盟標準契約條款；Turnstile 的訊號 Cloudflare 也會自行使用，以改善辨識機器人的能力",
+    "source": "3f8bcd7d",
     "status": "machine"
   },
   "project.fovea": {

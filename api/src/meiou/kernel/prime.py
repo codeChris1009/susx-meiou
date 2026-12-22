@@ -16,12 +16,16 @@ from typing import Any
 from fastapi import FastAPI
 
 from meiou.kernel import bindings
+from meiou.kernel.edge import SCOPE_KEY, Edge
 from meiou.kernel.storage import Database, KeyValue, Param, Row, Statement
 
 type Message = MutableMapping[str, Any]
 """One ASGI event"""
 type Call = tuple[str, str, bytes]
 """A request to prime: method, path and body, e.g. `("GET", "/api/health", b"")`"""
+
+VISITOR = Edge(country="US")
+"""Who the primed requests come from: somewhere a visit is recorded, so the beacon route runs to its end"""
 
 
 class _IdleDatabase(Database):
@@ -81,6 +85,7 @@ async def _request(app: FastAPI, call: Call, sent: list[Message]) -> None:
         "headers": [(b"host", b"prime.local"), (b"user-agent", b"meiou-prime"), (b"content-type", b"text/plain")],
         "client": None,
         "server": ("prime.local", 443),
+        SCOPE_KEY: VISITOR,
     }
 
     async def receive() -> Message:

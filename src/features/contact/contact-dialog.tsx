@@ -4,7 +4,9 @@ import { type FormEvent, useRef, useState } from "react"
 import { Roll, actionVariants } from "@/components/action"
 import { useMagnetic } from "@/hooks/use-magnetic"
 import { type MessageKey, useI18n } from "@/i18n/i18n"
+import { pathOf } from "@/i18n/locales"
 import { MESSAGE_RETENTION_DAYS } from "@/features/privacy/notice"
+import { SECTION, href } from "@/sections"
 import { site } from "@/site"
 
 import { type Draft, type Outcome, send } from "./contact"
@@ -244,7 +246,17 @@ export function ContactAction() {
               {t("contact.note", {
                 name: site.name,
                 days: MESSAGE_RETENTION_DAYS,
-              })}
+              })}{" "}
+              {/* A new tab, so reading it does not lose what is typed */}
+              <a
+                href={`${pathOf(locale)}${href(SECTION.privacy)}`}
+                target="_blank"
+                rel="noopener"
+                lang={labels}
+                className="whitespace-nowrap underline underline-offset-4"
+              >
+                {t("privacy.open")}
+              </a>
             </p>
             <div className="contact-send">
               <p role="status" className="text-sm text-pretty">

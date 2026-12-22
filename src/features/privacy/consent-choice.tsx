@@ -1,6 +1,7 @@
 import { Roll, actionVariants } from "@/components/action"
 import { askable } from "@/features/tracking/beacon"
 import { choose, useConsent, type Consent } from "@/features/tracking/consent"
+import { useRecordable } from "@/features/tracking/region"
 import { useI18n } from "@/i18n/i18n"
 
 const STATE = {
@@ -9,13 +10,14 @@ const STATE = {
 } as const
 
 /**
- * The visitor's answer in the privacy notice, where it can be given or changed. A browser that already says no, and
- * Alan's admin tab, are never recorded, so they have nothing to choose here
+ * The visitor's answer in the privacy notice, where it can be given or changed. A browser that already says no, Alan's
+ * admin tab and a visitor from where nothing is recorded (tracking/region.ts) have nothing to choose here
  */
 export function ConsentChoice() {
   const { t, labels } = useI18n()
   const given = useConsent()
-  if (!askable || given === undefined) return null
+  const here = useRecordable(askable)
+  if (!askable || !here || given === undefined) return null
 
   const option = (
     answer: Consent,

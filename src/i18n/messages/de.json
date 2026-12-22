@@ -704,8 +704,8 @@
     "status": "machine"
   },
   "consent.text": {
-    "text": "Darf diese Website deinen Besuch aufzeichnen? Sie hält fest, welche Projekte du öffnest und aus welchem Netzwerk du kommst, ohne Cookies und ohne IP-Adresse.",
-    "source": "4a4968a3",
+    "text": "Darf Alan Su diesen Besuch aufzeichnen, um zu erfahren, ob Bewerbungen gelesen werden und welche Projekte interessieren? Festgehalten werden die Seiten und Projekte, die du öffnest, und wie lange, CV-Downloads und Präsentationen, der Name deines Netzwerks, Land und Browsersprache und, bei einem von ihm verschickten Link, zu welcher Bewerbung er gehört. Keine Cookies, keine gespeicherte IP-Adresse. Du kannst jederzeit im Datenschutzhinweis widerrufen.",
+    "source": "746df690",
     "status": "machine"
   },
   "consent.details": {
@@ -744,8 +744,8 @@
     "status": "machine"
   },
   "privacy.summary": {
-    "text": "Keine Cookies, keine IP-Adressen. Nur wenn du es erlaubst, hält ein Besuch fest, welche Projekte du öffnest, und den Namen des Netzwerks, aus dem du kommst.",
-    "source": "ff6001f1",
+    "text": "Keine Cookies, keine gespeicherten IP-Adressen. Nur wenn du es erlaubst, hält ein Besuch fest, was du öffnest und wie lange, sowie Netzwerk, Land und Sprache. Besuche aus dem Europäischen Wirtschaftsraum werden nicht aufgezeichnet.",
+    "source": "28ae1469",
     "status": "machine"
   },
   "privacy.open": {
@@ -761,6 +761,16 @@
   "privacy.updated": {
     "text": "Zuletzt aktualisiert am {date}",
     "source": "ffc581c7",
+    "status": "machine"
+  },
+  "privacy.controller.heading": {
+    "text": "Wer verantwortlich ist",
+    "source": "78263442",
+    "status": "machine"
+  },
+  "privacy.controller.p1": {
+    "text": "Alan Su, Entwickler in Taipeh, betreibt diese Website und entscheidet, was sie aufzeichnet. Für Fragen zu deinen Daten oder um deine Rechte auszuüben, schreib über das Kontaktformular.",
+    "source": "f700e7da",
     "status": "machine"
   },
   "privacy.records.heading": {
@@ -789,8 +799,8 @@
     "status": "machine"
   },
   "privacy.never.p1": {
-    "text": "Keine Cookies. Dein Browser speichert höchstens zwei Dinge, jedes nur, wenn du es wählst: das helle oder dunkle Design und deine Antwort, ob Besuche aufgezeichnet werden dürfen. Nichts davon wird irgendwohin gesendet. Ein Besuch ist eine Zufallszahl, die die Seite beim Laden erzeugt und beim Verlassen vergisst, sodass zwei Besuche weder miteinander noch mit dir verknüpft werden können.",
-    "source": "a9526f79",
+    "text": "Keine Cookies. Dein Browser speichert höchstens zwei Dinge, jedes nur, wenn du es wählst: das helle oder dunkle Design und deine Antwort, ob Besuche aufgezeichnet werden dürfen. Nichts davon wird irgendwohin gesendet. Ein Besuch ist eine Zufallszahl, die die Seite beim Laden erzeugt und beim Verlassen vergisst, sodass die Website nicht erkennen kann, dass zwei Besuche von dir stammen. Die Ausnahme ist ein Link, den Alan dir geschickt hat: Besuche darüber werden unter diesem Link geführt und damit unter der Bewerbung, der er beilag.",
+    "source": "2e02d85b",
     "status": "machine"
   },
   "privacy.never.p2": {
@@ -838,6 +848,26 @@
     "source": "2392b486",
     "status": "machine"
   },
+  "privacy.no.p2": {
+    "text": "Besuche aus dem Europäischen Wirtschaftsraum werden gar nicht aufgezeichnet: Die Seite fragt nicht und sendet nichts, und die API verwirft, was von dort ankommt. Dasselbe gilt, wenn das Land nicht zu erkennen ist.",
+    "source": "396132bc",
+    "status": "machine"
+  },
+  "privacy.rights.heading": {
+    "text": "Auf welcher Grundlage, und deine Rechte",
+    "source": "a80edf0a",
+    "status": "machine"
+  },
+  "privacy.rights.p1": {
+    "text": "Ein Besuch wird nur mit deiner Einwilligung aufgezeichnet, die du jederzeit widerrufen kannst. Eine Nachricht wird bearbeitet, weil du um eine Antwort gebeten hast, und Turnstile hält Bots vom Formular fern; beides beruht auf berechtigten Interessen.",
+    "source": "d1211c06",
+    "status": "machine"
+  },
+  "privacy.rights.p2": {
+    "text": "Du kannst eine Kopie deiner Daten verlangen, sie berichtigen, löschen oder einschränken lassen, ihrer Nutzung widersprechen oder sie dir übergeben lassen, und du kannst dich bei deiner Datenschutzbehörde beschweren. Ein Besuch trägt keinen Namen, deshalb findet Alan deinen nur, wenn er über einen Link kam, den er dir geschickt hat.",
+    "source": "b5ca62af",
+    "status": "machine"
+  },
   "privacy.who.heading": {
     "text": "Wer es sieht",
     "source": "957e5066",
@@ -851,6 +881,11 @@
   "privacy.who.p2": {
     "text": "Wird ein Link, den Alan verschickt hat, zum ersten Mal geöffnet, bekommt er in Discord, einem Chatdienst, eine kurze Nachricht mit dem Namen des Links, der Organisation des Netzwerks und dem Land. Eine Nachricht aus dem Kontaktformular wird dort nur mit Nummer und Sprache gemeldet.",
     "source": "52f3d664",
+    "status": "machine"
+  },
+  "privacy.who.p3": {
+    "text": "Cloudflare und Discord sind US-Unternehmen. Die Datenbank der Website liegt in Cloudflares Region Asien-Pazifik, außerhalb des Europäischen Wirtschaftsraums; Cloudflares Bedingungen zur Datenverarbeitung enthalten die Standardvertragsklauseln der EU. Die Signale von Turnstile nutzt Cloudflare auch für eigene Zwecke, um Bots besser zu erkennen.",
+    "source": "3f8bcd7d",
     "status": "machine"
   },
   "project.fovea": {
